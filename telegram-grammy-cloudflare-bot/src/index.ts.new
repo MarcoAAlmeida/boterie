@@ -1,0 +1,26 @@
+import { Bot } from "grammy";
+
+interface Env {
+  BOT_TOKEN: string;
+}
+
+async function handleRequest(request: Request, env: Env) {
+  try {
+    if (request.method !== "POST") {
+      return new Response("Only POST requests are accepted", { status: 405 });
+    }
+
+    const bot = new Bot(env.BOT_TOKEN);
+    bot.command("start", (ctx) => ctx.reply("Hello from Cloudflare Worker!"));
+
+    const update = await request.json();
+    await bot.handleUpdate(update);
+    
+    return new Response("OK", { status: 200 });
+  } catch (error) {
+    console.error(error);
+    return new Response("Error processing request", { status: 500 });
+  }
+}
+
+export default { fetch: handleRequest };

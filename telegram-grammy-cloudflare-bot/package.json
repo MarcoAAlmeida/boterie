@@ -1,0 +1,22 @@
+{
+  "name": "telegram-grammy-cloudflare-bot",
+  "version": "1.0.0",
+  "description": "A minimal Telegram bot using the grammy framework configured for Cloudflare Workers.",
+  "main": "src/bot.ts",
+  "scripts": {
+    "build": "tsc",
+    "deploy": "wrangler publish"
+  },
+  "dependencies": {
+    "grammy": "^1.38.2"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20250905.0",
+    "@types/node": "^16.0.0",
+    "typescript": "^5.9.2",
+    "wrangler": "^4.34.0"
+  },
+  "engines": {
+    "node": ">=14.x"
+  }
+}
