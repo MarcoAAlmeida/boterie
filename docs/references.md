@@ -1,20 +1,24 @@
 
-# first stage 
+# References
 
-[Telegram Bots Tutorial](https://core.telegram.org/bots/tutorial)
+some useful references for developers
 
-Fist stage was implemented at telegram-grammy-cloufare-bot
+## Telegram Bots
 
-We created a simple bot that responds to a command with a message.
+- [Telegram Bot Features](https://core.telegram.org/bots/features){:target="_blank"}
+- [From BotFather to 'Hello World'](https://core.telegram.org/bots/tutorial){:target="_blank"}
+- [Telegram Bots Tutorial](https://core.telegram.org/bots/tutorial){:target="_blank"}
+- [Grammy Bots](https://grammy.dev/guide/){:target="_blank"}
+- [Core Telegram methods](https://core.telegram.org/methods){:target="_blank"}
 
-the tutorial uses https://github.com/rubenlagus/TelegramBots
+## mkdocs
 
-But I intend to deploy it to a cloudfare worker and make use of the MCP servers described here: https://github.com/cloudflare/mcp-server-cloudflare
+- [mermaid chart sequence diagram](https://docs.mermaidchart.com/mermaid-oss/syntax/sequenceDiagram.html){:target="_blank"}
 
-So we´ll adapt the instructions to use https://grammy.dev/guide/ instead of the rubenlagus library.
+## Cloudfare
 
-[Core Telegram methods](https://core.telegram.org/methods)
+- [Cloudfare MCP](https://github.com/cloudflare/mcp-server-cloudflare){:target="_blank"}
 
-# second stage
+## RenPy
 
-[mermaid chart sequence diagram](https://docs.mermaidchart.com/mermaid-oss/syntax/sequenceDiagram.html)
+- [RenPy](https://www.renpy.org/doc/html/quickstart.html){:target="_blank"}

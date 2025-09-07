@@ -2,7 +2,7 @@ FROM python:3.11-slim
 
 # Install required packages
 RUN pip install --no-cache-dir \
-    mkdocs \
+    mkdocs-material \
     mkdocs-mermaid2-plugin
 
 WORKDIR /docs

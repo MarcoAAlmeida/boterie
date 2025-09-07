@@ -35,6 +35,8 @@
 - Required plugins:
   - `mkdocs-mermaid2-plugin` for diagram support
 
+
+
 ### Navigation Structure
 
 ```yaml

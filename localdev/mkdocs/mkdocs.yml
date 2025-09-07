@@ -1,6 +1,10 @@
 site_name: Boterie Documentation
 theme:
-  name: mkdocs
+  name: material
+  palette:
+    scheme: slate
+    primary: deep orange
+    accent: deep purple
 
 docs_dir: docs
 
@@ -8,6 +12,15 @@ plugins:
   - search
   - mermaid2
 
+markdown_extensions:
+  - md_in_html
+  - attr_list
+  - pymdownx.extra
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
 nav:
   - Home: index.md
   - Projects:
