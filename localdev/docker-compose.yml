@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  docs:
+    build: 
+      context: ./mkdocs
+      dockerfile: Dockerfile
+    volumes:
+      - ../docs:/docs/docs                                     
+      - ../telegram-grammy-cloudflare-bot/docs:/docs/docs/telegram-grammy-cloudflare-bot  
+    ports:
+      - "8001:8000"
+    environment:
+      - PYTHONUNBUFFERED=1  # Ensures Python output is sent straight to terminal
+    restart: unless-stopped
