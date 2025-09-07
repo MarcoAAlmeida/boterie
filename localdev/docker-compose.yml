@@ -7,7 +7,8 @@ services:
       dockerfile: Dockerfile
     volumes:
       - ../docs:/docs/docs                                     
-      - ../telegram-grammy-cloudflare-bot/docs:/docs/docs/telegram-grammy-cloudflare-bot  
+      - ../telegram-grammy-cloudflare-bot/docs:/docs/docs/telegram-grammy-cloudflare-bot
+      - ../telegram-ping-pong/docs:/docs/docs/telegram-ping-pong
     ports:
       - "8001:8000"
     environment:

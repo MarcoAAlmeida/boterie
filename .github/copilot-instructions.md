@@ -28,3 +28,5 @@ we´ll have to discuss several topics, so let´s go one step at a time
 try to stay focused, and not jump too much ahead
 
 When asking questions, add numbers to each question, so I can refer to them easily
+
+We´re using TypeScript, type defintions and OO will always preferred
