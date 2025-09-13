@@ -12,7 +12,11 @@ export function setupStartCommand(bot: Bot, botName: string): void {
     }
 
     try {
-      let message = `Hello! I am the ${botName} v0.12\nYou can use /healthcheck to check my status.`;
+      // Show typing indicator for 2 seconds
+      await ctx.api.sendChatAction(ctx.chat.id, "typing");
+      await new Promise(resolve => setTimeout(resolve, 2000));
+      
+      let message = `Hello! I am the ${botName} v0.14\nYou can use /healthcheck to check my status.`;
       
       if (botName === "ActorBot") {
         message += "\nYou can also use /ping to send a 'ping!' message to the target group.";

@@ -1,32 +1,46 @@
-# goal
+# goals
 
 The name of this repo is 'boterie', and it will work in monorepo style, with multiple folders/projects.
 
 We´re implementing a POC for a multi-media project to re-crate play scenes on Telegram channels
 
+## Project Phases
 
-We´ll proceed in stages:
+| Phase | Description                                                                     | Folder                         |
+| ----- | ------------------------------------------------------------------------------- | ------------------------------ |
+| 1     | Create a simple bot that responds to a command with a message                   | telegram-grammy-cloudflare-bot |
+| 2     | Propose an architecture to manage multiple bots from a single Cloudflare worker | telegram-ping-pong             |
+|       |                                                                                 |                                |
 
-1. Create a simple bot that responds to a command with a message
-2. propose an architecture to manage multiple bots from a single Cloudflare worker
+We´re done with stages 1 and 2.
 
-
-First stage is done at 'telegram-grammy-cloudflare-bot' folder
+# Project Structure
 
 On 'docs' folder we´ll keep the documentation for the project
 
-Please use the references on docs/references.md to help you understand the context.
+Please use the links on 'docs/references.md' to help you understand the context.
 
-I´m new to Telegram bots and new to Cloudflare workers, but I´m an experienced developer. 
+# Architecture and Tech stack
 
-I have provided Copilot agent with access to Cloufare workers-observability MCP server
+We´re deploying on Cloudflare workers
 
-Let´s not focus too much on code now, I want to discuss architecture, before we move forward towards different stages of the project
+TypeScript and grammy framework are used to implement Telegram bots.
 
-we´ll have to discuss several topics, so let´s go one step at a time
+MCP servers for
+- workers-documentation, for Cloudflare workers documentation
+- workers-observability, for Cloudflare workers monitoring
+- telegram-mcp, for direct interactions with Telegram
 
-try to stay focused, and not jump too much ahead
 
-When asking questions, add numbers to each question, so I can refer to them easily
+# Coding style
+- use type hinting in any language that supports it
+- use OO style
 
-We´re using TypeScript, type defintions and OO will always preferred
+# Markdown style
+- keep markdown simple, don´t use unnecessary bolds or italics (especially on lists)
+
+
+# Interaction style
+- When asking questions, add numbers to each question, so that I can answer them easily
+
+

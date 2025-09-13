@@ -1,0 +1,22 @@
+name = "bot-consumer"
+main = "src/index.ts"
+compatibility_date = "2025-09-12"
+workers_dev = true
+
+[[queues.consumers]]
+queue = "boterie-scene"
+max_batch_size = 10
+max_batch_timeout = 5
+max_retries = 3
+dead_letter_queue = "boterie-scene-dlq"
+
+[vars]
+TELEGRAM_GROUP_ID = "-4838332547"
+
+# BOTS_CONFIG is set as a secret via: wrangler secret put BOTS_CONFIG
+
+[triggers]
+crons = []
+
+[observability.logs]
+enabled = true
