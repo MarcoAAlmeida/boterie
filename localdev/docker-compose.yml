@@ -3,14 +3,15 @@ version: '3.8'
 services:
   docs:
     build: 
-      context: ./mkdocs
+      context: mkdocs
       dockerfile: Dockerfile
     volumes:
-      - ../docs:/docs/docs                                     
-      - ../telegram-grammy-cloudflare-bot/docs:/docs/docs/telegram-grammy-cloudflare-bot
-      - ../telegram-ping-pong/docs:/docs/docs/telegram-ping-pong
+      - ../docs:/docs/docs                                      # Main documentation
+      - ../telegram-grammy-cloudflare-bot/docs:/docs/telegram/  
+      - ../telegram-ping-pong/docs:/docs/telegram-ping-pong/  
+      - ../telegram-queues/docs:/docs/telegram-queues/  
     ports:
-      - "8001:8000"
+      - "8000:8000"
     environment:
       - PYTHONUNBUFFERED=1  # Ensures Python output is sent straight to terminal
     restart: unless-stopped

@@ -1,0 +1,224 @@
+{
+  "telegram_channels_groups": {
+    "description": "Major non-dating, non-porn Telegram channels and groups",
+    "generated_date": "2025-01-27",
+    "channels": [
+      {
+        "chat_id": 1096565921,
+        "title": "Sputnik Brasil",
+        "type": "channel",
+        "username": "@SputnikBrasil",
+        "category": "News/Media",
+        "description": "Brazilian news channel"
+      },
+      {
+        "chat_id": 1861575578,
+        "title": "Two Majors - English Channel",
+        "type": "channel",
+        "username": "@two_majors",
+        "category": "News/Analysis",
+        "description": "Military/geopolitical analysis channel"
+      },
+      {
+        "chat_id": 1980377407,
+        "title": "WillyOAM",
+        "type": "channel",
+        "username": "@Willy_OAM_REAL",
+        "category": "Content Creator",
+        "description": "Content creator channel"
+      },
+      {
+        "chat_id": 1816554154,
+        "title": "Lord Bebo & Friends",
+        "type": "channel",
+        "username": "@myLordBebo",
+        "category": "Entertainment",
+        "description": "Entertainment channel"
+      },
+      {
+        "chat_id": 1224624669,
+        "title": "Telegram Tips",
+        "type": "channel",
+        "username": "@TelegramTips",
+        "category": "Tech/Tips",
+        "description": "Official Telegram tips and tricks"
+      },
+      {
+        "chat_id": 1717913244,
+        "title": "TCW - AI & Coding Resources 🚀👨‍💻",
+        "type": "channel",
+        "username": "@the_coding_wizard",
+        "category": "Programming/AI",
+        "description": "AI and coding resources channel"
+      },
+      {
+        "chat_id": 1357512436,
+        "title": "Bookishfrenzy | Premium Ebooks and Audiobooks",
+        "type": "channel",
+        "username": "@premium_ebooks",
+        "category": "Education/Books",
+        "description": "Ebooks and audiobooks channel"
+      },
+      {
+        "chat_id": 1425767824,
+        "title": "Lyceum Educational Videos",
+        "type": "channel",
+        "username": "@lyceumsoftskills",
+        "category": "Education",
+        "description": "Educational content channel"
+      },
+      {
+        "chat_id": 1798673537,
+        "title": "Telegram Premium",
+        "type": "channel",
+        "username": "@premium",
+        "category": "Official",
+        "description": "Official Telegram Premium channel"
+      },
+      {
+        "chat_id": 3043707685,
+        "title": "Boterie",
+        "type": "channel",
+        "category": "Personal Project",
+        "description": "Your personal project channel"
+      },
+      {
+        "chat_id": 2955993676,
+        "title": "TIki Moki",
+        "type": "channel",
+        "category": "Entertainment",
+        "description": "Entertainment channel"
+      }
+    ],
+    "groups": [
+      {
+        "chat_id": 2016137368,
+        "title": "Lord Bebo and Friends Chat",
+        "type": "group",
+        "username": "@beboandfriends",
+        "category": "Social/Entertainment",
+        "description": "Social group for Lord Bebo community"
+      },
+      {
+        "chat_id": 1493653006,
+        "title": "grammY",
+        "type": "group",
+        "username": "@grammyjs",
+        "category": "Programming/Development",
+        "description": "grammY framework community group"
+      },
+      {
+        "chat_id": 4838332547,
+        "title": "Boterie_TheGlobe",
+        "type": "group",
+        "category": "Personal Project",
+        "description": "Your Boterie project group"
+      },
+      {
+        "chat_id": 4880189297,
+        "title": "Tiki Tiki",
+        "type": "group",
+        "category": "Social",
+        "description": "Social group"
+      }
+    ],
+    "bots": [
+      {
+        "chat_id": 93372553,
+        "title": "BotFather",
+        "username": "@BotFather",
+        "category": "Official Bot",
+        "description": "Official Telegram bot creation and management bot"
+      },
+      {
+        "chat_id": 464131652,
+        "title": "Searchee Bot",
+        "username": "@SearcheeBot",
+        "category": "Utility Bot",
+        "description": "Search utility bot"
+      },
+      {
+        "chat_id": 1859798984,
+        "title": "grammY documentation search",
+        "username": "@grammYdocsbot",
+        "category": "Documentation Bot",
+        "description": "grammY framework documentation search bot"
+      },
+      {
+        "chat_id": 7265284628,
+        "title": "grammY guard",
+        "username": "@grammYguardbot",
+        "category": "Moderation Bot",
+        "description": "grammY framework guard bot"
+      },
+      {
+        "chat_id": 6773748098,
+        "title": "userinfobot | Userinfo | Get id | IDBot 👤",
+        "username": "@UserInfeBot",
+        "category": "Utility Bot",
+        "description": "User information and ID retrieval bot"
+      },
+      {
+        "chat_id": 7810436350,
+        "title": "مالک کدام چت ها هستم؟ | Which chats do I own",
+        "username": "@WhatIOwnerBot",
+        "category": "Utility Bot",
+        "description": "Chat ownership verification bot"
+      },
+      {
+        "chat_id": 8432669426,
+        "title": "BoterieActor",
+        "username": "@boterie_actor_bot",
+        "category": "Personal Project Bot",
+        "description": "Your Boterie project actor bot"
+      },
+      {
+        "chat_id": 7574421810,
+        "title": "BoterieNarrator",
+        "username": "@boterie_narrator_bot",
+        "category": "Personal Project Bot",
+        "description": "Your Boterie project narrator bot"
+      },
+      {
+        "chat_id": 280713127,
+        "title": "Gamee",
+        "username": "@gamee",
+        "category": "Gaming Bot",
+        "description": "Gaming platform bot"
+      },
+      {
+        "chat_id": 166035794,
+        "title": "GameBot",
+        "username": "@gamebot",
+        "category": "Gaming Bot",
+        "description": "Gaming bot"
+      },
+      {
+        "chat_id": 1985737506,
+        "title": "Wallet",
+        "username": "@wallet",
+        "category": "Utility Bot",
+        "description": "Cryptocurrency wallet bot"
+      },
+      {
+        "chat_id": 777000,
+        "title": "Telegram",
+        "category": "Official Bot",
+        "description": "Official Telegram service messages"
+      }
+    ],
+    "total_count": {
+      "channels": 11,
+      "groups": 4,
+      "bots": 12,
+      "total": 27
+    },
+    "notes": [
+      "Filtered out dating-related groups and channels",
+      "Filtered out adult/NSFW content",
+      "Filtered out individual user chats",
+      "Focused on major channels, groups, and utility bots",
+      "Categorized by type and purpose"
+    ]
+  }
+}

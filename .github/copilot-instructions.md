@@ -6,13 +6,15 @@ We´re implementing a POC for a multi-media project to re-crate play scenes on T
 
 ## Project Phases
 
-| Phase | Description                                                                     | Folder                         |
-| ----- | ------------------------------------------------------------------------------- | ------------------------------ |
-| 1     | Create a simple bot that responds to a command with a message                   | telegram-grammy-cloudflare-bot |
-| 2     | Propose an architecture to manage multiple bots from a single Cloudflare worker | telegram-ping-pong             |
-|       |                                                                                 |                                |
+| Phase | Description                                                                     | Folder                                             |
+| ----- | ------------------------------------------------------------------------------- | -------------------------------------------------- |
+| 1     | Create a simple bot that responds to a command with a message                   | telegram-grammy-cloudflare-bot                     |
+| 2     | Propose an architecture to manage multiple bots from a single Cloudflare worker | telegram-ping-pong                                 |
+| 3     | added Cloudfare Queue workers for scene management                              | telegram-queues                                    |
+| 4     | added a Nuxt UI 4 dashboard template deployed at NuxtHub                        | https://github.com/MarcoAAlmeida/boterie_dashboard |
+|       |                                                                                 |                                                    |
 
-We´re done with stages 1 and 2.
+We´re done with stages 1 to 3.
 
 # Project Structure
 
@@ -27,20 +29,21 @@ We´re deploying on Cloudflare workers
 TypeScript and grammy framework are used to implement Telegram bots.
 
 MCP servers for
+
 - workers-documentation, for Cloudflare workers documentation
 - workers-observability, for Cloudflare workers monitoring
 - telegram-mcp, for direct interactions with Telegram
 
-
 # Coding style
+
 - use type hinting in any language that supports it
 - use OO style
 
 # Markdown style
-- keep markdown simple, don´t use unnecessary bolds or italics (especially on lists)
 
+- keep markdown simple, don´t use unnecessary bolds or italics (especially on bullet lists)
 
 # Interaction style
+
 - When asking questions, add numbers to each question, so that I can answer them easily
-
-
+- When reading files, do it 100 lines at a time
