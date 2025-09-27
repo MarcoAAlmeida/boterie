@@ -14,7 +14,9 @@ We´re implementing a POC for a multi-media project to re-crate play scenes on T
 | 4     | added a Nuxt UI 4 dashboard template deployed at NuxtHub                        | https://github.com/MarcoAAlmeida/boterie_dashboard |
 |       |                                                                                 |                                                    |
 
-We´re done with stages 1 to 3.
+We´re done with stages 1 to 4.
+
+Dashboard was added as a separate repo to facilitate deployment at NuxtHub, but it´s also a submodule of this repo.
 
 # Project Structure
 

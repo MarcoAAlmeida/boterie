@@ -1,2 +1,3 @@
 # boterie
 
+[model](/model)
