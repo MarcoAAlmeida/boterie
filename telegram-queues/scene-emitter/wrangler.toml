@@ -1,0 +1,14 @@
+name = "scene-emitter"
+main = "src/index.ts"
+compatibility_date = "2025-09-12"
+workers_dev = true
+
+[[queues.producers]]
+queue = "boterie-scene"
+binding = "BOTERIE_SCENE_QUEUE"
+
+[triggers]
+crons = []
+
+[observability.logs]
+enabled = true

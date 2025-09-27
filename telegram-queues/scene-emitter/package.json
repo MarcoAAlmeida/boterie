@@ -1,0 +1,20 @@
+{
+  "name": "scene-emitter",
+  "version": "0.3.0",
+  "description": "Cloudflare Worker for emitting scene events to queue",
+  "main": "src/index.ts",
+  "scripts": {
+    "build": "tsc",
+    "deploy": "wrangler publish",
+    "dev": "wrangler dev"
+  },
+  "dependencies": {
+    "grammy": "^1.38.2"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20250905.0",
+    "@types/node": "^16.0.0",
+    "typescript": "^5.9.2",
+    "wrangler": "^4.34.0"
+  }
+}

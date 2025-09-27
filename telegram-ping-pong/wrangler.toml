@@ -1,0 +1,15 @@
+name = "telegram-ping-pong"
+main = "src/index.ts"
+compatibility_date = "2025-09-07"
+workers_dev = true
+
+[vars]
+MESSAGE_DELAY = "10000"
+SCENE_TIMEOUT = "300000"
+TARGET_GROUP_ID = "-4838332547"
+
+[triggers]
+crons = []
+
+[observability.logs]
+enabled = true

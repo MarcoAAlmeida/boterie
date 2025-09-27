@@ -37,15 +37,3 @@ telegram-grammy-cloudflare-bot
    ```bash
    npx wrangler publish
    ```
-
-## Usage
-
-Once deployed, your bot will be live and can respond to commands as defined in `src/bot.ts`. You can customize the command handlers and add more functionality as needed.
-
-## Contributing
-
-Feel free to submit issues or pull requests if you have suggestions or improvements for the bot. 
-
-## License
-
-This project is licensed under the MIT License. See the LICENSE file for more details.

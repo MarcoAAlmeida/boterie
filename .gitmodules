@@ -1,0 +1,3 @@
+[submodule "dashboard"]
+	path = dashboard
+	url = https://github.com/MarcoAAlmeida/boterie_dashboard.git

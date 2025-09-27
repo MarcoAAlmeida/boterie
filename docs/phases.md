@@ -1,12 +1,22 @@
-# Phase
-
-## First
-
-smallest POC
-
-## Second Phase
+# Phases
 
 Working on a multi-media project to recreate play scenes on Telegram channels.
+
+| tag | Description                                     |
+| --- | ----------------------------------------------- |
+| 0.2 | simple ping pong between Narrator and Character |
+| 0.1 | smallest possible POC                           |
+
+## 0.2 - ping pong - 20250907
+
+implemented on folder '/telegram-ping-pong'
+
+Two bot tokens can be supplied as secrets to cloudfare:
+
+- NARRATOR_BOT_TOKEN
+- CHARACTER_BOT_TOKEN
+
+This will be a different worker than the one on deployed on sub-project "telegram-grammy-cloudfare-bot"
 
 ### Components
 
@@ -14,7 +24,7 @@ Working on a multi-media project to recreate play scenes on Telegram channels.
 
 - Listens to channel messages
 - When receives `/start`, notifies SceneDirector to begin sequence
-- No other commands processed
+- No other commands processed, while sequence is in motion
 - Does not speak directly - waits for SceneDirector to tell it what to say
 
 #### 2. Character Bot
@@ -35,6 +45,8 @@ Working on a multi-media project to recreate play scenes on Telegram channels.
   2. Waits 10 seconds
   3. Tells Character to say "pong"
   4. Repeats until timeout
+  5. sends a message to channel, informing of timeout
+  6. Narrator bot can process '/start' commands again
 
 ### Technical Implementation
 
@@ -56,7 +68,7 @@ sequenceDiagram
     participant Narrator
     participant SceneDirector
     participant Character
-    
+
     User->>Narrator: /start
     Narrator->>SceneDirector: notifyStart()
     loop For 5 minutes
@@ -66,3 +78,7 @@ sequenceDiagram
         Note right of SceneDirector: Waits 10s
     end
 ```
+
+## 0.1 - 20250906
+
+smallest POC

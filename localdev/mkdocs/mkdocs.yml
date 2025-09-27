@@ -24,11 +24,9 @@ markdown_extensions:
 nav:
   - Home: index.md
   - Projects:
+    - 'Telegram Ping Pong': telegram-ping-pong/index.md
     - 'Telegram Bot': telegram-grammy-cloudflare-bot/index.md
-  - Documentation Strategy: documentation.md
-  - Project Phases: phases.md
-  - Technical Concept: tech_concept.md
-  - References: references.md
+  - Model: model/index.md 
 
 # Additional settings
 site_description: Documentation for Boterie project
