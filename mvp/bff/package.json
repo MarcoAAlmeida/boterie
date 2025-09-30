@@ -1,0 +1,16 @@
+{
+  "name": "boterie-bff",
+  "version": "0.0.1",
+  "description": "BFF for boterie MVP. Exposes REST endpoint to trigger a scene and enqueue events to boterie-scene queue.",
+  "main": "src/index.ts",
+  "scripts": {
+    "build": "tsc",
+    "dev": "wrangler dev"
+  },
+  "dependencies": {
+    "itty-router": "^4.0.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.0.0"
+  }
+}

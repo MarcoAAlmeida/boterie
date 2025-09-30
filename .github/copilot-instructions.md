@@ -20,6 +20,9 @@ Dashboard was added as a separate repo to facilitate deployment at NuxtHub, but 
 
 # Project Structure
 
+
+For the bff project (~/pub/boterie/mvp/bff), always use pnpm for installing dependencies and running scripts.
+
 On 'docs' folder we´ll keep the documentation for the project
 
 Please use the links on 'docs/references.md' to help you understand the context.
@@ -46,6 +49,13 @@ MCP servers for
 - keep markdown simple, don´t use unnecessary bolds or italics (especially on bullet lists)
 
 # Interaction style
+- To test the BFF endpoint and observe logs:
+  1. Use curl to trigger a new scene: 
+	  curl -X POST <BFF_URL>/boterie/v0/scene/0/trigger
+  2. Use MCP workers-observability to monitor Cloudflare Worker logs and events for debugging and observability.
 
+- BE PROACTIVE - if you see think there is a course of action, TAKE IT, don´t wait for me to tell you
+
+- When running terminal commands, always cd to the full project path and check with pwd before running any sequence of commands.
 - When asking questions, add numbers to each question, so that I can answer them easily
 - When reading files, do it 100 lines at a time

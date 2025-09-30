@@ -1,0 +1,25 @@
+name = "boterie-bff"
+main = "src/index.ts"
+compatibility_date = "2023-09-01"
+
+
+[[migrations]]
+tag = "v1"
+new_classes = [ "SceneBff" ]
+
+
+[durable_objects]
+bindings = [
+	{ name = "SCENE_BFF", class_name = "SceneBff" }
+]
+
+[[queues.producers]]
+binding = "BOTERIE_SCENE_QUEUE"
+queue = "boterie-scene"
+
+[vars]
+# Add environment variables here
+
+[observability]
+enabled = true
+head_sampling_rate = 1

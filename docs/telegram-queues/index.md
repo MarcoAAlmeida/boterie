@@ -7,7 +7,7 @@ This phase introduces a Cloudflare Queue Worker system to handle asynchronous pr
 ## Architecture Flow
 
 1. **BoterieDashboard** → `POST /boterie/v1.0/scene/start` → **SceneEmitter**
-2. **SceneEmitter** → Cloudflare Queue `boterie_scene` (with delays) → **BotConsumer**
+2. **SceneEmitter** → Cloudflare Queue `boterie-scene` (with delays) → **BotConsumer**
 3. **BotConsumer** → Telegram API → **Target Group**
 
 ## Components
@@ -18,12 +18,12 @@ This phase introduces a Cloudflare Queue Worker system to handle asynchronous pr
 
 - Single HTTP endpoint: `POST /boterie/v1.0/scene/start` (no body required)
 - Processes one POST request at a time
-- Sends sequence of delayed events to `boterie_scene` queue
+- Sends sequence of delayed events to `boterie-scene` queue
 - Each event payload: `{ bot_name: string, message: string }`
 
 #### Hardcoded Scene Events
 
-When handling the POST request, SceneEmitter emits three events to the `boterie_scene` queue with cumulative delays:
+When handling the POST request, SceneEmitter emits three events to the `boterie-scene` queue with cumulative delays:
 
 1. `delay=0s, bot_name="narrator", message="the first cold shower"`
 2. `delay=5s, bot_name="narrator", message="even the monkey seems to want"`
@@ -31,14 +31,14 @@ When handling the POST request, SceneEmitter emits three events to the `boterie_
 
 #### Implementation Requirements
 
-- Cloudflare Worker with Queue producer binding to `boterie_scene`
+- Cloudflare Worker with Queue producer binding to `boterie-scene`
 - TypeScript with proper type definitions for queue messages
 - Error handling for queue operations
 - JSON response indicating success/failure
 
 ### BotConsumer (`telegram-queues/bot-consumer`)
 
-- Consumes messages from `boterie_scene` queue
+- Consumes messages from `boterie-scene` queue
 - Preconfigured with single `TELEGRAM_GROUP_ID` for Phase 3
 - For each queue message:
   1. Extract `bot_name` and `message` from payload
