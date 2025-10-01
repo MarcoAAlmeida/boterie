@@ -1,0 +1,12 @@
+{
+  "name": "telegram-bot-consumer",
+  "version": "0.0.1",
+  "type": "module",
+  "main": "src/index.ts",
+  "dependencies": {
+    "grammy": "^1.19.2"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.30"
+  }
+}
