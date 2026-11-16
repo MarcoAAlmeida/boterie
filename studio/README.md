@@ -52,4 +52,9 @@ The `runpod-docs` MCP (https://docs.runpod.io/mcp) has search_runpod_documentati
 - The image puts ComfyUI at /workspace/runpod-slim/ComfyUI; checkpoints go in
   models/checkpoints/ under it. Illustrious (6.9 GB) downloads in about 2 min.
 - exec-pod (MCP) runs commands in the pod without SSH.
+- 2026-11-16: a Community 4090 host booted with a broken GPU: nvidia-smi saw
+  it, but torch failed with "CUDA unknown error" and ComfyUI exited. Right
+  after every create, run a CUDA check before downloading anything:
+  `cd /workspace/runpod-slim/ComfyUI && .venv-cu128/bin/python -c "import torch; print(torch.cuda.get_device_name(0))"`
+  If it fails, stop the pod and get another one.
 - Secrets are referenced in pod env as `{{ RUNPOD_SECRET_<name> }}`.

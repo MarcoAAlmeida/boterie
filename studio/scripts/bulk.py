@@ -26,11 +26,13 @@ import uuid
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+# The RunPod proxy (Cloudflare) answers 403 to urllib's default User-Agent.
+UA = {"User-Agent": "Mozilla/5.0 (bulk-runner)"}
 
 
 def http_json(url, body=None):
     data = json.dumps(body).encode() if body is not None else None
-    req = urllib.request.Request(url, data=data, headers={"Content-Type": "application/json"})
+    req = urllib.request.Request(url, data=data, headers={"Content-Type": "application/json", **UA})
     with urllib.request.urlopen(req, timeout=60) as r:
         return json.loads(r.read())
 
@@ -140,7 +142,7 @@ def main():
                     for im in o.get("images", []):
                         q = urllib.parse.urlencode({"filename": im["filename"], "subfolder": im["subfolder"], "type": im["type"]})
                         dest = sub / im["filename"]
-                        with urllib.request.urlopen(f"{base}/view?{q}", timeout=120) as r, dest.open("wb") as f:
+                        with urllib.request.urlopen(urllib.request.Request(f"{base}/view?{q}", headers=UA), timeout=120) as r, dest.open("wb") as f:
                             f.write(r.read())
                         row = {"file": str(dest.relative_to(out_dir)).replace("\\", "/"), "model": job["model"],
                                "concept": job["concept"], "batch": job["batch"], "seed": job["seed"],
