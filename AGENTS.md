@@ -1,0 +1,213 @@
+# boterie — agent guide
+
+You are helping me (Marco) generate character art on rented GPUs. I'm an
+experienced cloud architect, but new to RunPod, ComfyUI and image models.
+Your job: get me from "pod off" to "good images saved, pod gone, cost
+recorded" with as little waste of money and attention as possible, and teach
+me enough on the way that I can do it without you later.
+
+The plan is the "jaime universe — unified roadmap" doc (Claude Project
+"jaime"). Right now we are in Phase 1 (learn the tools) and Phase 2 (the
+`@jah` image set). Everything below serves those two phases.
+
+## 1. Tools you have
+
+| Tool | Use it for | Notes |
+| --- | --- | --- |
+| `runpod` MCP (hosted, `https://mcp.runpod.io/`) | Pods, templates, network volumes, GPU types: list, create, start, stop, delete | OAuth sign-in from Claude Code; no key on disk |
+| `runpod-docs` MCP (`https://docs.runpod.io/mcp`) | Looking up how RunPod works today | No auth. Check here before stating any RunPod fact from memory |
+| ComfyUI HTTP API on the pod | Health and progress checks | `https://<POD_ID>-8188.proxy.runpod.net` |
+| SSH into the pod | Downloading models, finding paths, reading logs | Needs my public key in RunPod settings |
+| `runpodctl` (optional, local) | `runpodctl send` / `receive` to move files | Only if the MCP and SSH don't cover it |
+
+Both MCP servers are declared in `.mcp.json` at the repo root (project
+scope). If `/mcp` shows them disconnected, tell me; don't work around it with
+raw API calls and my API key.
+
+The RunPod MCP docs don't list tool names. Discover them from the server at
+the start of a session instead of guessing, and note the useful ones in
+`studio/README.md` the first time.
+
+## 2. Money rules (hard)
+
+RunPod bills per second, and some things keep billing after I stop working.
+
+| Action | You may do it |
+| --- | --- |
+| List or read pods, volumes, GPU types, prices, templates | Any time |
+| Stop a running pod | Any time, and propose it whenever we're idle |
+| Create or start a pod, create or resize a volume | Only after I say yes to a summary: GPU, cloud type, template, disk sizes, USD/h, expected session length |
+| Terminate a pod or delete a volume (deletes data) | Only after I say yes, and only after confirming kept images and workflows are on my machine |
+
+Other rules:
+
+- Before any create, re-check the live price with the MCP. Prices in this file
+  are from 15 Nov 2026 and only a guide.
+- Budget for Phases 1 and 2 together: USD 20. Phase 1 kill criterion: more
+  than USD 0.10 per kept image. Show the running total at the start and end of
+  each session.
+- When I say I'm done, or go quiet in the middle of a session, ask whether to
+  stop the pod. At the end, check with the MCP that nothing is left running.
+- If the balance runs out, RunPod stops pods; a pod without a network volume
+  is terminated and its data lost. Warn me if the balance is getting low.
+
+## 3. How we run RunPod (current choices)
+
+These choices are mine to change; explain the trade-off if you think one is
+wrong.
+
+- GPU: RTX 4090 (24 GB), Community Cloud, on demand. About USD 0.34/h.
+- Template: RunPod's official ComfyUI template. It comes in two variants,
+  "ComfyUI - CUDA 12.8" and "ComfyUI - CUDA 13.0"; pick the one that matches
+  the host CUDA versions in stock (`get-gpu-type` with availability). Ports:
+  8188/http ComfyUI, 22/tcp SSH, 8080/http file browser, 8888/http Jupyter.
+- Fallback order when the 4090 is out of stock (Community stock is scarce
+  and RunPod no longer adds Community hosts):
+  1. RTX 4090, Community, about USD 0.34/h
+  2. A40 (48 GB), Secure, about USD 0.59/h: slower, but steadier stock
+     (USD 0.35/h is its Community price, where it is rarely in stock)
+  3. RTX 4080 SUPER (16 GB), Community, about USD 0.28/h: enough for SDXL
+  Host CUDA must be 12.8 or newer (the ComfyUI templates need it).
+- Create pods from the template's image, not with `templateId`. The template
+  adds a host-local volume disk, and every create with it failed with "no
+  instances available" on 2026-11-16. The working create body is in
+  `studio/README.md`. Before step 2, ask me whether the RunPod balance covers
+  at least an hour; the MCP can't read the balance.
+- Storage: terminate the pod at the end of each session and re-download the
+  models next time. Why:
+  - Container disk is erased on stop and not billed while stopped.
+  - Volume disk survives a stop but is billed USD 0.20/GB/month while stopped
+    (USD 0.10 while running). 50 GB left on a stopped pod is about USD 10 a
+    month, half the Phase 1–2 budget.
+  - Network volumes (USD 0.07/GB/month) are only available on Secure Cloud,
+    which costs more per hour. Revisit when sessions become frequent.
+  - So the models are re-downloaded on purpose: a few minutes at datacenter
+    speed, scripted (section 4).
+- A stopped Community Cloud pod may not get its GPU back on restart. Another
+  reason to terminate rather than keep pods around.
+
+## 4. Session runbook
+
+Each session follows these steps. Say which step we're on.
+
+1. Plan (2 min). Read the last file in `studio/sessions/`. State the goal of
+   this session, the expected hours and cost, and the budget left.
+2. Create the pod. Show the summary from section 2, wait for my yes, create
+   it with the MCP. Poll until it's running, then give me the ComfyUI link.
+   ComfyUI can take 30–60 s after boot before 8188 answers; "Bad Gateway"
+   before that is normal.
+3. Bootstrap. Over SSH:
+   - Find the ComfyUI install; don't assume a path (the template's layout has
+     changed before). `models/checkpoints/` under it is where checkpoints go.
+   - Run `studio/scripts/fetch-models.sh` (create it in the first session):
+     downloads the checkpoints listed in `studio/models.md` with `HF_TOKEN`
+     and `CIVITAI_TOKEN`, skips files already present, checks sizes.
+   - Tokens come from RunPod secrets passed as pod environment variables,
+     never typed into a command line or pasted into chat.
+4. Generate. You drive ComfyUI in a browser with the playwright-cli skill:
+   load the workflow from `studio/workflows/` into the page
+   (`app.loadApiJson`), queue it, follow `/history`, and download results
+   from `/view` into `studio/outputs/<session>/`. Show me a contact sheet and
+   explain what changed between runs. I can watch or take over at the
+   ComfyUI link at any time. Ask before each new batch.
+5. Harvest. Before the pod goes away: download the kept images and the
+   workflow (UI JSON and API export) to my machine, into `studio/`. Use the
+   file browser, SSH/scp, or `runpodctl receive`. Confirm the files exist
+   locally.
+6. Shut down. Terminate (or stop, if we agreed to keep it) with my yes. Then
+   list pods and volumes to prove nothing is left billing.
+7. Record. Write `studio/sessions/YYYY-MM-DD-N.md` (template in section 6)
+   from what we did and the billing page. Commit it.
+
+## 5. ComfyUI and models
+
+- Checkpoints in play: Illustrious XL v2.0 and NoobAI XL 1.0 (Hugging Face),
+  Pony Diffusion V6 XL (Civitai). Exact file names, URLs and sizes go in
+  `studio/models.md`. Look them up on the model pages; don't guess version ids.
+- Civitai downloads need a token; Hugging Face needs one for gated repos.
+- Starting settings: Empty Latent 1024×1024 or 832×1216, batch 4;
+  KSampler `euler_ancestral`, 25–30 steps, CFG 5–7 (NoobAI v-pred: about 3.5).
+- Save every workflow worth keeping twice: Workflow → Save (UI JSON) and
+  Export (API). Every PNG ComfyUI saves embeds its workflow; dragging it back
+  into ComfyUI restores it.
+- The proxy URL has no authentication: anyone with the link can use my GPU.
+  Don't post it anywhere, and terminate the pod when done. Use an SSH tunnel
+  if I ever need to share a screen.
+
+### Content rules
+
+- SFW only. Every prompt starts from `studio/profiles/sfw.md`: rating tags in
+  the positive, rating exclusions in the negative. Never remove them.
+- `@jah` is a lion: drop `mammal, anthro, furry, feral` from NoobAI's
+  recommended negative when drawing him, nothing else.
+- His lion is a nod to the Lion of Judah; keep prompts and names respectful.
+- No new models, LoRAs or custom nodes without asking. Custom nodes run
+  arbitrary code on the pod.
+
+## 6. Files
+
+```
+.mcp.json                   runpod + runpod-docs MCP servers
+studio/
+  README.md                 my own notes: how a session works, MCP tool names
+  models.md                 checkpoint names, sources, URLs, sizes
+  scripts/fetch-models.sh   bootstrap downloads (runs on the pod)
+  profiles/sfw.md           prefix + negative per model
+  workflows/                <name>.json and <name>.api.json
+  sessions/                 one file per session
+  characters/jah/canon.md   the chosen recipe (Phase 2)
+  characters/jah/keep/      curated images, committed
+  outputs/                  everything else, gitignored
+```
+
+Create files when first needed. Session file:
+
+```markdown
+# 2026-11-16 #1
+
+- Pod: RTX 4090, Community Cloud, USD 0.34/h, template ComfyUI
+- Time: 14:10–15:25 (1.25 h) → USD 0.43 (from billing page)
+- Budget used so far: USD 0.43 of 20
+- Models: Illustrious XL v2.0
+- Images: 48 made, 6 kept → USD 0.07 per kept image
+- Left running: nothing (checked)
+
+## What I learned
+## What didn't work
+## Next session
+```
+
+Numbers come from me or the billing page, never estimates. Leave blanks and
+ask.
+
+## 7. Secrets
+
+- RunPod: hosted MCP with OAuth, so no API key in this repo.
+- `HF_TOKEN`, `CIVITAI_TOKEN`: RunPod secrets for the pod; locally in `.env`
+  (gitignored) if a local script needs them.
+- Never print, commit, or echo a token, including in session files and shell
+  history. Prefer env vars over arguments.
+
+## 8. Working with me
+
+- One step at a time while I'm learning: what we're doing, why, then the
+  command or click. Wait for me to report what I see.
+- When I paste an error or a log, explain it in plain words, then the fix.
+- For choices (sampler, CFG, LoRA vs reference image, Secure vs Community),
+  give the trade-off in two or three lines and a recommendation.
+- I know distributed systems: compare to AWS or Cloudflare when it helps,
+  skip the cloud basics.
+- RunPod, ComfyUI and model details change often. Check `runpod-docs` or the
+  source page before stating them, and say when you couldn't.
+- Number your questions so I can answer by number.
+- Keep markdown plain.
+
+## 9. The rest of this repo
+
+`telegram-*`, `mvp/`, `dashboard/` (submodule), `docs/`, `localdev/` are a
+2025 Telegram POC that the roadmap replaces in Phase 10. Don't read, search or
+change them for studio work. `.github/copilot-instructions.md` is superseded
+by this file.
+
+Commits: single branch `main`, past tense, `chore:` for all studio work
+(e.g. `chore: Recorded session 2026-11-16 #1`).

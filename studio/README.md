@@ -1,0 +1,55 @@
+# studio
+
+My notes for generating character art on RunPod. AGENTS.md has the rules and
+the runbook; this file holds what I learn along the way.
+
+## RunPod MCP tools worth knowing
+
+Found on the hosted server (https://mcp.runpod.io/) on 2026-11-16.
+
+| Tool | What for |
+| --- | --- |
+| list-pods / get-pod | What's running, pod status, ports |
+| create-pod | Rent a pod (run describe-tool create-pod for the full schema first) |
+| pod-action | Start / stop a pod |
+| delete-pod | Terminate (deletes container and volume disk) |
+| list-network-volumes | Should be empty for us |
+| list-gpu-types / get-gpu-type | Price, and stock with include=AVAILABILITY, product=POD, cloud=COMMUNITY |
+| get-capacity | Stock per host CUDA version |
+| list-public-templates | Official templates (ComfyUI is source=official) |
+| list-secrets | Secret names (values are never returned) |
+| get-ssh-keys / update-ssh-keys | SSH public keys put on new pods (update replaces the whole set) |
+| list-billing / list-pod-billing | Spend per hour/day/month |
+| exec-pod / stream-pod-logs | Run a command / read logs on a pod |
+| read-guide / search-docs | RunPod's own playbooks and docs |
+
+The `runpod-docs` MCP (https://docs.runpod.io/mcp) has search_runpod_documentation.
+
+## Facts learned
+
+- 2026-11-16: the official ComfyUI template comes in two variants. Pick the one
+  that matches the host CUDA in stock:
+  - "ComfyUI - CUDA 12.8", id `cw3nka7d08`
+  - "ComfyUI - CUDA 13.0", id `wgd3p4n4o6`
+
+  Both use image `runpod/comfyui:1.3.3-comfyuiv0.30.0-cuda*`, a 150 GB
+  container disk, and a 50 GB volume at /workspace.
+- Stock changes by the hour. On 2026-11-15, Community 4090s were out and
+  4080 SUPERs (16 GB, USD 0.28/h) were available.
+- RunPod no longer accepts new Community Cloud hosts; existing capacity stays
+  (docs.runpod.io/pods/choose-a-pod). So Community stock can only shrink.
+- Prices are fixed list prices, not an auction: scarcity shows up as NONE
+  stock, not as a higher price. Stock is per GPU type × cloud × host CUDA
+  version × data center.
+- 2026-11-16: every create that used the ComfyUI template (which adds a
+  host-local volume disk, `mounts.persistent`, marked deprecated in the API)
+  failed with "no instances available", 9 times on 8 GPU types. The first
+  create without a template and without a volume disk succeeded at once. So:
+  create from the image directly, container disk only (80 GB), and pass
+  `dataCenterIds` from the stock read. Working body:
+  image runpod/comfyui:1.3.3-comfyuiv0.30.0-cuda13.0, ports 8188/http,
+  8080/http, 22/tcp, disk 80, startSsh true, gpu.minCudaVersion 13.0.
+- The image puts ComfyUI at /workspace/runpod-slim/ComfyUI; checkpoints go in
+  models/checkpoints/ under it. Illustrious (6.9 GB) downloads in about 2 min.
+- exec-pod (MCP) runs commands in the pod without SSH.
+- Secrets are referenced in pod env as `{{ RUNPOD_SECRET_<name> }}`.
