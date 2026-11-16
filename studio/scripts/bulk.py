@@ -1,0 +1,159 @@
+"""Bulk generation against a running ComfyUI (runs on my machine).
+
+Usage:
+  python studio/scripts/bulk.py studio/batches/jah-explore-1.json https://<POD_ID>-8188.proxy.runpod.net
+  python studio/scripts/bulk.py <batch.json> <url> --dry-run   # print the plan and image count only
+
+What it does:
+  1. Reads the batch file: models x concepts x batches_per_cell.
+  2. Fills studio/workflows/<workflow> (API format) per job: checkpoint, CFG,
+     prompts (SFW prefix + concept, @jah negative), size, random seed.
+  3. Queues every job on ComfyUI (/prompt), waits on /history, downloads each
+     image from /view into studio/outputs/<batch>/<model>/<concept>/.
+  4. Writes manifest.csv (file, model, concept, seed, prompt) and one contact
+     sheet per model/concept (needs Pillow; skipped if missing).
+Re-running skips jobs whose images are already downloaded (resume after a drop).
+Standard library only, except Pillow for contact sheets.
+"""
+import csv
+import json
+import random
+import sys
+import time
+import urllib.parse
+import urllib.request
+import uuid
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+def http_json(url, body=None):
+    data = json.dumps(body).encode() if body is not None else None
+    req = urllib.request.Request(url, data=data, headers={"Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        return json.loads(r.read())
+
+
+def build_jobs(cfg):
+    rng = random.Random(cfg.get("seed_base", 20261116))
+    jobs = []
+    for mkey in cfg["models"]:
+        for ckey, ctext in cfg["concepts"].items():
+            for b in range(cfg["batches_per_cell"]):
+                jobs.append({"model": mkey, "concept": ckey, "batch": b,
+                             "seed": rng.randrange(1, 2**32),
+                             "positive": cfg["prefix"] + ctext})
+    return jobs
+
+
+def fill(wf_template, cfg, job):
+    wf = json.loads(json.dumps(wf_template))
+    m = cfg["models"][job["model"]]
+    for node in wf.values():
+        ct, inp = node["class_type"], node["inputs"]
+        title = node.get("_meta", {}).get("title", "")
+        if ct == "CheckpointLoaderSimple":
+            inp["ckpt_name"] = m["ckpt"]
+        elif ct == "CLIPTextEncode":
+            inp["text"] = job["positive"] if title == "Positive" else cfg["negative"]
+        elif ct == "EmptyLatentImage":
+            inp.update(width=cfg["width"], height=cfg["height"], batch_size=cfg["batch_size"])
+        elif ct == "KSampler":
+            inp.update(seed=job["seed"], steps=cfg["steps"], cfg=m["cfg"],
+                       sampler_name=cfg["sampler"], scheduler=cfg["scheduler"])
+        elif ct == "SaveImage":
+            inp["filename_prefix"] = f"{cfg['name']}/{job['model']}/{job['concept']}"
+    return wf
+
+
+def contact_sheets(out_dir, rows):
+    try:
+        from PIL import Image
+    except ImportError:
+        print("Pillow not installed; skipping contact sheets")
+        return
+    groups = {}
+    for r in rows:
+        groups.setdefault((r["model"], r["concept"]), []).append(out_dir / r["file"])
+    for (m, c), files in groups.items():
+        ims = [Image.open(f).convert("RGB") for f in files if f.exists()]
+        if not ims:
+            continue
+        w, h = ims[0].size
+        s = 256 / w
+        tw, th = int(w * s), int(h * s)
+        cols = min(len(ims), 10)
+        rows_n = (len(ims) + cols - 1) // cols
+        sheet = Image.new("RGB", (tw * cols, th * rows_n), "white")
+        for i, im in enumerate(ims):
+            sheet.paste(im.resize((tw, th)), ((i % cols) * tw, (i // cols) * th))
+        sheet.save(out_dir / f"sheet-{m}-{c}.jpg", quality=85)
+
+
+def main():
+    if len(sys.argv) < 3:
+        sys.exit(__doc__)
+    cfg = json.loads(Path(sys.argv[1]).read_text())
+    base = sys.argv[2].rstrip("/")
+    dry = "--dry-run" in sys.argv
+    jobs = build_jobs(cfg)
+    total = len(jobs) * cfg["batch_size"]
+    print(f"{len(jobs)} jobs, {total} images")
+    if dry:
+        return
+    wf_template = json.loads((ROOT / cfg["workflow"]).read_text())
+    out_dir = ROOT / "studio" / "outputs" / cfg["name"]
+    out_dir.mkdir(parents=True, exist_ok=True)
+    manifest = out_dir / "manifest.csv"
+    rows = list(csv.DictReader(manifest.open())) if manifest.exists() else []
+    done = {(r["model"], r["concept"], int(r["batch"])) for r in rows}
+
+    client = str(uuid.uuid4())
+    pending = {}
+    for job in jobs:
+        if (job["model"], job["concept"], job["batch"]) in done:
+            continue
+        r = http_json(f"{base}/prompt", {"prompt": fill(wf_template, cfg, job), "client_id": client})
+        pending[r["prompt_id"]] = job
+    print(f"queued {len(pending)} jobs ({len(jobs) - len(pending)} already done)")
+
+    start = time.time()
+    with manifest.open("a", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=["file", "model", "concept", "batch", "seed", "prompt"])
+        if not rows:
+            w.writeheader()
+        while pending:
+            time.sleep(5)
+            for pid in list(pending):
+                h = http_json(f"{base}/history/{pid}").get(pid)
+                if not h:
+                    continue
+                job = pending.pop(pid)
+                status = h.get("status", {}).get("status_str")
+                if status != "success":
+                    print(f"FAILED {job['model']}/{job['concept']} #{job['batch']}: {status}")
+                    continue
+                sub = out_dir / job["model"] / job["concept"]
+                sub.mkdir(parents=True, exist_ok=True)
+                for o in h["outputs"].values():
+                    for im in o.get("images", []):
+                        q = urllib.parse.urlencode({"filename": im["filename"], "subfolder": im["subfolder"], "type": im["type"]})
+                        dest = sub / im["filename"]
+                        with urllib.request.urlopen(f"{base}/view?{q}", timeout=120) as r, dest.open("wb") as f:
+                            f.write(r.read())
+                        row = {"file": str(dest.relative_to(out_dir)).replace("\\", "/"), "model": job["model"],
+                               "concept": job["concept"], "batch": job["batch"], "seed": job["seed"],
+                               "prompt": job["positive"]}
+                        w.writerow(row)
+                        rows.append(row)
+                fh.flush()
+            n_done = len(jobs) - len(pending)
+            print(f"\r{n_done}/{len(jobs)} jobs, {time.time() - start:.0f}s", end="", flush=True)
+    print()
+    contact_sheets(out_dir, rows)
+    print(f"done: {len(rows)} images in {out_dir}")
+
+
+if __name__ == "__main__":
+    main()

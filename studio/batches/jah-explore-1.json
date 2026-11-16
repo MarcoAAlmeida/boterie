@@ -1,0 +1,30 @@
+{
+  "name": "jah-explore-1",
+  "note": "Snack-brand mascot direction for @jah (cartoon, attitude, no regal looks): 2 models x 10 looks x 5 batches of 4 = 400 images. SFW prefix and @jah negative from profiles/sfw.md. Original character only: no existing mascots, brands or logos.",
+  "workflow": "studio/workflows/sdxl-basic.api.json",
+  "width": 832,
+  "height": 1216,
+  "batch_size": 4,
+  "batches_per_cell": 5,
+  "steps": 28,
+  "sampler": "euler_ancestral",
+  "scheduler": "normal",
+  "models": {
+    "illustrious": {"ckpt": "Illustrious-XL-v2.0.safetensors", "cfg": 6},
+    "noobai": {"ckpt": "NoobAI-XL-v1.0.safetensors", "cfg": 5.5}
+  },
+  "prefix": "masterpiece, best quality, newest, absurdres, highres, safe, cartoon, mascot, bold outlines, flat color, vibrant colors, anthro, furry, male, lion, solo, golden mane, ",
+  "negative": "nsfw, worst quality, old, early, low quality, lowres, signature, username, logo, text, watermark, bad hands, mutated hands, ambiguous form, semi-anthro",
+  "concepts": {
+    "sunglasses-cool": "wearing sunglasses, confident grin, thumbs up, leaning, full body, simple background",
+    "street-hoodie": "hoodie, sneakers, hands in pockets, smirk, full body, urban background",
+    "skateboard": "skateboarding, kickflip, sneakers, baseball cap backwards, dynamic pose, motion lines, full body",
+    "basketball": "basketball jersey, dribbling basketball, sweatband, determined grin, dynamic pose, full body",
+    "surfer": "hawaiian shirt, board shorts, holding surfboard, beach, big smile, full body",
+    "rockstar": "leather jacket, playing electric guitar, open mouth, energetic, stage lights, full body",
+    "dj": "headphones around neck, at turntables, neon lights, grin, upper body",
+    "snack-break": "holding a bag of chips, crunching, excited expression, crumbs, upper body, simple background",
+    "wink-point": "winking, pointing at viewer, big toothy grin, upper body, simple background",
+    "sticker": "chibi, sticker, white outline, thumbs up, grin, full body, simple background"
+  }
+}
