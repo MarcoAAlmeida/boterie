@@ -66,6 +66,8 @@ The `runpod-docs` MCP (https://docs.runpod.io/mcp) has search_runpod_documentati
   started by /start.sh and relaunch it from ComfyUI/ with
   `.venv-cu128/bin/python main.py --listen 0.0.0.0 --port 8188 --enable-cors-header`.
   New LoRA files are picked up without a restart.
+- /upload/image refuses bodies over 100 MB. Bigger files (a 228 MB LoRA): `split -b 90M -d file part.`
+  locally, upload each part, then `cat part.* > models/loras/<name>` on the pod and compare sha256.
 - A40 speeds: SDXL batch of 4 at 832x1216, 28 steps, about 22-27 s; LoRA
   training (rank 16, batch 2, 1024 px) about 2.35 s/step.
 - Background jobs (training) log to their own file, not the console log tab:
