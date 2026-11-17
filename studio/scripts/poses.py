@@ -1,6 +1,6 @@
 """Chibi @jah pose skeletons, drawn two ways from the same joint data (runs locally).
 
-Usage: python studio/scripts/poses.py
+Usage: python studio/scripts/poses.py [version]   (e.g. v2: writes to poses/v2/ so a sheet under review isn't overwritten)
 Writes studio/outputs/poses/<pose>-block.png (block-mannequin sketch for Marco),
 <pose>-openpose.png (OpenPose image for ControlNet) and sheet.jpg.
 
@@ -14,7 +14,8 @@ from pathlib import Path
 from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / "studio/outputs/poses"
+import sys
+OUT = ROOT / "studio/outputs/poses" / (sys.argv[1] if len(sys.argv) > 1 else "")  # optional version subfolder
 W, H = 832, 1216
 HEAD_R = 150  # chibi: head about as tall as the torso
 
@@ -46,9 +47,10 @@ POSES = {
     "sit-guitar": {**SIT, "r_elb": (330, 800), "r_wri": (400, 850), "l_elb": (560, 760), "l_wri": (620, 720),
                    "r_knee": (300, 960), "r_ank": (250, 1060), "l_knee": (532, 960), "l_ank": (582, 1060),
                    "ground": 1070, "props": [("ellipse", 420, 860, 90, 70), ("line", 470, 830, 690, 700)]},
-    "sit-pipe": {**SIT, "r_elb": (330, 760), "r_wri": (395, 590), "l_elb": (540, 780), "l_wri": (560, 880),
+    # Paw stays outside the big head: stem from the mouth corner, paw under the bowl.
+    "sit-pipe": {**SIT, "r_elb": (290, 790), "r_wri": (270, 700), "l_elb": (540, 780), "l_wri": (560, 880),
                  "r_knee": (330, 960), "r_ank": (430, 1050), "l_knee": (500, 960), "l_ank": (400, 1060),
-                 "ground": 1070, "props": [("line", 395, 590, 450, 600), ("ellipse", 460, 595, 14, 12)]},
+                 "ground": 1070, "props": [("line", 370, 610, 285, 665), ("ellipse", 275, 668, 18, 14)]},
     "bass": {"l_elb": (560, 640), "l_wri": (630, 600), "r_elb": (320, 690), "r_wri": (400, 760),
              "props": [("ellipse", 420, 770, 80, 60), ("line", 460, 750, 700, 560)]},
     "drums": {**shift(BASE, 70), "r_elb": (300, 700), "r_wri": (250, 620), "l_elb": (532, 700), "l_wri": (582, 620),
