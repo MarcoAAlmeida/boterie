@@ -1,0 +1,45 @@
+{
+  "name": "jah-rasta-1",
+  "note": "@jah as a roots-reggae musician: rasta colors, dreadlocks, instruments incl. turntables, a few relaxed pipe-smoking scenes (tobacco pipe; cannabis kept out via the negative). NoobAI only, three body styles: 'anthro' (soft anime-film animal, upright), 'anime' (anime animal mascot, not upright-human) and 'lionboy' (human with lion ears and tail). 3 styles x 11 scenes x 4 batches of 4 = 528 images. SFW prefix and @jah negative from profiles/sfw.md. No religious symbols, real people or studio names.",
+  "workflow": "studio/workflows/sdxl-basic.api.json",
+  "width": 832,
+  "height": 1216,
+  "batch_size": 4,
+  "batches_per_cell": 4,
+  "steps": 28,
+  "sampler": "euler_ancestral",
+  "scheduler": "normal",
+  "models": {
+    "anthro": {
+      "ckpt": "NoobAI-XL-v1.0.safetensors",
+      "cfg": 5.5,
+      "style": "anthro, lion, male, solo, standing upright, dreadlocked mane, rounded features, expressive eyes, soft lighting, painterly background, "
+    },
+    "anime": {
+      "ckpt": "NoobAI-XL-v1.0.safetensors",
+      "cfg": 5.5,
+      "style": "lion, male, solo, no humans, animal focus, cute, chibi proportions, big expressive eyes, dreadlocked mane, cel shading, "
+    },
+    "lionboy": {
+      "ckpt": "NoobAI-XL-v1.0.safetensors",
+      "cfg": 5.5,
+      "style": "1boy, solo, lion boy, lion ears, lion tail, dreadlocks, cel shading, ",
+      "negative": "nsfw, worst quality, old, early, low quality, lowres, signature, username, logo, text, watermark, letters, words, sign, bad hands, mutated hands, ambiguous form, semi-anthro, cannabis, marijuana, cannabis leaf, joint, bong"
+    }
+  },
+  "prefix": "masterpiece, best quality, newest, absurdres, highres, safe, anime coloring, vibrant colors, red yellow and green, ",
+  "negative": "nsfw, worst quality, old, early, low quality, lowres, signature, username, logo, text, watermark, letters, words, sign, bad hands, mutated hands, ambiguous form, semi-anthro, human, 1boy, animal ears, kemonomimi, cannabis, marijuana, cannabis leaf, joint, bong",
+  "concepts": {
+    "portrait": "rasta knit cap, calm smile, closed mouth, wise eyes, upper body, sunlight, simple background",
+    "pipe-chill": "smoking pipe, wisps of smoke, relaxed, half-closed eyes, rasta knit cap, upper body, warm light",
+    "pipe-sunset": "smoking pipe, smoke, sitting on a hill, sunset, palm trees, peaceful, wide shot",
+    "pipe-studio": "smoking pipe, smoke, recording studio, headphones around neck, mixing console, cozy, dim light",
+    "acoustic-guitar": "playing acoustic guitar, sitting, eyes closed, singing, beach at dusk, full body",
+    "bass": "playing bass guitar, stage, stage lights, groove, full body",
+    "hand-drums": "playing hand drums, tall drum, rhythm, outdoors, campfire, night, full body",
+    "drum-kit": "playing drum set, drumsticks, energetic, stage lights, motion lines",
+    "keys": "playing keyboard instrument, organ, grin, stage, upper body",
+    "singer": "singing into microphone, microphone stand, open mouth, stage lights, crowd silhouettes, dynamic pose",
+    "turntables": "dj, at turntables, vinyl record, headphones, big speaker stacks, sound system, night, upper body"
+  }
+}

@@ -5,7 +5,10 @@ Usage:
   python studio/scripts/bulk.py <batch.json> <url> --dry-run   # print the plan and image count only
 
 What it does:
-  1. Reads the batch file: models x concepts x batches_per_cell.
+  1. Reads the batch file: models x concepts x batches_per_cell. A "model"
+     entry may carry a "style" string added after the prefix, so one
+     checkpoint can appear twice with two styles; "negative" overrides the
+     batch negative for that entry.
   2. Fills studio/workflows/<workflow> (API format) per job: checkpoint, CFG,
      prompts (SFW prefix + concept, @jah negative), size, random seed.
   3. Queues every job on ComfyUI (/prompt), waits on /history, downloads each
@@ -45,7 +48,7 @@ def build_jobs(cfg):
             for b in range(cfg["batches_per_cell"]):
                 jobs.append({"model": mkey, "concept": ckey, "batch": b,
                              "seed": rng.randrange(1, 2**32),
-                             "positive": cfg["prefix"] + ctext})
+                             "positive": cfg["prefix"] + cfg["models"][mkey].get("style", "") + ctext})
     return jobs
 
 
@@ -58,7 +61,7 @@ def fill(wf_template, cfg, job):
         if ct == "CheckpointLoaderSimple":
             inp["ckpt_name"] = m["ckpt"]
         elif ct == "CLIPTextEncode":
-            inp["text"] = job["positive"] if title == "Positive" else cfg["negative"]
+            inp["text"] = job["positive"] if title == "Positive" else m.get("negative", cfg["negative"])
         elif ct == "EmptyLatentImage":
             inp.update(width=cfg["width"], height=cfg["height"], batch_size=cfg["batch_size"])
         elif ct == "KSampler":
