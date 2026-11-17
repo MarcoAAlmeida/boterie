@@ -87,11 +87,14 @@ def draw_block(p):
     d = ImageDraw.Draw(im)
     k, lw = "black", 8
     d.line([(40, p["ground"]), (W - 40, p["ground"])], fill=k, width=4)
-    # tail: from hip centre out to his left, with a tuft
-    hc = ((p["r_hip"][0] + p["l_hip"][0]) / 2, (p["r_hip"][1] + p["l_hip"][1]) / 2)
-    t1, t2 = (hc[0] + 110, hc[1] + 120), (hc[0] + 190, hc[1] + 90)  # low, curling out
-    d.line([hc, t1, t2], fill=k, width=6, joint="curve")
-    d.ellipse([t2[0] - 18, t2[1] - 22, t2[0] + 18, t2[1] + 14], outline=k, width=5)
+    # tail: drawn first so the torso covers its base; it shows from behind the
+    # body at the side, waist height, and curls upward (Marco, 2026-11-17)
+    sx = max(p["l_sho"][0], p["l_hip"][0]) - 20
+    wy = (p["l_sho"][1] + 2 * p["l_hip"][1]) / 3
+    pts = [(sx, wy), (sx + 70, wy - 10), (sx + 110, wy - 60), (sx + 115, wy - 120)]
+    d.line(pts, fill=k, width=6, joint="curve")
+    tx, ty = pts[-1]
+    d.polygon([(tx - 16, ty + 6), (tx, ty - 34), (tx + 16, ty + 6)], fill="white", outline=k, width=5)  # tuft
     for side in ("r", "l"):  # limbs: implied elbows and knees
         d.line([p[f"{side}_sho"], p[f"{side}_elb"], p[f"{side}_wri"]], fill=k, width=lw, joint="curve")
         d.line([p[f"{side}_hip"], p[f"{side}_knee"], p[f"{side}_ank"]], fill=k, width=lw, joint="curve")
