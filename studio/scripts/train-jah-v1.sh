@@ -12,7 +12,7 @@ venv/bin/accelerate launch --num_cpu_threads_per_process 1 --num_processes 1 --n
   --dataset_config=/workspace/lora/dataset.toml \
   --output_dir="$COMFY/models/loras" --output_name=jah-v1 --save_model_as=safetensors \
   --network_module=networks.lora --network_dim=16 --network_alpha=8 \
-  --learning_rate=1e-4 --unet_lr=1e-4 --text_encoder_lr1=1e-5 --text_encoder_lr2=1e-5 \
+  --learning_rate=1e-4 --unet_lr=1e-4 --text_encoder_lr 1e-5 1e-5 \
   --optimizer_type=AdamW8bit --lr_scheduler=constant \
   --max_train_epochs=12 --save_every_n_epochs=1 \
   --mixed_precision=bf16 --gradient_checkpointing --cache_latents --seed=42
