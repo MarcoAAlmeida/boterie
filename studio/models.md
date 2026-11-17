@@ -51,3 +51,15 @@ the ComfyUI checkpoint list. The Civitai API reports its size in KB
 
 About 7 GB each, so all four come to about 28 GB. The ComfyUI template has a
 50 GB volume at `/workspace` and a 150 GB container disk.
+
+## IP-Adapter (approved 2026-11-17 for the session-5 trial)
+
+Installed by `scripts/setup-ipadapter.sh`.
+
+| What | File | Source | Size | Folder |
+| --- | --- | --- | --- | --- |
+| Custom node | ComfyUI_IPAdapter_plus @ a0f451a5113cf9becb0847b92884cb10cbdec0ef | https://github.com/cubiq/ComfyUI_IPAdapter_plus (maintenance-only since 2025-04-14) | | custom_nodes/ |
+| Adapter | ip-adapter-plus_sdxl_vit-h.safetensors | https://huggingface.co/h94/IP-Adapter/resolve/main/sdxl_models/ip-adapter-plus_sdxl_vit-h.safetensors (Apache-2.0) | 848 MB | models/ipadapter/ |
+| Image encoder | CLIP-ViT-H-14-laion2B-s32B-b79K.safetensors (renamed from model.safetensors) | https://huggingface.co/h94/IP-Adapter/resolve/main/models/image_encoder/model.safetensors | 2.53 GB | models/clip_vision/ |
+
+Trained on base SDXL, not NoobAI: it works on SDXL derivatives but may hold the anime style less well. No NoobAI-specific IP-Adapter found (checked huggingface.co/Laxhar, 2026-11-17).

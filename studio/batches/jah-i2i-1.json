@@ -1,0 +1,47 @@
+{
+  "name": "jah-i2i-1",
+  "note": "img2img from the @jah hero: 4 denoise strengths x 8 scenes x 4 = 128 images. Prompt = SFW prefix + strict hero description + scene. Lower denoise keeps more of the hero (and his pose).",
+  "workflow": "studio/workflows/sdxl-img2img.api.json",
+  "reference": "studio/characters/jah/hero/hero-anime-acoustic-guitar-4.png",
+  "batches_per_cell": 1,
+  "width": 832,
+  "height": 1216,
+  "batch_size": 4,
+  "steps": 28,
+  "sampler": "euler_ancestral",
+  "scheduler": "normal",
+  "negative": "nsfw, worst quality, old, early, low quality, lowres, signature, username, logo, text, watermark, letters, words, sign, bad hands, mutated hands, ambiguous form, semi-anthro, human, 1boy, animal ears, kemonomimi, hat, headwear, cannabis, marijuana, cannabis leaf, joint, bong",
+  "prefix": "masterpiece, best quality, newest, absurdres, highres, safe, anime coloring, vibrant colors, lion, male, solo, no humans, animal focus, chibi, round body, cute, dreadlocked mane, thick dreadlocks, two-tone mane, coral orange and dark navy dreadlocks, mint green inner ears, light orange fur, cream muzzle, dark red nose, hikimayu, white dot markings on forehead, lion tail, coral tail tuft, dark red paw pads, thick black outlines, flat color, cel shading, simple gradient background, ",
+  "models": {
+    "d45": {
+      "ckpt": "NoobAI-XL-v1.0.safetensors",
+      "cfg": 5.5,
+      "denoise": 0.45
+    },
+    "d55": {
+      "ckpt": "NoobAI-XL-v1.0.safetensors",
+      "cfg": 5.5,
+      "denoise": 0.55
+    },
+    "d65": {
+      "ckpt": "NoobAI-XL-v1.0.safetensors",
+      "cfg": 5.5,
+      "denoise": 0.65
+    },
+    "d75": {
+      "ckpt": "NoobAI-XL-v1.0.safetensors",
+      "cfg": 5.5,
+      "denoise": 0.75
+    }
+  },
+  "concepts": {
+    "guitar-beach": "playing acoustic guitar, sitting, eyes closed, serene smile, beach at dusk, sunset, full body",
+    "portrait": "happy, smile, open eyes, looking at viewer, upper body",
+    "bass-stage": "playing bass guitar, standing, grin, stage lights, full body",
+    "drums": "playing drum set, drumsticks, energetic, stage lights, full body",
+    "keys": "playing keyboard instrument, grin, stage, upper body",
+    "turntables": "dj, at turntables, vinyl record, headphones on head, night club lights, upper body",
+    "singer": "singing into microphone, microphone stand, open mouth, stage lights, full body",
+    "pipe-music-studio": "smoking pipe, wisps of smoke, headphones around neck, music studio, relaxed, half-closed eyes, upper body"
+  }
+}

@@ -8,7 +8,9 @@ What it does:
   1. Reads the batch file: models x concepts x batches_per_cell. A "model"
      entry may carry a "style" string added after the prefix, so one
      checkpoint can appear twice with two styles; "negative" overrides the
-     batch negative for that entry.
+     batch negative for that entry; "denoise" (img2img) and "ipa_weight"
+     (IP-Adapter) set those nodes. A batch "reference" image is uploaded to
+     ComfyUI first and fed to the LoadImage node.
   2. Fills studio/workflows/<workflow> (API format) per job: checkpoint, CFG,
      prompts (SFW prefix + concept, @jah negative), size, random seed.
   3. Queues every job on ComfyUI (/prompt), waits on /history, downloads each
@@ -40,6 +42,21 @@ def http_json(url, body=None):
         return json.loads(r.read())
 
 
+def upload_image(base, path):
+    """POST a local image to ComfyUI's /upload/image; returns the stored name."""
+    boundary = uuid.uuid4().hex
+    data = Path(path).read_bytes()
+    crlf = "\r\n"
+    head = (f"--{boundary}{crlf}Content-Disposition: form-data; name=\"overwrite\"{crlf}{crlf}true{crlf}"
+            f"--{boundary}{crlf}Content-Disposition: form-data; name=\"image\"; filename=\"{Path(path).name}\"{crlf}"
+            f"Content-Type: image/png{crlf}{crlf}")
+    body = head.encode() + data + f"{crlf}--{boundary}--{crlf}".encode()
+    req = urllib.request.Request(f"{base}/upload/image", data=body,
+                                 headers={"Content-Type": f"multipart/form-data; boundary={boundary}", **UA})
+    with urllib.request.urlopen(req, timeout=120) as r:
+        return json.loads(r.read())["name"]
+
+
 def build_jobs(cfg):
     rng = random.Random(cfg.get("seed_base", 20261116))
     jobs = []
@@ -52,7 +69,7 @@ def build_jobs(cfg):
     return jobs
 
 
-def fill(wf_template, cfg, job):
+def fill(wf_template, cfg, job, ref_name=None):
     wf = json.loads(json.dumps(wf_template))
     m = cfg["models"][job["model"]]
     for node in wf.values():
@@ -66,7 +83,14 @@ def fill(wf_template, cfg, job):
             inp.update(width=cfg["width"], height=cfg["height"], batch_size=cfg["batch_size"])
         elif ct == "KSampler":
             inp.update(seed=job["seed"], steps=cfg["steps"], cfg=m["cfg"],
-                       sampler_name=cfg["sampler"], scheduler=cfg["scheduler"])
+                       sampler_name=cfg["sampler"], scheduler=cfg["scheduler"],
+                       denoise=m.get("denoise", 1.0))
+        elif ct == "RepeatLatentBatch":
+            inp["amount"] = cfg["batch_size"]
+        elif ct == "LoadImage" and ref_name:
+            inp["image"] = ref_name
+        elif ct == "IPAdapterAdvanced":
+            inp["weight"] = m.get("ipa_weight", inp["weight"])
         elif ct == "SaveImage":
             inp["filename_prefix"] = f"{cfg['name']}/{job['model']}/{job['concept']}"
     return wf
@@ -114,12 +138,13 @@ def main():
     rows = list(csv.DictReader(manifest.open())) if manifest.exists() else []
     done = {(r["model"], r["concept"], int(r["batch"])) for r in rows}
 
+    ref_name = upload_image(base, ROOT / cfg["reference"]) if cfg.get("reference") else None
     client = str(uuid.uuid4())
     pending = {}
     for job in jobs:
         if (job["model"], job["concept"], job["batch"]) in done:
             continue
-        r = http_json(f"{base}/prompt", {"prompt": fill(wf_template, cfg, job), "client_id": client})
+        r = http_json(f"{base}/prompt", {"prompt": fill(wf_template, cfg, job, ref_name), "client_id": client})
         pending[r["prompt_id"]] = job
     print(f"queued {len(pending)} jobs ({len(jobs) - len(pending)} already done)")
 
