@@ -89,19 +89,38 @@ def draw_block(p):
     d = ImageDraw.Draw(im)
     k, lw = "black", 8
     d.line([(40, p["ground"]), (W - 40, p["ground"])], fill=k, width=4)
-    # tail: drawn first so the torso covers its base; it shows from behind the
-    # body at the side, waist height, and curls upward (Marco, 2026-11-17)
-    sx = max(p["l_sho"][0], p["l_hip"][0]) - 20
-    wy = (p["l_sho"][1] + 2 * p["l_hip"][1]) / 3
-    pts = [(sx, wy), (sx + 70, wy - 10), (sx + 110, wy - 60), (sx + 115, wy - 120)]
+    sc = ((p["r_sho"][0] + p["l_sho"][0]) / 2, (p["r_sho"][1] + p["l_sho"][1]) / 2)
+    hc = ((p["r_hip"][0] + p["l_hip"][0]) / 2, (p["r_hip"][1] + p["l_hip"][1]) / 2)
+    side_view = p["facing"] != "front"
+    # tail: drawn first so the body covers its base, and always behind him.
+    # Front view: peeks out at his left side, waist height, curling up.
+    # Side view: leaves the back (opposite to where he faces) and curls up.
+    if side_view:
+        back = -1 if p["facing"] == "right" else 1
+        bx, by = hc[0] + back * 30, hc[1] - 40
+        pts = [(bx, by), (bx + back * 90, by - 10), (bx + back * 130, by - 70), (bx + back * 135, by - 130)]
+    else:
+        sx = max(p["l_sho"][0], p["l_hip"][0]) - 20
+        wy = (p["l_sho"][1] + 2 * p["l_hip"][1]) / 3
+        pts = [(sx, wy), (sx + 70, wy - 10), (sx + 110, wy - 60), (sx + 115, wy - 120)]
     d.line(pts, fill=k, width=6, joint="curve")
     tx, ty = pts[-1]
     d.polygon([(tx - 16, ty + 6), (tx, ty - 34), (tx + 16, ty + 6)], fill="white", outline=k, width=5)  # tuft
-    for side in ("r", "l"):  # limbs: implied elbows and knees
-        d.line([p[f"{side}_sho"], p[f"{side}_elb"], p[f"{side}_wri"]], fill=k, width=lw, joint="curve")
-        d.line([p[f"{side}_hip"], p[f"{side}_knee"], p[f"{side}_ank"]], fill=k, width=lw, joint="curve")
-    d.polygon([p["r_sho"], p["l_sho"], p["l_hip"], p["r_hip"]], fill="white", outline=k, width=lw)
-    d.line([p["neck"], ((p["r_sho"][0] + p["l_sho"][0]) / 2, (p["r_sho"][1] + p["l_sho"][1]) / 2)], fill=k, width=lw)
+    # limbs: implied elbows and knees; in side view the arms start on the centreline
+    for side in ("r", "l"):
+        sho = sc if side_view else p[f"{side}_sho"]
+        hip = hc if side_view else p[f"{side}_hip"]
+        d.line([sho, p[f"{side}_elb"], p[f"{side}_wri"]], fill=k, width=lw, joint="curve")
+        d.line([hip, p[f"{side}_knee"], p[f"{side}_ank"]], fill=k, width=lw, joint="curve")
+    if side_view:  # thin torso: a rectangle along the neck-to-hip axis
+        ax, ay = hc[0] - sc[0], hc[1] - sc[1]
+        n = math.hypot(ax, ay)
+        ox, oy = -ay / n * 40, ax / n * 40
+        d.polygon([(sc[0] + ox, sc[1] + oy), (sc[0] - ox, sc[1] - oy), (hc[0] - ox, hc[1] - oy), (hc[0] + ox, hc[1] + oy)],
+                  fill="white", outline=k, width=lw)
+    else:
+        d.polygon([p["r_sho"], p["l_sho"], p["l_hip"], p["r_hip"]], fill="white", outline=k, width=lw)
+    d.line([p["neck"], sc], fill=k, width=lw)
     for side in ("r", "l"):
         x, y = p[f"{side}_wri"]
         d.ellipse([x - 24, y - 20, x + 24, y + 20], fill="white", outline=k, width=6)
