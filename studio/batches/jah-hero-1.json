@@ -1,0 +1,32 @@
+{
+  "name": "jah-hero-1",
+  "note": "Prompt test for the @jah hero (characters/jah/hero/hero-anime-acoustic-guitar-4.png, seed 677610115, 4th image of its batch). Two descriptive prompts (strict, medium) reverse-engineered from the hero, each on 4 scenes x 16 fresh seeds = 128 images. No cap, no rasta colors (Marco, 2026-11-17). Goal: which prompt brings back the same lion most often. NoobAI only. SFW prefix and @jah negative from profiles/sfw.md.",
+  "workflow": "studio/workflows/sdxl-basic.api.json",
+  "width": 832,
+  "height": 1216,
+  "batch_size": 4,
+  "batches_per_cell": 4,
+  "steps": 28,
+  "sampler": "euler_ancestral",
+  "scheduler": "normal",
+  "models": {
+    "strict": {
+      "ckpt": "NoobAI-XL-v1.0.safetensors",
+      "cfg": 5.5,
+      "style": "lion, male, solo, no humans, animal focus, chibi, round body, cute, dreadlocked mane, thick dreadlocks, two-tone mane, coral orange and dark navy dreadlocks, mint green inner ears, light orange fur, cream muzzle, dark red nose, hikimayu, white dot markings on forehead, lion tail, coral tail tuft, dark red paw pads, thick black outlines, flat color, cel shading, simple gradient background, "
+    },
+    "medium": {
+      "ckpt": "NoobAI-XL-v1.0.safetensors",
+      "cfg": 5.5,
+      "style": "lion, male, solo, no humans, animal focus, chibi, cute, thick dreadlocks, coral orange and dark navy dreadlocks, mint green inner ears, hikimayu, thick black outlines, flat color, "
+    }
+  },
+  "prefix": "masterpiece, best quality, newest, absurdres, highres, safe, anime coloring, vibrant colors, ",
+  "negative": "nsfw, worst quality, old, early, low quality, lowres, signature, username, logo, text, watermark, letters, words, sign, bad hands, mutated hands, ambiguous form, semi-anthro, human, 1boy, animal ears, kemonomimi, hat, headwear, cannabis, marijuana, cannabis leaf, joint, bong",
+  "concepts": {
+    "guitar-beach": "playing acoustic guitar, sitting, eyes closed, serene smile, beach at dusk, sunset, full body",
+    "portrait": "happy, smile, open eyes, looking at viewer, upper body",
+    "bass-stage": "playing bass guitar, standing, grin, stage lights, full body",
+    "pipe-studio": "smoking pipe, wisps of smoke, headphones around neck, recording studio, relaxed, half-closed eyes, upper body"
+  }
+}
