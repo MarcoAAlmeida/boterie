@@ -18,3 +18,14 @@ Decisions so far. The full recipe (prompt, settings, LoRA) lands here once teste
 - Base: the "strict" style in studio/batches/jah-hero-1.json. It keeps the type (chibi, coral/orange, mint ears, forehead dots, outlines) but not the exact lion.
 - Rejected: "medium" (short prompt): "dark navy" spread to the whole body, many black lions. Keep every color tag tied to a body part and keep "light orange fur".
 - Use "music studio", not "recording studio" (draws a camera "REC" frame).
+
+## Goal: PixiJS sprite sheet (Marco, 2026-11-17)
+
+A sprite sheet good enough for PixiJS: one atlas PNG + JSON (frames, plus
+"animations" lists for AnimatedSprite). Needs, beyond a good LoRA:
+- same scale, framing and light in every frame; transparent background
+- a fixed frame size and anchor (feet on the same line)
+- for animation: frame-to-frame consistency, the hardest part for diffusion
+Likely path: LoRA (identity) + pose guidance (ControlNet, e.g. Laxhar/noob_openpose)
++ background removal + a packer script that writes PixiJS JSON.
+Start with static sprites (poses, expressions, instruments), then short loops.
