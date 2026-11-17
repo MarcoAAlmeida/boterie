@@ -66,7 +66,7 @@ POSES = {
            "props": [("rect", 230, 810, 602, 900), ("ellipse", 330, 805, 60, 12), ("ellipse", 500, 805, 60, 12)]},
     "walk-right": {"head": (430, 400), "facing": "right",
                    "r_sho": (400, 580), "l_sho": (432, 580), "r_hip": (400, 790), "l_hip": (432, 790),
-                   "r_elb": (450, 680), "r_wri": (490, 750), "l_elb": (380, 680), "l_wri": (350, 760),
+                   "l_elb": (450, 680), "l_wri": (490, 750), "r_elb": (385, 680), "r_wri": (360, 750),
                    "r_knee": (380, 900), "r_ank": (330, 1090), "l_knee": (460, 900), "l_ank": (500, 1085),
                    "feet": (1, 1)},
 }
@@ -97,8 +97,8 @@ def draw_block(p):
     # Side view: leaves the back (opposite to where he faces) and curls up.
     if side_view:
         back = -1 if p["facing"] == "right" else 1
-        bx, by = hc[0] + back * 30, hc[1] - 40
-        pts = [(bx, by), (bx + back * 90, by - 10), (bx + back * 130, by - 70), (bx + back * 135, by - 130)]
+        bx, by = hc[0] + back * 35, hc[1] - 10
+        pts = [(bx, by), (bx + back * 80, by + 40), (bx + back * 160, by + 20), (bx + back * 185, by - 50)]
     else:
         sx = max(p["l_sho"][0], p["l_hip"][0]) - 20
         wy = (p["l_sho"][1] + 2 * p["l_hip"][1]) / 3
@@ -107,11 +107,13 @@ def draw_block(p):
     tx, ty = pts[-1]
     d.polygon([(tx - 16, ty + 6), (tx, ty - 34), (tx + 16, ty + 6)], fill="white", outline=k, width=5)  # tuft
     # limbs: implied elbows and knees; in side view the arms start on the centreline
+    near = ("l" if p["facing"] == "right" else "r") if side_view else None
     for side in ("r", "l"):
-        sho = sc if side_view else p[f"{side}_sho"]
         hip = hc if side_view else p[f"{side}_hip"]
-        d.line([sho, p[f"{side}_elb"], p[f"{side}_wri"]], fill=k, width=lw, joint="curve")
         d.line([hip, p[f"{side}_knee"], p[f"{side}_ank"]], fill=k, width=lw, joint="curve")
+        if side != near:  # front view: both arms; side view: only the far arm, behind the torso
+            sho = sc if side_view else p[f"{side}_sho"]
+            d.line([sho, p[f"{side}_elb"], p[f"{side}_wri"]], fill=k, width=lw, joint="curve")
     if side_view:  # thin torso: a rectangle along the neck-to-hip axis
         ax, ay = hc[0] - sc[0], hc[1] - sc[1]
         n = math.hypot(ax, ay)
@@ -121,6 +123,10 @@ def draw_block(p):
     else:
         d.polygon([p["r_sho"], p["l_sho"], p["l_hip"], p["r_hip"]], fill="white", outline=k, width=lw)
     d.line([p["neck"], sc], fill=k, width=lw)
+    if near:  # near arm in front of the torso, from a shoulder point inside it
+        sho = (sc[0], sc[1] + 30)
+        d.line([sho, p[f"{near}_elb"], p[f"{near}_wri"]], fill=k, width=lw, joint="curve")
+        d.ellipse([sho[0] - 9, sho[1] - 9, sho[0] + 9, sho[1] + 9], fill=k)
     for side in ("r", "l"):
         x, y = p[f"{side}_wri"]
         d.ellipse([x - 24, y - 20, x + 24, y + 20], fill="white", outline=k, width=6)
