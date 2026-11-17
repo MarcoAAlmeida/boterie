@@ -1,0 +1,94 @@
+{
+  "name": "jah-lora-v1-test",
+  "note": "Test grid for @jah LoRA v1: epochs 3/6/9/12 x strength 0.6/0.8/1.0 x 4 new scenes x 4 = 192 images. Short prompt: trigger + a few words + scene, so the LoRA carries the look.",
+  "workflow": "studio/workflows/sdxl-lora.api.json",
+  "width": 832,
+  "height": 1216,
+  "batch_size": 4,
+  "batches_per_cell": 1,
+  "steps": 28,
+  "sampler": "euler_ancestral",
+  "scheduler": "normal",
+  "models": {
+    "e03-s60": {
+      "ckpt": "NoobAI-XL-v1.0.safetensors",
+      "cfg": 5.5,
+      "lora": "jah-v1-000003.safetensors",
+      "lora_strength": 0.6
+    },
+    "e03-s80": {
+      "ckpt": "NoobAI-XL-v1.0.safetensors",
+      "cfg": 5.5,
+      "lora": "jah-v1-000003.safetensors",
+      "lora_strength": 0.8
+    },
+    "e03-s100": {
+      "ckpt": "NoobAI-XL-v1.0.safetensors",
+      "cfg": 5.5,
+      "lora": "jah-v1-000003.safetensors",
+      "lora_strength": 1.0
+    },
+    "e06-s60": {
+      "ckpt": "NoobAI-XL-v1.0.safetensors",
+      "cfg": 5.5,
+      "lora": "jah-v1-000006.safetensors",
+      "lora_strength": 0.6
+    },
+    "e06-s80": {
+      "ckpt": "NoobAI-XL-v1.0.safetensors",
+      "cfg": 5.5,
+      "lora": "jah-v1-000006.safetensors",
+      "lora_strength": 0.8
+    },
+    "e06-s100": {
+      "ckpt": "NoobAI-XL-v1.0.safetensors",
+      "cfg": 5.5,
+      "lora": "jah-v1-000006.safetensors",
+      "lora_strength": 1.0
+    },
+    "e09-s60": {
+      "ckpt": "NoobAI-XL-v1.0.safetensors",
+      "cfg": 5.5,
+      "lora": "jah-v1-000009.safetensors",
+      "lora_strength": 0.6
+    },
+    "e09-s80": {
+      "ckpt": "NoobAI-XL-v1.0.safetensors",
+      "cfg": 5.5,
+      "lora": "jah-v1-000009.safetensors",
+      "lora_strength": 0.8
+    },
+    "e09-s100": {
+      "ckpt": "NoobAI-XL-v1.0.safetensors",
+      "cfg": 5.5,
+      "lora": "jah-v1-000009.safetensors",
+      "lora_strength": 1.0
+    },
+    "e12-s60": {
+      "ckpt": "NoobAI-XL-v1.0.safetensors",
+      "cfg": 5.5,
+      "lora": "jah-v1.safetensors",
+      "lora_strength": 0.6
+    },
+    "e12-s80": {
+      "ckpt": "NoobAI-XL-v1.0.safetensors",
+      "cfg": 5.5,
+      "lora": "jah-v1.safetensors",
+      "lora_strength": 0.8
+    },
+    "e12-s100": {
+      "ckpt": "NoobAI-XL-v1.0.safetensors",
+      "cfg": 5.5,
+      "lora": "jah-v1.safetensors",
+      "lora_strength": 1.0
+    }
+  },
+  "prefix": "masterpiece, best quality, newest, absurdres, highres, safe, jahlion, lion, chibi, ",
+  "negative": "nsfw, worst quality, old, early, low quality, lowres, signature, username, logo, text, watermark, letters, words, sign, bad hands, mutated hands, ambiguous form, semi-anthro, human, 1boy, animal ears, kemonomimi, hat, headwear, cannabis, marijuana, cannabis leaf, joint, bong",
+  "concepts": {
+    "bass-stage": "playing bass guitar, standing, grin, stage lights, full body",
+    "drums": "playing drum set, drumsticks, energetic, stage lights, full body",
+    "turntables": "dj, at turntables, headphones on head, night club lights, upper body",
+    "portrait": "happy, smile, open eyes, looking at viewer, upper body, simple background"
+  }
+}

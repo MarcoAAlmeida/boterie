@@ -89,6 +89,9 @@ def fill(wf_template, cfg, job, ref_name=None):
             inp["amount"] = cfg["batch_size"]
         elif ct == "LoadImage" and ref_name:
             inp["image"] = ref_name
+        elif ct == "LoraLoader" and "lora" in m:
+            inp.update(lora_name=m["lora"], strength_model=m["lora_strength"],
+                       strength_clip=m["lora_strength"])
         elif ct == "IPAdapterAdvanced":
             inp["weight"] = m.get("ipa_weight", inp["weight"])
             inp.update(m.get("ipa", {}))
