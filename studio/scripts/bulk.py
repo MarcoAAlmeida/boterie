@@ -91,6 +91,7 @@ def fill(wf_template, cfg, job, ref_name=None):
             inp["image"] = ref_name
         elif ct == "IPAdapterAdvanced":
             inp["weight"] = m.get("ipa_weight", inp["weight"])
+            inp.update(m.get("ipa", {}))
         elif ct == "SaveImage":
             inp["filename_prefix"] = f"{cfg['name']}/{job['model']}/{job['concept']}"
     return wf

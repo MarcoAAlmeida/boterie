@@ -1,0 +1,39 @@
+{
+  "name": "jah-ipa-2",
+  "note": "Last IP-Adapter try after jah-ipa-1 burnt out: square hero crop, weight 0.3, active for the first 60% of steps; 'style transfer' vs 'linear'. 2 settings x 2 scenes x 4 = 16 images.",
+  "workflow": "studio/workflows/sdxl-ipadapter.api.json",
+  "reference": "studio/characters/jah/hero/hero-square.png",
+  "batches_per_cell": 1,
+  "width": 832,
+  "height": 1216,
+  "batch_size": 4,
+  "steps": 28,
+  "sampler": "euler_ancestral",
+  "scheduler": "normal",
+  "negative": "nsfw, worst quality, old, early, low quality, lowres, signature, username, logo, text, watermark, letters, words, sign, bad hands, mutated hands, ambiguous form, semi-anthro, human, 1boy, animal ears, kemonomimi, hat, headwear, cannabis, marijuana, cannabis leaf, joint, bong",
+  "prefix": "masterpiece, best quality, newest, absurdres, highres, safe, anime coloring, vibrant colors, lion, male, solo, no humans, animal focus, chibi, round body, cute, dreadlocked mane, thick dreadlocks, two-tone mane, coral orange and dark navy dreadlocks, mint green inner ears, light orange fur, cream muzzle, dark red nose, hikimayu, white dot markings on forehead, lion tail, coral tail tuft, dark red paw pads, thick black outlines, flat color, cel shading, simple gradient background, ",
+  "models": {
+    "style30": {
+      "ckpt": "NoobAI-XL-v1.0.safetensors",
+      "cfg": 5.5,
+      "ipa_weight": 0.3,
+      "ipa": {
+        "weight_type": "style transfer",
+        "end_at": 0.6
+      }
+    },
+    "linear30": {
+      "ckpt": "NoobAI-XL-v1.0.safetensors",
+      "cfg": 5.5,
+      "ipa_weight": 0.3,
+      "ipa": {
+        "weight_type": "linear",
+        "end_at": 0.6
+      }
+    }
+  },
+  "concepts": {
+    "portrait": "happy, smile, open eyes, looking at viewer, upper body",
+    "bass-stage": "playing bass guitar, standing, grin, stage lights, full body"
+  }
+}
