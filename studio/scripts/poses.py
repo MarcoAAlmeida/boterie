@@ -72,8 +72,36 @@ POSES = {
 }
 
 
+LEG = 0.65  # chibi legs: shorter than the joint lists above (Marco, 2026-11-17)
+JOINTS = ["head", "neck", "r_sho", "l_sho", "r_elb", "r_wri", "l_elb", "l_wri",
+          "r_hip", "l_hip", "r_knee", "r_ank", "l_knee", "l_ank"]
+# One colour per pose for objects; only the figure itself is black.
+PROP_COLOR = {"sit-guitar": "#c0662b", "bass": "#c0662b", "sit-pipe": "#8b5a2b", "drums": "#d23c3c",
+              "keys": "#2f6fd0", "sing-mic": "#4f7f9f", "dj": "#7b3fbf"}
+
+
 def full(name):
     p = {**BASE, **POSES[name]}
+    p["prop_color"] = PROP_COLOR.get(name, "#c0662b")
+    # shorten the legs towards the hips, then lower the figure so the feet keep
+    # their height above the ground (standing stays standing, jumping stays up)
+    low_before = max(p["r_ank"][1], p["l_ank"][1])
+    for side in ("r", "l"):
+        hx_, hy_ = p[f"{side}_hip"]
+        for j in ("knee", "ank"):
+            x, y = p[f"{side}_{j}"]
+            p[f"{side}_{j}"] = (hx_ + (x - hx_) * LEG, hy_ + (y - hy_) * LEG)
+    dy = low_before - max(p["r_ank"][1], p["l_ank"][1])
+    for j in JOINTS:
+        p[j] = (p[j][0], p[j][1] + dy)
+    moved = []
+    for kind, *a in p["props"]:
+        if kind == "ellipse":
+            a = [a[0], a[1] + dy, a[2], a[3]]
+        else:  # line / rect: x1, y1, x2, y2
+            a = [a[0], a[1] + dy, a[2], a[3] + dy]
+        moved.append((kind, *a))
+    p["props"] = moved
     hx, hy = p["head"]
     if p["facing"] == "front":
         p.update(nose=(hx, hy + 40), r_eye=(hx - 45, hy), l_eye=(hx + 45, hy),
@@ -135,15 +163,23 @@ def draw_block(p):
         d.polygon([(x, y - 18), (x + dirx * 60, y + 10), (x - dirx * 12, y + 10)], fill="white", outline=k, width=6)
     hx, hy = p["head"]
     d.ellipse([hx - HEAD_R, hy - HEAD_R * 1.05, hx + HEAD_R, hy + HEAD_R * 1.05], fill="white", outline=k, width=lw)
+    # muzzle: shows where he faces (front: centred low on the face; side: a bump)
+    if side_view:
+        fx = 1 if p["facing"] == "right" else -1
+        mx, my = hx + fx * (HEAD_R - 20), hy + 50
+        d.ellipse([mx - 48, my - 34, mx + 48, my + 34], fill="white", outline=k, width=6)
+    else:
+        d.ellipse([hx - 45, hy + 35, hx + 45, hy + 90], outline=k, width=5)
     for prop in p["props"]:
         kind, *a = prop
+        c = p["prop_color"]
         if kind == "line":
-            d.line(a, fill="gray", width=7)
+            d.line(a, fill=c, width=7)
         elif kind == "ellipse":
             cx, cy, rx, ry = a
-            d.ellipse([cx - rx, cy - ry, cx + rx, cy + ry], outline="gray", width=6)
+            d.ellipse([cx - rx, cy - ry, cx + rx, cy + ry], outline=c, width=6)
         elif kind == "rect":
-            d.rectangle(a, outline="gray", width=6)
+            d.rectangle(a, outline=c, width=6)
     return im
 
 
