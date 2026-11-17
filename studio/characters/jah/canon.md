@@ -12,3 +12,9 @@ Decisions so far. The full recipe (prompt, settings, LoRA) lands here once teste
 - Style: thick black outlines, flat cel shading, simple gradient backgrounds
 - No cap, no red/gold/green (Marco, 2026-11-17)
 - Musician: guitar, bass, drums, keys, turntables, singing; may smoke a tobacco pipe, never cannabis
+
+## Prompt (from session 2026-11-17 #1)
+
+- Base: the "strict" style in studio/batches/jah-hero-1.json. It keeps the type (chibi, coral/orange, mint ears, forehead dots, outlines) but not the exact lion.
+- Rejected: "medium" (short prompt): "dark navy" spread to the whole body, many black lions. Keep every color tag tied to a body part and keep "light orange fur".
+- Use "music studio", not "recording studio" (draws a camera "REC" frame).
