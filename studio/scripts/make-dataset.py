@@ -31,8 +31,9 @@ SOURCES = {
             "upper": ((0, 40, 832, 900), "upper body"),
             "head": ((160, 70, 720, 630), "close-up, face"),
         },
-        # Its mane differs from the hero; naming those parts keeps them out of the trigger.
-        "caption": "lion, sitting, smoking pipe, headphones around neck, music studio, open eyes, yellow eyes, red dreadlocks, gold beads, night",
+        # Its mane differs from the hero; left uncaptioned on purpose so @jah
+        # blends both looks (Marco, 2026-11-17).
+        "caption": "lion, sitting, smoking pipe, headphones around neck, music studio, open eyes, night",
     },
 }
 
