@@ -35,4 +35,4 @@ Start with static sprites (poses, expressions, instruments), then short loops.
 - Chosen: epoch 9 at strength 1.0 (Marco). File jah-v1-000009.safetensors (228 MB, not in git:
   studio/outputs/lora-v1/, checksums in SHA256SUMS there). Trigger word: jahlion.
 - Prompt: SFW prefix + "jahlion, lion, chibi, " + scene; negative as in batches/jah-lora-v1-test.json.
-- Kept: keep/lora-v1-e09-s100/ (16 images), first material for LoRA v2.
+- Kept: keep/lora-v1-e09-s100/ (16 images) and keep/lora-v1-e09-s80/ (2), first material for LoRA v2.
