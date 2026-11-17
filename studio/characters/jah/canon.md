@@ -29,3 +29,10 @@ A sprite sheet good enough for PixiJS: one atlas PNG + JSON (frames, plus
 Likely path: LoRA (identity) + pose guidance (ControlNet, e.g. Laxhar/noob_openpose)
 + background removal + a packer script that writes PixiJS JSON.
 Start with static sprites (poses, expressions, instruments), then short loops.
+
+## LoRA v1 (session 2026-11-17 #3)
+
+- Chosen: epoch 9 at strength 1.0 (Marco). File jah-v1-000009.safetensors (228 MB, not in git:
+  studio/outputs/lora-v1/, checksums in SHA256SUMS there). Trigger word: jahlion.
+- Prompt: SFW prefix + "jahlion, lion, chibi, " + scene; negative as in batches/jah-lora-v1-test.json.
+- Kept: keep/lora-v1-e09-s100/ (16 images), first material for LoRA v2.
