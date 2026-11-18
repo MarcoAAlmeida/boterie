@@ -1,0 +1,14 @@
+# kohya sd-scripts dataset config for @jah LoRA v2 (paths are on the pod).
+# 72 images (36 coral-only keepers, each mirrored) x 3 repeats = 216 per epoch.
+[general]
+caption_extension = ".txt"
+enable_bucket = true
+shuffle_caption = false
+
+[[datasets]]
+resolution = 1024
+batch_size = 2
+
+  [[datasets.subsets]]
+  image_dir = "/workspace/lora/dataset"
+  num_repeats = 3

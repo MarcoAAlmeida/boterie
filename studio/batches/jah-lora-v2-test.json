@@ -1,0 +1,42 @@
+{
+  "name": "jah-lora-v2-test",
+  "note": "LoRA v2 check: epochs 6/8/10 at strength 1.0 x 4 views + 2 new scenes x 4 = 72 images. Looking for: coral every time, views on demand, a real back view, no mini lions.",
+  "workflow": "studio/workflows/sdxl-lora.api.json",
+  "width": 832,
+  "height": 1216,
+  "batch_size": 4,
+  "batches_per_cell": 1,
+  "steps": 28,
+  "sampler": "euler_ancestral",
+  "scheduler": "normal",
+  "models": {
+    "e06": {
+      "ckpt": "NoobAI-XL-v1.0.safetensors",
+      "cfg": 5.5,
+      "lora": "jah-v2-000006.safetensors",
+      "lora_strength": 1.0
+    },
+    "e08": {
+      "ckpt": "NoobAI-XL-v1.0.safetensors",
+      "cfg": 5.5,
+      "lora": "jah-v2-000008.safetensors",
+      "lora_strength": 1.0
+    },
+    "e10": {
+      "ckpt": "NoobAI-XL-v1.0.safetensors",
+      "cfg": 5.5,
+      "lora": "jah-v2.safetensors",
+      "lora_strength": 1.0
+    }
+  },
+  "prefix": "masterpiece, best quality, newest, absurdres, highres, safe, jahlion, lion, chibi, ",
+  "negative": "nsfw, worst quality, old, early, low quality, lowres, signature, username, logo, text, watermark, letters, words, sign, bad hands, mutated hands, ambiguous form, semi-anthro, human, 1boy, animal ears, kemonomimi, hat, headwear, cannabis, marijuana, cannabis leaf, joint, bong",
+  "concepts": {
+    "front": "front view, standing, full body, looking at viewer, smile, simple background, white background",
+    "side": "from side, profile, standing, full body, simple background, white background",
+    "back": "from behind, back view, facing away, tail, full body, simple background, white background",
+    "three-quarter": "three-quarter view, standing, full body, smile, simple background, white background",
+    "beach-guitar": "sitting, playing acoustic guitar, eyes closed, smile, beach, sunset, full body",
+    "pipe-studio": "sitting, smoking pipe, headphones around neck, music studio, night, upper body"
+  }
+}
