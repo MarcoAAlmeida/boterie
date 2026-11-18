@@ -6,7 +6,8 @@ Decisions so far. The full recipe (prompt, settings, LoRA) lands here once teste
 - Weak alternatives, for hints only: hero/alt2-anime-pipe-studio-13.png (closest), hero/alt1-anime-bass-5.png
 - Model: NoobAI XL 1.0 (eps), CFG 5.5, euler_ancestral, 28 steps, 832x1216
 - Body: cute chibi lion, round plush body, an animal (not anthro, not lion-boy)
-- Mane: thick rope dreadlocks, two-tone coral orange and dark navy
+- Mane: thick rope dreadlocks, coral with gold bands. Coral is canon (Marco, 2026-11-18); the hero's navy
+  underside is not. Navy, brown, teal manes are off-model: don't keep or train on them.
 - Face: two white forehead dots (hikimayu), mint green inner ears, cream muzzle, dark red nose
 - Details: light orange fur, coral tail tuft, dark red paw pads
 - Style: thick black outlines, flat cel shading, simple gradient backgrounds
