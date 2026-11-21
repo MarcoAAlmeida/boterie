@@ -63,3 +63,15 @@ Installed by `scripts/setup-ipadapter.sh`.
 | Image encoder | CLIP-ViT-H-14-laion2B-s32B-b79K.safetensors (renamed from model.safetensors) | https://huggingface.co/h94/IP-Adapter/resolve/main/models/image_encoder/model.safetensors | 2.53 GB | models/clip_vision/ |
 
 Trained on base SDXL, not NoobAI: it works on SDXL derivatives but may hold the anime style less well. No NoobAI-specific IP-Adapter found (checked huggingface.co/Laxhar, 2026-11-17).
+
+## Third-party LoRAs (Civitai)
+
+Downloaded with `bash fetch-models.sh lora:<key>` into `ComfyUI/models/loras/`.
+Each needs Marco's yes before it is added here.
+
+| Key | File | Civitai | Base | Bytes | Trigger | License |
+| --- | --- | --- | --- | --- | --- | --- |
+| lora:rpgchara | rpgchara_v1.safetensors | model 1397312, version 1579416 "Illustrious v0.1" | Illustrious | 228466106 | `rpgchara, transparent background, multiple views, chibi, reference sheet,` | rent only, no selling images; learning use. Approved 2026-11-21 |
+
+- rpgchara: RPG Maker sprite sheets (3x4 grid: directions x 3 walk frames).
+  Creator recommends 768x1280. SHA256 4AED8BF2CA7819DC1DABA5B072F52B72FEA35AFBE131D4C0E199D7D5254B3FEF.

@@ -1,9 +1,11 @@
 #!/usr/bin/env bash
-# Downloads checkpoints listed in studio/models.md into ComfyUI/models/checkpoints.
+# Downloads checkpoints and LoRAs listed in studio/models.md into
+# ComfyUI/models/checkpoints and ComfyUI/models/loras.
 # Runs ON THE POD. Usage:
 #   bash fetch-models.sh                 # illustrious only
 #   bash fetch-models.sh illustrious pony
 #   bash fetch-models.sh all
+#   bash fetch-models.sh noobai lora:rpgchara   # LoRAs use the lora: prefix
 # Tokens come from env (RunPod secrets): HF_TOKEN (optional), CIVITAI_TOKEN (pony).
 # Tokens are passed to curl via a config on stdin, never as arguments,
 # so they don't show up in `ps` or shell history.
@@ -11,12 +13,13 @@
 
 set -euo pipefail
 
-# key|file|url|bytes|token-env
+# key|file|url|bytes|token-env  (LoRA keys start with lora:)
 MODELS=(
   "illustrious|Illustrious-XL-v2.0.safetensors|https://huggingface.co/OnomaAIResearch/Illustrious-XL-v2.0/resolve/main/Illustrious-XL-v2.0.safetensors|6938040674|HF_TOKEN"
   "noobai|NoobAI-XL-v1.0.safetensors|https://huggingface.co/Laxhar/noobai-XL-1.0/resolve/main/NoobAI-XL-v1.0.safetensors|6938040416|HF_TOKEN"
   "noobai-vpred|NoobAI-XL-Vpred-v1.0.safetensors|https://huggingface.co/Laxhar/noobai-XL-Vpred-1.0/resolve/main/NoobAI-XL-Vpred-v1.0.safetensors|7105350110|HF_TOKEN"
   "pony|ponyDiffusionV6XL.safetensors|https://civitai.com/api/download/models/290640?type=Model&format=SafeTensor|6938041050|CIVITAI_TOKEN"
+  "lora:rpgchara|rpgchara_v1.safetensors|https://civitai.com/api/download/models/1579416?type=Model&format=SafeTensor|228466106|CIVITAI_TOKEN"
 )
 
 find_comfy() {
@@ -31,11 +34,11 @@ find_comfy() {
 }
 
 COMFY=$(find_comfy) || { echo "ComfyUI not found; set COMFY_DIR" >&2; exit 1; }
-DEST="$COMFY/models/checkpoints"
-mkdir -p "$DEST"
+CKPT_DIR="$COMFY/models/checkpoints"
+LORA_DIR="$COMFY/models/loras"
+mkdir -p "$CKPT_DIR" "$LORA_DIR"
 echo "ComfyUI: $COMFY"
-echo "Target:  $DEST"
-df -h "$DEST" | tail -1
+df -h "$CKPT_DIR" | tail -1
 
 wanted=("$@")
 [[ ${#wanted[@]} -eq 0 ]] && wanted=(illustrious)
@@ -43,6 +46,8 @@ wanted=("$@")
 
 fetch() {
   local key=$1 file=$2 url=$3 bytes=$4 tokvar=$5
+  local DEST=$CKPT_DIR
+  [[ "$key" == lora:* ]] && DEST=$LORA_DIR
   local out="$DEST/$file" part="$DEST/$file.part"
   if [[ -f "$out" ]] && [[ $(stat -c %s "$out") -eq $bytes ]]; then
     echo "[$key] already present, skipping"; return
@@ -74,5 +79,5 @@ for w in "${wanted[@]}"; do
   [[ $found -eq 1 ]] || { echo "unknown model key: $w" >&2; rc=1; }
 done
 
-ls -la "$DEST"
+ls -la "$CKPT_DIR" "$LORA_DIR"
 exit $rc

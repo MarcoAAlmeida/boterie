@@ -59,12 +59,16 @@ def upload_image(base, path):
 
 def build_jobs(cfg):
     rng = random.Random(cfg.get("seed_base", 20261116))
+    # "same_seeds": true gives every model the same seed per concept/batch,
+    # so rows differ only by the model (fair A/B comparisons).
+    shared = {(c, b): rng.randrange(1, 2**32) for c in cfg["concepts"]
+              for b in range(cfg["batches_per_cell"])} if cfg.get("same_seeds") else None
     jobs = []
     for mkey in cfg["models"]:
         for ckey, ctext in cfg["concepts"].items():
             for b in range(cfg["batches_per_cell"]):
                 jobs.append({"model": mkey, "concept": ckey, "batch": b,
-                             "seed": rng.randrange(1, 2**32),
+                             "seed": shared[(ckey, b)] if shared else rng.randrange(1, 2**32),
                              "positive": cfg["prefix"] + cfg["models"][mkey].get("style", "") + ctext})
     return jobs
 

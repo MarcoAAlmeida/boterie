@@ -1,0 +1,68 @@
+{
+  "name": "rpgchara-test-1",
+  "note": "Third-party LoRA test: RPG Character Sprite (Civitai 1579416) on Illustrious v2.0 vs NoobAI, strength 0 (baseline) / 0.6 / 0.8 / 1.0, same seeds per row. Generic musician subject.",
+  "workflow": "studio/workflows/sdxl-lora.api.json",
+  "width": 768,
+  "height": 1280,
+  "batch_size": 4,
+  "batches_per_cell": 1,
+  "steps": 28,
+  "sampler": "euler_ancestral",
+  "scheduler": "normal",
+  "same_seeds": true,
+  "models": {
+    "ill-s000": {
+      "ckpt": "Illustrious-XL-v2.0.safetensors",
+      "cfg": 5.5,
+      "lora": "rpgchara_v1.safetensors",
+      "lora_strength": 0.0
+    },
+    "ill-s060": {
+      "ckpt": "Illustrious-XL-v2.0.safetensors",
+      "cfg": 5.5,
+      "lora": "rpgchara_v1.safetensors",
+      "lora_strength": 0.6
+    },
+    "ill-s080": {
+      "ckpt": "Illustrious-XL-v2.0.safetensors",
+      "cfg": 5.5,
+      "lora": "rpgchara_v1.safetensors",
+      "lora_strength": 0.8
+    },
+    "ill-s100": {
+      "ckpt": "Illustrious-XL-v2.0.safetensors",
+      "cfg": 5.5,
+      "lora": "rpgchara_v1.safetensors",
+      "lora_strength": 1.0
+    },
+    "noob-s000": {
+      "ckpt": "NoobAI-XL-v1.0.safetensors",
+      "cfg": 5.5,
+      "lora": "rpgchara_v1.safetensors",
+      "lora_strength": 0.0
+    },
+    "noob-s060": {
+      "ckpt": "NoobAI-XL-v1.0.safetensors",
+      "cfg": 5.5,
+      "lora": "rpgchara_v1.safetensors",
+      "lora_strength": 0.6
+    },
+    "noob-s080": {
+      "ckpt": "NoobAI-XL-v1.0.safetensors",
+      "cfg": 5.5,
+      "lora": "rpgchara_v1.safetensors",
+      "lora_strength": 0.8
+    },
+    "noob-s100": {
+      "ckpt": "NoobAI-XL-v1.0.safetensors",
+      "cfg": 5.5,
+      "lora": "rpgchara_v1.safetensors",
+      "lora_strength": 1.0
+    }
+  },
+  "prefix": "masterpiece, best quality, newest, absurdres, highres, safe, rpgchara, transparent background, multiple views, chibi, reference sheet, ",
+  "negative": "nsfw, worst quality, old, early, low quality, lowres, signature, username, logo, bad hands, mutated hands, mammal, anthro, furry, ambiguous form, feral, semi-anthro",
+  "concepts": {
+    "musician": "1boy, musician, electric guitar on back, denim jacket, red scarf, short brown hair, sneakers, full body"
+  }
+}
