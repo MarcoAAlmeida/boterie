@@ -10,6 +10,10 @@ The plan is the "jaime universe — unified roadmap" doc (Claude Project
 "jaime"). Right now we are in Phase 1 (learn the tools) and Phase 2 (the
 `@jah` image set). Everything below serves those two phases.
 
+Short-term focus (2026-11-21): learn to reuse third-party LoRAs. `@jah` and
+character identity are parked (LoRA jah-v2 kept as is, no v3 for now).
+PixiJS sprites, likely pixel art, are a mid-term goal.
+
 ## 1. Tools you have
 
 | Tool | Use it for | Notes |
@@ -43,8 +47,9 @@ Other rules:
 
 - Before any create, re-check the live price with the MCP. Prices in this file
   are from 15 Nov 2026 and only a guide.
-- Budget for Phases 1 and 2 together: USD 20. Phase 1 kill criterion: more
-  than USD 0.10 per kept image. Show the running total at the start and end of
+- Budget for Phases 1 and 2 together: USD 20. The old kill criterion (more
+  than USD 0.10 per kept image) was dropped on 2026-11-21: LoRA exploration
+  is learning spend, so don't tally cost per kept image. Show the running total at the start and end of
   each session.
 - When I say I'm done, or go quiet in the middle of a session, ask whether to
   stop the pod. At the end, check with the MCP that nothing is left running.
@@ -169,7 +174,7 @@ Create files when first needed. Session file:
 - Time: 14:10–15:25 (1.25 h) → USD 0.43 (from billing page)
 - Budget used so far: USD 0.43 of 20
 - Models: Illustrious XL v2.0
-- Images: 48 made, 6 kept → USD 0.07 per kept image
+- Images: 48 made, 6 kept
 - Left running: nothing (checked)
 
 ## What I learned
