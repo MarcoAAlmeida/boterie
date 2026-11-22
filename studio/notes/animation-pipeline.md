@@ -3,7 +3,16 @@
 Not built yet. Written before we pick practical next steps. Tools we looked at are in
 animation-tools.md.
 
-## Goal
+## Final target (Marco, 2026-11-22)
+
+A jah portfolio:
+1. A full character sheet: turnaround, poses, expressions.
+2. A small side-scrolling platformer in PixiJS:
+   - starts from the simplest scene: idle, run left and right, dash, jump;
+   - simple but extensible.
+A new LoRA (v3) is fine if it makes sense.
+
+## Goal (earlier wording)
 
 Animated characters in PixiJS, frame-by-frame (method 1: AnimatedSprite), starting with @jah.
 The canon is the anthro pose sheet (characters/jah/canon.md). The look (pixel art or the soft

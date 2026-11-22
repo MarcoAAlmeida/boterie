@@ -14,7 +14,13 @@ Short-term focus (2026-11-21): learn to reuse third-party LoRAs. Since
 2026-11-22 `@jah` is back in focus with a new canon: the anthro pose sheet in
 `studio/characters/jah/` (crimson fluffy mane, upright, chibi). LoRAs jah-v1/v2
 are outdated (old look); don't use them.
-PixiJS sprites, likely pixel art, are a mid-term goal.
+
+Final target (set 2026-11-22): a jah portfolio with two parts:
+1. a full character sheet (turnaround, poses, expressions);
+2. a small side-scrolling platformer in PixiJS, starting from the simplest scene:
+   idle, run left and right, dash, jump.
+   Simple but extensible.
+A new jah LoRA (v3) is fine if it makes sense. Notes: `studio/notes/animation-pipeline.md`.
 
 ## 1. Tools you have
 
