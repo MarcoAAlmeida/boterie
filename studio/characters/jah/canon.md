@@ -1,35 +1,44 @@
 # @jah canon
 
-Restarted 2026-11-22 (Marco): one reference only, older references dropped. The previous
-canon (hero images, coral dreadlocks, keep/ folders used for LoRA v1/v2) is in git history
-at commit 4af1170.
+Set by Marco on 2026-11-22: the reference sheet below is the only canon. Everything older
+(hero images, coral dreadlocks, four-legged chibi lion, keep/ folders used for LoRA v1/v2) is
+dropped; it lives in git history at commit 4af1170.
 
 ## Reference
 
-keep/reference-anthro-sheet.png: a chibi pose and expression sheet, "very much what I had in mind".
-- About 25 tiny copies of one upright anthro lion, each in a different pose or mood:
-  standing, walking, back view, waving, jumping, lying down, laughing, holding a guitar.
-- Super-deformed: about two heads tall, big mane and head, stubby body.
-- Same design everywhere: big crimson-red fluffy mane, mint green inner ears, orange fur,
-  denim jacket, white t-shirt, dark jeans, red sneakers, lion tail with tuft.
-- Loose layout on white, plus palette swatches (colour dots, hexagons).
-- For PixiJS: a library of states (idle, walk, jump, wave, laugh, sit, play), complementing
-  the 4-direction walk grids of the rpgchara LoRA.
+keep/reference-anthro-sheet.png (batch jah-upright-1, model jah00, concept anthro-lion, image 1).
 
-## Recipe that made it (batch studio/batches/jah-upright-1.json, model jah00, concept anthro-lion)
+## Look (read from the reference)
+
+- Body: upright (bipedal) anthro lion, super-deformed chibi, about two heads tall in most
+  poses; big head and mane, stubby body, small hands often in pockets.
+- Mane: huge, fluffy, spiky, crimson red (raspberry red); frames the whole face and runs down
+  into a pointed bib on the chest. A lighter streak on top of the head.
+- Face: orange fur, cream snout, small dark nose, brown-red eyes, mint green inner ears.
+  Expressive: grin, laugh, wink, smirk, eyes closed.
+- Tail: long, orange, with a crimson tuft, often curled.
+- Outfit: light-blue denim jacket (sleeves rolled), white t-shirt, dark navy jeans, red
+  sneakers with white soles. Acoustic guitar (brown) when playing.
+- Style: soft flat colours, thin dark outlines, light cel shading, white background.
+- Palette (from the sheet's swatches): crimson, orange, peach, cream yellow, dark maroon.
+- Layout: a pose and expression sheet. About 25 small copies of him, each doing something
+  different: front, back, standing, walking, waving, jumping, lying down, laughing, playing
+  guitar. For PixiJS this is the library of states (idle, walk, jump, wave, laugh, sit, play).
+
+## Recipe that made it (studio/batches/jah-upright-1.json)
 
 - NoobAI XL 1.0 (eps), CFG 5.5, euler_ancestral, 28 steps, 768x1280, batch 4,
-  seed 903521649, image 1 of the batch. No LoRA (rpgchara and jah-v2 both at 0).
-- Positive: masterpiece, best quality, newest, absurdres, highres, safe, rpgchara, transparent
-  background, multiple views, chibi, reference sheet, jahlion, anthro, furry, male, lion, bipedal,
-  coral dreadlocks with gold bands, thick dreadlocks, mint green inner ears, light orange fur,
-  cream snout, dark red nose, white dot markings on forehead, lion tail, coral tail tuft,
-  denim jacket, white t-shirt, dark jeans, sneakers, electric guitar on back, full body,
-  standing, white background, simple background
-- Negative: the batch file's (SFW generic negative without mammal/anthro/furry/feral, plus
-  scarf, cannabis tags, feral, animal focus, quadruped).
-- Note: the prompt asked for coral dreadlocks; the model drew a crimson fluffy mane. The
-  reference, not the prompt, is canon.
+  seed 903521649, image 1 of the batch. No LoRA.
+- The prompt still says "coral dreadlocks with gold bands" and "white dot markings on forehead",
+  but the model drew neither. When prompting for the canon look, describe the reference
+  (crimson fluffy mane) instead; next batch to test that.
+- Negative: SFW generic negative without mammal, anthro, furry, feral (he is a lion), plus
+  scarf, cannabis tags, feral, animal focus, quadruped.
+
+## LoRAs
+
+- jah-v1 and jah-v2: outdated (trained on the old coral-dreadlock, four-legged look). Don't use.
+- rpgchara (Civitai 1579416): sprite grid format; may combine with the canon look later.
 
 ## Rules that still hold
 
@@ -37,8 +46,3 @@ keep/reference-anthro-sheet.png: a chibi pose and expression sheet, "very much w
 - Musician; may smoke a tobacco pipe, never cannabis.
 - Prompt lessons: "cream snout", not "cream muzzle" (draws a muzzle cage). "music studio",
   not "recording studio".
-
-## Open
-
-- Mane: crimson fluffy (as in the reference) or back to coral dreadlocks?
-- Re-create the layout with other poses and keep the design stable across sheets.

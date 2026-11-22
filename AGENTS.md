@@ -10,8 +10,10 @@ The plan is the "jaime universe — unified roadmap" doc (Claude Project
 "jaime"). Right now we are in Phase 1 (learn the tools) and Phase 2 (the
 `@jah` image set). Everything below serves those two phases.
 
-Short-term focus (2026-11-21): learn to reuse third-party LoRAs. `@jah` and
-character identity are parked (LoRA jah-v2 kept as is, no v3 for now).
+Short-term focus (2026-11-21): learn to reuse third-party LoRAs. Since
+2026-11-22 `@jah` is back in focus with a new canon: the anthro pose sheet in
+`studio/characters/jah/` (crimson fluffy mane, upright, chibi). LoRAs jah-v1/v2
+are outdated (old look); don't use them.
 PixiJS sprites, likely pixel art, are a mid-term goal.
 
 ## 1. Tools you have

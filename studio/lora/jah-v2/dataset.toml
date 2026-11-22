@@ -1,4 +1,5 @@
 # kohya sd-scripts dataset config for @jah LoRA v2 (paths are on the pod).
+# OUTDATED (2026-11-22): trained on the old coral-dreadlock look; @jah canon changed. Kept for reference.
 # 72 images (36 coral-only keepers, each mirrored) x 3 repeats = 216 per epoch.
 [general]
 caption_extension = ".txt"
