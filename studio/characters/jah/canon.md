@@ -1,39 +1,44 @@
-# @jah canon (draft)
+# @jah canon
 
-Decisions so far. The full recipe (prompt, settings, LoRA) lands here once tested.
+Restarted 2026-11-22 (Marco): one reference only, older references dropped. The previous
+canon (hero images, coral dreadlocks, keep/ folders used for LoRA v1/v2) is in git history
+at commit 4af1170.
 
-- Hero: hero/hero-anime-acoustic-guitar-4.png (batch jah-rasta-1, style "anime", seed 677610115, 4th image of the batch)
-- Weak alternatives, for hints only: hero/alt2-anime-pipe-studio-13.png (closest), hero/alt1-anime-bass-5.png
-- Model: NoobAI XL 1.0 (eps), CFG 5.5, euler_ancestral, 28 steps, 832x1216
-- Body: cute chibi lion, round plush body, an animal (not anthro, not lion-boy)
-- Mane: thick rope dreadlocks, coral with gold bands. Coral is canon (Marco, 2026-11-18); the hero's navy
-  underside is not. Navy, brown, teal manes are off-model: don't keep or train on them.
-- Face: two white forehead dots (hikimayu), mint green inner ears, cream muzzle, dark red nose
-- Details: light orange fur, coral tail tuft, dark red paw pads
-- Style: thick black outlines, flat cel shading, simple gradient backgrounds
-- No cap, no red/gold/green (Marco, 2026-11-17)
-- Musician: guitar, bass, drums, keys, turntables, singing; may smoke a tobacco pipe, never cannabis
+## Reference
 
-## Prompt (from session 2026-11-17 #1)
+keep/reference-anthro-sheet.png: a chibi pose and expression sheet, "very much what I had in mind".
+- About 25 tiny copies of one upright anthro lion, each in a different pose or mood:
+  standing, walking, back view, waving, jumping, lying down, laughing, holding a guitar.
+- Super-deformed: about two heads tall, big mane and head, stubby body.
+- Same design everywhere: big crimson-red fluffy mane, mint green inner ears, orange fur,
+  denim jacket, white t-shirt, dark jeans, red sneakers, lion tail with tuft.
+- Loose layout on white, plus palette swatches (colour dots, hexagons).
+- For PixiJS: a library of states (idle, walk, jump, wave, laugh, sit, play), complementing
+  the 4-direction walk grids of the rpgchara LoRA.
 
-- Base: the "strict" style in studio/batches/jah-hero-1.json. It keeps the type (chibi, coral/orange, mint ears, forehead dots, outlines) but not the exact lion.
-- Rejected: "medium" (short prompt): "dark navy" spread to the whole body, many black lions. Keep every color tag tied to a body part and keep "light orange fur".
-- Use "music studio", not "recording studio" (draws a camera "REC" frame).
+## Recipe that made it (batch studio/batches/jah-upright-1.json, model jah00, concept anthro-lion)
 
-## Goal: PixiJS sprite sheet (Marco, 2026-11-17)
+- NoobAI XL 1.0 (eps), CFG 5.5, euler_ancestral, 28 steps, 768x1280, batch 4,
+  seed 903521649, image 1 of the batch. No LoRA (rpgchara and jah-v2 both at 0).
+- Positive: masterpiece, best quality, newest, absurdres, highres, safe, rpgchara, transparent
+  background, multiple views, chibi, reference sheet, jahlion, anthro, furry, male, lion, bipedal,
+  coral dreadlocks with gold bands, thick dreadlocks, mint green inner ears, light orange fur,
+  cream snout, dark red nose, white dot markings on forehead, lion tail, coral tail tuft,
+  denim jacket, white t-shirt, dark jeans, sneakers, electric guitar on back, full body,
+  standing, white background, simple background
+- Negative: the batch file's (SFW generic negative without mammal/anthro/furry/feral, plus
+  scarf, cannabis tags, feral, animal focus, quadruped).
+- Note: the prompt asked for coral dreadlocks; the model drew a crimson fluffy mane. The
+  reference, not the prompt, is canon.
 
-A sprite sheet good enough for PixiJS: one atlas PNG + JSON (frames, plus
-"animations" lists for AnimatedSprite). Needs, beyond a good LoRA:
-- same scale, framing and light in every frame; transparent background
-- a fixed frame size and anchor (feet on the same line)
-- for animation: frame-to-frame consistency, the hardest part for diffusion
-Likely path: LoRA (identity) + pose guidance (ControlNet, e.g. Laxhar/noob_openpose)
-+ background removal + a packer script that writes PixiJS JSON.
-Start with static sprites (poses, expressions, instruments), then short loops.
+## Rules that still hold
 
-## LoRA v1 (session 2026-11-17 #3)
+- A nod to the Lion of Judah: keep prompts and names respectful.
+- Musician; may smoke a tobacco pipe, never cannabis.
+- Prompt lessons: "cream snout", not "cream muzzle" (draws a muzzle cage). "music studio",
+  not "recording studio".
 
-- Chosen: epoch 9 at strength 1.0 (Marco). File jah-v1-000009.safetensors (228 MB, not in git:
-  studio/outputs/lora-v1/, checksums in SHA256SUMS there). Trigger word: jahlion.
-- Prompt: SFW prefix + "jahlion, lion, chibi, " + scene; negative as in batches/jah-lora-v1-test.json.
-- Kept: keep/lora-v1-e09-s100/ (16 images) and keep/lora-v1-e09-s80/ (2), first material for LoRA v2.
+## Open
+
+- Mane: crimson fluffy (as in the reference) or back to coral dreadlocks?
+- Re-create the layout with other poses and keep the design stable across sheets.
