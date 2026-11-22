@@ -1,0 +1,14 @@
+{
+  "cell": [64, 64],
+  "anchor": [0.5, 1],
+  "colors": 24,
+  "outline": [58, 20, 34],
+  "fps": 10,
+  "animations": {
+    "idle": { "loop": true, "fps": 6, "motion": "breathe" },
+    "run":  { "loop": true, "fps": 8 },
+    "dash": { "loop": false, "fps": 12, "next": "idle" },
+    "jump": { "loop": false },
+    "fall": { "loop": false }
+  }
+}
