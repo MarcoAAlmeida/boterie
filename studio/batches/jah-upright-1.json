@@ -1,0 +1,37 @@
+{
+  "name": "jah-upright-1",
+  "note": "Upright jah variants from the white-background sheet Marco liked (rpgchara-test-1 noob-s000 image 2, seed 903521649, no sprite LoRA): lionboy (kemonomimi) vs anthro lion, each without and with jah-v2 e08 0.5. No scarf, white background.",
+  "workflow": "studio/workflows/sdxl-lora2.api.json",
+  "width": 768,
+  "height": 1280,
+  "batch_size": 4,
+  "batches_per_cell": 1,
+  "steps": 28,
+  "sampler": "euler_ancestral",
+  "scheduler": "normal",
+  "seed": 903521649,
+  "models": {
+    "jah00": {
+      "ckpt": "NoobAI-XL-v1.0.safetensors",
+      "cfg": 5.5,
+      "lora": "rpgchara_v1.safetensors",
+      "lora_strength": 0.0,
+      "lora2": "jah-v2-000008.safetensors",
+      "lora2_strength": 0.0
+    },
+    "jah05": {
+      "ckpt": "NoobAI-XL-v1.0.safetensors",
+      "cfg": 5.5,
+      "lora": "rpgchara_v1.safetensors",
+      "lora_strength": 0.0,
+      "lora2": "jah-v2-000008.safetensors",
+      "lora2_strength": 0.5
+    }
+  },
+  "prefix": "masterpiece, best quality, newest, absurdres, highres, safe, rpgchara, transparent background, multiple views, chibi, reference sheet, ",
+  "negative": "nsfw, worst quality, old, early, low quality, lowres, signature, username, logo, text, watermark, bad hands, mutated hands, ambiguous form, semi-anthro, scarf, cannabis, marijuana, cannabis leaf, joint, bong, mammal, feral, animal focus, quadruped",
+  "concepts": {
+    "lionboy": "jahlion, 1boy, lion boy, lion ears, lion tail, coral tail tuft, thick dreadlocks, coral dreadlocks with gold bands, brown eyes, denim jacket, white t-shirt, dark jeans, sneakers, electric guitar on back, full body, standing, white background, simple background",
+    "anthro-lion": "jahlion, anthro, furry, male, lion, bipedal, coral dreadlocks with gold bands, thick dreadlocks, mint green inner ears, light orange fur, cream snout, dark red nose, white dot markings on forehead, lion tail, coral tail tuft, denim jacket, white t-shirt, dark jeans, sneakers, electric guitar on back, full body, standing, white background, simple background"
+  }
+}

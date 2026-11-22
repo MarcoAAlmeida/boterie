@@ -59,6 +59,7 @@ def upload_image(base, path):
 
 def build_jobs(cfg):
     rng = random.Random(cfg.get("seed_base", 20261116))
+    # "seed": N uses one fixed seed for every job (to re-create a sheet you liked).
     # "same_seeds": true gives every model the same seed per concept/batch,
     # so rows differ only by the model (fair A/B comparisons).
     shared = {(c, b): rng.randrange(1, 2**32) for c in cfg["concepts"]
@@ -68,7 +69,7 @@ def build_jobs(cfg):
         for ckey, ctext in cfg["concepts"].items():
             for b in range(cfg["batches_per_cell"]):
                 jobs.append({"model": mkey, "concept": ckey, "batch": b,
-                             "seed": shared[(ckey, b)] if shared else rng.randrange(1, 2**32),
+                             "seed": cfg["seed"] if "seed" in cfg else shared[(ckey, b)] if shared else rng.randrange(1, 2**32),
                              "positive": cfg["prefix"] + cfg["models"][mkey].get("style", "") + ctext})
     return jobs
 
@@ -93,6 +94,10 @@ def fill(wf_template, cfg, job, ref_name=None):
             inp["amount"] = cfg["batch_size"]
         elif ct == "LoadImage" and ref_name:
             inp["image"] = ref_name
+        elif ct == "LoraLoader" and title == "LoRA 2":
+            # second LoRA for stacking (workflow sdxl-lora2): "lora2" + "lora2_strength"
+            inp.update(lora_name=m.get("lora2", m.get("lora")), strength_model=m.get("lora2_strength", 0.0),
+                       strength_clip=m.get("lora2_strength", 0.0))
         elif ct == "LoraLoader" and "lora" in m:
             inp.update(lora_name=m["lora"], strength_model=m["lora_strength"],
                        strength_clip=m["lora_strength"])
