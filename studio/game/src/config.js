@@ -1,5 +1,5 @@
 // All tuning numbers in one place. Units: pixels and seconds, at the game's native resolution.
-export const VIEW = { width: 480, height: 270 }; // drawn at 480x270, scaled up by CSS (pixelated)
+export const VIEW = { width: 960, height: 540 }; // drawn at 960x540, scaled up by CSS (pixelated)
 export const STEP = 1 / 60; // fixed physics step
 
 export const PLAYER = {
@@ -9,7 +9,7 @@ export const PLAYER = {
   accelAir: 900,
   gravity: 1300,
   maxFall: 420,
-  jumpSpeed: 400,
+  jumpSpeed: 440,
   jumpCut: 0.45, // releasing jump early keeps this share of the upward speed
   coyoteTime: 0.1, // can still jump this long after walking off a ledge
   jumpBuffer: 0.12, // jump pressed this long before landing still counts

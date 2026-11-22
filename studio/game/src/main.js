@@ -23,7 +23,7 @@ app.stage.addChild(world);
 
 // a simple far background: stripes that scroll slower (parallax)
 const far = new Graphics();
-for (let i = 0; i < 40; i++) far.rect(i * 60, 150 + (i % 3) * 20, 40, 200).fill(0x5b8fbf);
+for (let i = 0; i < 40; i++) far.rect(i * 60, 330 + (i % 3) * 40, 40, 300).fill(0x5b8fbf);
 app.stage.addChildAt(far, 0);
 
 world.addChild(level.view);

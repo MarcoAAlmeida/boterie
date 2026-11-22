@@ -154,13 +154,9 @@ export class Player {
   render() {
     this.view.position.set(Math.round(this.x), Math.round(this.y));
     this.sprite.scale.x = this.facing;
-    // code-driven motion on top of the frames (anim.json "motion")
+    // code-driven motion on top of the frames (anim.json "motion").
+    // Whole pixels only: scaling pixel art makes rows of pixels jump.
     const motion = this.anims[this.state]?.motion;
-    if (motion === 'breathe') {
-      const k = Math.sin(this.time * 2 * Math.PI * 0.8);
-      this.sprite.scale.y = 1 + 0.03 * k;
-    } else {
-      this.sprite.scale.y = 1;
-    }
+    this.sprite.y = motion === 'breathe' && Math.sin(this.time * 2 * Math.PI * 0.5) > 0.3 ? -1 : 0;
   }
 }
