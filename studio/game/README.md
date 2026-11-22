@@ -5,8 +5,8 @@ A small side-scroller in PixiJS v8. Target: studio/notes/animation-pipeline.md.
 ## Run
 
     cd studio/game
-    npm install        # first time only
-    npm run dev        # opens on http://localhost:5173
+    pnpm install       # first time only
+    pnpm dev           # opens on http://localhost:5173
 
 Keys:
 - left/right or A/D: run
