@@ -66,9 +66,13 @@ def build_jobs(cfg):
               for b in range(cfg["batches_per_cell"])} if cfg.get("same_seeds") else None
     jobs = []
     for mkey in cfg["models"]:
-        for ckey, ctext in cfg["concepts"].items():
+        for ckey, concept in cfg["concepts"].items():
+            # a concept is a prompt string, or {"text": ..., "reference": image} for a per-concept
+            # img2img / IP-Adapter source
+            ctext = concept["text"] if isinstance(concept, dict) else concept
             for b in range(cfg["batches_per_cell"]):
                 jobs.append({"model": mkey, "concept": ckey, "batch": b,
+                             "reference": concept.get("reference") if isinstance(concept, dict) else None,
                              "seed": cfg["seed"] if "seed" in cfg else shared[(ckey, b)] if shared else rng.randrange(1, 2**32),
                              "positive": cfg["prefix"] + cfg["models"][mkey].get("style", "") + ctext})
     return jobs
@@ -152,12 +156,18 @@ def main():
     done = {(r["model"], r["concept"], int(r["batch"])) for r in rows}
 
     ref_name = upload_image(base, ROOT / cfg["reference"]) if cfg.get("reference") else None
+    uploaded = {}  # per-concept references, uploaded once each
     client = str(uuid.uuid4())
     pending = {}
     for job in jobs:
         if (job["model"], job["concept"], job["batch"]) in done:
             continue
-        r = http_json(f"{base}/prompt", {"prompt": fill(wf_template, cfg, job, ref_name), "client_id": client})
+        ref = ref_name
+        if job["reference"]:
+            if job["reference"] not in uploaded:
+                uploaded[job["reference"]] = upload_image(base, ROOT / job["reference"])
+            ref = uploaded[job["reference"]]
+        r = http_json(f"{base}/prompt", {"prompt": fill(wf_template, cfg, job, ref), "client_id": client})
         pending[r["prompt_id"]] = job
     print(f"queued {len(pending)} jobs ({len(jobs) - len(pending)} already done)")
 
