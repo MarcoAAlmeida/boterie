@@ -1,0 +1,80 @@
+/* jaime hub identity tokens (stage 0). Palette: Resurrect 64 (Kerrie Lake).
+   Roles from the research (studio/notes/hub-research). Rules:
+   - crimson only for fills, borders and large headings (fails 4.5:1 as small text);
+   - orange carries small accent text (#F79617 6.7:1, #FBB954 8.8:1 on --bg). */
+
+@font-face {
+  font-family: 'monogram';
+  src: url('../assets/fonts/monogram-extended.ttf') format('truetype');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Departure Mono';
+  src: url('../assets/fonts/DepartureMono-Regular.woff2') format('woff2');
+  font-display: swap;
+}
+
+:root {
+  /* surfaces */
+  --bg: #2e222f;
+  --surface: #3e3546;
+  --surface-2: #625565;
+  --border: #625565;
+  /* text */
+  --text: #ffffff;        /* 15.2:1 on --bg */
+  --text-soft: #c7dcd0;
+  --text-muted: #9babb2;
+  /* brand */
+  --crimson: #ae2334;     /* fills only */
+  --crimson-bright: #e83b3b; /* large headings: 3.7:1 */
+  --crimson-dark: #6e2727;
+  --accent: #f79617;      /* small accent text */
+  --accent-soft: #fbb954;
+  --denim: #4d65b4;
+  --link: #8fd3ff;
+  --success: #1ebc73;
+  --lawn: #239063;
+
+  /* type (mix of pairings A and B) */
+  --font-title: 'Press Start 2P', monospace;   /* crisp at 8/16/24/32 px */
+  --font-title-alt: 'Jersey 10', sans-serif;
+  --font-dialogue: 'monogram', monospace;       /* crisp at 16/32/48 px */
+  --font-body: 'Pixelify Sans', sans-serif;
+  --font-read: 'Inter', system-ui, sans-serif;  /* long chat history, "readable text" toggle */
+  --font-code: 'Departure Mono', monospace;     /* crisp at 11/22/33 px */
+}
+
+/* "readable text" toggle: swap pixel body fonts for Inter */
+:root.readable {
+  --font-dialogue: var(--font-read);
+  --font-body: var(--font-read);
+}
+
+/* 9-slice frames: Kenney Pixel UI Pack (CC0), recoloured to Resurrect 64.
+   48x48 sources with a 12 px slice, drawn at 2x. */
+.frame {
+  border: 24px solid transparent;
+  border-image: url('../assets/ui/frame.png') 12 fill / 24px / 0 stretch;
+  image-rendering: pixelated;
+}
+.frame-inlay {
+  border: 24px solid transparent;
+  border-image: url('../assets/ui/frame-inlay.png') 12 fill / 24px / 0 stretch;
+  image-rendering: pixelated;
+}
+.btn {
+  font-family: var(--font-title);
+  font-size: 16px;
+  color: var(--text);
+  background: none;
+  cursor: pointer;
+  padding: 0 8px;
+  border: 24px solid transparent;
+  border-image: url('../assets/ui/button.png') 12 fill / 24px / 0 stretch;
+  image-rendering: pixelated;
+}
+.btn:active, .btn.pressed {
+  border-image-source: url('../assets/ui/button-pressed.png');
+}
+.btn.secondary { border-image-source: url('../assets/ui/button-secondary.png'); }
+.btn.secondary:active { border-image-source: url('../assets/ui/button-secondary-pressed.png'); }
