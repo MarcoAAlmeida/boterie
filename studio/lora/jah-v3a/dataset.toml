@@ -1,0 +1,15 @@
+# kohya sd-scripts dataset config for @jah LoRA v3a, the bootstrap (paths are on the pod).
+# Chibi crops of the canon reference sheet, cleaned with img2img (jah-v3-clean), each mirrored.
+# About 32 images x 5 repeats = 160 per epoch, batch 2 = 80 steps per epoch.
+[general]
+caption_extension = ".txt"
+enable_bucket = true
+shuffle_caption = false
+
+[[datasets]]
+resolution = 1024
+batch_size = 2
+
+  [[datasets.subsets]]
+  image_dir = "/workspace/lora/dataset"
+  num_repeats = 5
