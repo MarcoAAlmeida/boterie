@@ -35,6 +35,43 @@ jaime.stream opens on a game. Plain and simple: the home page is the game.
   prototype. (Marco)
 - Reuse existing art as much as possible; generate new art only where nothing fits. (Marco)
 
+## Identity and pipeline choices (Marco, 2026-11-23, after the research deck)
+
+Research: studio/notes/hub-research/ (index.html deck, reports/, research_notes/).
+
+1. Theme: hybrid. Cosy 16x16 town map + hi-bit host portraits (our own art) on the scene cards.
+2. Palette: Resurrect 64 (Kerrie Lake). Crimson for fills and large type only; orange
+   (#F79617 / #FBB954) for small accent text.
+3. Fonts: a mix of pairings A and B: Press Start 2P or Jersey for titles, monogram (or m5x7) for
+   dialogue, Pixelify Sans where a pixel body font reads well, Inter for long chat history and the
+   "readable text" toggle, Departure Mono for code.
+4. Sprite scale: 48 px characters (RPG Maker style, like the rpgchara sheets) over upscaled 16 px
+   tiles (x3).
+5. Training rule: only CC0 art or Marco's own art goes into LoRA training or img2img.
+6. The deck's look (panels, type, colours) feels like jaime: use it as the starting identity.
+
+Accepted from the research: Kenney Pixel UI 9-slice frames for site and canvas; Ninja Adventure,
+then Kenney, for map art (CC0); hosts, themed rooms and music props made in-house; PixiJS v8 +
+Tiled (pixi-tiledmap) + pixi-viewport + own grid A*; typed JSON dialogue (Ink later if needed) in
+a Vue overlay; multiplayer later (one hibernating Durable Object per hub).
+
+Fact checks (2026-11-23):
+- LPC sheet: confirmed from the generator source (sources/state/constants.ts): 64 px frames,
+  13 frames per row, rows per animation in direction order up, left, down, right; spellcast row 0,
+  thrust 4, slash 12, shoot 16, hurt 20, climb 21, idle 22, jump 26, run 38, walk 8 (walk cycle
+  uses frames 1-8; frame 0 is the standing pose).
+- m5x7: CC0; its page says "many accented letters" but lists none. Not confirmed for ã/ç;
+  monogram lists Portuguese, so monogram is the dialogue default. Check the TTF's glyphs before use.
+- Ninja Adventure walk frames: not confirmed online; the pack splits animations into separate
+  files (developer comment). Check inside the zip when we download it. Its characters are 16 px,
+  so with 48 px sprites they are map props or scale x3.
+- Lospec palettes: no official licence page; community consensus is free use, credit optional;
+  Resurrect 64's author said yes to commercial use. Credit the palette anyway.
+- Kenney: CC0 confirmed on kenney.nl/support; no statement on AI training (CC0 sets no
+  restriction).
+- WorkAdventure: AGPL v3 plus Commons Clause (not OSI open source; no selling it as a service).
+  Fine as a reference to learn from; don't copy its code into jaime.
+
 ## Alternatives considered for "inside a place"
 
 | Option | What | Cost | Status |
