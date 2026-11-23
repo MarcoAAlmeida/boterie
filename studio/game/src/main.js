@@ -2,6 +2,8 @@ import { Application, Assets, Container, Graphics, TextureSource } from 'pixi.js
 import { STEP, VIEW } from './config.js';
 import { Input } from './input.js';
 import { Level } from './level.js';
+import { Music } from './music.js';
+import { createPanel } from './panel.js';
 import { Player } from './player.js';
 
 TextureSource.defaultOptions.scaleMode = 'nearest'; // pixel art: no smoothing
@@ -12,9 +14,11 @@ document.getElementById('game').appendChild(app.canvas);
 globalThis.__PIXI_APP__ = app; // PixiJS DevTools extension finds the app here
 globalThis.__PIXI_DEVTOOLS__ = { app };
 
+const music = new Music();
 const [sheet, levelData] = await Promise.all([
   Assets.load('atlas/jah.json'),
   fetch('levels/level1.json').then((r) => r.json()),
+  music.loadList(),
 ]);
 
 const level = new Level(levelData);
@@ -30,16 +34,16 @@ world.addChild(level.view);
 const input = new Input();
 const player = new Player(sheet, level);
 world.addChild(player.view);
-globalThis.__game = { app, level, player, input }; // for the browser console and tests
 
-const stateEl = document.getElementById('state');
+const debug = { hitboxes: false };
+createPanel({ music, player, debug });
+globalThis.__game = { app, level, player, input, music }; // for the browser console and tests
+
 let acc = 0;
-let debug = false;
-
 app.ticker.add((ticker) => {
   acc += Math.min(ticker.deltaMS / 1000, 0.1);
   while (acc >= STEP) {
-    if (input.pressed('debug')) player.hitbox.visible = debug = !debug;
+    if (input.pressed('debug')) player.hitbox.visible = debug.hitboxes = !debug.hitboxes;
     player.update(input);
     if (player.y > level.heightPx + 200) player.respawn(); // fell into a pit
     input.endStep();
@@ -51,5 +55,4 @@ app.ticker.add((ticker) => {
   const cy = Math.max(0, Math.min(level.heightPx - VIEW.height, player.y - VIEW.height * 0.6));
   world.position.set(-Math.round(cx), -Math.round(cy));
   far.x = -Math.round(cx * 0.3);
-  stateEl.textContent = player.state;
 });

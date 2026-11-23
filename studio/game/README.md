@@ -14,6 +14,18 @@ Keys:
 - Shift/X: dash (one dash in the air)
 - F2: hitboxes
 
+Panel (right, Tweakpane), in three tabs:
+- Music: track, Play/Stop, volume, mute, autoplay (first key or click starts the music), credit
+- Player: live tuning of config.js numbers; "Log values" prints them for copying back
+- Debug: hitboxes, state, position, respawn
+
+## Music
+
+Strudel patterns in public/music/<id>.strudel, listed with credits in public/music/index.json.
+Copied from jaime (content/patterns). Strudel itself is AGPL-3.0; Caverave and Dinofunk
+(Felix Roos) are CC BY-NC-SA 4.0: credit, non-commercial, share-alike.
+Adding a track: drop the code into a .strudel file and add a line to index.json.
+
 PixiJS DevTools (browser extension) finds the app automatically. In the browser console,
 `__game.player` shows the player state.
 
@@ -32,4 +44,6 @@ Animation settings (fps, loop, next, motion) live in `characters/jah/anim/anim.j
 - src/input.js: keys -> actions (left, right, jump, dash)
 - src/level.js: tile level from public/levels/*.json ('#' ground, '=' platform, 'P' start)
 - src/player.js: physics, collision, state machine (idle, run, jump, fall, dash), animation
+- src/music.js: Strudel engine, play/stop, master volume (Strudel's output gain)
+- src/panel.js: the Tweakpane panel
 - src/main.js: app, fixed 60 Hz step, camera, parallax background
