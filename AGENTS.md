@@ -25,6 +25,13 @@ The new jah replaces the whole visual identity and purpose of jaime.stream (sibl
 `../jaime`: Nuxt 4 on a Cloudflare Worker, where @jah is the AI chat participant and Strudel
 music runs). Read jaime for context only; change it only when I ask.
 
+Sibling repos as read-only submodules in `refers_to/` (added 2026-11-23): `refers_to/jaime` and
+`refers_to/jaime-games` (earlier iterations of the same universe, now coming together in the hub
+world: `studio/notes/hub-world-vision.md`). Read them freely; never edit or commit inside
+`refers_to/`. Changes happen in the real repos at `../jaime` and `../jaime-games`, only when I ask.
+Not recursive: jaime's own submodules stay uninitialised here. Refresh at the start of a session
+with `git submodule update --remote refers_to/jaime refers_to/jaime-games`.
+
 ## 1. Tools you have
 
 | Tool | Use it for | Notes |
