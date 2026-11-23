@@ -21,6 +21,9 @@ Final target (set 2026-11-22): a jah portfolio with two parts:
    idle, run left and right, dash, jump.
    Simple but extensible.
 A new jah LoRA (v3) is fine if it makes sense. Notes: `studio/notes/animation-pipeline.md`.
+The new jah replaces the whole visual identity and purpose of jaime.stream (sibling repo
+`../jaime`: Nuxt 4 on a Cloudflare Worker, where @jah is the AI chat participant and Strudel
+music runs). Read jaime for context only; change it only when I ask.
 
 ## 1. Tools you have
 
