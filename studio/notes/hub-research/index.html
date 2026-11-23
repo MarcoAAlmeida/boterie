@@ -1,0 +1,1273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hub Identity Deck</title>
+<meta name="description" content="Top-down hub game research for jaime.stream: visual identity, assets and licences, technical pipeline, recommendation. 2026-11-23.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/reset.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/reveal.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Pixelify+Sans:wght@400..700&family=Jersey+10&family=Jersey+15&family=Jersey+20&family=Jersey+25&family=Silkscreen:wght@400;700&family=Jacquard+12&family=Micro+5&family=Tiny5&family=VT323&family=Sixtyfour&family=Workbench&family=Kode+Mono:wght@400..700&family=Inter:wght@400;600&display=swap">
+<style>
+/* Theme: Resurrect 64 (Kerrie Lake). Every colour below is a Resurrect 64 swatch. */
+:root{
+  --bg:#2E222F; --surface:#3E3546; --border:#625565; --deep:#45293F;
+  --text:#FFFFFF; --text2:#C7DCD0; --muted:#9BABB2;
+  --accent:#F79617; --accent2:#FBB954; --link:#8FD3FF;
+  --crimson:#AE2334; --crimson-hi:#E83B3B; --mane:#B33831;
+  --green:#91DB69; --lawn:#239063; --denim:#4D65B4; --pink:#F68181;
+  --title:'Press Start 2P', monospace;
+  --body:'Pixelify Sans', 'Inter', sans-serif;
+  --mono:'Kode Mono', monospace;
+  --px:4px;
+}
+:root[data-readable="1"]{ --body:'Inter', sans-serif; }
+html,body{background:var(--bg);color:var(--text);}
+.reveal{font-family:var(--body);font-size:22px;color:var(--text);background:var(--bg);}
+.reveal .slides{text-align:left;}
+.reveal .slides section:not(.stack){height:720px;padding:30px 52px 26px;box-sizing:border-box;line-height:1.35;}
+.reveal h1,.reveal h2,.reveal h3{font-family:var(--title);font-weight:400;line-height:1.35;margin:0 0 18px;letter-spacing:0;text-transform:none;}
+.reveal h1{font-size:32px;color:var(--crimson-hi);}
+.reveal h2{font-size:24px;color:var(--text);}
+.reveal h2 .k{color:var(--accent);}
+.reveal h3{font-size:16px;color:var(--accent2);margin-bottom:10px;}
+.reveal p{margin:0 0 12px;}
+.reveal ul,.reveal ol{margin:0 0 12px 1.1em;padding:0;}
+.reveal li{margin:0 0 8px;}
+.reveal ul li::marker{color:var(--accent);content:"▸ ";}
+.reveal a{color:var(--link);text-decoration:underline;text-underline-offset:3px;}
+.reveal strong,.reveal b{color:var(--accent2);font-weight:600;}
+.reveal em{color:var(--text2);}
+.reveal code{font-family:var(--mono);font-size:.85em;color:var(--green);background:var(--deep);padding:1px 5px;}
+.reveal pre{font-family:var(--mono);font-size:14px;line-height:1.45;background:var(--deep);color:var(--text2);padding:12px 14px;margin:0 0 12px;white-space:pre;box-shadow:none;width:auto;}
+.reveal pre code{background:none;padding:0;color:inherit;font-size:inherit;max-height:none;}
+.muted{color:var(--muted);} .small{font-size:17px;} .tiny{font-size:13px;font-family:Inter,sans-serif;}
+.kicker{font-family:var(--title);font-size:10px;color:var(--muted);letter-spacing:1px;margin-bottom:10px;text-transform:uppercase;}
+/* crisp stepped pixel panel: 4 box-shadows give the cut corners */
+.px{background:var(--surface);padding:14px 16px;margin:var(--px);
+  box-shadow:0 calc(-1*var(--px)) 0 0 var(--border),0 var(--px) 0 0 var(--border),calc(-1*var(--px)) 0 0 0 var(--border),var(--px) 0 0 0 var(--border),inset 0 calc(-1*var(--px)) 0 0 rgba(0,0,0,.25);}
+.px.hi{box-shadow:0 -4px 0 0 var(--accent),0 4px 0 0 var(--accent),-4px 0 0 0 var(--accent),4px 0 0 0 var(--accent);}
+.px.red{box-shadow:0 -4px 0 0 var(--crimson),0 4px 0 0 var(--crimson),-4px 0 0 0 var(--crimson),4px 0 0 0 var(--crimson);}
+.px.inset{background:var(--deep);}
+.cols{display:grid;gap:20px;} .c2{grid-template-columns:1fr 1fr;} .c3{grid-template-columns:repeat(3,1fr);} .c4{grid-template-columns:repeat(4,1fr);}
+.c21{grid-template-columns:1.25fr 1fr;} .c12{grid-template-columns:1fr 1.25fr;}
+.tag{display:inline-block;font-family:var(--title);font-size:8px;line-height:1;padding:5px 6px;background:var(--crimson);color:#fff;vertical-align:middle;margin-left:6px;}
+.tag.or{background:var(--accent);color:var(--bg);} .tag.gr{background:var(--lawn);color:#fff;} .tag.bl{background:var(--denim);color:#fff;}
+/* tables */
+.reveal table{border-collapse:collapse;width:100%;font-size:18px;line-height:1.3;margin:0 0 10px;}
+.reveal th{font-family:var(--title);font-size:9px;font-weight:400;color:var(--accent2);background:var(--surface);text-align:left;padding:8px 8px;border-bottom:4px solid var(--border);}
+.reveal td{padding:5px 8px;border-bottom:2px solid var(--surface);vertical-align:top;}
+.reveal tr.pick td{background:rgba(247,150,23,.10);}
+.reveal td:first-child{color:var(--text);font-weight:600;}
+/* swatches */
+.swgrid{display:grid;grid-template-columns:repeat(var(--cols),1fr);gap:4px;margin:0 0 12px;}
+.sw{height:var(--h,60px);display:flex;align-items:flex-end;justify-content:center;font-family:var(--mono);font-size:11px;font-weight:600;padding-bottom:4px;box-sizing:border-box;}
+.sw.big{width:104px;height:66px;font-size:12px;}
+.sw{box-shadow:inset 0 0 0 1px rgba(199,220,208,.18);}
+.mapgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px 30px;}
+.mapgroup .maplabel{font-family:var(--title);font-size:9px;color:var(--accent2);margin-bottom:6px;}
+.maprow{display:flex;gap:4px;flex-wrap:wrap;}
+.meta{display:flex;gap:22px;font-size:17px;color:var(--text2);margin:-6px 0 14px;flex-wrap:wrap;}
+.meta b{color:var(--accent2);}
+.strips{display:grid;grid-template-columns:1fr 1fr;gap:6px 28px;}
+.strip{display:grid;grid-template-columns:150px 30px 1fr;align-items:center;font-size:14px;}
+.strip b{font-weight:600;color:var(--text);} .strip em{color:var(--muted);font-style:normal;font-family:var(--mono);font-size:12px;}
+.strip .cells{display:flex;height:22px;} .strip .cells i{flex:1;}
+.chip{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin-right:6px;box-shadow:0 0 0 2px var(--bg);}
+/* bars */
+.bars{display:grid;grid-template-columns:150px 1fr 54px;gap:6px 10px;align-items:center;font-size:16px;}
+.bar{height:20px;position:relative;background:var(--deep);}
+.bar i{position:absolute;left:0;top:0;bottom:0;display:block;}
+.bar .th{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--text2);}
+.bars>span:nth-child(3n+1){font-family:var(--mono);font-size:14px;}
+.num{font-family:var(--mono);font-size:14px;text-align:right;}
+/* figures */
+figure{margin:0;}
+figure img{display:block;max-width:100%;image-rendering:pixelated;background:var(--deep);}
+figure.photo img{image-rendering:auto;}
+figcaption,.cap{font-family:Inter,sans-serif;font-size:13px;color:var(--muted);margin-top:6px;line-height:1.3;}
+figcaption a,.cap a{color:var(--link);}
+.linkcard{font-size:14px;font-family:Inter,sans-serif;}
+.linkcard h4{font-family:var(--title);font-size:10px;color:var(--text);margin:0 0 8px;line-height:1.5;}
+.linkcard p{margin:0 0 6px;}
+/* cards for themes */
+.card h4{font-family:var(--title);font-size:11px;color:var(--accent2);margin:0 0 10px;line-height:1.5;}
+.card dl{margin:0;font-size:15px;} .card dt{color:var(--muted);font-size:12px;font-family:var(--title);font-size:8px;margin-top:8px;}
+.card dd{margin:2px 0 0;}
+/* fonts */
+.spec{display:grid;grid-template-columns:220px 1fr;gap:4px 18px;align-items:baseline;border-bottom:2px solid var(--surface);padding:7px 0;}
+.spec .nm{font-size:15px;color:var(--text2);} .spec .nm small{display:block;color:var(--muted);font-size:12px;}
+.spec .s{color:var(--text);white-space:nowrap;overflow:hidden;}
+/* tiers */
+.tiers{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;}
+.tier{padding:16px 14px;font-size:17px;line-height:1.35;min-height:330px;}
+.tier h4{font-family:var(--title);font-size:12px;margin:0 0 8px;line-height:1.5;}
+.tier ul{margin:0 0 0 1em;} .tier li{margin:0 0 6px;}
+.t1{background:#165A4C;} .t2{background:#676633;} .t3{background:#9E4539;} .t4{background:#6E2727;} .t5{background:#831C5D;}
+.tier-bar{height:12px;margin:0 0 14px;background:linear-gradient(90deg,#1EBC73,#D5E04B,#F79617,#E83B3B,#C32454);}
+/* flow diagram */
+.flow{display:flex;align-items:center;gap:8px;margin:0 0 26px;}
+.flow .lane{font-family:var(--title);font-size:9px;color:var(--accent2);width:96px;flex:none;line-height:1.5;}
+.flow .nd{background:var(--surface);padding:12px 14px;font-size:18px;line-height:1.25;box-shadow:0 -3px 0 0 var(--border),0 3px 0 0 var(--border),-3px 0 0 0 var(--border),3px 0 0 0 var(--border);}
+.flow .nd.o{box-shadow:0 -3px 0 0 var(--accent),0 3px 0 0 var(--accent),-3px 0 0 0 var(--accent),3px 0 0 0 var(--accent);}
+.flow .ar{color:var(--accent);font-family:var(--body);font-size:22px;}
+/* scene card mock-up */
+.scene{position:relative;width:1080px;height:560px;margin:0 auto;background:#2E222F;overflow:hidden;
+  box-shadow:0 -4px 0 0 #625565,0 4px 0 0 #625565,-4px 0 0 0 #625565,4px 0 0 0 #625565;}
+.room{position:absolute;inset:0;}
+.room .wall{position:absolute;left:0;right:0;top:0;height:62%;background:repeating-linear-gradient(90deg,#3E3546 0 56px,#45293F 56px 60px);}
+.room .floor{position:absolute;left:0;right:0;bottom:0;height:38%;background:repeating-linear-gradient(0deg,#4C3E24 0 24px,#3E3546 24px 28px);}
+.room .win{position:absolute;left:640px;top:40px;width:180px;height:120px;background:linear-gradient(#4D9BE6,#8FD3FF);box-shadow:0 0 0 8px #966C6C;}
+.room .win::after{content:"";position:absolute;left:86px;top:0;bottom:0;width:8px;background:#966C6C;}
+.room .shelf{position:absolute;left:860px;top:60px;width:170px;height:200px;background:#694F62;box-shadow:0 0 0 6px #4C3E24;}
+.room .shelf i{position:absolute;bottom:10px;width:14px;height:70px;}
+.room .shelf b{position:absolute;top:20px;width:14px;height:64px;}
+.room .poster{position:absolute;left:420px;top:50px;width:110px;height:140px;background:#F79617;box-shadow:0 0 0 6px #FBB954;}
+.room .poster::after{content:"♪";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:64px;color:#2E222F;}
+.room .rug{position:absolute;left:380px;bottom:40px;width:420px;height:60px;background:#753C54;box-shadow:0 0 0 6px #A24B6F;}
+.portrait{position:absolute;left:44px;top:34px;width:250px;height:290px;background:#3E3546;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  box-shadow:0 -4px 0 0 #AE2334,0 4px 0 0 #AE2334,-4px 0 0 0 #AE2334,4px 0 0 0 #AE2334;}
+.portrait .pix{display:grid;grid-template-columns:repeat(12,14px);grid-auto-rows:14px;}
+.portrait .note{font-size:12px;color:#C7DCD0;margin-top:12px;text-align:center;}
+.dbox{position:absolute;left:44px;right:200px;bottom:30px;height:170px;background:#2E222F;padding:26px 26px 18px;box-sizing:border-box;
+  box-shadow:0 -4px 0 0 #C7DCD0,0 4px 0 0 #C7DCD0,-4px 0 0 0 #C7DCD0,4px 0 0 0 #C7DCD0,inset 0 0 0 4px #625565;cursor:pointer;}
+.nameplate{position:absolute;left:20px;top:-22px;background:#AE2334;color:#fff;font-family:var(--title);font-size:16px;padding:8px 12px;
+  box-shadow:0 -4px 0 0 #6E2727,0 4px 0 0 #6E2727,-4px 0 0 0 #6E2727,4px 0 0 0 #6E2727;}
+.dtext{font-family:var(--body);font-size:22px;line-height:1.4;color:#fff;min-height:92px;}
+.adv{position:absolute;right:22px;bottom:12px;color:#F79617;font-size:18px;animation:blink 1s steps(2,start) infinite;}
+@keyframes blink{to{visibility:hidden;}}
+.btns{position:absolute;right:30px;bottom:30px;width:140px;display:flex;flex-direction:column;gap:16px;}
+.pbtn{font-family:var(--title);font-size:12px;padding:16px 10px;text-align:center;cursor:pointer;border:0;}
+.pbtn.go{background:#F79617;color:#2E222F;box-shadow:0 -4px 0 0 #FBB954,0 4px 0 0 #9E4539,-4px 0 0 0 #FBB954,4px 0 0 0 #9E4539;}
+.pbtn.back{background:#3E3546;color:#fff;box-shadow:0 -4px 0 0 #625565,0 4px 0 0 #2E222F,-4px 0 0 0 #625565,4px 0 0 0 #2E222F;}
+.pbtn:active{transform:translate(2px,2px);}
+@media (prefers-reduced-motion: reduce){.adv{animation:none;}}
+/* scale illustration */
+.scale{display:flex;align-items:flex-end;gap:26px;}
+.scale div{display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--bg);text-align:center;line-height:1.2;}
+/* title slide */
+.ramp{display:flex;height:16px;margin:0 0 26px;} .ramp i{flex:1;}
+.bigtitle{font-family:var(--title);font-size:48px;line-height:1.25;color:var(--crimson-hi);margin:120px 0 20px;}
+.keys{font-size:15px;color:var(--muted);}
+.keys kbd{font-family:var(--title);font-size:9px;background:var(--surface);color:var(--text);padding:4px 6px;margin:0 2px;box-shadow:0 2px 0 0 var(--border);}
+.sectiontitle{font-family:var(--title);font-size:64px;color:var(--crimson-hi);margin:150px 0 24px;line-height:1.1;}
+.sectiontitle span{color:var(--accent);}
+/* reveal chrome */
+.reveal .controls{color:var(--accent);}
+.reveal .progress{color:var(--crimson-hi);height:6px;background:var(--surface);}
+.reveal .slide-number{font-family:var(--title);font-size:10px;background:var(--surface);color:var(--accent2);padding:6px 8px;right:12px;bottom:12px;}
+.reveal .slide-background{background:var(--bg);}
+.reveal .slides section .fragment.visible{transition-duration:.3s;}
+</style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<!-- ===================== 0. TITLE ===================== -->
+<section>
+  <section data-transition="fade">
+    <div class="ramp">
+      <i style="background:#6E2727"></i><i style="background:#B33831"></i><i style="background:#E83B3B"></i><i style="background:#F68181"></i><i style="background:#CD683D"></i><i style="background:#E6904E"></i><i style="background:#FBB954"></i><i style="background:#FDCBB0"></i><i style="background:#323353"></i><i style="background:#484A77"></i><i style="background:#4D65B4"></i><i style="background:#4D9BE6"></i><i style="background:#165A4C"></i><i style="background:#239063"></i><i style="background:#1EBC73"></i><i style="background:#91DB69"></i>
+    </div>
+    <div class="bigtitle">jaime hub</div>
+    <h2>Top-down hub game research: <span class="k">identity</span> and <span class="k">pipeline</span></h2>
+    <p style="font-size:24px;color:var(--text2)">A deck to choose a visual identity and a build pipeline for jaime.stream's walkable home page.</p>
+    <p class="muted" style="margin-top:40px">2026-11-23 · for Marco · from <em>reports/Top down hub game research.md</em></p>
+    <p class="keys" style="margin-top:48px"><kbd>→</kbd> next section &nbsp; <kbd>↓</kbd> details &nbsp; <kbd>ESC</kbd> overview &nbsp; <kbd>R</kbd> readable body font (Inter) &nbsp; swipe on touch</p>
+  </section>
+  <section>
+    <div class="kicker">What this is</div>
+    <h2>The vision, in one line</h2>
+    <div class="flow" style="margin:6px 0 26px">
+      <div class="nd">Home page<br>= the game</div><div class="ar">▸</div>
+      <div class="nd">Walk a top-down<br>neighbourhood</div><div class="ar">▸</div>
+      <div class="nd">Enter a house,<br>shed or stand</div><div class="ar">▸</div>
+      <div class="nd o">Scene card:<br>room + host + dialogue</div><div class="ar">▸</div>
+      <div class="nd">Composition room<br>(chat + Strudel)</div>
+    </div>
+    <div class="cols c2">
+      <div class="px">
+        <h3>What the research did</h3>
+        <ul class="small">
+          <li class="fragment">Pulled <b>38 Lospec palettes</b> as JSON; computed WCAG contrast from the hex</li>
+          <li class="fragment">Read the <b>cmap</b> of every Google pixel font for Portuguese accents</li>
+          <li class="fragment">Read the <b>licence text</b> of each asset pack, including AI terms</li>
+          <li class="fragment">Checked the <b>PixiJS / Tiled / Nuxt / Durable Objects</b> path</li>
+        </ul>
+      </div>
+      <div class="px">
+        <h3>What this deck is</h3>
+        <ul class="small">
+          <li class="fragment">Its own theme is the recommended identity: <b>Resurrect 64</b> colours, <b>Press Start 2P</b> titles, <b>Pixelify Sans</b> body, stepped pixel panels</li>
+          <li class="fragment">So it is a <b>first visual test</b>: nothing in the report was tested visually</li>
+          <li class="fragment">Sections: <b>A</b> identity · <b>B</b> assets · <b>C</b> pipeline · <b>D</b> decision</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <section>
+    <div class="kicker">The answer first</div>
+    <h2>Cosy, warm, <span class="k">16x16</span>, and drawn in-house where it matters</h2>
+    <div class="cols c2" style="gap:24px">
+      <ul>
+        <li class="fragment"><b>Look:</b> cosy 16x16 town map + hi-bit AI host portraits on the scene cards</li>
+        <li class="fragment"><b>Palette:</b> Resurrect 64 (Endesga 32 as the punchier alternative)</li>
+        <li class="fragment"><b>Colour rule:</b> crimson is a fill colour; orange carries small text</li>
+        <li class="fragment"><b>Type:</b> pixel display face for titles, a reading face for dialogue</li>
+      </ul>
+      <ul>
+        <li class="fragment"><b>Frames:</b> one Kenney 9-slice panel for both Nuxt and the canvas</li>
+        <li class="fragment"><b>Map art:</b> Ninja Adventure + Kenney, both CC0</li>
+        <li class="fragment"><b>Hosts and rooms:</b> SDXL pipeline; no free anthro portraits exist</li>
+        <li class="fragment"><b>Code:</b> PixiJS v8 + Tiled + pixi-tiledmap + Vue overlay; multiplayer later on one Durable Object</li>
+      </ul>
+    </div>
+  </section>
+</section>
+
+<!-- ===================== A. VISUAL IDENTITY ===================== -->
+<section>
+  <section data-transition="slide">
+    <div class="sectiontitle"><span>A</span> Visual<br>identity</div>
+    <p style="font-size:24px;color:var(--text2)">Themes · palettes · contrast · web tokens · fonts · UI frames · the scene card</p>
+    <p class="muted">Most of the deck lives here. Press <b>↓</b> to go through it.</p>
+  </section>
+
+  <section>
+    <div class="kicker">A · Themes 1/3</div>
+    <h2>Four looks come from <span class="k">hardware limits</span></h2>
+    <div class="cols c4" style="gap:22px">
+      <div class="px card"><h4>Game Boy</h4><dl>
+        <dt>RESOLUTION / TILE</dt><dd>160x144, 8x8 (16x16 metatiles)</dd>
+        <dt>PALETTE</dt><dd>4 shades</dd>
+        <dt>EXAMPLES</dt><dd>Pokemon Red/Blue, Link's Awakening</dd>
+        <dt>FREE ASSETS</dt><dd>Adam Biggs GB tileset (licence unchecked)</dd>
+        <dt>FIT</dt><dd>Nostalgic and cheap, but crimson cannot read as crimson unless the whole game is tinted</dd></dl></div>
+      <div class="px card"><h4>NES 8-bit</h4><dl>
+        <dt>RESOLUTION / TILE</dt><dd>256x240, 8x8</dd>
+        <dt>PALETTE</dt><dd>54 usable, 25 on screen, 3 per sprite tile</dd>
+        <dt>EXAMPLES</dt><dd>Zelda, Dragon Quest</dd>
+        <dt>FREE ASSETS</dt><dd>none verified</dd>
+        <dt>FIT</dt><dd>Chiptune-adjacent, but 3-colour sprites cannot carry anthro faces</dd></dl></div>
+      <div class="px card"><h4>SNES 16-bit JRPG</h4><dl>
+        <dt>RESOLUTION / TILE</dt><dd>256x224, 16x16</dd>
+        <dt>PALETTE</dt><dd>256 on screen of 32,768</dd>
+        <dt>EXAMPLES</dt><dd>Chrono Trigger, Secret of Mana</dd>
+        <dt>FREE ASSETS</dt><dd>none verified</dd>
+        <dt>FIT</dt><dd>The "town with houses you enter" idiom exactly, at the highest art cost</dd></dl></div>
+      <div class="px card"><h4>Fantasy console</h4><dl>
+        <dt>RESOLUTION / TILE</dt><dd>128x128, 8x8 (PICO-8)</dd>
+        <dt>PALETTE</dt><dd>16 fixed</dd>
+        <dt>EXAMPLES</dt><dd>Celeste Classic</dd>
+        <dt>FREE ASSETS</dt><dd>none verified</dd>
+        <dt>FIT</dt><dd>Strong identity; canvas too small for a hub plus chat; good for a minigame</dd></dl></div>
+    </div>
+    <p class="tiny muted" style="margin-top:14px">Hardware figures: Wikipedia (Game Boy, NES, SNES), PICO-8 manual. "Fit" is the researcher's inference, not a sourced judgement.</p>
+  </section>
+
+  <section>
+    <div class="kicker">A · Themes 2/3</div>
+    <h2>Three looks come from <span class="k">modern ecosystems</span></h2>
+    <div class="cols c3" style="gap:24px">
+      <div class="px card hi"><h4>Cosy 16x16 town <span class="tag or">PICK</span></h4><dl>
+        <dt>RESOLUTION / TILE</dt><dd>16x16 tiles, 16x32 NPCs, 64x64 portraits</dd>
+        <dt>PALETTE</dt><dd>usually 32 to 64</dd>
+        <dt>EXAMPLES</dt><dd>Stardew Valley</dd>
+        <dt>FREE ASSETS</dt><dd>Kenney Tiny Town (CC0), Ninja Adventure (CC0), Sprout Lands (free tier non-commercial)</dd>
+        <dt>FIT</dt><dd>One-to-one with map, houses, interiors and portraits; deepest CC0 pool; risk of looking generic</dd></dl></div>
+      <div class="px card"><h4>Hi-bit / HD-2D</h4><dl>
+        <dt>RESOLUTION / TILE</dt><dd>32x32 and up, lighting</dd>
+        <dt>PALETTE</dt><dd>unrestricted</dd>
+        <dt>EXAMPLES</dt><dd>Sea of Stars, Eastward, Octopath Traveler</dd>
+        <dt>FREE ASSETS</dt><dd>none</dd>
+        <dt>FIT</dt><dd>Most distinctive, best match for high-res AI portraits, hardest to keep consistent, heaviest in a browser</dd></dl></div>
+      <div class="px card"><h4>Soft pastel</h4><dl>
+        <dt>RESOLUTION / TILE</dt><dd>any</dd>
+        <dt>PALETTE</dt><dd>5 to 8</dd>
+        <dt>EXAMPLES</dt><dd>none listed</dd>
+        <dt>FREE ASSETS</dt><dd>none</dd>
+        <dt>FIT</dt><dd>Calm and chat-friendly; low contrast makes UI text hard</dd></dl></div>
+    </div>
+    <p class="tiny muted" style="margin-top:14px">Stardew sizes come from a modder forum answer, not official docs. Sea of Stars: megavisions.net; Octopath: Unreal Engine interview.</p>
+  </section>
+
+  <section>
+    <div class="kicker">A · Themes 3/3</div>
+    <h2>Why the cosy town, and the <span class="k">hybrid</span></h2>
+    <div class="cols c12" style="gap:34px">
+      <div>
+        <h3>The cosy convention, drawn to scale (x3)</h3>
+        <div class="scale" style="margin:16px 0 14px">
+          <div style="width:48px;height:48px;background:#239063;color:#fff">16x16<br>tile</div>
+          <div style="width:48px;height:96px;background:#E6904E">16x32<br>NPC</div>
+          <div style="width:192px;height:192px;background:#AE2334;color:#fff">64x64 portrait</div>
+          <div style="width:144px;height:144px;background:#4D65B4;color:#fff">48x48<br>RPG Maker<br>sprite (ours)</div>
+        </div>
+        <p class="small muted">The vision is literally "walk a neighbourhood, enter a house, meet a host in a portrait card". The 16x32 sprite + 64x64 portrait convention is that structure.</p>
+      </div>
+      <div>
+        <ul>
+          <li class="fragment"><b>For:</b> matches the vision; the only complete free families (Kenney, Ninja Adventure) live here</li>
+          <li class="fragment"><b>Against:</b> a Kenney or Ninja Adventure map reads as "another Stardew-like"</li>
+          <li class="fragment"><b>Escape:</b> palette, typography and the hosts carry the identity</li>
+          <li class="fragment"><b>Hybrid:</b> cosy 16x16 map + hi-bit AI host portraits on the scene cards. Costs nothing extra in the map; jah's anthro sheet carries the identity</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="kicker">A · Palettes</div>
+    <h2>38 Lospec palettes, <span class="k">copied as data</span></h2>
+    <div class="cols c21" style="gap:34px">
+      <div>
+        <h3>Downloads on Lospec (among those checked)</h3>
+        <div class="bars" style="grid-template-columns:130px 1fr 80px">
+          <span>Resurrect 64</span><div class="bar"><i style="width:100%;background:#E83B3B"></i></div><span class="num">372,074</span>
+          <span>Apollo</span><div class="bar"><i style="width:57.4%;background:#625565"></i></div><span class="num">213,435</span>
+          <span>Endesga 32</span><div class="bar"><i style="width:56.0%;background:#625565"></i></div><span class="num">208,409</span>
+          <span>Lospec500</span><div class="bar"><i style="width:28.7%;background:#625565"></i></div><span class="num">106,666</span>
+          <span>AAP-64</span><div class="bar"><i style="width:22.8%;background:#625565"></i></div><span class="num">84,730</span>
+          <span>Sweetie 16</span><div class="bar"><i style="width:18.7%;background:#625565"></i></div><span class="num">69,542</span>
+          <span>PICO-8</span><div class="bar"><i style="width:18.0%;background:#625565"></i></div><span class="num">66,837</span>
+          <span>DawnBringer 32</span><div class="bar"><i style="width:6.1%;background:#625565"></i></div><span class="num">22,849</span>
+        </div>
+        <p class="small" style="margin-top:16px">Good pixel palettes are <b>hue-shifted ramps</b>: brightness rises steadily, saturation peaks mid-ramp. "Many beginners overlook hue-shifting and end up with straight ramps" (<a href="https://www.slynyrd.com/blog/2018/1/10/pixelblog-1-color-palettes">Slynyrd</a>).</p>
+      </div>
+      <div class="px">
+        <h3>Licence</h3>
+        <p class="small">No Lospec page states a licence; the community assumes palettes are free to use.</p>
+        <p class="small"><b>Resurrect 64</b> is the only one with explicit permission. Asked about commercial use, Kerrie Lake replied <b>"Absolutely!"</b> (<a href="https://lospec.com/palette-list/resurrect-64">Lospec</a>).</p>
+        <p class="small">Credit palette authors on <code>/credits</code> anyway.</p>
+        <h3 style="margin-top:14px">Shortlist</h3>
+        <p class="small">Full ramps for red→orange→peach, greens, roof browns and a text pair: <b>Resurrect 64, Endesga 32, Apollo, AAP-64</b>. Best 16: <b>Sweetie 16</b>. Softer: <b>Pear36, NA16</b>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Resurrect 64 -->
+  <section data-auto-animate>
+    <div class="kicker">A · Palette 1/7 · recommended</div>
+    <h2>Resurrect 64</h2>
+    <div class="meta"><span>by <b>Kerrie Lake</b></span><span><b>64</b> colours</span><span><b>372,074</b> downloads</span><span>text pair <b>15.2:1</b> (#2E222F / #FFFFFF)</span><span>commercial OK: <b>explicit</b></span></div>
+    <div style="--h:76px"><div class="swgrid" style="--cols:16"><div class="sw" data-id="resurrect-64-2E222F" style="background:#2E222F;color:#fff"><span>#2E222F</span></div><div class="sw" data-id="resurrect-64-3E3546" style="background:#3E3546;color:#fff"><span>#3E3546</span></div><div class="sw" data-id="resurrect-64-625565" style="background:#625565;color:#fff"><span>#625565</span></div><div class="sw" data-id="resurrect-64-966C6C" style="background:#966C6C;color:#000"><span>#966C6C</span></div><div class="sw" data-id="resurrect-64-AB947A" style="background:#AB947A;color:#000"><span>#AB947A</span></div><div class="sw" data-id="resurrect-64-694F62" style="background:#694F62;color:#fff"><span>#694F62</span></div><div class="sw" data-id="resurrect-64-7F708A" style="background:#7F708A;color:#000"><span>#7F708A</span></div><div class="sw" data-id="resurrect-64-9BABB2" style="background:#9BABB2;color:#000"><span>#9BABB2</span></div><div class="sw" data-id="resurrect-64-C7DCD0" style="background:#C7DCD0;color:#000"><span>#C7DCD0</span></div><div class="sw" data-id="resurrect-64-FFFFFF" style="background:#FFFFFF;color:#000"><span>#FFFFFF</span></div><div class="sw" data-id="resurrect-64-6E2727" style="background:#6E2727;color:#fff"><span>#6E2727</span></div><div class="sw" data-id="resurrect-64-B33831" style="background:#B33831;color:#fff"><span>#B33831</span></div><div class="sw" data-id="resurrect-64-EA4F36" style="background:#EA4F36;color:#000"><span>#EA4F36</span></div><div class="sw" data-id="resurrect-64-F57D4A" style="background:#F57D4A;color:#000"><span>#F57D4A</span></div><div class="sw" data-id="resurrect-64-AE2334" style="background:#AE2334;color:#fff"><span>#AE2334</span></div><div class="sw" data-id="resurrect-64-E83B3B" style="background:#E83B3B;color:#000"><span>#E83B3B</span></div><div class="sw" data-id="resurrect-64-FB6B1D" style="background:#FB6B1D;color:#000"><span>#FB6B1D</span></div><div class="sw" data-id="resurrect-64-F79617" style="background:#F79617;color:#000"><span>#F79617</span></div><div class="sw" data-id="resurrect-64-F9C22B" style="background:#F9C22B;color:#000"><span>#F9C22B</span></div><div class="sw" data-id="resurrect-64-7A3045" style="background:#7A3045;color:#fff"><span>#7A3045</span></div><div class="sw" data-id="resurrect-64-9E4539" style="background:#9E4539;color:#fff"><span>#9E4539</span></div><div class="sw" data-id="resurrect-64-CD683D" style="background:#CD683D;color:#000"><span>#CD683D</span></div><div class="sw" data-id="resurrect-64-E6904E" style="background:#E6904E;color:#000"><span>#E6904E</span></div><div class="sw" data-id="resurrect-64-FBB954" style="background:#FBB954;color:#000"><span>#FBB954</span></div><div class="sw" data-id="resurrect-64-4C3E24" style="background:#4C3E24;color:#fff"><span>#4C3E24</span></div><div class="sw" data-id="resurrect-64-676633" style="background:#676633;color:#fff"><span>#676633</span></div><div class="sw" data-id="resurrect-64-A2A947" style="background:#A2A947;color:#000"><span>#A2A947</span></div><div class="sw" data-id="resurrect-64-D5E04B" style="background:#D5E04B;color:#000"><span>#D5E04B</span></div><div class="sw" data-id="resurrect-64-FBFF86" style="background:#FBFF86;color:#000"><span>#FBFF86</span></div><div class="sw" data-id="resurrect-64-165A4C" style="background:#165A4C;color:#fff"><span>#165A4C</span></div><div class="sw" data-id="resurrect-64-239063" style="background:#239063;color:#000"><span>#239063</span></div><div class="sw" data-id="resurrect-64-1EBC73" style="background:#1EBC73;color:#000"><span>#1EBC73</span></div><div class="sw" data-id="resurrect-64-91DB69" style="background:#91DB69;color:#000"><span>#91DB69</span></div><div class="sw" data-id="resurrect-64-CDDF6C" style="background:#CDDF6C;color:#000"><span>#CDDF6C</span></div><div class="sw" data-id="resurrect-64-313638" style="background:#313638;color:#fff"><span>#313638</span></div><div class="sw" data-id="resurrect-64-374E4A" style="background:#374E4A;color:#fff"><span>#374E4A</span></div><div class="sw" data-id="resurrect-64-547E64" style="background:#547E64;color:#fff"><span>#547E64</span></div><div class="sw" data-id="resurrect-64-92A984" style="background:#92A984;color:#000"><span>#92A984</span></div><div class="sw" data-id="resurrect-64-B2BA90" style="background:#B2BA90;color:#000"><span>#B2BA90</span></div><div class="sw" data-id="resurrect-64-0B5E65" style="background:#0B5E65;color:#fff"><span>#0B5E65</span></div><div class="sw" data-id="resurrect-64-0B8A8F" style="background:#0B8A8F;color:#000"><span>#0B8A8F</span></div><div class="sw" data-id="resurrect-64-0EAF9B" style="background:#0EAF9B;color:#000"><span>#0EAF9B</span></div><div class="sw" data-id="resurrect-64-30E1B9" style="background:#30E1B9;color:#000"><span>#30E1B9</span></div><div class="sw" data-id="resurrect-64-8FF8E2" style="background:#8FF8E2;color:#000"><span>#8FF8E2</span></div><div class="sw" data-id="resurrect-64-323353" style="background:#323353;color:#fff"><span>#323353</span></div><div class="sw" data-id="resurrect-64-484A77" style="background:#484A77;color:#fff"><span>#484A77</span></div><div class="sw" data-id="resurrect-64-4D65B4" style="background:#4D65B4;color:#fff"><span>#4D65B4</span></div><div class="sw" data-id="resurrect-64-4D9BE6" style="background:#4D9BE6;color:#000"><span>#4D9BE6</span></div><div class="sw" data-id="resurrect-64-8FD3FF" style="background:#8FD3FF;color:#000"><span>#8FD3FF</span></div><div class="sw" data-id="resurrect-64-45293F" style="background:#45293F;color:#fff"><span>#45293F</span></div><div class="sw" data-id="resurrect-64-6B3E75" style="background:#6B3E75;color:#fff"><span>#6B3E75</span></div><div class="sw" data-id="resurrect-64-905EA9" style="background:#905EA9;color:#fff"><span>#905EA9</span></div><div class="sw" data-id="resurrect-64-A884F3" style="background:#A884F3;color:#000"><span>#A884F3</span></div><div class="sw" data-id="resurrect-64-EAADED" style="background:#EAADED;color:#000"><span>#EAADED</span></div><div class="sw" data-id="resurrect-64-753C54" style="background:#753C54;color:#fff"><span>#753C54</span></div><div class="sw" data-id="resurrect-64-A24B6F" style="background:#A24B6F;color:#fff"><span>#A24B6F</span></div><div class="sw" data-id="resurrect-64-CF657F" style="background:#CF657F;color:#000"><span>#CF657F</span></div><div class="sw" data-id="resurrect-64-ED8099" style="background:#ED8099;color:#000"><span>#ED8099</span></div><div class="sw" data-id="resurrect-64-831C5D" style="background:#831C5D;color:#fff"><span>#831C5D</span></div><div class="sw" data-id="resurrect-64-C32454" style="background:#C32454;color:#fff"><span>#C32454</span></div><div class="sw" data-id="resurrect-64-F04F78" style="background:#F04F78;color:#000"><span>#F04F78</span></div><div class="sw" data-id="resurrect-64-F68181" style="background:#F68181;color:#000"><span>#F68181</span></div><div class="sw" data-id="resurrect-64-FCA790" style="background:#FCA790;color:#000"><span>#FCA790</span></div><div class="sw" data-id="resurrect-64-FDCBB0" style="background:#FDCBB0;color:#000"><span>#FDCBB0</span></div></div></div>
+    <div class="cols c21" style="gap:26px;align-items:start">
+      <p class="small">Widest coverage of the shortlist: a full crimson ramp for the mane, a warm fur ramp, two denim blues and four lawn greens. This deck's own colours are all taken from it.</p>
+      <figure><img src="images/lospec-resurrect-64-32x.png" alt="Resurrect 64 swatch strip from Lospec" style="width:100%;height:14px"><figcaption>Swatch PNG: <a href="https://lospec.com/palette-list/resurrect-64">lospec.com/palette-list/resurrect-64</a> · palette by Kerrie Lake, commercial use permitted by the author</figcaption></figure>
+    </div>
+  </section>
+  <section data-auto-animate>
+    <div class="kicker">A · Palette 1/7 · mapped</div>
+    <h2>Resurrect 64</h2>
+    <div class="meta"><span>jah: crimson mane, light orange fur, denim jacket · map: lawns, paths · site: UI tokens</span></div>
+    <div class="mapgrid"><div class="mapgroup"><div class="maplabel">Mane</div><div class="maprow"><div class="sw big" data-id="resurrect-64-6E2727" style="background:#6E2727;color:#fff"><span>#6E2727</span></div><div class="sw big" data-id="resurrect-64-B33831" style="background:#B33831;color:#fff"><span>#B33831</span></div><div class="sw big" data-id="resurrect-64-E83B3B" style="background:#E83B3B;color:#000"><span>#E83B3B</span></div><div class="sw big" data-id="resurrect-64-F68181" style="background:#F68181;color:#000"><span>#F68181</span></div></div></div><div class="mapgroup"><div class="maplabel">Fur</div><div class="maprow"><div class="sw big" data-id="resurrect-64-CD683D" style="background:#CD683D;color:#000"><span>#CD683D</span></div><div class="sw big" data-id="resurrect-64-E6904E" style="background:#E6904E;color:#000"><span>#E6904E</span></div><div class="sw big" data-id="resurrect-64-FBB954" style="background:#FBB954;color:#000"><span>#FBB954</span></div><div class="sw big" data-id="resurrect-64-FDCBB0" style="background:#FDCBB0;color:#000"><span>#FDCBB0</span></div></div></div><div class="mapgroup"><div class="maplabel">Denim</div><div class="maprow"><div class="sw big" data-id="resurrect-64-323353" style="background:#323353;color:#fff"><span>#323353</span></div><div class="sw big" data-id="resurrect-64-484A77" style="background:#484A77;color:#fff"><span>#484A77</span></div><div class="sw big" data-id="resurrect-64-4D65B4" style="background:#4D65B4;color:#fff"><span>#4D65B4</span></div><div class="sw big" data-id="resurrect-64-4D9BE6" style="background:#4D9BE6;color:#000"><span>#4D9BE6</span></div></div></div><div class="mapgroup"><div class="maplabel">Lawns</div><div class="maprow"><div class="sw big" data-id="resurrect-64-165A4C" style="background:#165A4C;color:#fff"><span>#165A4C</span></div><div class="sw big" data-id="resurrect-64-239063" style="background:#239063;color:#000"><span>#239063</span></div><div class="sw big" data-id="resurrect-64-1EBC73" style="background:#1EBC73;color:#000"><span>#1EBC73</span></div><div class="sw big" data-id="resurrect-64-91DB69" style="background:#91DB69;color:#000"><span>#91DB69</span></div></div></div><div class="mapgroup"><div class="maplabel">Paths</div><div class="maprow"><div class="sw big" data-id="resurrect-64-966C6C" style="background:#966C6C;color:#000"><span>#966C6C</span></div><div class="sw big" data-id="resurrect-64-AB947A" style="background:#AB947A;color:#000"><span>#AB947A</span></div></div></div><div class="mapgroup"><div class="maplabel">UI: bg, surface, border</div><div class="maprow"><div class="sw big" data-id="resurrect-64-2E222F" style="background:#2E222F;color:#fff"><span>#2E222F</span></div><div class="sw big" data-id="resurrect-64-3E3546" style="background:#3E3546;color:#fff"><span>#3E3546</span></div><div class="sw big" data-id="resurrect-64-625565" style="background:#625565;color:#fff"><span>#625565</span></div></div></div><div class="mapgroup"><div class="maplabel">UI: text, accent, brand fill</div><div class="maprow"><div class="sw big" data-id="resurrect-64-FFFFFF" style="background:#FFFFFF;color:#000"><span>#FFFFFF</span></div><div class="sw big" data-id="resurrect-64-C7DCD0" style="background:#C7DCD0;color:#000"><span>#C7DCD0</span></div><div class="sw big" data-id="resurrect-64-F79617" style="background:#F79617;color:#000"><span>#F79617</span></div><div class="sw big" data-id="resurrect-64-AE2334" style="background:#AE2334;color:#fff"><span>#AE2334</span></div></div></div></div>
+    <p class="tiny muted" style="margin-top:12px">Alt brand ramp from #AE2334. Mappings are hex reasoning by the researcher; no jah sprite was quantised to any palette yet.</p>
+  </section>
+
+  <!-- Endesga 32 -->
+  <section data-auto-animate>
+    <div class="kicker">A · Palette 2/7 · alternative</div>
+    <h2>Endesga 32</h2>
+    <div class="meta"><span>by <b>ENDESGA</b></span><span><b>32</b> colours</span><span><b>208,409</b> downloads</span><span>text pair <b>18.0:1</b> (#181425 / #FFFFFF)</span><span>Aseprite preset (per commenters)</span></div>
+    <div style="--h:110px"><div class="swgrid" style="--cols:16"><div class="sw" data-id="endesga-32-BE4A2F" style="background:#BE4A2F;color:#fff"><span>#BE4A2F</span></div><div class="sw" data-id="endesga-32-D77643" style="background:#D77643;color:#000"><span>#D77643</span></div><div class="sw" data-id="endesga-32-EAD4AA" style="background:#EAD4AA;color:#000"><span>#EAD4AA</span></div><div class="sw" data-id="endesga-32-E4A672" style="background:#E4A672;color:#000"><span>#E4A672</span></div><div class="sw" data-id="endesga-32-B86F50" style="background:#B86F50;color:#000"><span>#B86F50</span></div><div class="sw" data-id="endesga-32-733E39" style="background:#733E39;color:#fff"><span>#733E39</span></div><div class="sw" data-id="endesga-32-3E2731" style="background:#3E2731;color:#fff"><span>#3E2731</span></div><div class="sw" data-id="endesga-32-A22633" style="background:#A22633;color:#fff"><span>#A22633</span></div><div class="sw" data-id="endesga-32-E43B44" style="background:#E43B44;color:#000"><span>#E43B44</span></div><div class="sw" data-id="endesga-32-F77622" style="background:#F77622;color:#000"><span>#F77622</span></div><div class="sw" data-id="endesga-32-FEAE34" style="background:#FEAE34;color:#000"><span>#FEAE34</span></div><div class="sw" data-id="endesga-32-FEE761" style="background:#FEE761;color:#000"><span>#FEE761</span></div><div class="sw" data-id="endesga-32-63C74D" style="background:#63C74D;color:#000"><span>#63C74D</span></div><div class="sw" data-id="endesga-32-3E8948" style="background:#3E8948;color:#000"><span>#3E8948</span></div><div class="sw" data-id="endesga-32-265C42" style="background:#265C42;color:#fff"><span>#265C42</span></div><div class="sw" data-id="endesga-32-193C3E" style="background:#193C3E;color:#fff"><span>#193C3E</span></div><div class="sw" data-id="endesga-32-124E89" style="background:#124E89;color:#fff"><span>#124E89</span></div><div class="sw" data-id="endesga-32-0099DB" style="background:#0099DB;color:#000"><span>#0099DB</span></div><div class="sw" data-id="endesga-32-2CE8F5" style="background:#2CE8F5;color:#000"><span>#2CE8F5</span></div><div class="sw" data-id="endesga-32-FFFFFF" style="background:#FFFFFF;color:#000"><span>#FFFFFF</span></div><div class="sw" data-id="endesga-32-C0CBDC" style="background:#C0CBDC;color:#000"><span>#C0CBDC</span></div><div class="sw" data-id="endesga-32-8B9BB4" style="background:#8B9BB4;color:#000"><span>#8B9BB4</span></div><div class="sw" data-id="endesga-32-5A6988" style="background:#5A6988;color:#fff"><span>#5A6988</span></div><div class="sw" data-id="endesga-32-3A4466" style="background:#3A4466;color:#fff"><span>#3A4466</span></div><div class="sw" data-id="endesga-32-262B44" style="background:#262B44;color:#fff"><span>#262B44</span></div><div class="sw" data-id="endesga-32-181425" style="background:#181425;color:#fff"><span>#181425</span></div><div class="sw" data-id="endesga-32-FF0044" style="background:#FF0044;color:#000"><span>#FF0044</span></div><div class="sw" data-id="endesga-32-68386C" style="background:#68386C;color:#fff"><span>#68386C</span></div><div class="sw" data-id="endesga-32-B55088" style="background:#B55088;color:#fff"><span>#B55088</span></div><div class="sw" data-id="endesga-32-F6757A" style="background:#F6757A;color:#000"><span>#F6757A</span></div><div class="sw" data-id="endesga-32-E8B796" style="background:#E8B796;color:#000"><span>#E8B796</span></div><div class="sw" data-id="endesga-32-C28569" style="background:#C28569;color:#000"><span>#C28569</span></div></div></div>
+    <div class="cols c21" style="gap:26px;align-items:start">
+      <p class="small">More saturated and punchy, very common in indie games. Fewer in-between steps than Resurrect 64, so ramps are shorter.</p>
+      <figure><img src="images/lospec-endesga-32-32x.png" alt="Endesga 32 swatch strip" style="width:100%;height:14px"><figcaption>Swatch PNG: <a href="https://lospec.com/palette-list/endesga-32">lospec.com/palette-list/endesga-32</a> · palette by ENDESGA, no licence stated</figcaption></figure>
+    </div>
+  </section>
+  <section data-auto-animate>
+    <div class="kicker">A · Palette 2/7 · mapped</div>
+    <h2>Endesga 32</h2>
+    <div class="meta"><span>jah mane, fur, denim · map greens and roofs · UI tokens</span></div>
+    <div class="mapgrid"><div class="mapgroup"><div class="maplabel">Mane</div><div class="maprow"><div class="sw big" data-id="endesga-32-3E2731" style="background:#3E2731;color:#fff"><span>#3E2731</span></div><div class="sw big" data-id="endesga-32-A22633" style="background:#A22633;color:#fff"><span>#A22633</span></div><div class="sw big" data-id="endesga-32-E43B44" style="background:#E43B44;color:#000"><span>#E43B44</span></div></div></div><div class="mapgroup"><div class="maplabel">Fur</div><div class="maprow"><div class="sw big" data-id="endesga-32-B86F50" style="background:#B86F50;color:#000"><span>#B86F50</span></div><div class="sw big" data-id="endesga-32-E4A672" style="background:#E4A672;color:#000"><span>#E4A672</span></div><div class="sw big" data-id="endesga-32-EAD4AA" style="background:#EAD4AA;color:#000"><span>#EAD4AA</span></div></div></div><div class="mapgroup"><div class="maplabel">Fur alt / accent</div><div class="maprow"><div class="sw big" data-id="endesga-32-F77622" style="background:#F77622;color:#000"><span>#F77622</span></div><div class="sw big" data-id="endesga-32-FEAE34" style="background:#FEAE34;color:#000"><span>#FEAE34</span></div></div></div><div class="mapgroup"><div class="maplabel">Denim</div><div class="maprow"><div class="sw big" data-id="endesga-32-124E89" style="background:#124E89;color:#fff"><span>#124E89</span></div><div class="sw big" data-id="endesga-32-0099DB" style="background:#0099DB;color:#000"><span>#0099DB</span></div><div class="sw big" data-id="endesga-32-262B44" style="background:#262B44;color:#fff"><span>#262B44</span></div><div class="sw big" data-id="endesga-32-3A4466" style="background:#3A4466;color:#fff"><span>#3A4466</span></div></div></div><div class="mapgroup"><div class="maplabel">Greens</div><div class="maprow"><div class="sw big" data-id="endesga-32-193C3E" style="background:#193C3E;color:#fff"><span>#193C3E</span></div><div class="sw big" data-id="endesga-32-265C42" style="background:#265C42;color:#fff"><span>#265C42</span></div><div class="sw big" data-id="endesga-32-3E8948" style="background:#3E8948;color:#000"><span>#3E8948</span></div><div class="sw big" data-id="endesga-32-63C74D" style="background:#63C74D;color:#000"><span>#63C74D</span></div></div></div><div class="mapgroup"><div class="maplabel">Roofs</div><div class="maprow"><div class="sw big" data-id="endesga-32-BE4A2F" style="background:#BE4A2F;color:#fff"><span>#BE4A2F</span></div><div class="sw big" data-id="endesga-32-733E39" style="background:#733E39;color:#fff"><span>#733E39</span></div></div></div><div class="mapgroup"><div class="maplabel">UI: bg, text, muted, link</div><div class="maprow"><div class="sw big" data-id="endesga-32-181425" style="background:#181425;color:#fff"><span>#181425</span></div><div class="sw big" data-id="endesga-32-FFFFFF" style="background:#FFFFFF;color:#000"><span>#FFFFFF</span></div><div class="sw big" data-id="endesga-32-C0CBDC" style="background:#C0CBDC;color:#000"><span>#C0CBDC</span></div><div class="sw big" data-id="endesga-32-8B9BB4" style="background:#8B9BB4;color:#000"><span>#8B9BB4</span></div><div class="sw big" data-id="endesga-32-2CE8F5" style="background:#2CE8F5;color:#000"><span>#2CE8F5</span></div></div></div></div>
+  </section>
+
+  <!-- Apollo -->
+  <section data-auto-animate>
+    <div class="kicker">A · Palette 3/7</div>
+    <h2>Apollo</h2>
+    <div class="meta"><span>by <b>AdamCYounis</b></span><span><b>46</b> colours</span><span><b>213,435</b> downloads</span><span>text pair <b>16.7:1</b></span></div>
+    <div style="--h:62px"><div class="swgrid" style="--cols:12"><div class="sw" data-id="apollo-172038" style="background:#172038;color:#fff"><span>#172038</span></div><div class="sw" data-id="apollo-253A5E" style="background:#253A5E;color:#fff"><span>#253A5E</span></div><div class="sw" data-id="apollo-3C5E8B" style="background:#3C5E8B;color:#fff"><span>#3C5E8B</span></div><div class="sw" data-id="apollo-4F8FBA" style="background:#4F8FBA;color:#000"><span>#4F8FBA</span></div><div class="sw" data-id="apollo-73BED3" style="background:#73BED3;color:#000"><span>#73BED3</span></div><div class="sw" data-id="apollo-A4DDDB" style="background:#A4DDDB;color:#000"><span>#A4DDDB</span></div><div class="sw" data-id="apollo-19332D" style="background:#19332D;color:#fff"><span>#19332D</span></div><div class="sw" data-id="apollo-25562E" style="background:#25562E;color:#fff"><span>#25562E</span></div><div class="sw" data-id="apollo-468232" style="background:#468232;color:#fff"><span>#468232</span></div><div class="sw" data-id="apollo-75A743" style="background:#75A743;color:#000"><span>#75A743</span></div><div class="sw" data-id="apollo-A8CA58" style="background:#A8CA58;color:#000"><span>#A8CA58</span></div><div class="sw" data-id="apollo-D0DA91" style="background:#D0DA91;color:#000"><span>#D0DA91</span></div><div class="sw" data-id="apollo-4D2B32" style="background:#4D2B32;color:#fff"><span>#4D2B32</span></div><div class="sw" data-id="apollo-7A4841" style="background:#7A4841;color:#fff"><span>#7A4841</span></div><div class="sw" data-id="apollo-AD7757" style="background:#AD7757;color:#000"><span>#AD7757</span></div><div class="sw" data-id="apollo-C09473" style="background:#C09473;color:#000"><span>#C09473</span></div><div class="sw" data-id="apollo-D7B594" style="background:#D7B594;color:#000"><span>#D7B594</span></div><div class="sw" data-id="apollo-E7D5B3" style="background:#E7D5B3;color:#000"><span>#E7D5B3</span></div><div class="sw" data-id="apollo-341C27" style="background:#341C27;color:#fff"><span>#341C27</span></div><div class="sw" data-id="apollo-602C2C" style="background:#602C2C;color:#fff"><span>#602C2C</span></div><div class="sw" data-id="apollo-884B2B" style="background:#884B2B;color:#fff"><span>#884B2B</span></div><div class="sw" data-id="apollo-BE772B" style="background:#BE772B;color:#000"><span>#BE772B</span></div><div class="sw" data-id="apollo-DE9E41" style="background:#DE9E41;color:#000"><span>#DE9E41</span></div><div class="sw" data-id="apollo-E8C170" style="background:#E8C170;color:#000"><span>#E8C170</span></div><div class="sw" data-id="apollo-241527" style="background:#241527;color:#fff"><span>#241527</span></div><div class="sw" data-id="apollo-411D31" style="background:#411D31;color:#fff"><span>#411D31</span></div><div class="sw" data-id="apollo-752438" style="background:#752438;color:#fff"><span>#752438</span></div><div class="sw" data-id="apollo-A53030" style="background:#A53030;color:#fff"><span>#A53030</span></div><div class="sw" data-id="apollo-CF573C" style="background:#CF573C;color:#000"><span>#CF573C</span></div><div class="sw" data-id="apollo-DA863E" style="background:#DA863E;color:#000"><span>#DA863E</span></div><div class="sw" data-id="apollo-1E1D39" style="background:#1E1D39;color:#fff"><span>#1E1D39</span></div><div class="sw" data-id="apollo-402751" style="background:#402751;color:#fff"><span>#402751</span></div><div class="sw" data-id="apollo-7A367B" style="background:#7A367B;color:#fff"><span>#7A367B</span></div><div class="sw" data-id="apollo-A23E8C" style="background:#A23E8C;color:#fff"><span>#A23E8C</span></div><div class="sw" data-id="apollo-C65197" style="background:#C65197;color:#000"><span>#C65197</span></div><div class="sw" data-id="apollo-DF84A5" style="background:#DF84A5;color:#000"><span>#DF84A5</span></div><div class="sw" data-id="apollo-090A14" style="background:#090A14;color:#fff"><span>#090A14</span></div><div class="sw" data-id="apollo-10141F" style="background:#10141F;color:#fff"><span>#10141F</span></div><div class="sw" data-id="apollo-151D28" style="background:#151D28;color:#fff"><span>#151D28</span></div><div class="sw" data-id="apollo-202E37" style="background:#202E37;color:#fff"><span>#202E37</span></div><div class="sw" data-id="apollo-394A50" style="background:#394A50;color:#fff"><span>#394A50</span></div><div class="sw" data-id="apollo-577277" style="background:#577277;color:#fff"><span>#577277</span></div><div class="sw" data-id="apollo-819796" style="background:#819796;color:#000"><span>#819796</span></div><div class="sw" data-id="apollo-A8B5B2" style="background:#A8B5B2;color:#000"><span>#A8B5B2</span></div><div class="sw" data-id="apollo-C7CFCC" style="background:#C7CFCC;color:#000"><span>#C7CFCC</span></div><div class="sw" data-id="apollo-EBEDE9" style="background:#EBEDE9;color:#000"><span>#EBEDE9</span></div></div></div>
+    <div class="cols c21" style="gap:26px;align-items:start">
+      <p class="small">Clean six-colour ramps (rows here: blue + green, brown + orange, red + purple, then greys). Muted and natural: a calm neighbourhood.</p>
+      <figure><img src="images/lospec-apollo-32x.png" alt="Apollo swatch strip" style="width:100%;height:14px"><figcaption>Swatch PNG: <a href="https://lospec.com/palette-list/apollo">lospec.com/palette-list/apollo</a> · palette by AdamCYounis, no licence stated</figcaption></figure>
+    </div>
+  </section>
+  <section data-auto-animate>
+    <div class="kicker">A · Palette 3/7 · mapped</div>
+    <h2>Apollo</h2>
+    <div class="meta"><span>Report: reds and oranges for jah, denim "from the blue ramp". Greens shown as the ramp; not mapped in the report.</span></div>
+    <div class="mapgrid"><div class="mapgroup"><div class="maplabel">Reds</div><div class="maprow"><div class="sw big" data-id="apollo-752438" style="background:#752438;color:#fff"><span>#752438</span></div><div class="sw big" data-id="apollo-A53030" style="background:#A53030;color:#fff"><span>#A53030</span></div><div class="sw big" data-id="apollo-CF573C" style="background:#CF573C;color:#000"><span>#CF573C</span></div></div></div><div class="mapgroup"><div class="maplabel">Oranges</div><div class="maprow"><div class="sw big" data-id="apollo-BE772B" style="background:#BE772B;color:#000"><span>#BE772B</span></div><div class="sw big" data-id="apollo-DE9E41" style="background:#DE9E41;color:#000"><span>#DE9E41</span></div><div class="sw big" data-id="apollo-E8C170" style="background:#E8C170;color:#000"><span>#E8C170</span></div></div></div><div class="mapgroup"><div class="maplabel">Blue ramp (denim)</div><div class="maprow"><div class="sw big" data-id="apollo-172038" style="background:#172038;color:#fff"><span>#172038</span></div><div class="sw big" data-id="apollo-253A5E" style="background:#253A5E;color:#fff"><span>#253A5E</span></div><div class="sw big" data-id="apollo-3C5E8B" style="background:#3C5E8B;color:#fff"><span>#3C5E8B</span></div><div class="sw big" data-id="apollo-4F8FBA" style="background:#4F8FBA;color:#000"><span>#4F8FBA</span></div><div class="sw big" data-id="apollo-73BED3" style="background:#73BED3;color:#000"><span>#73BED3</span></div><div class="sw big" data-id="apollo-A4DDDB" style="background:#A4DDDB;color:#000"><span>#A4DDDB</span></div></div></div><div class="mapgroup"><div class="maplabel">Green ramp</div><div class="maprow"><div class="sw big" data-id="apollo-19332D" style="background:#19332D;color:#fff"><span>#19332D</span></div><div class="sw big" data-id="apollo-25562E" style="background:#25562E;color:#fff"><span>#25562E</span></div><div class="sw big" data-id="apollo-468232" style="background:#468232;color:#fff"><span>#468232</span></div><div class="sw big" data-id="apollo-75A743" style="background:#75A743;color:#000"><span>#75A743</span></div><div class="sw big" data-id="apollo-A8CA58" style="background:#A8CA58;color:#000"><span>#A8CA58</span></div><div class="sw big" data-id="apollo-D0DA91" style="background:#D0DA91;color:#000"><span>#D0DA91</span></div></div></div></div>
+  </section>
+
+  <!-- AAP-64 -->
+  <section data-auto-animate>
+    <div class="kicker">A · Palette 4/7</div>
+    <h2>AAP-64</h2>
+    <div class="meta"><span>by <b>Adigun A. Polack</b></span><span><b>64</b> colours</span><span><b>84,730</b> downloads</span><span>text pair <b>20.2:1</b> (best)</span></div>
+    <div style="--h:76px"><div class="swgrid" style="--cols:16"><div class="sw" data-id="aap-64-060608" style="background:#060608;color:#fff"><span>#060608</span></div><div class="sw" data-id="aap-64-141013" style="background:#141013;color:#fff"><span>#141013</span></div><div class="sw" data-id="aap-64-3B1725" style="background:#3B1725;color:#fff"><span>#3B1725</span></div><div class="sw" data-id="aap-64-73172D" style="background:#73172D;color:#fff"><span>#73172D</span></div><div class="sw" data-id="aap-64-B4202A" style="background:#B4202A;color:#fff"><span>#B4202A</span></div><div class="sw" data-id="aap-64-DF3E23" style="background:#DF3E23;color:#000"><span>#DF3E23</span></div><div class="sw" data-id="aap-64-FA6A0A" style="background:#FA6A0A;color:#000"><span>#FA6A0A</span></div><div class="sw" data-id="aap-64-F9A31B" style="background:#F9A31B;color:#000"><span>#F9A31B</span></div><div class="sw" data-id="aap-64-FFD541" style="background:#FFD541;color:#000"><span>#FFD541</span></div><div class="sw" data-id="aap-64-FFFC40" style="background:#FFFC40;color:#000"><span>#FFFC40</span></div><div class="sw" data-id="aap-64-D6F264" style="background:#D6F264;color:#000"><span>#D6F264</span></div><div class="sw" data-id="aap-64-9CDB43" style="background:#9CDB43;color:#000"><span>#9CDB43</span></div><div class="sw" data-id="aap-64-59C135" style="background:#59C135;color:#000"><span>#59C135</span></div><div class="sw" data-id="aap-64-14A02E" style="background:#14A02E;color:#000"><span>#14A02E</span></div><div class="sw" data-id="aap-64-1A7A3E" style="background:#1A7A3E;color:#fff"><span>#1A7A3E</span></div><div class="sw" data-id="aap-64-24523B" style="background:#24523B;color:#fff"><span>#24523B</span></div><div class="sw" data-id="aap-64-122020" style="background:#122020;color:#fff"><span>#122020</span></div><div class="sw" data-id="aap-64-143464" style="background:#143464;color:#fff"><span>#143464</span></div><div class="sw" data-id="aap-64-285CC4" style="background:#285CC4;color:#fff"><span>#285CC4</span></div><div class="sw" data-id="aap-64-249FDE" style="background:#249FDE;color:#000"><span>#249FDE</span></div><div class="sw" data-id="aap-64-20D6C7" style="background:#20D6C7;color:#000"><span>#20D6C7</span></div><div class="sw" data-id="aap-64-A6FCDB" style="background:#A6FCDB;color:#000"><span>#A6FCDB</span></div><div class="sw" data-id="aap-64-FFFFFF" style="background:#FFFFFF;color:#000"><span>#FFFFFF</span></div><div class="sw" data-id="aap-64-FEF3C0" style="background:#FEF3C0;color:#000"><span>#FEF3C0</span></div><div class="sw" data-id="aap-64-FAD6B8" style="background:#FAD6B8;color:#000"><span>#FAD6B8</span></div><div class="sw" data-id="aap-64-F5A097" style="background:#F5A097;color:#000"><span>#F5A097</span></div><div class="sw" data-id="aap-64-E86A73" style="background:#E86A73;color:#000"><span>#E86A73</span></div><div class="sw" data-id="aap-64-BC4A9B" style="background:#BC4A9B;color:#000"><span>#BC4A9B</span></div><div class="sw" data-id="aap-64-793A80" style="background:#793A80;color:#fff"><span>#793A80</span></div><div class="sw" data-id="aap-64-403353" style="background:#403353;color:#fff"><span>#403353</span></div><div class="sw" data-id="aap-64-242234" style="background:#242234;color:#fff"><span>#242234</span></div><div class="sw" data-id="aap-64-221C1A" style="background:#221C1A;color:#fff"><span>#221C1A</span></div><div class="sw" data-id="aap-64-322B28" style="background:#322B28;color:#fff"><span>#322B28</span></div><div class="sw" data-id="aap-64-71413B" style="background:#71413B;color:#fff"><span>#71413B</span></div><div class="sw" data-id="aap-64-BB7547" style="background:#BB7547;color:#000"><span>#BB7547</span></div><div class="sw" data-id="aap-64-DBA463" style="background:#DBA463;color:#000"><span>#DBA463</span></div><div class="sw" data-id="aap-64-F4D29C" style="background:#F4D29C;color:#000"><span>#F4D29C</span></div><div class="sw" data-id="aap-64-DAE0EA" style="background:#DAE0EA;color:#000"><span>#DAE0EA</span></div><div class="sw" data-id="aap-64-B3B9D1" style="background:#B3B9D1;color:#000"><span>#B3B9D1</span></div><div class="sw" data-id="aap-64-8B93AF" style="background:#8B93AF;color:#000"><span>#8B93AF</span></div><div class="sw" data-id="aap-64-6D758D" style="background:#6D758D;color:#fff"><span>#6D758D</span></div><div class="sw" data-id="aap-64-4A5462" style="background:#4A5462;color:#fff"><span>#4A5462</span></div><div class="sw" data-id="aap-64-333941" style="background:#333941;color:#fff"><span>#333941</span></div><div class="sw" data-id="aap-64-422433" style="background:#422433;color:#fff"><span>#422433</span></div><div class="sw" data-id="aap-64-5B3138" style="background:#5B3138;color:#fff"><span>#5B3138</span></div><div class="sw" data-id="aap-64-8E5252" style="background:#8E5252;color:#fff"><span>#8E5252</span></div><div class="sw" data-id="aap-64-BA756A" style="background:#BA756A;color:#000"><span>#BA756A</span></div><div class="sw" data-id="aap-64-E9B5A3" style="background:#E9B5A3;color:#000"><span>#E9B5A3</span></div><div class="sw" data-id="aap-64-E3E6FF" style="background:#E3E6FF;color:#000"><span>#E3E6FF</span></div><div class="sw" data-id="aap-64-B9BFFB" style="background:#B9BFFB;color:#000"><span>#B9BFFB</span></div><div class="sw" data-id="aap-64-849BE4" style="background:#849BE4;color:#000"><span>#849BE4</span></div><div class="sw" data-id="aap-64-588DBE" style="background:#588DBE;color:#000"><span>#588DBE</span></div><div class="sw" data-id="aap-64-477D85" style="background:#477D85;color:#fff"><span>#477D85</span></div><div class="sw" data-id="aap-64-23674E" style="background:#23674E;color:#fff"><span>#23674E</span></div><div class="sw" data-id="aap-64-328464" style="background:#328464;color:#000"><span>#328464</span></div><div class="sw" data-id="aap-64-5DAF8D" style="background:#5DAF8D;color:#000"><span>#5DAF8D</span></div><div class="sw" data-id="aap-64-92DCBA" style="background:#92DCBA;color:#000"><span>#92DCBA</span></div><div class="sw" data-id="aap-64-CDF7E2" style="background:#CDF7E2;color:#000"><span>#CDF7E2</span></div><div class="sw" data-id="aap-64-E4D2AA" style="background:#E4D2AA;color:#000"><span>#E4D2AA</span></div><div class="sw" data-id="aap-64-C7B08B" style="background:#C7B08B;color:#000"><span>#C7B08B</span></div><div class="sw" data-id="aap-64-A08662" style="background:#A08662;color:#000"><span>#A08662</span></div><div class="sw" data-id="aap-64-796755" style="background:#796755;color:#fff"><span>#796755</span></div><div class="sw" data-id="aap-64-5A4E44" style="background:#5A4E44;color:#fff"><span>#5A4E44</span></div><div class="sw" data-id="aap-64-423934" style="background:#423934;color:#fff"><span>#423934</span></div></div></div>
+    <div class="cols c21" style="gap:26px;align-items:start">
+      <p class="small">Richest skin and fur ramps plus a pure red. Matters if portraits need nuance.</p>
+      <figure><img src="images/lospec-aap-64-32x.png" alt="AAP-64 swatch strip" style="width:100%;height:14px"><figcaption>Swatch PNG: <a href="https://lospec.com/palette-list/aap-64">lospec.com/palette-list/aap-64</a> · palette by Adigun A. Polack, no licence stated</figcaption></figure>
+    </div>
+  </section>
+  <section data-auto-animate>
+    <div class="kicker">A · Palette 4/7 · mapped</div>
+    <h2>AAP-64</h2>
+    <div class="meta"><span>The two fur and skin ramps and the pure red, as named in the report</span></div>
+    <div class="mapgrid"><div class="mapgroup"><div class="maplabel">Fur / skin ramp 1</div><div class="maprow"><div class="sw big" data-id="aap-64-71413B" style="background:#71413B;color:#fff"><span>#71413B</span></div><div class="sw big" data-id="aap-64-BB7547" style="background:#BB7547;color:#000"><span>#BB7547</span></div><div class="sw big" data-id="aap-64-DBA463" style="background:#DBA463;color:#000"><span>#DBA463</span></div><div class="sw big" data-id="aap-64-F4D29C" style="background:#F4D29C;color:#000"><span>#F4D29C</span></div></div></div><div class="mapgroup"><div class="maplabel">Fur / skin ramp 2</div><div class="maprow"><div class="sw big" data-id="aap-64-8E5252" style="background:#8E5252;color:#fff"><span>#8E5252</span></div><div class="sw big" data-id="aap-64-BA756A" style="background:#BA756A;color:#000"><span>#BA756A</span></div><div class="sw big" data-id="aap-64-E9B5A3" style="background:#E9B5A3;color:#000"><span>#E9B5A3</span></div></div></div><div class="mapgroup"><div class="maplabel">Pure red</div><div class="maprow"><div class="sw big" data-id="aap-64-B4202A" style="background:#B4202A;color:#fff"><span>#B4202A</span></div></div></div></div>
+  </section>
+
+  <!-- Sweetie 16 -->
+  <section data-auto-animate>
+    <div class="kicker">A · Palette 5/7</div>
+    <h2>Sweetie 16</h2>
+    <div class="meta"><span>by <b>GrafxKid</b></span><span><b>16</b> colours</span><span><b>69,542</b> downloads</span><span>text pair <b>15.3:1</b> (#1A1C2C / #F4F4F4)</span><span>TIC-80 default (per commenters)</span></div>
+    <div style="--h:120px"><div class="swgrid" style="--cols:8"><div class="sw" data-id="sweetie-16-1A1C2C" style="background:#1A1C2C;color:#fff"><span>#1A1C2C</span></div><div class="sw" data-id="sweetie-16-5D275D" style="background:#5D275D;color:#fff"><span>#5D275D</span></div><div class="sw" data-id="sweetie-16-B13E53" style="background:#B13E53;color:#fff"><span>#B13E53</span></div><div class="sw" data-id="sweetie-16-EF7D57" style="background:#EF7D57;color:#000"><span>#EF7D57</span></div><div class="sw" data-id="sweetie-16-FFCD75" style="background:#FFCD75;color:#000"><span>#FFCD75</span></div><div class="sw" data-id="sweetie-16-A7F070" style="background:#A7F070;color:#000"><span>#A7F070</span></div><div class="sw" data-id="sweetie-16-38B764" style="background:#38B764;color:#000"><span>#38B764</span></div><div class="sw" data-id="sweetie-16-257179" style="background:#257179;color:#fff"><span>#257179</span></div><div class="sw" data-id="sweetie-16-29366F" style="background:#29366F;color:#fff"><span>#29366F</span></div><div class="sw" data-id="sweetie-16-3B5DC9" style="background:#3B5DC9;color:#fff"><span>#3B5DC9</span></div><div class="sw" data-id="sweetie-16-41A6F6" style="background:#41A6F6;color:#000"><span>#41A6F6</span></div><div class="sw" data-id="sweetie-16-73EFF7" style="background:#73EFF7;color:#000"><span>#73EFF7</span></div><div class="sw" data-id="sweetie-16-F4F4F4" style="background:#F4F4F4;color:#000"><span>#F4F4F4</span></div><div class="sw" data-id="sweetie-16-94B0C2" style="background:#94B0C2;color:#000"><span>#94B0C2</span></div><div class="sw" data-id="sweetie-16-566C86" style="background:#566C86;color:#fff"><span>#566C86</span></div><div class="sw" data-id="sweetie-16-333C57" style="background:#333C57;color:#fff"><span>#333C57</span></div></div></div>
+    <div class="cols c21" style="gap:26px;align-items:start">
+      <p class="small">The minimum viable set: one colour per role, and a very clean UI pair.</p>
+      <figure><img src="images/lospec-sweetie-16-32x.png" alt="Sweetie 16 swatch strip" style="width:100%;height:14px"><figcaption>Swatch PNG: <a href="https://lospec.com/palette-list/sweetie-16">lospec.com/palette-list/sweetie-16</a> · palette by GrafxKid, no licence stated</figcaption></figure>
+    </div>
+  </section>
+  <section data-auto-animate>
+    <div class="kicker">A · Palette 5/7 · mapped</div>
+    <h2>Sweetie 16</h2>
+    <div class="meta"><span>One step per role: no ramp for shading the mane</span></div>
+    <div class="mapgrid"><div class="mapgroup"><div class="maplabel">Mane</div><div class="maprow"><div class="sw big" data-id="sweetie-16-B13E53" style="background:#B13E53;color:#fff"><span>#B13E53</span></div></div></div><div class="mapgroup"><div class="maplabel">Fur</div><div class="maprow"><div class="sw big" data-id="sweetie-16-EF7D57" style="background:#EF7D57;color:#000"><span>#EF7D57</span></div><div class="sw big" data-id="sweetie-16-FFCD75" style="background:#FFCD75;color:#000"><span>#FFCD75</span></div></div></div><div class="mapgroup"><div class="maplabel">Denim</div><div class="maprow"><div class="sw big" data-id="sweetie-16-29366F" style="background:#29366F;color:#fff"><span>#29366F</span></div><div class="sw big" data-id="sweetie-16-3B5DC9" style="background:#3B5DC9;color:#fff"><span>#3B5DC9</span></div></div></div><div class="mapgroup"><div class="maplabel">Greens</div><div class="maprow"><div class="sw big" data-id="sweetie-16-38B764" style="background:#38B764;color:#000"><span>#38B764</span></div><div class="sw big" data-id="sweetie-16-A7F070" style="background:#A7F070;color:#000"><span>#A7F070</span></div><div class="sw big" data-id="sweetie-16-257179" style="background:#257179;color:#fff"><span>#257179</span></div></div></div><div class="mapgroup"><div class="maplabel">UI pair</div><div class="maprow"><div class="sw big" data-id="sweetie-16-1A1C2C" style="background:#1A1C2C;color:#fff"><span>#1A1C2C</span></div><div class="sw big" data-id="sweetie-16-F4F4F4" style="background:#F4F4F4;color:#000"><span>#F4F4F4</span></div></div></div></div>
+  </section>
+
+  <!-- Pear36 -->
+  <section>
+    <div class="kicker">A · Palette 6/7 · soft variant</div>
+    <h2>Pear36</h2>
+    <div class="meta"><span>by <b>PineappleOnPizza</b></span><span><b>36</b> colours</span><span>text pair <b>14.5:1</b></span></div>
+    <div style="--h:100px"><div class="swgrid" style="--cols:12"><div class="sw" data-id="pear36-5E315B" style="background:#5E315B;color:#fff"><span>#5E315B</span></div><div class="sw" data-id="pear36-8C3F5D" style="background:#8C3F5D;color:#fff"><span>#8C3F5D</span></div><div class="sw" data-id="pear36-BA6156" style="background:#BA6156;color:#000"><span>#BA6156</span></div><div class="sw" data-id="pear36-F2A65E" style="background:#F2A65E;color:#000"><span>#F2A65E</span></div><div class="sw" data-id="pear36-FFE478" style="background:#FFE478;color:#000"><span>#FFE478</span></div><div class="sw" data-id="pear36-CFFF70" style="background:#CFFF70;color:#000"><span>#CFFF70</span></div><div class="sw" data-id="pear36-8FDE5D" style="background:#8FDE5D;color:#000"><span>#8FDE5D</span></div><div class="sw" data-id="pear36-3CA370" style="background:#3CA370;color:#000"><span>#3CA370</span></div><div class="sw" data-id="pear36-3D6E70" style="background:#3D6E70;color:#fff"><span>#3D6E70</span></div><div class="sw" data-id="pear36-323E4F" style="background:#323E4F;color:#fff"><span>#323E4F</span></div><div class="sw" data-id="pear36-322947" style="background:#322947;color:#fff"><span>#322947</span></div><div class="sw" data-id="pear36-473B78" style="background:#473B78;color:#fff"><span>#473B78</span></div><div class="sw" data-id="pear36-4B5BAB" style="background:#4B5BAB;color:#fff"><span>#4B5BAB</span></div><div class="sw" data-id="pear36-4DA6FF" style="background:#4DA6FF;color:#000"><span>#4DA6FF</span></div><div class="sw" data-id="pear36-66FFE3" style="background:#66FFE3;color:#000"><span>#66FFE3</span></div><div class="sw" data-id="pear36-FFFFEB" style="background:#FFFFEB;color:#000"><span>#FFFFEB</span></div><div class="sw" data-id="pear36-C2C2D1" style="background:#C2C2D1;color:#000"><span>#C2C2D1</span></div><div class="sw" data-id="pear36-7E7E8F" style="background:#7E7E8F;color:#000"><span>#7E7E8F</span></div><div class="sw" data-id="pear36-606070" style="background:#606070;color:#fff"><span>#606070</span></div><div class="sw" data-id="pear36-43434F" style="background:#43434F;color:#fff"><span>#43434F</span></div><div class="sw" data-id="pear36-272736" style="background:#272736;color:#fff"><span>#272736</span></div><div class="sw" data-id="pear36-3E2347" style="background:#3E2347;color:#fff"><span>#3E2347</span></div><div class="sw" data-id="pear36-57294B" style="background:#57294B;color:#fff"><span>#57294B</span></div><div class="sw" data-id="pear36-964253" style="background:#964253;color:#fff"><span>#964253</span></div><div class="sw" data-id="pear36-E36956" style="background:#E36956;color:#000"><span>#E36956</span></div><div class="sw" data-id="pear36-FFB570" style="background:#FFB570;color:#000"><span>#FFB570</span></div><div class="sw" data-id="pear36-FF9166" style="background:#FF9166;color:#000"><span>#FF9166</span></div><div class="sw" data-id="pear36-EB564B" style="background:#EB564B;color:#000"><span>#EB564B</span></div><div class="sw" data-id="pear36-B0305C" style="background:#B0305C;color:#fff"><span>#B0305C</span></div><div class="sw" data-id="pear36-73275C" style="background:#73275C;color:#fff"><span>#73275C</span></div><div class="sw" data-id="pear36-422445" style="background:#422445;color:#fff"><span>#422445</span></div><div class="sw" data-id="pear36-5A265E" style="background:#5A265E;color:#fff"><span>#5A265E</span></div><div class="sw" data-id="pear36-80366B" style="background:#80366B;color:#fff"><span>#80366B</span></div><div class="sw" data-id="pear36-BD4882" style="background:#BD4882;color:#fff"><span>#BD4882</span></div><div class="sw" data-id="pear36-FF6B97" style="background:#FF6B97;color:#000"><span>#FF6B97</span></div><div class="sw" data-id="pear36-FFB5B5" style="background:#FFB5B5;color:#000"><span>#FFB5B5</span></div></div></div>
+    <div class="cols c21" style="gap:26px;align-items:start">
+      <p class="small">Softer, pastel-leaning, still keeps acceptable text contrast. Suits a "soft pastel" variant of the cosy town. No character mapping in the report.</p>
+      <figure><img src="images/lospec-pear36-32x.png" alt="Pear36 swatch strip" style="width:100%;height:14px"><figcaption>Swatch PNG: <a href="https://lospec.com/palette-list/pear36">lospec.com/palette-list/pear36</a> · no licence stated</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- NA16 -->
+  <section>
+    <div class="kicker">A · Palette 7/7 · soft variant</div>
+    <h2>NA16</h2>
+    <div class="meta"><span>by <b>Nauris</b></span><span><b>16</b> colours</span><span>text pair <b>15.6:1</b></span></div>
+    <div style="--h:120px"><div class="swgrid" style="--cols:8"><div class="sw" data-id="na16-8C8FAE" style="background:#8C8FAE;color:#000"><span>#8C8FAE</span></div><div class="sw" data-id="na16-584563" style="background:#584563;color:#fff"><span>#584563</span></div><div class="sw" data-id="na16-3E2137" style="background:#3E2137;color:#fff"><span>#3E2137</span></div><div class="sw" data-id="na16-9A6348" style="background:#9A6348;color:#fff"><span>#9A6348</span></div><div class="sw" data-id="na16-D79B7D" style="background:#D79B7D;color:#000"><span>#D79B7D</span></div><div class="sw" data-id="na16-F5EDBA" style="background:#F5EDBA;color:#000"><span>#F5EDBA</span></div><div class="sw" data-id="na16-C0C741" style="background:#C0C741;color:#000"><span>#C0C741</span></div><div class="sw" data-id="na16-647D34" style="background:#647D34;color:#fff"><span>#647D34</span></div><div class="sw" data-id="na16-E4943A" style="background:#E4943A;color:#000"><span>#E4943A</span></div><div class="sw" data-id="na16-9D303B" style="background:#9D303B;color:#fff"><span>#9D303B</span></div><div class="sw" data-id="na16-D26471" style="background:#D26471;color:#000"><span>#D26471</span></div><div class="sw" data-id="na16-70377F" style="background:#70377F;color:#fff"><span>#70377F</span></div><div class="sw" data-id="na16-7EC4C1" style="background:#7EC4C1;color:#000"><span>#7EC4C1</span></div><div class="sw" data-id="na16-34859D" style="background:#34859D;color:#000"><span>#34859D</span></div><div class="sw" data-id="na16-17434B" style="background:#17434B;color:#fff"><span>#17434B</span></div><div class="sw" data-id="na16-1F0E1C" style="background:#1F0E1C;color:#fff"><span>#1F0E1C</span></div></div></div>
+    <div class="cols c21" style="gap:26px;align-items:start">
+      <p class="small">Dusty and warm. Fallback for the soft pastel variant together with Pear36. No character mapping in the report.</p>
+      <figure><img src="images/lospec-na16-32x.png" alt="NA16 swatch strip" style="width:100%;height:14px"><figcaption>Swatch PNG: <a href="https://lospec.com/palette-list/na16">lospec.com/palette-list/na16</a> · no licence stated</figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <div class="kicker">A · Palettes · the other 31</div>
+    <h2>Also checked (Appendix A has every hex)</h2>
+    <div class="strips"><div class="strip"><b>PICO-8</b><em>16</em><div class="cells"><i style="background:#000000" title="#000000"></i><i style="background:#1D2B53" title="#1D2B53"></i><i style="background:#7E2553" title="#7E2553"></i><i style="background:#008751" title="#008751"></i><i style="background:#AB5236" title="#AB5236"></i><i style="background:#5F574F" title="#5F574F"></i><i style="background:#C2C3C7" title="#C2C3C7"></i><i style="background:#FFF1E8" title="#FFF1E8"></i><i style="background:#FF004D" title="#FF004D"></i><i style="background:#FFA300" title="#FFA300"></i><i style="background:#FFEC27" title="#FFEC27"></i><i style="background:#00E436" title="#00E436"></i><i style="background:#29ADFF" title="#29ADFF"></i><i style="background:#83769C" title="#83769C"></i><i style="background:#FF77A8" title="#FF77A8"></i><i style="background:#FFCCAA" title="#FFCCAA"></i></div></div><div class="strip"><b>DawnBringer 16</b><em>16</em><div class="cells"><i style="background:#140C1C" title="#140C1C"></i><i style="background:#442434" title="#442434"></i><i style="background:#30346D" title="#30346D"></i><i style="background:#4E4A4E" title="#4E4A4E"></i><i style="background:#854C30" title="#854C30"></i><i style="background:#346524" title="#346524"></i><i style="background:#D04648" title="#D04648"></i><i style="background:#757161" title="#757161"></i><i style="background:#597DCE" title="#597DCE"></i><i style="background:#D27D2C" title="#D27D2C"></i><i style="background:#8595A1" title="#8595A1"></i><i style="background:#6DAA2C" title="#6DAA2C"></i><i style="background:#D2AA99" title="#D2AA99"></i><i style="background:#6DC2CA" title="#6DC2CA"></i><i style="background:#DAD45E" title="#DAD45E"></i><i style="background:#DEEED6" title="#DEEED6"></i></div></div><div class="strip"><b>DawnBringer 32</b><em>32</em><div class="cells"><i style="background:#000000" title="#000000"></i><i style="background:#222034" title="#222034"></i><i style="background:#45283C" title="#45283C"></i><i style="background:#663931" title="#663931"></i><i style="background:#8F563B" title="#8F563B"></i><i style="background:#DF7126" title="#DF7126"></i><i style="background:#D9A066" title="#D9A066"></i><i style="background:#EEC39A" title="#EEC39A"></i><i style="background:#FBF236" title="#FBF236"></i><i style="background:#99E550" title="#99E550"></i><i style="background:#6ABE30" title="#6ABE30"></i><i style="background:#37946E" title="#37946E"></i><i style="background:#4B692F" title="#4B692F"></i><i style="background:#524B24" title="#524B24"></i><i style="background:#323C39" title="#323C39"></i><i style="background:#3F3F74" title="#3F3F74"></i><i style="background:#306082" title="#306082"></i><i style="background:#5B6EE1" title="#5B6EE1"></i><i style="background:#639BFF" title="#639BFF"></i><i style="background:#5FCDE4" title="#5FCDE4"></i><i style="background:#CBDBFC" title="#CBDBFC"></i><i style="background:#FFFFFF" title="#FFFFFF"></i><i style="background:#9BADB7" title="#9BADB7"></i><i style="background:#847E87" title="#847E87"></i><i style="background:#696A6A" title="#696A6A"></i><i style="background:#595652" title="#595652"></i><i style="background:#76428A" title="#76428A"></i><i style="background:#AC3232" title="#AC3232"></i><i style="background:#D95763" title="#D95763"></i><i style="background:#D77BBA" title="#D77BBA"></i><i style="background:#8F974A" title="#8F974A"></i><i style="background:#8A6F30" title="#8A6F30"></i></div></div><div class="strip"><b>Endesga 16</b><em>16</em><div class="cells"><i style="background:#E4A672" title="#E4A672"></i><i style="background:#B86F50" title="#B86F50"></i><i style="background:#743F39" title="#743F39"></i><i style="background:#3F2832" title="#3F2832"></i><i style="background:#9E2835" title="#9E2835"></i><i style="background:#E53B44" title="#E53B44"></i><i style="background:#FB922B" title="#FB922B"></i><i style="background:#FFE762" title="#FFE762"></i><i style="background:#63C64D" title="#63C64D"></i><i style="background:#327345" title="#327345"></i><i style="background:#193D3F" title="#193D3F"></i><i style="background:#4F6781" title="#4F6781"></i><i style="background:#AFBFD2" title="#AFBFD2"></i><i style="background:#FFFFFF" title="#FFFFFF"></i><i style="background:#2CE8F4" title="#2CE8F4"></i><i style="background:#0484D1" title="#0484D1"></i></div></div><div class="strip"><b>Endesga 64</b><em>64</em><div class="cells"><i style="background:#FF0040" title="#FF0040"></i><i style="background:#131313" title="#131313"></i><i style="background:#1B1B1B" title="#1B1B1B"></i><i style="background:#272727" title="#272727"></i><i style="background:#3D3D3D" title="#3D3D3D"></i><i style="background:#5D5D5D" title="#5D5D5D"></i><i style="background:#858585" title="#858585"></i><i style="background:#B4B4B4" title="#B4B4B4"></i><i style="background:#FFFFFF" title="#FFFFFF"></i><i style="background:#C7CFDD" title="#C7CFDD"></i><i style="background:#92A1B9" title="#92A1B9"></i><i style="background:#657392" title="#657392"></i><i style="background:#424C6E" title="#424C6E"></i><i style="background:#2A2F4E" title="#2A2F4E"></i><i style="background:#1A1932" title="#1A1932"></i><i style="background:#0E071B" title="#0E071B"></i><i style="background:#1C121C" title="#1C121C"></i><i style="background:#391F21" title="#391F21"></i><i style="background:#5D2C28" title="#5D2C28"></i><i style="background:#8A4836" title="#8A4836"></i><i style="background:#BF6F4A" title="#BF6F4A"></i><i style="background:#E69C69" title="#E69C69"></i><i style="background:#F6CA9F" title="#F6CA9F"></i><i style="background:#F9E6CF" title="#F9E6CF"></i><i style="background:#EDAB50" title="#EDAB50"></i><i style="background:#E07438" title="#E07438"></i><i style="background:#C64524" title="#C64524"></i><i style="background:#8E251D" title="#8E251D"></i><i style="background:#FF5000" title="#FF5000"></i><i style="background:#ED7614" title="#ED7614"></i><i style="background:#FFA214" title="#FFA214"></i><i style="background:#FFC825" title="#FFC825"></i><i style="background:#FFEB57" title="#FFEB57"></i><i style="background:#D3FC7E" title="#D3FC7E"></i><i style="background:#99E65F" title="#99E65F"></i><i style="background:#5AC54F" title="#5AC54F"></i><i style="background:#33984B" title="#33984B"></i><i style="background:#1E6F50" title="#1E6F50"></i><i style="background:#134C4C" title="#134C4C"></i><i style="background:#0C2E44" title="#0C2E44"></i><i style="background:#00396D" title="#00396D"></i><i style="background:#0069AA" title="#0069AA"></i><i style="background:#0098DC" title="#0098DC"></i><i style="background:#00CDF9" title="#00CDF9"></i><i style="background:#0CF1FF" title="#0CF1FF"></i><i style="background:#94FDFF" title="#94FDFF"></i><i style="background:#FDD2ED" title="#FDD2ED"></i><i style="background:#F389F5" title="#F389F5"></i><i style="background:#DB3FFD" title="#DB3FFD"></i><i style="background:#7A09FA" title="#7A09FA"></i><i style="background:#3003D9" title="#3003D9"></i><i style="background:#0C0293" title="#0C0293"></i><i style="background:#03193F" title="#03193F"></i><i style="background:#3B1443" title="#3B1443"></i><i style="background:#622461" title="#622461"></i><i style="background:#93388F" title="#93388F"></i><i style="background:#CA52C9" title="#CA52C9"></i><i style="background:#C85086" title="#C85086"></i><i style="background:#F68187" title="#F68187"></i><i style="background:#F5555D" title="#F5555D"></i><i style="background:#EA323C" title="#EA323C"></i><i style="background:#C42430" title="#C42430"></i><i style="background:#891E2B" title="#891E2B"></i><i style="background:#571C27" title="#571C27"></i></div></div><div class="strip"><b>hept32</b><em>32</em><div class="cells"><i style="background:#000000" title="#000000"></i><i style="background:#180D2F" title="#180D2F"></i><i style="background:#353658" title="#353658"></i><i style="background:#686B72" title="#686B72"></i><i style="background:#8B97B6" title="#8B97B6"></i><i style="background:#C5CDDB" title="#C5CDDB"></i><i style="background:#FFFFFF" title="#FFFFFF"></i><i style="background:#5EE9E9" title="#5EE9E9"></i><i style="background:#2890DC" title="#2890DC"></i><i style="background:#1831A7" title="#1831A7"></i><i style="background:#053239" title="#053239"></i><i style="background:#005F41" title="#005F41"></i><i style="background:#08B23B" title="#08B23B"></i><i style="background:#47F641" title="#47F641"></i><i style="background:#E8FF75" title="#E8FF75"></i><i style="background:#FBBE82" title="#FBBE82"></i><i style="background:#DE9751" title="#DE9751"></i><i style="background:#B66831" title="#B66831"></i><i style="background:#8A4926" title="#8A4926"></i><i style="background:#461C14" title="#461C14"></i><i style="background:#1E090D" title="#1E090D"></i><i style="background:#720D0D" title="#720D0D"></i><i style="background:#813704" title="#813704"></i><i style="background:#DA2424" title="#DA2424"></i><i style="background:#EF6E10" title="#EF6E10"></i><i style="background:#ECAB11" title="#ECAB11"></i><i style="background:#ECE910" title="#ECE910"></i><i style="background:#F78D8D" title="#F78D8D"></i><i style="background:#F94E6D" title="#F94E6D"></i><i style="background:#C12458" title="#C12458"></i><i style="background:#841252" title="#841252"></i><i style="background:#3D083B" title="#3D083B"></i></div></div><div class="strip"><b>Resurrect 32</b><em>32</em><div class="cells"><i style="background:#FFFFFF" title="#FFFFFF"></i><i style="background:#FB6B1D" title="#FB6B1D"></i><i style="background:#E83B3B" title="#E83B3B"></i><i style="background:#831C5D" title="#831C5D"></i><i style="background:#C32454" title="#C32454"></i><i style="background:#F04F78" title="#F04F78"></i><i style="background:#F68181" title="#F68181"></i><i style="background:#FCA790" title="#FCA790"></i><i style="background:#E3C896" title="#E3C896"></i><i style="background:#AB947A" title="#AB947A"></i><i style="background:#966C6C" title="#966C6C"></i><i style="background:#625565" title="#625565"></i><i style="background:#3E3546" title="#3E3546"></i><i style="background:#0B5E65" title="#0B5E65"></i><i style="background:#0B8A8F" title="#0B8A8F"></i><i style="background:#1EBC73" title="#1EBC73"></i><i style="background:#91DB69" title="#91DB69"></i><i style="background:#FBFF86" title="#FBFF86"></i><i style="background:#FBB954" title="#FBB954"></i><i style="background:#CD683D" title="#CD683D"></i><i style="background:#9E4539" title="#9E4539"></i><i style="background:#7A3045" title="#7A3045"></i><i style="background:#6B3E75" title="#6B3E75"></i><i style="background:#905EA9" title="#905EA9"></i><i style="background:#A884F3" title="#A884F3"></i><i style="background:#EAADED" title="#EAADED"></i><i style="background:#8FD3FF" title="#8FD3FF"></i><i style="background:#4D9BE6" title="#4D9BE6"></i><i style="background:#4D65B4" title="#4D65B4"></i><i style="background:#484A77" title="#484A77"></i><i style="background:#30E1B9" title="#30E1B9"></i><i style="background:#8FF8E2" title="#8FF8E2"></i></div></div><div class="strip"><b>Lospec500</b><em>42</em><div class="cells"><i style="background:#10121C" title="#10121C"></i><i style="background:#2C1E31" title="#2C1E31"></i><i style="background:#6B2643" title="#6B2643"></i><i style="background:#AC2847" title="#AC2847"></i><i style="background:#EC273F" title="#EC273F"></i><i style="background:#94493A" title="#94493A"></i><i style="background:#DE5D3A" title="#DE5D3A"></i><i style="background:#E98537" title="#E98537"></i><i style="background:#F3A833" title="#F3A833"></i><i style="background:#4D3533" title="#4D3533"></i><i style="background:#6E4C30" title="#6E4C30"></i><i style="background:#A26D3F" title="#A26D3F"></i><i style="background:#CE9248" title="#CE9248"></i><i style="background:#DAB163" title="#DAB163"></i><i style="background:#E8D282" title="#E8D282"></i><i style="background:#F7F3B7" title="#F7F3B7"></i><i style="background:#1E4044" title="#1E4044"></i><i style="background:#006554" title="#006554"></i><i style="background:#26854C" title="#26854C"></i><i style="background:#5AB552" title="#5AB552"></i><i style="background:#9DE64E" title="#9DE64E"></i><i style="background:#008B8B" title="#008B8B"></i><i style="background:#62A477" title="#62A477"></i><i style="background:#A6CB96" title="#A6CB96"></i><i style="background:#D3EED3" title="#D3EED3"></i><i style="background:#3E3B65" title="#3E3B65"></i><i style="background:#3859B3" title="#3859B3"></i><i style="background:#3388DE" title="#3388DE"></i><i style="background:#36C5F4" title="#36C5F4"></i><i style="background:#6DEAD6" title="#6DEAD6"></i><i style="background:#5E5B8C" title="#5E5B8C"></i><i style="background:#8C78A5" title="#8C78A5"></i><i style="background:#B0A7B8" title="#B0A7B8"></i><i style="background:#DECEED" title="#DECEED"></i><i style="background:#9A4D76" title="#9A4D76"></i><i style="background:#C878AF" title="#C878AF"></i><i style="background:#CC99FF" title="#CC99FF"></i><i style="background:#FA6E79" title="#FA6E79"></i><i style="background:#FFA2AC" title="#FFA2AC"></i><i style="background:#FFD1D5" title="#FFD1D5"></i><i style="background:#F6E8E0" title="#F6E8E0"></i><i style="background:#FFFFFF" title="#FFFFFF"></i></div></div><div class="strip"><b>Zughy 32</b><em>32</em><div class="cells"><i style="background:#472D3C" title="#472D3C"></i><i style="background:#5E3643" title="#5E3643"></i><i style="background:#7A444A" title="#7A444A"></i><i style="background:#A05B53" title="#A05B53"></i><i style="background:#BF7958" title="#BF7958"></i><i style="background:#EEA160" title="#EEA160"></i><i style="background:#F4CCA1" title="#F4CCA1"></i><i style="background:#B6D53C" title="#B6D53C"></i><i style="background:#71AA34" title="#71AA34"></i><i style="background:#397B44" title="#397B44"></i><i style="background:#3C5956" title="#3C5956"></i><i style="background:#302C2E" title="#302C2E"></i><i style="background:#5A5353" title="#5A5353"></i><i style="background:#7D7071" title="#7D7071"></i><i style="background:#A0938E" title="#A0938E"></i><i style="background:#CFC6B8" title="#CFC6B8"></i><i style="background:#DFF6F5" title="#DFF6F5"></i><i style="background:#8AEBF1" title="#8AEBF1"></i><i style="background:#28CCDF" title="#28CCDF"></i><i style="background:#3978A8" title="#3978A8"></i><i style="background:#394778" title="#394778"></i><i style="background:#39314B" title="#39314B"></i><i style="background:#564064" title="#564064"></i><i style="background:#8E478C" title="#8E478C"></i><i style="background:#CD6093" title="#CD6093"></i><i style="background:#FFAEB6" title="#FFAEB6"></i><i style="background:#F4B41B" title="#F4B41B"></i><i style="background:#F47E1B" title="#F47E1B"></i><i style="background:#E6482E" title="#E6482E"></i><i style="background:#A93B3B" title="#A93B3B"></i><i style="background:#827094" title="#827094"></i><i style="background:#4F546B" title="#4F546B"></i></div></div><div class="strip"><b>mulfok32</b><em>32</em><div class="cells"><i style="background:#5BA675" title="#5BA675"></i><i style="background:#6BC96C" title="#6BC96C"></i><i style="background:#ABDD64" title="#ABDD64"></i><i style="background:#FCEF8D" title="#FCEF8D"></i><i style="background:#FFB879" title="#FFB879"></i><i style="background:#EA6262" title="#EA6262"></i><i style="background:#CC425E" title="#CC425E"></i><i style="background:#A32858" title="#A32858"></i><i style="background:#751756" title="#751756"></i><i style="background:#390947" title="#390947"></i><i style="background:#611851" title="#611851"></i><i style="background:#873555" title="#873555"></i><i style="background:#A6555F" title="#A6555F"></i><i style="background:#C97373" title="#C97373"></i><i style="background:#F2AE99" title="#F2AE99"></i><i style="background:#FFC3F2" title="#FFC3F2"></i><i style="background:#EE8FCB" title="#EE8FCB"></i><i style="background:#D46EB3" title="#D46EB3"></i><i style="background:#873E84" title="#873E84"></i><i style="background:#1F102A" title="#1F102A"></i><i style="background:#4A3052" title="#4A3052"></i><i style="background:#7B5480" title="#7B5480"></i><i style="background:#A6859F" title="#A6859F"></i><i style="background:#D9BDC8" title="#D9BDC8"></i><i style="background:#FFFFFF" title="#FFFFFF"></i><i style="background:#AEE2FF" title="#AEE2FF"></i><i style="background:#8DB7FF" title="#8DB7FF"></i><i style="background:#6D80FA" title="#6D80FA"></i><i style="background:#8465EC" title="#8465EC"></i><i style="background:#834DC4" title="#834DC4"></i><i style="background:#7D2DA0" title="#7D2DA0"></i><i style="background:#4E187C" title="#4E187C"></i></div></div><div class="strip"><b>Vinik24</b><em>24</em><div class="cells"><i style="background:#000000" title="#000000"></i><i style="background:#6F6776" title="#6F6776"></i><i style="background:#9A9A97" title="#9A9A97"></i><i style="background:#C5CCB8" title="#C5CCB8"></i><i style="background:#8B5580" title="#8B5580"></i><i style="background:#C38890" title="#C38890"></i><i style="background:#A593A5" title="#A593A5"></i><i style="background:#666092" title="#666092"></i><i style="background:#9A4F50" title="#9A4F50"></i><i style="background:#C28D75" title="#C28D75"></i><i style="background:#7CA1C0" title="#7CA1C0"></i><i style="background:#416AA3" title="#416AA3"></i><i style="background:#8D6268" title="#8D6268"></i><i style="background:#BE955C" title="#BE955C"></i><i style="background:#68ACA9" title="#68ACA9"></i><i style="background:#387080" title="#387080"></i><i style="background:#6E6962" title="#6E6962"></i><i style="background:#93A167" title="#93A167"></i><i style="background:#6EAA78" title="#6EAA78"></i><i style="background:#557064" title="#557064"></i><i style="background:#9D9F7F" title="#9D9F7F"></i><i style="background:#7E9E99" title="#7E9E99"></i><i style="background:#5D6872" title="#5D6872"></i><i style="background:#433455" title="#433455"></i></div></div><div class="strip"><b>CC-29</b><em>29</em><div class="cells"><i style="background:#F2F0E5" title="#F2F0E5"></i><i style="background:#B8B5B9" title="#B8B5B9"></i><i style="background:#868188" title="#868188"></i><i style="background:#646365" title="#646365"></i><i style="background:#45444F" title="#45444F"></i><i style="background:#3A3858" title="#3A3858"></i><i style="background:#212123" title="#212123"></i><i style="background:#352B42" title="#352B42"></i><i style="background:#43436A" title="#43436A"></i><i style="background:#4B80CA" title="#4B80CA"></i><i style="background:#68C2D3" title="#68C2D3"></i><i style="background:#A2DCC7" title="#A2DCC7"></i><i style="background:#EDE19E" title="#EDE19E"></i><i style="background:#D3A068" title="#D3A068"></i><i style="background:#B45252" title="#B45252"></i><i style="background:#6A536E" title="#6A536E"></i><i style="background:#4B4158" title="#4B4158"></i><i style="background:#80493A" title="#80493A"></i><i style="background:#A77B5B" title="#A77B5B"></i><i style="background:#E5CEB4" title="#E5CEB4"></i><i style="background:#C2D368" title="#C2D368"></i><i style="background:#8AB060" title="#8AB060"></i><i style="background:#567B79" title="#567B79"></i><i style="background:#4E584A" title="#4E584A"></i><i style="background:#7B7243" title="#7B7243"></i><i style="background:#B2B47E" title="#B2B47E"></i><i style="background:#EDC8C4" title="#EDC8C4"></i><i style="background:#CF8ACB" title="#CF8ACB"></i><i style="background:#5F556A" title="#5F556A"></i></div></div><div class="strip"><b>Journey</b><em>64</em><div class="cells"><i style="background:#050914" title="#050914"></i><i style="background:#110524" title="#110524"></i><i style="background:#3B063A" title="#3B063A"></i><i style="background:#691749" title="#691749"></i><i style="background:#9C3247" title="#9C3247"></i><i style="background:#D46453" title="#D46453"></i><i style="background:#F5A15D" title="#F5A15D"></i><i style="background:#FFCF8E" title="#FFCF8E"></i><i style="background:#FF7A7D" title="#FF7A7D"></i><i style="background:#FF417D" title="#FF417D"></i><i style="background:#D61A88" title="#D61A88"></i><i style="background:#94007A" title="#94007A"></i><i style="background:#42004E" title="#42004E"></i><i style="background:#220029" title="#220029"></i><i style="background:#100726" title="#100726"></i><i style="background:#25082C" title="#25082C"></i><i style="background:#3D1132" title="#3D1132"></i><i style="background:#73263D" title="#73263D"></i><i style="background:#BD4035" title="#BD4035"></i><i style="background:#ED7B39" title="#ED7B39"></i><i style="background:#FFB84A" title="#FFB84A"></i><i style="background:#FFF540" title="#FFF540"></i><i style="background:#C6D831" title="#C6D831"></i><i style="background:#77B02A" title="#77B02A"></i><i style="background:#429058" title="#429058"></i><i style="background:#2C645E" title="#2C645E"></i><i style="background:#153C4A" title="#153C4A"></i><i style="background:#052137" title="#052137"></i><i style="background:#0E0421" title="#0E0421"></i><i style="background:#0C0B42" title="#0C0B42"></i><i style="background:#032769" title="#032769"></i><i style="background:#144491" title="#144491"></i><i style="background:#488BD4" title="#488BD4"></i><i style="background:#78D7FF" title="#78D7FF"></i><i style="background:#B0FFF1" title="#B0FFF1"></i><i style="background:#FAFFFF" title="#FAFFFF"></i><i style="background:#C7D4E1" title="#C7D4E1"></i><i style="background:#928FB8" title="#928FB8"></i><i style="background:#5B537D" title="#5B537D"></i><i style="background:#392946" title="#392946"></i><i style="background:#24142C" title="#24142C"></i><i style="background:#0E0F2C" title="#0E0F2C"></i><i style="background:#132243" title="#132243"></i><i style="background:#1A466B" title="#1A466B"></i><i style="background:#10908E" title="#10908E"></i><i style="background:#28C074" title="#28C074"></i><i style="background:#3DFF6E" title="#3DFF6E"></i><i style="background:#F8FFB8" title="#F8FFB8"></i><i style="background:#F0C297" title="#F0C297"></i><i style="background:#CF968C" title="#CF968C"></i><i style="background:#8F5765" title="#8F5765"></i><i style="background:#52294B" title="#52294B"></i><i style="background:#0F022E" title="#0F022E"></i><i style="background:#35003B" title="#35003B"></i><i style="background:#64004C" title="#64004C"></i><i style="background:#9B0E3E" title="#9B0E3E"></i><i style="background:#D41E3C" title="#D41E3C"></i><i style="background:#ED4C40" title="#ED4C40"></i><i style="background:#FF9757" title="#FF9757"></i><i style="background:#D4662F" title="#D4662F"></i><i style="background:#9C341A" title="#9C341A"></i><i style="background:#691B22" title="#691B22"></i><i style="background:#450C28" title="#450C28"></i><i style="background:#2D002E" title="#2D002E"></i></div></div><div class="strip"><b>Bubblegum 16</b><em>16</em><div class="cells"><i style="background:#16171A" title="#16171A"></i><i style="background:#7F0622" title="#7F0622"></i><i style="background:#D62411" title="#D62411"></i><i style="background:#FF8426" title="#FF8426"></i><i style="background:#FFD100" title="#FFD100"></i><i style="background:#FAFDFF" title="#FAFDFF"></i><i style="background:#FF80A4" title="#FF80A4"></i><i style="background:#FF2674" title="#FF2674"></i><i style="background:#94216A" title="#94216A"></i><i style="background:#430067" title="#430067"></i><i style="background:#234975" title="#234975"></i><i style="background:#68AED4" title="#68AED4"></i><i style="background:#BFFF3C" title="#BFFF3C"></i><i style="background:#10D275" title="#10D275"></i><i style="background:#007899" title="#007899"></i><i style="background:#002859" title="#002859"></i></div></div><div class="strip"><b>Island Joy 16</b><em>16</em><div class="cells"><i style="background:#FFFFFF" title="#FFFFFF"></i><i style="background:#6DF7C1" title="#6DF7C1"></i><i style="background:#11ADC1" title="#11ADC1"></i><i style="background:#606C81" title="#606C81"></i><i style="background:#393457" title="#393457"></i><i style="background:#1E8875" title="#1E8875"></i><i style="background:#5BB361" title="#5BB361"></i><i style="background:#A1E55A" title="#A1E55A"></i><i style="background:#F7E476" title="#F7E476"></i><i style="background:#F99252" title="#F99252"></i><i style="background:#CB4D68" title="#CB4D68"></i><i style="background:#6A3771" title="#6A3771"></i><i style="background:#C92464" title="#C92464"></i><i style="background:#F48CB6" title="#F48CB6"></i><i style="background:#F7B69E" title="#F7B69E"></i><i style="background:#9B9C82" title="#9B9C82"></i></div></div><div class="strip"><b>Fantasy 24</b><em>24</em><div class="cells"><i style="background:#1F240A" title="#1F240A"></i><i style="background:#39571C" title="#39571C"></i><i style="background:#A58C27" title="#A58C27"></i><i style="background:#EFAC28" title="#EFAC28"></i><i style="background:#EFD8A1" title="#EFD8A1"></i><i style="background:#AB5C1C" title="#AB5C1C"></i><i style="background:#183F39" title="#183F39"></i><i style="background:#EF692F" title="#EF692F"></i><i style="background:#EFB775" title="#EFB775"></i><i style="background:#A56243" title="#A56243"></i><i style="background:#773421" title="#773421"></i><i style="background:#724113" title="#724113"></i><i style="background:#2A1D0D" title="#2A1D0D"></i><i style="background:#392A1C" title="#392A1C"></i><i style="background:#684C3C" title="#684C3C"></i><i style="background:#927E6A" title="#927E6A"></i><i style="background:#276468" title="#276468"></i><i style="background:#EF3A0C" title="#EF3A0C"></i><i style="background:#45230D" title="#45230D"></i><i style="background:#3C9F9C" title="#3C9F9C"></i><i style="background:#9B1A0A" title="#9B1A0A"></i><i style="background:#36170C" title="#36170C"></i><i style="background:#550F0A" title="#550F0A"></i><i style="background:#300F0A" title="#300F0A"></i></div></div><div class="strip"><b>Lost Century</b><em>16</em><div class="cells"><i style="background:#D1B187" title="#D1B187"></i><i style="background:#C77B58" title="#C77B58"></i><i style="background:#AE5D40" title="#AE5D40"></i><i style="background:#79444A" title="#79444A"></i><i style="background:#4B3D44" title="#4B3D44"></i><i style="background:#BA9158" title="#BA9158"></i><i style="background:#927441" title="#927441"></i><i style="background:#4D4539" title="#4D4539"></i><i style="background:#77743B" title="#77743B"></i><i style="background:#B3A555" title="#B3A555"></i><i style="background:#D2C9A5" title="#D2C9A5"></i><i style="background:#8CABA1" title="#8CABA1"></i><i style="background:#4B726E" title="#4B726E"></i><i style="background:#574852" title="#574852"></i><i style="background:#847875" title="#847875"></i><i style="background:#AB9B8E" title="#AB9B8E"></i></div></div><div class="strip"><b>Steam Lords</b><em>16</em><div class="cells"><i style="background:#213B25" title="#213B25"></i><i style="background:#3A604A" title="#3A604A"></i><i style="background:#4F7754" title="#4F7754"></i><i style="background:#A19F7C" title="#A19F7C"></i><i style="background:#77744F" title="#77744F"></i><i style="background:#775C4F" title="#775C4F"></i><i style="background:#603B3A" title="#603B3A"></i><i style="background:#3B2137" title="#3B2137"></i><i style="background:#170E19" title="#170E19"></i><i style="background:#2F213B" title="#2F213B"></i><i style="background:#433A60" title="#433A60"></i><i style="background:#4F5277" title="#4F5277"></i><i style="background:#65738C" title="#65738C"></i><i style="background:#7C94A1" title="#7C94A1"></i><i style="background:#A0B9BA" title="#A0B9BA"></i><i style="background:#C0D1CC" title="#C0D1CC"></i></div></div><div class="strip"><b>SLSO8</b><em>8</em><div class="cells"><i style="background:#0D2B45" title="#0D2B45"></i><i style="background:#203C56" title="#203C56"></i><i style="background:#544E68" title="#544E68"></i><i style="background:#8D697A" title="#8D697A"></i><i style="background:#D08159" title="#D08159"></i><i style="background:#FFAA5E" title="#FFAA5E"></i><i style="background:#FFD4A3" title="#FFD4A3"></i><i style="background:#FFECD6" title="#FFECD6"></i></div></div><div class="strip"><b>Nyx8</b><em>8</em><div class="cells"><i style="background:#08141E" title="#08141E"></i><i style="background:#0F2A3F" title="#0F2A3F"></i><i style="background:#20394F" title="#20394F"></i><i style="background:#F6D6BD" title="#F6D6BD"></i><i style="background:#C3A38A" title="#C3A38A"></i><i style="background:#997577" title="#997577"></i><i style="background:#816271" title="#816271"></i><i style="background:#4E495F" title="#4E495F"></i></div></div><div class="strip"><b>Dreamscape8</b><em>8</em><div class="cells"><i style="background:#C9CCA1" title="#C9CCA1"></i><i style="background:#CAA05A" title="#CAA05A"></i><i style="background:#AE6A47" title="#AE6A47"></i><i style="background:#8B4049" title="#8B4049"></i><i style="background:#543344" title="#543344"></i><i style="background:#515262" title="#515262"></i><i style="background:#63787D" title="#63787D"></i><i style="background:#8EA091" title="#8EA091"></i></div></div><div class="strip"><b>Rust Gold 8</b><em>8</em><div class="cells"><i style="background:#F6CD26" title="#F6CD26"></i><i style="background:#AC6B26" title="#AC6B26"></i><i style="background:#563226" title="#563226"></i><i style="background:#331C17" title="#331C17"></i><i style="background:#BB7F57" title="#BB7F57"></i><i style="background:#725956" title="#725956"></i><i style="background:#393939" title="#393939"></i><i style="background:#202020" title="#202020"></i></div></div><div class="strip"><b>Ammo-8</b><em>8</em><div class="cells"><i style="background:#040C06" title="#040C06"></i><i style="background:#112318" title="#112318"></i><i style="background:#1E3A29" title="#1E3A29"></i><i style="background:#305D42" title="#305D42"></i><i style="background:#4D8061" title="#4D8061"></i><i style="background:#89A257" title="#89A257"></i><i style="background:#BEDC7F" title="#BEDC7F"></i><i style="background:#EEFFCC" title="#EEFFCC"></i></div></div><div class="strip"><b>Midnight ablaze</b><em>7</em><div class="cells"><i style="background:#FF8274" title="#FF8274"></i><i style="background:#D53C6A" title="#D53C6A"></i><i style="background:#7C183C" title="#7C183C"></i><i style="background:#460E2B" title="#460E2B"></i><i style="background:#31051E" title="#31051E"></i><i style="background:#1F0510" title="#1F0510"></i><i style="background:#130208" title="#130208"></i></div></div><div class="strip"><b>Oil 6</b><em>6</em><div class="cells"><i style="background:#FBF5EF" title="#FBF5EF"></i><i style="background:#F2D3AB" title="#F2D3AB"></i><i style="background:#C69FA5" title="#C69FA5"></i><i style="background:#8B6D9C" title="#8B6D9C"></i><i style="background:#494D7E" title="#494D7E"></i><i style="background:#272744" title="#272744"></i></div></div><div class="strip"><b>Twilight 5</b><em>5</em><div class="cells"><i style="background:#FBBBAD" title="#FBBBAD"></i><i style="background:#EE8695" title="#EE8695"></i><i style="background:#4A7A96" title="#4A7A96"></i><i style="background:#333F58" title="#333F58"></i><i style="background:#292831" title="#292831"></i></div></div><div class="strip"><b>Nintendo Gameboy (bgb)</b><em>4</em><div class="cells"><i style="background:#081820" title="#081820"></i><i style="background:#346856" title="#346856"></i><i style="background:#88C070" title="#88C070"></i><i style="background:#E0F8D0" title="#E0F8D0"></i></div></div><div class="strip"><b>Kirokaze Gameboy</b><em>4</em><div class="cells"><i style="background:#332C50" title="#332C50"></i><i style="background:#46878F" title="#46878F"></i><i style="background:#94E344" title="#94E344"></i><i style="background:#E2F3E4" title="#E2F3E4"></i></div></div><div class="strip"><b>Ice Cream GB</b><em>4</em><div class="cells"><i style="background:#7C3F58" title="#7C3F58"></i><i style="background:#EB6B6F" title="#EB6B6F"></i><i style="background:#F9A875" title="#F9A875"></i><i style="background:#FFF6D3" title="#FFF6D3"></i></div></div><div class="strip"><b>2bit demichrome</b><em>4</em><div class="cells"><i style="background:#211E20" title="#211E20"></i><i style="background:#555568" title="#555568"></i><i style="background:#A0A08B" title="#A0A08B"></i><i style="background:#E9EFEC" title="#E9EFEC"></i></div></div><div class="strip"><b>Hollow</b><em>4</em><div class="cells"><i style="background:#0F0F1B" title="#0F0F1B"></i><i style="background:#565A75" title="#565A75"></i><i style="background:#C6B7BE" title="#C6B7BE"></i><i style="background:#FAFBF6" title="#FAFBF6"></i></div></div></div>
+    <p class="tiny muted" style="margin-top:8px">Hover a cell for its hex. SLSO8 and the Game Boy sets are too small for a full neighbourhood; Ice Cream GB is the warm pink GB variant.</p>
+  </section>
+
+  <section data-transition="fade">
+    <div class="kicker">A · Contrast 1/2</div>
+    <h2>Crimson <span class="k">fails</span> text contrast in every palette</h2>
+    <div class="cols c21" style="gap:30px">
+      <div>
+        <p class="small muted" style="margin-bottom:8px">Contrast on each palette's dark background. Lines: <b>3:1</b> large text, <b>4.5:1</b> normal text (WCAG AA).</p>
+        <div class="bars" style="grid-template-columns:200px 1fr 40px">
+          <span>R64 #AE2334</span><div class="bar"><i style="width:22%;background:#AE2334"></i><b class="th" style="left:30%"></b><b class="th" style="left:45%"></b></div><span class="num">2.2</span>
+          <span>R64 #B33831</span><div class="bar"><i style="width:25%;background:#B33831"></i><b class="th" style="left:30%"></b><b class="th" style="left:45%"></b></div><span class="num">2.5</span>
+          <span>E32 #A22633</span><div class="bar"><i style="width:25%;background:#A22633"></i><b class="th" style="left:30%"></b><b class="th" style="left:45%"></b></div><span class="num">2.5</span>
+          <span>Apollo #A53030</span><div class="bar"><i style="width:29%;background:#A53030"></i><b class="th" style="left:30%"></b><b class="th" style="left:45%"></b></div><span class="num">2.9</span>
+          <span>Sweetie #B13E53</span><div class="bar"><i style="width:30%;background:#B13E53"></i><b class="th" style="left:30%"></b><b class="th" style="left:45%"></b></div><span class="num">3.0</span>
+          <span>AAP-64 #B4202A</span><div class="bar"><i style="width:31%;background:#B4202A"></i><b class="th" style="left:30%"></b><b class="th" style="left:45%"></b></div><span class="num">3.1</span>
+          <span class="fragment" data-fragment-index="1">Sweetie #EF7D57</span><div class="bar fragment" data-fragment-index="1"><i style="width:62%;background:#EF7D57"></i><b class="th" style="left:30%"></b><b class="th" style="left:45%"></b></div><span class="num fragment" data-fragment-index="1">6.2</span>
+          <span class="fragment" data-fragment-index="1">E32 #F77622</span><div class="bar fragment" data-fragment-index="1"><i style="width:65%;background:#F77622"></i><b class="th" style="left:30%"></b><b class="th" style="left:45%"></b></div><span class="num fragment" data-fragment-index="1">6.5</span>
+          <span class="fragment" data-fragment-index="1">R64 #F79617</span><div class="bar fragment" data-fragment-index="1"><i style="width:67%;background:#F79617"></i><b class="th" style="left:30%"></b><b class="th" style="left:45%"></b></div><span class="num fragment" data-fragment-index="1">6.7</span>
+          <span class="fragment" data-fragment-index="1">R64 #FBB954</span><div class="bar fragment" data-fragment-index="1"><i style="width:88%;background:#FBB954"></i><b class="th" style="left:30%"></b><b class="th" style="left:45%"></b></div><span class="num fragment" data-fragment-index="1">8.8</span>
+          <span class="fragment" data-fragment-index="1">E32 #FEAE34</span><div class="bar fragment" data-fragment-index="1"><i style="width:97%;background:#FEAE34"></i><b class="th" style="left:30%"></b><b class="th" style="left:45%"></b></div><span class="num fragment" data-fragment-index="1">9.7</span>
+        </div>
+        <p class="tiny muted" style="margin-top:8px">Bar scale 0 to 10. Values from the report (Lospec hex + W3C formula).</p>
+      </div>
+      <div class="px">
+        <h3>Best text pair per palette</h3>
+        <table style="font-size:17px"><tbody>
+          <tr><td>AAP-64</td><td>20.2:1</td></tr><tr><td>Endesga 32</td><td>18.0:1</td></tr><tr><td>Apollo</td><td>16.7:1</td></tr>
+          <tr><td>NA16</td><td>15.6:1</td></tr><tr><td>Sweetie 16</td><td>15.3:1</td></tr><tr><td>Resurrect 64</td><td>15.2:1</td></tr>
+          <tr><td>Pear36</td><td>14.5:1</td></tr><tr><td>Lost Century</td><td class="muted">6.2:1</td></tr>
+        </tbody></table>
+        <p class="tiny muted">Colour-blindness not checked (try Coblis).</p>
+      </div>
+    </div>
+  </section>
+
+  <section data-transition="fade">
+    <div class="kicker">A · Contrast 2/2</div>
+    <h2>So crimson becomes a <span class="k">fill</span>, orange carries the text</h2>
+    <div class="cols c2" style="gap:30px">
+      <div class="px">
+        <h3>Don't</h3>
+        <p style="color:#AE2334;font-size:18px">Small crimson text on the dark background (#AE2334, 2.2:1)</p>
+        <p style="color:#B33831;font-size:18px">Mane crimson as body text (#B33831, 2.5:1)</p>
+        <h3 style="margin-top:20px">Do</h3>
+        <p style="color:#F79617;font-size:18px">Small accent text in orange #F79617 (6.7:1)</p>
+        <p style="color:#FBB954;font-size:18px">Or light orange #FBB954 (8.8:1)</p>
+        <p style="font-size:18px"><span style="background:#AE2334;color:#fff;padding:4px 10px">White on a crimson fill: 6.8:1</span></p>
+      </div>
+      <div>
+        <div style="background:#AE2334;padding:22px 24px;margin:4px 4px 22px;box-shadow:0 -4px 0 0 #6E2727,0 4px 0 0 #6E2727,-4px 0 0 0 #6E2727,4px 0 0 0 #6E2727">
+          <div style="font-family:var(--title);font-size:24px;color:#fff;line-height:1.4">Crimson shapes,<br>orange type,<br>navy-purple surfaces</div>
+        </div>
+        <p class="small">Large headings in crimson need the bright step: <span style="font-family:var(--title);font-size:16px;color:#E83B3B">#E83B3B</span> reaches <b>3.7:1</b> on #2E222F, which passes the 3:1 large-text line (computed for this deck, not in the report). This deck uses it for section titles.</p>
+        <p class="small muted">Write the rule into the design tokens before anyone draws a house.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="kicker">A · Web tokens</div>
+    <h2>Role tokens for the site layer</h2>
+    <table>
+      <thead><tr><th>Role</th><th>Endesga 32</th><th>Resurrect 64 (this deck)</th><th>Sweetie 16</th></tr></thead>
+      <tbody>
+        <tr><td>Background</td><td><i class="chip" style="background:#181425"></i>#181425</td><td><i class="chip" style="background:#2E222F"></i>#2E222F</td><td><i class="chip" style="background:#1A1C2C"></i>#1A1C2C</td></tr>
+        <tr><td>Surface</td><td><i class="chip" style="background:#262B44"></i>#262B44</td><td><i class="chip" style="background:#3E3546"></i>#3E3546</td><td><i class="chip" style="background:#333C57"></i>#333C57</td></tr>
+        <tr><td>Surface 2 / border</td><td><i class="chip" style="background:#3A4466"></i>#3A4466, <i class="chip" style="background:#5A6988"></i>#5A6988</td><td><i class="chip" style="background:#625565"></i>#625565</td><td><i class="chip" style="background:#566C86"></i>#566C86</td></tr>
+        <tr><td>Text</td><td><i class="chip" style="background:#FFFFFF"></i>#FFFFFF (18.0:1) or #C0CBDC</td><td><i class="chip" style="background:#FFFFFF"></i>#FFFFFF (15.2:1) or #C7DCD0</td><td><i class="chip" style="background:#F4F4F4"></i>#F4F4F4 (15.3:1)</td></tr>
+        <tr><td>Muted text</td><td><i class="chip" style="background:#8B9BB4"></i>#8B9BB4</td><td class="muted">not specified (deck: #9BABB2, 6.4:1)</td><td><i class="chip" style="background:#94B0C2"></i>#94B0C2</td></tr>
+        <tr><td>Accent</td><td><i class="chip" style="background:#F77622"></i>#F77622 (6.5:1), #FEAE34</td><td><i class="chip" style="background:#F79617"></i>#F79617 (6.7:1)</td><td><i class="chip" style="background:#EF7D57"></i>#EF7D57 (6.2:1), #FFCD75</td></tr>
+        <tr><td>Brand crimson (fills only)</td><td><i class="chip" style="background:#A22633"></i>#A22633</td><td><i class="chip" style="background:#AE2334"></i>#AE2334</td><td><i class="chip" style="background:#B13E53"></i>#B13E53</td></tr>
+        <tr><td>Success</td><td><i class="chip" style="background:#63C74D"></i>#63C74D</td><td class="muted">not specified (deck: #91DB69)</td><td class="muted">not specified</td></tr>
+        <tr><td>Link</td><td><i class="chip" style="background:#2CE8F5"></i>#2CE8F5</td><td class="muted">not specified (deck: #8FD3FF, 9.3:1)</td><td><i class="chip" style="background:#41A6F6"></i>#41A6F6</td></tr>
+      </tbody>
+    </table>
+    <p class="tiny muted">No standard palette-to-token workflow exists; one community "8-bit UI" palette had pairs down to ~1.1:1 (colorswall). Rule: dark and light bases from the palette, verify every text pair, saturated colours for accents, canvas strictly on-palette, HTML may add alpha. Light-theme pairs not computed.</p>
+  </section>
+
+  <!-- Fonts -->
+  <section>
+    <div class="kicker">A · Fonts 1/6</div>
+    <h2>Pixel type for titles, a <span class="k">reading face</span> for dialogue</h2>
+    <div class="cols c2" style="gap:30px">
+      <div>
+        <ul>
+          <li class="fragment">Every Google pixel family checked is <b>OFL</b> and has all Portuguese accents (ã ç é ê á à õ ó ô ú í Ã Ç É), read from each TTF's cmap</li>
+          <li class="fragment">That clears NES.css's old note that Press Start 2P "supports only English"</li>
+          <li class="fragment">Crispness = sizes at <b>multiples of the native pixel grid</b></li>
+          <li class="fragment">Legibility over art: dark translucent backing or a 1 px outline, "a really cheap solution" (cxong)</li>
+        </ul>
+      </div>
+      <div class="px">
+        <p style="font-family:var(--title);font-size:16px;line-height:1.6;color:var(--accent2)">"a very visually noisy thing that's not designed for long reads"</p>
+        <p class="small muted">itch.io community post on pixel fonts: "absolutely a display font".</p>
+        <p class="small">Accessibility: Xbox guideline 101 asks for configurable text; small text is a very common complaint from players with low vision. So ship a <b>readable-text toggle</b> to a non-pixel face. This deck has one: press <kbd style="font-family:var(--title);font-size:9px;background:var(--bg);padding:3px 5px">R</kbd>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="kicker">A · Fonts 2/6 · Google Fonts, all OFL</div>
+    <h2>Display faces, <span class="k">live</span></h2>
+    <div class="spec"><div class="nm">Press Start 2P<small>8 px em · crisp 8/16/24/32</small></div><div class="s" style="font-family:'Press Start 2P';font-size:16px">Olá! Ação, canção, você</div></div>
+    <div class="spec"><div class="nm">Jersey 10<small>~18.67 px em · crisp near 56</small></div><div class="s" style="font-family:'Jersey 10';font-size:56px;line-height:1">Olá! Ação, canção, você</div></div>
+    <div class="spec"><div class="nm">Jersey 15 / 20 / 25<small>2024, sporty, condensed</small></div><div class="s" style="font-size:30px;line-height:1.1"><span style="font-family:'Jersey 15'">Olá! Ação</span> · <span style="font-family:'Jersey 20'">canção</span> · <span style="font-family:'Jersey 25'">você</span></div></div>
+    <div class="spec"><div class="nm">Silkscreen<small>small-caps labels · 226 glyphs</small></div><div class="s" style="font-family:'Silkscreen';font-size:24px">Olá! Ação, canção, você</div></div>
+    <div class="spec"><div class="nm">Jacquard 12<small>blackletter · 21 px em</small></div><div class="s" style="font-family:'Jacquard 12';font-size:42px;line-height:1">Olá! Ação, canção, você</div></div>
+    <div class="spec"><div class="nm">Micro 5 / Tiny5<small>HUD · Micro 5 crisp 11/22/33</small></div><div class="s" style="font-size:33px;line-height:1.1"><span style="font-family:'Micro 5'">Olá! Ação, canção</span> · <span style="font-family:'Tiny5';font-size:24px">você</span></div></div>
+    <div class="spec"><div class="nm">Sixtyfour · Workbench<small>stylised, scanline axes</small></div><div class="s" style="font-size:20px"><span style="font-family:'Sixtyfour'">Olá! Ação</span> · <span style="font-family:'Workbench';font-size:24px">canção, você</span></div></div>
+  </section>
+
+  <section>
+    <div class="kicker">A · Fonts 3/6 · reading faces</div>
+    <h2>Dialogue and chat, <span class="k">live</span></h2>
+    <div class="cols c2" style="gap:26px">
+      <div class="px">
+        <div class="kicker">Pixelify Sans · OFL · variable</div>
+        <p style="font-family:'Pixelify Sans';font-size:24px;margin-bottom:6px">Olá! Ação, canção, você</p>
+        <p style="font-family:'Pixelify Sans';font-size:20px;color:var(--text2)"><span style="color:var(--accent)">jah:</span> Welcome to the gaming shed. Tonight it's a chiptune loop at 140 bpm. Want to come in?</p>
+      </div>
+      <div class="px">
+        <div class="kicker">VT323 · OFL · monospace</div>
+        <p style="font-family:'VT323';font-size:30px;margin-bottom:6px;line-height:1">Olá! Ação, canção, você</p>
+        <p style="font-family:'VT323';font-size:26px;color:var(--text2);line-height:1.05"><span style="color:var(--accent)">marco&gt;</span> can we try the bassline at 90 bpm?<br><span style="color:var(--link)">jah&gt;</span> sim! swapping the pattern now</p>
+      </div>
+      <div class="px">
+        <div class="kicker">Inter · OFL · the readable toggle</div>
+        <p style="font-family:'Inter';font-size:21px;margin-bottom:6px">Olá! Ação, canção, você</p>
+        <p style="font-family:'Inter';font-size:17px;color:var(--text2)"><span style="color:var(--accent)">jah:</span> Welcome to the gaming shed. Tonight it's a chiptune loop at 140 bpm. Want to come in?</p>
+      </div>
+      <div class="px">
+        <div class="kicker">Kode Mono · OFL · code</div>
+        <pre style="margin:0;font-size:16px;background:var(--bg)"><code>note("c3 eb3 g3 bb3")
+  .s("square").lpf(1200)
+// Olá! Ação, canção, você</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="kicker">A · Fonts 4/6 · not on Google Fonts</div>
+    <h2>CC0 and OFL faces you would <span class="k">self-host</span></h2>
+    <div class="cols c4" style="gap:18px;align-items:start">
+      <figure><img src="images/monogram-game-ready.png" alt="monogram specimen: game-ready" style="width:100%"><figcaption><b>monogram</b> · CC0 · 5 px fixed width · lists português · ships a bitmap atlas PNG + JSON. <a href="https://datagoblin.itch.io/monogram">datagoblin.itch.io/monogram</a></figcaption></figure>
+      <figure><img src="images/m5x7-specimen.png" alt="m5x7 specimen" style="width:100%"><figcaption><b>m5x7</b> · CC0 · crisp at multiples of 16 px · Portuguese accents <b>unverified</b>. <a href="https://managore.itch.io/m5x7">managore.itch.io/m5x7</a></figcaption></figure>
+      <div>
+        <figure><img src="images/departure-mono-og.png" alt="Departure Mono preview" style="width:100%"><figcaption><b>Departure Mono</b> · OFL (site MIT) · steps of 11 px · code and the Strudel editor. <a href="https://github.com/rektdeckard/departure-mono">github.com/rektdeckard/departure-mono</a></figcaption></figure>
+        <figure style="margin-top:12px"><img src="images/kenney-fonts-preview.png" alt="Kenney Fonts preview" style="width:100%"><figcaption><b>Kenney Fonts</b> · CC0 · 11 files. <a href="https://kenney.nl/assets/kenney-fonts">kenney.nl/assets/kenney-fonts</a></figcaption></figure>
+      </div>
+      <figure><img src="images/fusion-pixel-8px.png" alt="Fusion Pixel 8 px preview" style="width:100%"><figcaption><b>Fusion Pixel</b> · OFL-1.1 · 8/10/12 px · full-Unicode chat fallback; a "temporary transitional project". <a href="https://github.com/TakWolf/fusion-pixel-font">github.com/TakWolf/fusion-pixel-font</a></figcaption></figure>
+    </div>
+    <p class="tiny muted" style="margin-top:10px">Images are the font authors' own previews, shown with the font's licence; the image files carry no separate licence.</p>
+  </section>
+
+  <section>
+    <div class="kicker">A · Fonts 5/6 · pairings (none tested)</div>
+    <h2>Three pairings</h2>
+    <div class="cols c3" style="gap:24px">
+      <div class="px">
+        <h3>A · all pixel</h3>
+        <p style="font-family:'Press Start 2P';font-size:16px;line-height:1.5;color:var(--crimson-hi)">Gaming Shed</p>
+        <p class="small">Titles: Press Start 2P 16/24/32<br>Dialogue + chat: <b>monogram</b> or m5x7 at 32 px (self-host, see previous slide)<br>Code: Departure Mono 22 px</p>
+        <p class="tiny muted">Most character, hardest to read at length.</p>
+      </div>
+      <div class="px hi">
+        <h3>B · readable</h3>
+        <p style="font-family:'Jersey 20';font-size:40px;line-height:1;color:var(--crimson-hi);margin-bottom:8px">Gaming Shed</p>
+        <p style="font-family:'Pixelify Sans';font-size:19px">jah: Bem-vindo! Want to come in?</p>
+        <p style="font-family:'Inter';font-size:15px;color:var(--text2)">marco: chat history in Inter, Nuxt UI's default</p>
+        <p class="tiny muted">Titles Jersey 15/20, dialogue Pixelify Sans, chat Inter, code Departure Mono.</p>
+      </div>
+      <div class="px">
+        <h3>C · zero hosting</h3>
+        <p style="font-family:'Silkscreen';font-size:24px;line-height:1.2;color:var(--crimson-hi)">Gaming Shed</p>
+        <p style="font-family:'VT323';font-size:26px;line-height:1">jah: Bem-vindo! Want to come in?</p>
+        <p style="font-family:'Kode Mono';font-size:15px;color:var(--green)">s("square").fast(2)</p>
+        <p class="tiny muted">All from Google: Silkscreen or Press Start 2P labels, VT323 dialogue and chat, VT323 or Kode Mono code.</p>
+      </div>
+    </div>
+    <p class="small" style="margin-top:12px">The report's stack names <b>Press Start 2P or Jersey</b> titles + <b>monogram</b> dialogue + <b>Departure Mono</b> code + an <b>Inter</b> toggle; set C is its fallback.</p>
+  </section>
+
+  <section>
+    <div class="kicker">A · Fonts 6/6 · crisp rendering</div>
+    <h2>Two halves: <span class="k">browser</span> and <span class="k">PixiJS</span></h2>
+    <div class="cols c2" style="gap:30px">
+      <div class="px">
+        <h3>Browser (Nuxt pages)</h3>
+        <ul class="small">
+          <li><code>font-smooth</code> is non-standard; the prefixed variants "only work on macOS" (MDN)</li>
+          <li>The lever: native-multiple sizes, whole-pixel line heights</li>
+          <li><code>image-rendering: pixelated</code> on frames and sprites</li>
+        </ul>
+      </div>
+      <div class="px">
+        <h3>PixiJS v8 canvas</h3>
+        <ul class="small">
+          <li>BitmapText draws from a pre-built atlas; resolution is fixed at creation</li>
+          <li>Install at the native size with the accented range, then scale the stage by an integer</li>
+        </ul>
+<pre><code>BitmapFont.install({
+  name: 'monogram16',
+  style: { fontFamily: 'monogram', fontSize: 16 },
+  chars: [['a','z'],['A','Z'],['0','9'],'ãçéêáàõóôúíÃÇÉ!?.,'],
+  textureStyle: { scaleMode: 'nearest' },
+})</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- UI -->
+  <section>
+    <div class="kicker">A · UI frames 1/4</div>
+    <h2>CSS kits: <span class="k">dormant or not game-like</span></h2>
+    <div class="cols c21" style="gap:24px">
+      <table style="font-size:17px">
+        <thead><tr><th>Kit</th><th>Licence</th><th>State</th><th>Look</th></tr></thead>
+        <tbody>
+          <tr><td><a href="https://github.com/nostalgic-css/NES.css">NES.css</a></td><td>MIT</td><td>~21.9k stars; npm 2.3.0 from 2022; last push Jan 2024</td><td>NES, CSS-only</td></tr>
+          <tr><td><a href="https://github.com/RonenNess/RPGUI">RPGUI</a></td><td>zlib</td><td>last push 2023</td><td>fantasy RPG</td></tr>
+          <tr><td>98.css · XP.css · 7.css</td><td>MIT</td><td>maintained</td><td>Windows, not a game</td></tr>
+          <tr><td><a href="https://github.com/micah5/psone.css">PSone.css</a></td><td>MIT</td><td>last push 2023</td><td>PlayStation menus</td></tr>
+          <tr><td><a href="https://github.com/kristopolous/BOOTSTRA.386">BOOTSTRA.386</a></td><td>-</td><td>-</td><td>DOS Bootstrap theme</td></tr>
+          <tr><td><a href="https://nigelotoole.github.io/pixel-borders">pixel-borders</a></td><td>MIT</td><td>small SCSS mixin</td><td>stepped corners</td></tr>
+          <tr><td><a href="https://www.8bitcn.com/docs/components">8bitcn/ui</a></td><td>not verified</td><td>100+ components</td><td>React only</td></tr>
+        </tbody>
+      </table>
+      <div>
+        <figure class="photo"><img src="images/nes-css-dialog.png" alt="NES.css dialog screenshot" style="width:100%"><figcaption>NES.css dialog. <a href="https://github.com/nostalgic-css/NES.css">github.com/nostalgic-css/NES.css</a> · MIT</figcaption></figure>
+        <p class="small" style="margin-top:14px">With Nuxt UI 4 on Tailwind 4, a global kit that styles bare elements would likely clash with the preflight. <b>Re-implement 2 or 3 looks</b> (pixel border, inset panel, pressed button) as Tailwind classes; use the kits as references. This deck's panels are that: four box-shadows.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="kicker">A · UI frames 2/4</div>
+    <h2>One <span class="k">9-slice</span> panel for both layers</h2>
+    <div class="cols c12" style="gap:28px">
+      <div>
+        <figure><img src="images/kenney-pixel-ui-pack-preview.png" alt="Kenney Pixel UI Pack preview" style="width:100%"><figcaption>Kenney Pixel UI Pack: 750 files of panels and buttons. <a href="https://kenney.nl/assets/pixel-ui-pack">kenney.nl/assets/pixel-ui-pack</a> · CC0</figcaption></figure>
+        <figure style="margin-top:12px"><img src="images/kenney-ui-pack-preview.png" alt="Kenney UI Pack preview" style="width:66%"><figcaption>Kenney UI Pack: 430 files. <a href="https://kenney.nl/assets/ui-pack">kenney.nl/assets/ui-pack</a> · CC0</figcaption></figure>
+      </div>
+      <div>
+        <div class="flow" style="flex-direction:column;align-items:stretch;gap:6px">
+          <div class="nd o">One Kenney panel PNG (CC0, repo-safe)</div>
+          <div class="ar" style="text-align:center">▾ ▾</div>
+          <div style="display:flex;gap:10px"><div class="nd" style="flex:1">Nuxt pages<br><code>border-image</code></div><div class="nd" style="flex:1">PixiJS canvas<br><code>NineSliceSprite</code></div></div>
+          <div class="ar" style="text-align:center">▾</div>
+          <div class="nd">Visually identical frame in DOM and canvas</div>
+        </div>
+<pre style="margin-top:14px"><code>.panel {
+  border: 12px solid transparent;
+  border-image: url(panel.png) 4 fill / 12px;
+  image-rendering: pixelated;
+}</code></pre>
+        <div class="px linkcard"><h4>Ready-made VN look (not downloaded)</h4><p>One Level Studio Visual Novel Dialogue GUI: 102 PNG/SVG, light and dark, 7 colours. Free for commercial use, <b>no redistribution</b>: keep sources out of a public repo. Preview at <a href="https://onelevelstudio.itch.io/dialogue-gui">onelevelstudio.itch.io/dialogue-gui</a></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="kicker">A · UI frames 3/4</div>
+    <h2>The scene card follows a <span class="k">stable convention</span></h2>
+    <div class="cols c2" style="gap:30px">
+      <div class="px">
+        <h3>Four parts (abratabia)</h3>
+        <ol class="small">
+          <li class="fragment">Name</li>
+          <li class="fragment">Portrait, about 64 to 128 px beside the text</li>
+          <li class="fragment">Text body, usually at the bottom of the screen</li>
+          <li class="fragment">Advance indicator</li>
+        </ol>
+        <p class="small muted">Commercial VNs give a character 8 to 30 expression variants (gamedesignskills).</p>
+      </div>
+      <div class="px">
+        <h3>Ren'Py as a spec</h3>
+        <ul class="small">
+          <li>Click-to-continue indicator, nestled after the text or fixed</li>
+          <li>Styled name box; portrait appears when its character speaks</li>
+          <li>Text speed as a user setting</li>
+        </ul>
+        <h3 style="margin-top:12px">For jaime</h3>
+        <ul class="small">
+          <li>Drawn room background; host's large chibi portrait on the left</li>
+          <li>Name-plate tab on the box's top edge; blinking ▼</li>
+          <li>Typewriter: 1st click completes, 2nd advances; instant under <code>prefers-reduced-motion</code></li>
+          <li>Enter / Back as two stacked buttons</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section data-transition="fade" class="scene-slide">
+    <div class="kicker">A · UI frames 4/4 · live mock-up (click the box)</div>
+    <div class="scene">
+      <div class="room">
+        <div class="wall"></div><div class="floor"></div><div class="win"></div><div class="poster"></div>
+        <div class="shelf">
+          <b style="left:12px;background:#E83B3B"></b><b style="left:30px;background:#4D9BE6"></b><b style="left:48px;background:#FBB954"></b><b style="left:66px;background:#1EBC73"></b><b style="left:84px;background:#A884F3"></b>
+          <i style="left:14px;background:#F79617"></i><i style="left:32px;background:#30E1B9"></i><i style="left:50px;background:#F68181"></i><i style="left:68px;background:#4D65B4"></i><i style="left:120px;width:36px;height:40px;background:#C7DCD0"></i>
+        </div>
+        <div class="rug"></div>
+      </div>
+      <div class="portrait"><div class="pix" id="lion"></div><div class="note">portrait placeholder<br>(jah-v3 chibi goes here)</div></div>
+      <div class="dbox" id="dbox">
+        <div class="nameplate">JAH</div>
+        <div class="dtext" id="dtext"></div>
+        <div class="adv" id="adv">▼</div>
+      </div>
+      <div class="btns"><button class="pbtn go">Enter <span style="font-family:var(--body);font-size:16px">▸</span></button><button class="pbtn back">Back</button></div>
+    </div>
+  </section>
+</section>
+
+<!-- ===================== B. ASSETS ===================== -->
+<section>
+  <section data-transition="slide">
+    <div class="sectiontitle"><span>B</span> Assets<br>&amp; licences</div>
+    <p style="font-size:24px;color:var(--text2)">CC0 families cover the map. Every host must be drawn in-house.</p>
+  </section>
+
+  <section>
+    <div class="kicker">B · Packs 1/4 · first choice</div>
+    <h2>Ninja Adventure <span class="tag gr">CC0</span></h2>
+    <div class="cols c21" style="gap:22px;align-items:start">
+      <figure><img src="images/ninja-adventure-village.gif" alt="Ninja Adventure animated village scene" style="width:100%"><figcaption>Village scene. <a href="https://pixel-boy.itch.io/ninja-adventure-asset-pack">pixel-boy.itch.io/ninja-adventure-asset-pack</a> · CC0 1.0</figcaption></figure>
+      <div>
+        <figure><img src="images/ninja-adventure-facesets.png" alt="Ninja Adventure portrait facesets" style="width:100%"><figcaption>Portrait facesets · same page · CC0 1.0</figcaption></figure>
+        <ul class="small" style="margin-top:12px">
+          <li>16x16; 50+ animated characters with facesets</li>
+          <li>Interior and exterior tiles, UI, 37 music tracks, 2 fonts</li>
+          <li>Characters are small chibi humans and ninjas, not anthro</li>
+          <li class="muted">Exact walk frames and palette: still open</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="kicker">B · Packs 2/4 · second choice</div>
+    <h2>Kenney <span class="tag gr">CC0</span> <span class="small muted" style="font-family:var(--body)">"Attribution is not required"</span></h2>
+    <div class="cols c3" style="gap:16px">
+      <figure><img src="images/kenney-tiny-town-sample.png" alt="Kenney Tiny Town sample" style="width:100%"><figcaption><b>Tiny Town</b>: 16x16, 130 files. <a href="https://kenney.nl/assets/tiny-town">kenney.nl/assets/tiny-town</a> · CC0</figcaption></figure>
+      <figure><img src="images/kenney-rpg-urban-sample.png" alt="Kenney RPG Urban Pack sample" style="width:100%"><figcaption><b>RPG Urban</b>: 16x16, 480 files. <a href="https://kenney.nl/assets/rpg-urban-pack">kenney.nl/assets/rpg-urban-pack</a> · CC0</figcaption></figure>
+      <figure><img src="images/kenney-roguelike-rpg-sample.png" alt="Kenney Roguelike RPG Pack sample" style="width:100%"><figcaption><b>Roguelike RPG</b>: 1,700 files incl. furniture. <a href="https://kenney.nl/assets/roguelike-rpg-pack">kenney.nl/assets/roguelike-rpg-pack</a> · CC0</figcaption></figure>
+      <figure><img src="images/kenney-roguelike-characters-sample.png" alt="Kenney Roguelike Characters sample" style="width:100%"><figcaption><b>Roguelike Characters</b>. <a href="https://kenney.nl/assets/roguelike-characters">kenney.nl/assets/roguelike-characters</a> · CC0</figcaption></figure>
+      <figure><img src="images/kenney-animal-pack-preview.png" alt="Kenney Animal Pack preview" style="width:100%"><figcaption><b>Animal Pack</b>: simple heads, host placeholders only. <a href="https://kenney.nl/assets/animal-pack-redux">kenney.nl/assets/animal-pack-redux</a> · CC0</figcaption></figure>
+      <div class="px small" style="align-self:start"><p>No confirmed walk cycles in the Kenney packs.</p><p class="muted">Kenney's bundled licence text on AI: still to check before launch.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="kicker">B · Packs 3/4 · LPC</div>
+    <h2>LPC: the only free <span class="k">character generator</span></h2>
+    <div class="cols c2" style="gap:30px">
+      <div>
+        <ul>
+          <li><b>64x64 frames</b>: walk, run, slash, cast and more, four directions</li>
+          <li>Wolf, minotaur, mouse, rabbit, rat and boar heads; cat and wolf ears and tails; <b>no lion head</b></li>
+          <li>Per-layer licences: CC0, CC-BY, OGA-BY, CC-BY-SA, GPL</li>
+          <li>Credit every author "accessible from within your game or app"; CC-BY-SA layers push share-alike onto derivatives</li>
+          <li>32x32 terrain and 64x64 characters do not mix cleanly with 16x16 families</li>
+        </ul>
+      </div>
+      <div>
+        <div class="px linkcard"><h4>Generator (not screenshotted)</h4><p>Try it at <a href="https://liberatedpixelcup.github.io/Universal-LPC-Spritesheet-Character-Generator/">liberatedpixelcup.github.io/Universal-LPC-Spritesheet-Character-Generator</a></p></div>
+        <div class="px linkcard" style="margin-top:16px"><h4>Example sheet</h4><p><a href="https://opengameart.org/content/universal-lpc-sprite-male-01">opengameart.org/content/universal-lpc-sprite-male-01</a> · CC-BY-SA 3.0 / GPL 3.0, credit required. Not downloaded: share-alike art stays out of this repo.</p></div>
+        <div class="px linkcard" style="margin-top:16px"><h4>OpenGameArt 16x16 (seen via snippets only)</h4><p>russpuppy "RPG Tileset" (CC0), Shade "Puny World" (CC0). The site returned 403. <a href="https://opengameart.org/content/rpg-tileset">opengameart.org/content/rpg-tileset</a></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="kicker">B · Packs 4/4 · linked, not downloaded</div>
+    <h2>Packs shown as links (licence forbids redistribution or is unclear)</h2>
+    <div class="cols c4" style="gap:16px">
+      <div class="px linkcard"><h4>LimeZu Serene Village <span class="tag or">CC BY</span></h4><p>16x16 terrain, 24 houses, no characters. Preview at <a href="https://limezu.itch.io/serenevillagerevamped">limezu.itch.io/serenevillagerevamped</a></p></div>
+      <div class="px linkcard"><h4>LimeZu Modern Interiors / Exteriors <span class="tag">PAID</span></h4><p>From USD 1.50; commercial with credit; no redistribution. Free version non-commercial. <a href="https://limezu.itch.io/moderninteriors">moderninteriors</a> · <a href="https://limezu.itch.io/modernexteriors">modernexteriors</a></p></div>
+      <div class="px linkcard"><h4>Sprout Lands <span class="tag">NC</span></h4><p>Free tier "can't be used in any commercial project". Preview at <a href="https://cupnooble.itch.io/sprout-lands-asset-pack">cupnooble.itch.io/sprout-lands-asset-pack</a></p></div>
+      <div class="px linkcard"><h4>Cainos Top Down Basic <span class="tag or">NO REDIST</span></h4><p>32x32, no characters, commercial OK. Preview at <a href="https://cainos.itch.io/pixel-art-top-down-basic">cainos.itch.io/pixel-art-top-down-basic</a></p></div>
+      <div class="px linkcard"><h4>Uncle Mugen backgrounds <span class="tag or">CUSTOM</span></h4><p>23 VN rooms, commercial OK, edits encouraged; silent on redistribution and AI; anime-realistic. <a href="https://alte.itch.io/uncle-mugens-backgrounds">alte.itch.io/uncle-mugens-backgrounds</a></p></div>
+      <div class="px linkcard"><h4>Pixel chef Music room <span class="tag">NO LICENCE</span></h4><p>No licence text: all rights reserved until the author confirms. <a href="https://pixel-chef.itch.io/music-room-asset-pack">pixel-chef.itch.io/music-room-asset-pack</a></p></div>
+      <div class="px linkcard"><h4>Mana Seed · Noraneko <span class="tag">NO AI</span></h4><p>Banned with AI content: out for jaime. <a href="https://seliel-the-shaper.itch.io/character-base">Mana Seed</a> · <a href="https://noranekogames.itch.io/yumebackground">Noraneko</a></p></div>
+      <div class="px linkcard"><h4>CraftPix · Gather <span class="tag">NO TRAIN</span></h4><p>CraftPix bans AI training. Gather is proprietary, reference only. <a href="https://craftpix.net/file-licenses/">craftpix.net/file-licenses</a> · <a href="https://www.gather.town/whats-new-2-0">gather.town</a></p></div>
+    </div>
+  </section>
+
+  <section data-transition="fade">
+    <div class="kicker">B · Licence tiers</div>
+    <h2>Five tiers, <span class="k">green to red</span></h2>
+    <div class="tier-bar"></div>
+    <div class="tiers">
+      <div class="tier t1 fragment"><h4>GREEN<br>CC0</h4><ul><li>Kenney (all packs)</li><li>Ninja Adventure</li><li>42 DiceBear styles</li><li>Mr Fuffington cat</li></ul><p><b style="color:#FBFF86">Commit, remix, img2img, LoRA</b></p></div>
+      <div class="tier t2 fragment"><h4>YELLOW<br>CC BY</h4><ul><li>LimeZu Serene Village (CC BY 4.0)</li></ul><p><b style="color:#FBFF86">Reachable credits page</b></p></div>
+      <div class="tier t3 fragment"><h4>YELLOW-ORANGE<br>custom</h4><ul><li>Uncle Mugen: commercial OK, silent on AI</li><li>Cainos: no redistribution</li></ul><p><b style="color:#FBFF86">Use; keep out of public repo</b></p></div>
+      <div class="tier t4 fragment"><h4>ORANGE<br>paid</h4><ul><li>LimeZu Modern Interiors complete: credit, no redistribution</li></ul><p><b style="color:#FBFF86">Private submodule or R2</b></p></div>
+      <div class="tier t5 fragment"><h4>RED<br>excluded</h4><ul><li>Mana Seed: no GenAI, not "alongside AI imagery"</li><li>Noraneko: "NONE ... WITH AI IN ANY WAY"</li><li>CraftPix: no training</li><li>Sprout Lands free, LimeZu free: non-commercial</li></ul></div>
+    </div>
+    <p class="tiny muted" style="margin-top:12px">"No generative AI was used" tags describe how an asset was made, not a term on buyers. Creative Commons: licences "apply only when copyright permission is required"; ND content should not be used as training data.</p>
+  </section>
+
+  <section>
+    <div class="kicker">B · The gaps</div>
+    <h2>Free assets solve the <span class="k">cheap</span> part only</h2>
+    <div class="cols c3" style="gap:24px">
+      <div class="px red"><h3>Anthro portraits</h3><p class="small">No free, commercial-safe anthro animal portrait pack with expressions was found. Real sets are paid. Kenney animal heads work as placeholders.</p></div>
+      <div class="px red"><h3>Themed rooms</h3><p class="small">No free gaming shed, hip-hop stand, 80s stand or music studio. Uncle Mugen's rooms are generic and anime-realistic; may clash with chibi hosts.</p></div>
+      <div class="px red"><h3>Music props</h3><p class="small">Only tiny scattered packs, mostly without licence text: all rights reserved until the author confirms.</p></div>
+    </div>
+    <div class="px hi" style="margin-top:26px">
+      <p style="margin:0">So the hub's distinctiveness comes almost entirely from the <b>in-house SDXL pipeline</b>: jah-v3 plus the band for portraits and room backgrounds, quantised to the palette for sprites.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="kicker">B · The rule</div>
+    <h2>The <span class="k">AI-training</span> rule</h2>
+    <div class="px red" style="padding:26px 30px;margin-bottom:26px">
+      <p style="font-family:var(--title);font-size:16px;line-height:1.8;margin:0">No third-party art enters a LoRA dataset or img2img unless it is <span style="color:#FBB954">CC0</span> or <span style="color:#FBB954">Marco's own</span>.</p>
+    </div>
+    <div class="cols c3" style="gap:24px">
+      <div class="px"><h3>Repo</h3><p class="small">Non-CC0 packs stay out of the public repo: gitignored, private submodule or R2.</p></div>
+      <div class="px"><h3>Credits</h3><p class="small">A <code>/credits</code> route lists every pack, author, licence, link and change. Add palette and font authors too.</p></div>
+      <div class="px"><h3>Why so strict</h3><p class="small">jaime.stream has an AI chat participant and AI character art, so "no AI" packs are out entirely, not just for training.</p></div>
+    </div>
+  </section>
+</section>
+
+<!-- ===================== C. PIPELINE ===================== -->
+<section>
+  <section data-transition="slide">
+    <div class="sectiontitle"><span>C</span> Technical<br>pipeline</div>
+    <p style="font-size:24px;color:var(--text2)">PixiJS v8, Tiled and a Vue overlay reuse what already exists.</p>
+  </section>
+
+  <section>
+    <div class="kicker">C · Overview</div>
+    <h2>Three lanes into one Nuxt page</h2>
+    <div class="flow"><div class="lane">ART</div><div class="nd">SDXL + jah-v3 / rpgchara LoRA</div><div class="ar">▸</div><div class="nd">quantise to Resurrect 64</div><div class="ar">▸</div><div class="nd">Aseprite tags / packer</div><div class="ar">▸</div><div class="nd o">JSON hash atlas</div></div>
+    <div class="flow"><div class="lane">MAP</div><div class="nd">Ninja Adventure + Kenney tiles</div><div class="ar">▸</div><div class="nd">Tiled (doors in object layer)</div><div class="ar">▸</div><div class="nd">.tmj</div><div class="ar">▸</div><div class="nd o">pixi-tiledmap</div></div>
+    <div class="flow"><div class="lane">GAME</div><div class="nd">PixiJS v8 + pixi-viewport</div><div class="ar">▸</div><div class="nd">tap / keys → A*</div><div class="ar">▸</div><div class="nd">door → DialogueRunner</div><div class="ar">▸</div><div class="nd o">Vue scene card</div></div>
+    <div class="flow"><div class="lane">SITE</div><div class="nd">Enter</div><div class="ar">▸</div><div class="nd">pause ticker, <code>navigateTo</code></div><div class="ar">▸</div><div class="nd">composition room</div><div class="ar">▸</div><div class="nd o">Back: spawn at last door</div></div>
+    <p class="small muted" style="margin-top:14px">Already built in <code>studio/game</code>: Pixi setup, input, camera, atlas packer, Strudel player, panel.</p>
+  </section>
+
+  <section>
+    <div class="kicker">C · Sprites</div>
+    <h2>Formats converge on the <span class="k">JSON hash atlas</span></h2>
+    <div class="cols c21" style="gap:28px">
+      <table style="font-size:17px">
+        <thead><tr><th>Source</th><th>Grid</th><th>Into Pixi</th></tr></thead>
+        <tbody>
+          <tr><td>RPG Maker MZ</td><td>48x48, 4 directions x 3 patterns; matches our rpgchara grids (2026-11-22)</td><td>slice at build time</td></tr>
+          <tr><td>LPC</td><td>64x64, many actions x 4 directions</td><td>slice at build time</td></tr>
+          <tr><td>Aseprite 1.3.18.6</td><td>sheet export by tag</td><td><code>frameTags</code> → <code>animations</code></td></tr>
+          <tr><td>TexturePacker JSON hash</td><td>what our packer writes</td><td>native in Pixi v8 and Phaser</td></tr>
+        </tbody>
+      </table>
+      <div class="px">
+        <h3>Open: the scale tension</h3>
+        <div class="scale" style="margin:10px 0 12px">
+          <div style="width:32px;height:32px;background:#239063;color:#fff">16</div>
+          <div style="width:96px;height:96px;background:#4D65B4;color:#fff">48 px<br>sprite</div>
+        </div>
+        <p class="small">Our sprites are 48 px; CC0 tiles are 16 px. Either 48 px characters over upscaled tiles, or downscale and quantise the sprites. <b>Decide by eye</b> in the prototype.</p>
+        <p class="tiny muted">RPG Maker 3x4 walk is about a third of LPC's frames: the cheapest 4-direction cycle.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="kicker">C · Maps</div>
+    <h2><span class="k">Tiled</span> + pixi-tiledmap; doors as data</h2>
+    <div class="cols c2" style="gap:28px">
+      <table style="font-size:17px">
+        <thead><tr><th></th><th>Tiled</th><th>LDtk</th></tr></thead>
+        <tbody>
+          <tr><td>Releases</td><td>1.12 (Mar 2026), 1.12.2 (May), daily commits</td><td>last tag v1.5.3, Jan 2024</td></tr>
+          <tr><td>Pixi v8 loader</td><td>pixi-tiledmap 2.11.1 (2026-11-20, MIT)</td><td>none listed</td></tr>
+          <tr><td>Loader reads</td><td>TMJ/TMX; tile, object, image, group layers; animated tiles; nearest by default</td><td>-</td></tr>
+          <tr><td>Verdict</td><td><b>use</b></td><td>fallback via TMX export</td></tr>
+        </tbody>
+      </table>
+      <div>
+<pre><code>// Tiled object layer "doors"
+{ "name": "gaming-shed", "type": "door",
+  "x": 384, "y": 208, "width": 16, "height": 16,
+  "properties": [
+    { "name": "compositionId", "value": "chiptune" },
+    { "name": "patternId",     "value": "..." },
+    { "name": "hostId",        "value": "jah" } ] }</code></pre>
+        <p class="small"><code>@pixi/tilemap</code> 5.x caps a tilemap at 16k tiles; a 64x48 hub is ~3,072 per layer. Map areas that trigger actions: the WorkAdventure pattern.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="kicker">C · Engine</div>
+    <h2>Stay on <span class="k">PixiJS</span></h2>
+    <table>
+      <thead><tr><th>Engine</th><th>Version</th><th>Gives</th><th>Cost for us</th></tr></thead>
+      <tbody>
+        <tr class="pick"><td>PixiJS + pixi-viewport</td><td>8.23.0 (2026-11-11) · viewport 7.0.3</td><td>Renderer; follow, clamp, pinch-zoom from viewport</td><td>Reuses the platformer's loop, input, camera, packer, Strudel player</td></tr>
+        <tr><td>Phaser 4</td><td>stable Apr 2026, 4.2.1 (Jul)</td><td>Tiled loading, camera follow, Arcade physics, scenes</td><td>313 to 345 KB gzipped; rewrite of the game code</td></tr>
+        <tr><td>Excalibur</td><td>1.0 (Nov 2026)</td><td>Only engine with official Tiled and LDtk plugins</td><td>Rewrite</td></tr>
+      </tbody>
+    </table>
+    <p class="small" style="margin-top:12px">A top-down hub needs little physics. Phaser is the fallback if the Pixi side grows a lot of game systems.</p>
+  </section>
+
+  <section>
+    <div class="kicker">C · Tap-to-move</div>
+    <h2>A small <span class="k">in-house A*</span></h2>
+    <div class="cols c2" style="gap:28px">
+      <div>
+        <table style="font-size:17px">
+          <thead><tr><th>Option</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr><td>In-house grid A*</td><td>~100 lines; synchronous on a few thousand tiles, well within a frame</td></tr>
+            <tr><td>EasyStar.js</td><td>~7 KB, MIT, typed; last npm release 2020</td></tr>
+            <tr><td>PathFinding.js</td><td>last published 2016</td></tr>
+          </tbody>
+        </table>
+        <p class="small">Scaling: a 16:9 base (320x180 or 384x216) at the largest integer zoom, antialias off. General practice, not a cited rule.</p>
+      </div>
+      <div class="px">
+        <h3>UX (design inferences)</h3>
+        <ul class="small">
+          <li class="fragment">Tap snaps to the nearest walkable tile</li>
+          <li class="fragment">Doors and NPCs path to the tile in front of them</li>
+          <li class="fragment">A brief marker where you tapped</li>
+          <li class="fragment">Any key cancels the path; tap and keys feed one velocity</li>
+          <li class="fragment">Viewport drag off (or two-finger) so taps are unambiguous</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="kicker">C · Dialogue</div>
+    <h2>Typed JSON now, <span class="k">Ink</span> later</h2>
+    <div class="cols c2" style="gap:26px">
+      <div>
+<pre><code>type Node = { say: string; choices?: Choice[] }
+type Choice = { label: 'Enter' | 'Back' | 'Talk'; to?: string }
+
+const gamingShed: Record&lt;string, Node&gt; = {
+  start: { say: 'Olá! This is the gaming shed...',
+    choices: [{ label: 'Enter', to: 'room:chiptune' },
+              { label: 'Back' }] },
+}</code></pre>
+        <ul class="small">
+          <li>About 20 lines behind a <code>DialogueRunner</code> interface</li>
+          <li><b>Ink + inkjs</b>: MIT, zero deps, <code>Continue()</code> / <code>currentChoices</code>; Inky editor for writers</li>
+          <li>Yarn Spinner: no official JS runtime. Pixi'VN: GPL-3.0. Full VN engines want the page</li>
+          <li>Optional "Talk" hands off to the AI host; navigation stays authored</li>
+        </ul>
+      </div>
+      <figure class="photo"><img src="images/inky-editor.gif" alt="Inky editor screenshot" style="width:100%"><figcaption>Inky, the Ink editor. <a href="https://github.com/inkle/inky">github.com/inkle/inky</a> · repo MIT; screenshot © inkle Ltd</figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <div class="kicker">C · Nuxt embedding</div>
+    <h2>A client-only component on the <span class="k">Worker</span></h2>
+    <div class="cols c2" style="gap:26px">
+<pre><code>&lt;!-- components/HubGame.client.vue --&gt;
+&lt;script setup lang="ts"&gt;
+let app: import('pixi.js').Application | undefined
+onMounted(async () =&gt; {
+  const { Application } = await import('pixi.js')
+  app = new Application()
+  await app.init({ antialias: false, resizeTo: el.value })
+  // load map, sprites; resume at hub.lastDoorId
+})
+onBeforeUnmount(() =&gt; app?.destroy(
+  { removeView: true }, { releaseGlobalResources: true }))
+&lt;/script&gt;</code></pre>
+      <div>
+        <ul class="small">
+          <li>PixiJS v8 initialises asynchronously: <code>await app.init()</code></li>
+          <li>Destroy with <code>removeView</code> + <code>releaseGlobalResources</code>: fixes a crash on returning to a Pixi view after 8.13</li>
+          <li><b>Pinia</b>: <code>playerPos</code>, <code>lastDoorId</code>, <code>dialogOpen</code></li>
+          <li>Enter: pause ticker, <code>navigateTo</code> the room; Back: spawn one tile in front of the last door</li>
+          <li><code>&lt;NuxtPage keepalive&gt;</code> is the alternative for an instant return</li>
+          <li>SSR fallback lists the rooms for crawlers and no-JS visitors</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="kicker">C · Multiplayer (later)</div>
+    <h2>One hibernating <span class="k">Durable Object</span> per hub</h2>
+    <div class="cols c21" style="gap:26px">
+      <table style="font-size:17px">
+        <thead><tr><th>Option</th><th>Fit</th></tr></thead>
+        <tbody>
+          <tr class="pick"><td>DO + WebSocket Hibernation</td><td>Live presence; recommended</td></tr>
+          <tr><td>PartyServer (ex-PartyKit)</td><td>Same model, still "Work in Progress"</td></tr>
+          <tr><td>Agents SDK <code>setState</code></td><td>Low-frequency shared state, not positions</td></tr>
+          <tr><td>boardgame.io + bgio-partykit 0.1.0</td><td>Turn-based minigames, with risk</td></tr>
+          <tr><td>Colyseus</td><td>Does not run on Workers</td></tr>
+        </tbody>
+      </table>
+      <div class="px">
+        <h3>Costs</h3>
+        <ul class="small">
+          <li>Workers Paid minimum <b>USD 5/month</b> includes 1M requests and 400,000 GB-s</li>
+          <li>Incoming WebSocket messages bill <b>20:1</b></li>
+          <li>Cloudflare's hibernating chat example: <b>USD 20.65/month</b> for 100 objects x 100 sockets</li>
+          <li>Estimate: 100 player-hours at 10 Hz ≈ <b>180k</b> billable requests; one DO awake 24/7 stays inside the included duration</li>
+        </ul>
+        <p class="tiny muted">The estimate is the researcher's, not Cloudflare's.</p>
+      </div>
+    </div>
+  </section>
+</section>
+
+<!-- ===================== D. RECOMMENDATION ===================== -->
+<section>
+  <section data-transition="slide">
+    <div class="sectiontitle"><span>D</span> Decision</div>
+    <p style="font-size:24px;color:var(--text2)">The stack for the first prototype, the two choices that matter, and what is still open.</p>
+  </section>
+
+  <section>
+    <div class="kicker">D · Recommended stack 1/2 · identity</div>
+    <h2>Look and art</h2>
+    <table style="font-size:17px">
+      <thead><tr><th>Layer</th><th>Pick</th><th>Why</th><th>Fallback</th></tr></thead>
+      <tbody>
+        <tr><td>Theme</td><td>Cosy 16x16 map + hi-bit AI host portraits</td><td>Matches the vision; deepest CC0 pool; hosts carry identity</td><td>Soft pastel (Pear36 / NA16)</td></tr>
+        <tr><td>Palette</td><td><i class="chip" style="background:#AE2334"></i>Resurrect 64</td><td>Widest ramps; explicit commercial OK; 15.2:1</td><td>Endesga 32 (18.0:1)</td></tr>
+        <tr><td>Brand rule</td><td>Crimson fills + large type; orange #F79617 / #FBB954 small text</td><td>Crimson fails 4.5:1 everywhere</td><td>-</td></tr>
+        <tr><td>Fonts</td><td>Press Start 2P or Jersey; monogram; Departure Mono; Inter toggle</td><td>Display vs reading split</td><td>All-Google set C</td></tr>
+        <tr><td>UI frames</td><td>Kenney Pixel UI 9-slice: <code>border-image</code> + Pixi nine-slice</td><td>CC0, identical in DOM and canvas</td><td>One Level Studio GUI (private)</td></tr>
+        <tr><td>Map art</td><td>Ninja Adventure, then Kenney Tiny Town / Roguelike RPG</td><td>CC0, complete</td><td>LimeZu Serene Village (CC BY)</td></tr>
+        <tr><td>Hosts, rooms</td><td>In-house SDXL (jah-v3 + band), quantised for sprites</td><td>No free anthro portraits or themed rooms</td><td>Kenney animal heads</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <div class="kicker">D · Recommended stack 2/2 · code</div>
+    <h2>Engine and plumbing</h2>
+    <table style="font-size:17px">
+      <thead><tr><th>Layer</th><th>Pick</th><th>Why</th><th>Fallback</th></tr></thead>
+      <tbody>
+        <tr><td>Map editor</td><td>Tiled + pixi-tiledmap; doors as object properties</td><td>Active, v8 loader, data in the map</td><td>LDtk via TMX</td></tr>
+        <tr><td>Engine</td><td>PixiJS v8 + pixi-viewport</td><td>Reuses the platformer code; small</td><td>Phaser 4</td></tr>
+        <tr><td>Movement</td><td>Grid A* (or EasyStar); tap + keys into one velocity</td><td>Tiny grid, no stale dependency</td><td>PathFinding.js</td></tr>
+        <tr><td>Dialogue</td><td>Typed JSON behind <code>DialogueRunner</code>; Vue overlay card</td><td>20 lines for Enter/Back</td><td>Ink + inkjs</td></tr>
+        <tr><td>Embedding</td><td><code>HubGame.client.vue</code>, Pinia, destroy on unmount</td><td>Safe SSR on the Worker</td><td><code>&lt;NuxtPage keepalive&gt;</code></td></tr>
+        <tr><td>Multiplayer</td><td>Later: one hibernating DO per hub</td><td>Fits the USD 5 minimum</td><td>PartyServer</td></tr>
+      </tbody>
+    </table>
+    <p class="small" style="margin-top:12px">A navigation-only prototype can be built today from CC0 tiles, one palette, one font pair and the existing Pixi code.</p>
+  </section>
+
+  <section data-auto-animate>
+    <div class="kicker">D · What shifted</div>
+    <h2 data-id="shift">From "which retro era" to <span class="k">"which colour carries jah"</span></h2>
+    <div class="cols c2" style="gap:30px">
+      <div class="px red" data-id="s1"><h3>Colour</h3><p class="small">Every palette can draw a crimson lion; none can set crimson text. The brand is crimson shapes framed by orange type on dark navy-purple surfaces.</p></div>
+      <div class="px" data-id="s2"><h3>Art</h3><p class="small">Free assets cover grass, paths, roofs, panels. None cover anthro hosts, themed rooms or music props: distinctiveness comes from the in-house pipeline.</p></div>
+    </div>
+  </section>
+  <section data-auto-animate>
+    <div class="kicker">D · Settle in the first prototype session</div>
+    <h2 data-id="shift">Two choices <span class="k">worth settling first</span></h2>
+    <div class="cols c2" style="gap:30px">
+      <div class="px red" data-id="s1"><h3>1 · Training-data rule</h3><p class="small">Adopt "CC0 or Marco's own only" for LoRA datasets and img2img, and the repo split (public CC0, private paid) before the first asset is committed.</p></div>
+      <div class="px hi" data-id="s2"><h3>2 · Sprite scale</h3><p class="small">16 px tiles vs 48 px RPG Maker sprites: upscale tiles, or downscale and quantise sprites. Decide by eye on a test map.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="kicker">D · Questions for Marco (answer by number)</div>
+    <h2>Choices and open facts</h2>
+    <div class="cols c2" style="gap:28px">
+      <div class="px">
+        <h3>Choices</h3>
+        <ol class="small">
+          <li>Palette: Resurrect 64, or Endesga 32 for punch?</li>
+          <li>Font pairing: A (all pixel), B (readable) or C (all Google)?</li>
+          <li>Theme: confirm the hybrid (cosy map + hi-bit portraits)?</li>
+          <li>Sprite scale: 48 px sprites over upscaled tiles, or 16 px quantised sprites?</li>
+          <li>Adopt the CC0-or-own training rule now?</li>
+          <li>Does this deck's look (panels, type, colours) feel like jaime?</li>
+        </ol>
+      </div>
+      <div class="px">
+        <h3>Facts to check before public launch</h3>
+        <ol class="small" start="7">
+          <li>Portuguese coverage of m5x7</li>
+          <li>Ninja Adventure's exact walk frames and palette</li>
+          <li>LPC sheet row order</li>
+          <li>Lospec's general terms</li>
+          <li>Kenney's bundled licence text on AI</li>
+          <li>WorkAdventure licence</li>
+        </ol>
+        <p class="tiny muted">None blocks a navigation-only prototype. Still open from the vision: who jah is, hub music.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="kicker">D · Caveats</div>
+    <h2>What this research is <span class="k">not</span></h2>
+    <ul>
+      <li class="fragment"><b>Nothing was tested visually.</b> Style claims read hex values, licence text and previews. This deck is the first visual test.</li>
+      <li class="fragment">Mood and fit judgements in the themes table are the researcher's inferences.</li>
+      <li class="fragment">Character-to-palette mappings are hex reasoning; no jah sprite was quantised.</li>
+      <li class="fragment">Colour-blindness not checked; light-theme token pairs not computed.</li>
+      <li class="fragment">Stardew sprite sizes come from a modder forum; tap-to-move UX and 320x180 scaling are general practice.</li>
+      <li class="fragment">Preview images rarely carry their own licence; here only CC0, MIT, OFL/CC0 font specimens and Lospec swatches are downloaded.</li>
+      <li class="fragment">Versions and dates as of 2026-11-23; the multiplayer cost estimate is the researcher's.</li>
+    </ul>
+  </section>
+</section>
+
+<!-- ===================== SOURCES ===================== -->
+<section>
+  <section>
+    <div class="kicker">Sources and credits</div>
+    <h2>Credits</h2>
+    <div class="cols c3 tiny" style="gap:22px;line-height:1.45">
+      <div>
+        <h3>Images in this deck</h3>
+        <p>Kenney (CC0): <a href="https://kenney.nl/assets/tiny-town">Tiny Town</a>, <a href="https://kenney.nl/assets/rpg-urban-pack">RPG Urban</a>, <a href="https://kenney.nl/assets/roguelike-rpg-pack">Roguelike RPG</a>, <a href="https://kenney.nl/assets/roguelike-characters">Roguelike Characters</a>, <a href="https://kenney.nl/assets/animal-pack-redux">Animal Pack</a>, <a href="https://kenney.nl/assets/ui-pack">UI Pack</a>, <a href="https://kenney.nl/assets/pixel-ui-pack">Pixel UI Pack</a>, <a href="https://kenney.nl/assets/kenney-fonts">Kenney Fonts</a></p>
+        <p>Ninja Adventure by Pixel-boy (CC0): <a href="https://pixel-boy.itch.io/ninja-adventure-asset-pack">itch.io</a></p>
+        <p>Fonts (font licences): <a href="https://datagoblin.itch.io/monogram">monogram</a> CC0, <a href="https://managore.itch.io/m5x7">m5x7</a> CC0, <a href="https://github.com/rektdeckard/departure-mono">Departure Mono</a> OFL, <a href="https://github.com/TakWolf/fusion-pixel-font">Fusion Pixel</a> OFL</p>
+        <p><a href="https://github.com/nostalgic-css/NES.css">NES.css</a> MIT · <a href="https://github.com/inkle/inky">Inky</a> MIT (© inkle)</p>
+        <p>Swatch strips from <a href="https://lospec.com/palette-list">Lospec</a></p>
+      </div>
+      <div>
+        <h3>Palettes</h3>
+        <p>Resurrect 64: Kerrie Lake · Endesga 32: ENDESGA · Apollo: AdamCYounis · AAP-64: Adigun A. Polack · Sweetie 16: GrafxKid · Pear36: PineappleOnPizza · NA16: Nauris</p>
+        <h3 style="margin-top:12px">Web fonts (Google Fonts, OFL)</h3>
+        <p>Press Start 2P, Pixelify Sans, Jersey 10/15/20/25, Silkscreen, Jacquard 12, Micro 5, Tiny5, VT323, Sixtyfour, Workbench, Kode Mono, Inter</p>
+        <h3 style="margin-top:12px">Deck</h3>
+        <p><a href="https://revealjs.com">reveal.js</a> 5.1.0 (MIT) via cdnjs</p>
+      </div>
+      <div>
+        <h3>Key sources</h3>
+        <p><a href="https://lospec.com/palette-list">Lospec</a> · <a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html">WCAG contrast</a> · <a href="https://www.slynyrd.com/blog/2018/1/10/pixelblog-1-color-palettes">Slynyrd</a> · <a href="https://github.com/google/fonts">google/fonts</a> · <a href="https://cxong.github.io/2019/09/tips-for-legible-pixel-fonts">cxong</a> · <a href="https://pixijs.com/8.x/guides/components/scene-objects/text/bitmap">PixiJS BitmapText</a> · <a href="https://www.renpy.org/doc/html/dialogue.html">Ren'Py</a> · <a href="https://kenney.nl/support">Kenney support</a> · <a href="https://selieltheshaper.weebly.com/user-license.html">Mana Seed licence</a> · <a href="https://craftpix.net/file-licenses/">CraftPix</a> · <a href="https://creativecommons.org/using-cc-licensed-works-for-ai-training-2/">CC on AI training</a> · <a href="https://raw.githubusercontent.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator/master/README.md">ULPC</a> · <a href="https://www.mapeditor.org/">Tiled</a> · <a href="https://github.com/riebel/pixi-tiledmap">pixi-tiledmap</a> · <a href="https://ldtk.io/api/">LDtk</a> · <a href="https://unpkg.com/phaser@4.2.1/README.md">Phaser</a> · <a href="https://github.com/pixijs-userland/pixi-viewport">pixi-viewport</a> · <a href="https://github.com/prettymuchbryce/easystarjs">EasyStar</a> · <a href="https://github.com/y-lohse/inkjs">inkjs</a> · <a href="https://nuxt.com/docs/4.x/api/components/nuxt-page">Nuxt</a> · <a href="https://developers.cloudflare.com/durable-objects/platform/pricing/">DO pricing</a> · <a href="https://github.com/cloudflare/partykit">partyserver</a></p>
+        <p class="muted">Full list with every link: <em>reports/Top down hub game research.md</em>.</p>
+      </div>
+    </div>
+  </section>
+</section>
+
+</div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/reveal.min.js"></script>
+<script>
+(function(){
+  // readable-text toggle (per-viewer convenience)
+  function setReadable(on){ document.documentElement.dataset.readable = on ? '1' : '0'; try{ localStorage.setItem('hub-readable', on ? '1' : '0'); }catch(e){} }
+  try{ if(localStorage.getItem('hub-readable') === '1') document.documentElement.dataset.readable = '1'; }catch(e){}
+
+  // 12x12 placeholder lion, Resurrect 64 colours
+  var C = {M:'#B33831',D:'#6E2727',F:'#E6904E',L:'#FBB954',E:'#2E222F',N:'#9E4539',J:'#4D65B4'};
+  var rows = ['..MMMMMMMM..','.MMDMMMMDMM.','MMMFFFFFFMMM','MMFFFFFFFFMM','MMFEFFFFEFMM','MMFFFLLFFFMM',
+              'MMFFLNNLFFMM','.MMFLLLLFMM.','..MMFFFFMM..','...JJJJJJ...','..JJJLLJJJ..','..JJJJJJJJ..'];
+  var lion = document.getElementById('lion');
+  rows.join('').split('').forEach(function(ch){ var d = document.createElement('i'); if(C[ch]) d.style.background = C[ch]; lion.appendChild(d); });
+
+  // typewriter dialogue
+  var lines = ["Olá! This is the gaming shed. Tonight we're composing a chiptune loop at 140 bpm.",
+               "The chat is arguing about the bassline. Want to come in?"];
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var el = document.getElementById('dtext'), adv = document.getElementById('adv');
+  var idx = 0, pos = 0, timer = null;
+  function show(){ el.textContent = lines[idx].slice(0, pos); adv.style.display = pos >= lines[idx].length ? '' : 'none'; }
+  function type(){ clearInterval(timer); pos = reduce ? lines[idx].length : 0; show();
+    if(reduce) return;
+    timer = setInterval(function(){ pos++; show(); if(pos >= lines[idx].length) clearInterval(timer); }, 28); }
+  document.getElementById('dbox').addEventListener('click', function(e){
+    e.stopPropagation();
+    if(pos < lines[idx].length){ clearInterval(timer); pos = lines[idx].length; show(); }
+    else { idx = (idx + 1) % lines.length; type(); }
+  });
+
+  Reveal.initialize({
+    width: 1280, height: 720, margin: 0.04, minScale: 0.2, maxScale: 2.0,
+    center: false, hash: true, controls: true, progress: true,
+    slideNumber: 'h.v', showSlideNumber: 'all',
+    transition: 'slide', backgroundTransition: 'fade', transitionSpeed: 'default',
+    autoAnimateDuration: 0.9, autoAnimateEasing: 'ease-in-out',
+    keyboard: { 82: function(){ setReadable(document.documentElement.dataset.readable !== '1'); } },
+    touch: true, overview: true, navigationMode: 'default'
+  });
+  Reveal.on('slidechanged', function(ev){
+    if(ev.currentSlide.classList.contains('scene-slide')){ idx = 0; type(); }
+  });
+  Reveal.on('ready', function(ev){
+    if(ev.currentSlide.classList.contains('scene-slide')){ idx = 0; type(); }
+  });
+})();
+</script>
+</body>
+</html>
