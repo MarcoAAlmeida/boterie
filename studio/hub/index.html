@@ -2,11 +2,19 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex" />
   <title>jaime hub</title>
-  <style>html,body{margin:0;background:#2e222f;color:#fff;font-family:monospace}a{color:#8fd3ff}</style>
 </head>
 <body>
-  <p style="padding:16px">The hub map comes in stage 1. For now: <a href="kit.html">the identity kit</a>.</p>
+  <div id="game"></div>
+  <div id="help">arrows / WASD or tap to walk · walk to a glowing door</div>
+  <div id="door" class="frame" hidden>
+    <div class="label"></div>
+    <div class="hint"></div>
+  </div>
+  <div id="credits">art: <a href="https://pixel-boy.itch.io/ninja-adventure-asset-pack">Ninja Adventure</a> (CC0) ·
+    palette Resurrect 64 · <a href="kit.html">kit</a></div>
+  <script type="module" src="/src/main.js"></script>
 </body>
 </html>

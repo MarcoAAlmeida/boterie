@@ -1,0 +1,165 @@
+"""Generates the stage-1 hub map as a Tiled map (runs locally).
+
+Writes studio/hub/public/maps/hub.tmj (Tiled JSON, opens in Tiled 1.12) plus the images it uses
+in studio/hub/public/maps/tiles/: the Ninja Adventure floor tileset and cropped buildings and
+trees (all CC0, pixel-boy). After this first draft, edit the map in Tiled directly; re-running
+this script overwrites it.
+
+Layers:
+  ground     tile layer: grass, dirt paths (9-patch autotile), plaza
+  objects    tile objects: houses and trees (property solid=true)
+  doors      rectangles in front of each house door: name, label, pattern (jaime pattern id)
+  spawn      one point object
+
+Usage: python studio/scripts/make-hub-map.py
+"""
+import json
+import shutil
+from pathlib import Path
+from PIL import Image
+
+ROOT = Path(__file__).resolve().parents[2]
+NA = ROOT / "studio/assets/ninja-adventure/Ninja Adventure - Asset Pack"
+OUT = ROOT / "studio/hub/public/maps"
+TILES = OUT / "tiles"
+T = 16
+W, H = 36, 26  # map size in tiles
+
+# TilesetFloor.png ids (0-based, 22 columns): plain grass + grass variants, dirt 9-patch
+GRASS, GRASS_VAR = 264, [244, 245, 266, 267, 264, 264, 264, 264, 264, 264]
+DIRT = {"tl": 154, "t": 155, "tr": 156, "l": 176, "c": 177, "r": 178, "bl": 198, "b": 199, "br": 200}
+
+# crops (x, y, w, h) in source sheets
+BUILDINGS = {
+    "house-orange": ("Backgrounds/Tilesets/TilesetHouse.png", (0, 0, 64, 48)),
+    "house-red": ("Backgrounds/Tilesets/TilesetHouse.png", (192, 0, 64, 48)),
+    "shop-teal": ("Backgrounds/Tilesets/TilesetHouse.png", (256, 0, 48, 48)),
+    "shop-green": ("Backgrounds/Tilesets/TilesetHouse.png", (304, 0, 64, 48)),
+    "house-round": ("Backgrounds/Tilesets/TilesetHouse.png", (368, 0, 48, 48)),
+    "tree-pine": ("Backgrounds/Tilesets/TilesetNature.png", (0, 0, 32, 32)),
+    "tree-round": ("Backgrounds/Tilesets/TilesetNature.png", (96, 0, 32, 32)),
+}
+
+# places: building, tile position (top-left), door label, jaime pattern id (placeholder ids)
+PLACES = [
+    ("house-red", (6, 4), "hiphop", "The Hip-Hop Stand", "hiphop"),
+    ("shop-teal", (16, 3), "gaming", "The Gaming Shed", "gaming"),
+    ("shop-green", (25, 4), "eighties", "The 80s Stand", "eighties"),
+    ("house-orange", (7, 17), "studio", "jah's Studio", "studio"),
+    ("house-round", (25, 17), "arcade", "The Arcade (platformer)", "arcade"),
+]
+
+
+def ground():
+    dirt = [[False] * W for _ in range(H)]
+
+    def rect(x0, y0, x1, y1):
+        for y in range(y0, y1):
+            for x in range(x0, x1):
+                dirt[y][x] = True
+
+    rect(12, 10, 24, 15)     # plaza
+    rect(3, 11, 33, 13)      # east-west road
+    rect(17, 6, 19, 23)      # north-south road
+    rect(3, 21, 33, 23)      # south road, in front of the south houses' doors
+    for name, (bx, by), *_ in PLACES:  # a short path from each door to the roads
+        bw, bh = BUILDINGS[name][1][2:]
+        cx = bx + bw // T // 2
+        door_y = by + bh // T
+        y0, y1 = (door_y, 12) if door_y < 12 else (door_y, 22)
+        rect(cx - 1, y0, cx + 1, y1)
+    data = []
+    for y in range(H):
+        for x in range(W):
+            if not dirt[y][x]:
+                data.append(GRASS_VAR[(x * 7 + y * 13) % len(GRASS_VAR)] + 1)
+                continue
+
+            def d(xx, yy):
+                return 0 <= xx < W and 0 <= yy < H and dirt[yy][xx]
+            n, s, e, w_ = d(x, y - 1), d(x, y + 1), d(x + 1, y), d(x - 1, y)
+            key = ("t" if not n else "b" if not s else "") + ("l" if not w_ else "r" if not e else "")
+            data.append(DIRT.get(key or "c", DIRT["c"]) + 1)
+    return data
+
+
+def main():
+    TILES.mkdir(parents=True, exist_ok=True)
+    shutil.copy(NA / "Backgrounds/Tilesets/TilesetFloor.png", TILES / "floor.png")
+    shutil.copy(NA / "LICENSE.txt", TILES / "NinjaAdventure-LICENSE.txt")
+    floor = Image.open(TILES / "floor.png")
+    floor_cols, floor_rows = floor.width // T, floor.height // T
+
+    obj_tiles, gid_of = [], {}
+    first_obj = 1 + floor_cols * floor_rows
+    for i, (name, (src, box)) in enumerate(BUILDINGS.items()):
+        x, y, w, h = box
+        Image.open(NA / src).convert("RGBA").crop((x, y, x + w, y + h)).save(TILES / f"{name}.png")
+        obj_tiles.append({"id": i, "image": f"tiles/{name}.png", "imagewidth": w, "imageheight": h})
+        gid_of[name] = first_obj + i
+
+    objects, doors, oid = [], [], 1
+    for name, (bx, by), door, label, pattern in PLACES:
+        w, h = BUILDINGS[name][1][2:]
+        # Tiled tile objects are anchored bottom-left
+        objects.append({"id": oid, "gid": gid_of[name], "x": bx * T, "y": by * T + h, "width": w, "height": h,
+                        "name": door, "type": "building", "visible": True, "rotation": 0,
+                        "properties": [{"name": "solid", "type": "bool", "value": True}]})
+        oid += 1
+        doors.append({"id": oid, "name": door, "type": "door", "x": bx * T + w / 2 - 16, "y": by * T + h,
+                      "width": 32, "height": 16, "visible": True, "rotation": 0,
+                      "properties": [{"name": "label", "type": "string", "value": label},
+                                     {"name": "pattern", "type": "string", "value": pattern}]})
+        oid += 1
+    # a ring of trees, with gaps left open only where nothing is needed
+    for x in range(0, W, 2):
+        for y in (0, H - 2):
+            t = "tree-pine" if (x // 2) % 3 else "tree-round"
+            objects.append({"id": oid, "gid": gid_of[t], "x": x * T, "y": (y + 2) * T, "width": 32, "height": 32,
+                            "name": "", "type": "tree", "visible": True, "rotation": 0,
+                            "properties": [{"name": "solid", "type": "bool", "value": True}]})
+            oid += 1
+    for y in range(2, H - 2, 2):
+        for x in (0, W - 2):
+            t = "tree-round" if (y // 2) % 2 else "tree-pine"
+            objects.append({"id": oid, "gid": gid_of[t], "x": x * T, "y": (y + 2) * T, "width": 32, "height": 32,
+                            "name": "", "type": "tree", "visible": True, "rotation": 0,
+                            "properties": [{"name": "solid", "type": "bool", "value": True}]})
+            oid += 1
+    for (x, y) in [(3, 7), (30, 8), (13, 17), (21, 17), (31, 15), (3, 15), (12, 5), (22, 5)]:
+        objects.append({"id": oid, "gid": gid_of["tree-round"], "x": x * T, "y": (y + 2) * T, "width": 32,
+                        "height": 32, "name": "", "type": "tree", "visible": True, "rotation": 0,
+                        "properties": [{"name": "solid", "type": "bool", "value": True}]})
+        oid += 1
+
+    spawn = {"id": oid, "name": "spawn", "type": "spawn", "point": True, "x": 18 * T, "y": 13 * T,
+             "width": 0, "height": 0, "visible": True, "rotation": 0}
+    tmj = {
+        "type": "map", "version": "1.10", "tiledversion": "1.12.2", "orientation": "orthogonal",
+        "renderorder": "right-down", "infinite": False, "width": W, "height": H,
+        "tilewidth": T, "tileheight": T, "nextlayerid": 5, "nextobjectid": oid + 1,
+        "tilesets": [
+            {"firstgid": 1, "name": "floor", "image": "tiles/floor.png", "imagewidth": floor.width,
+             "imageheight": floor.height, "tilewidth": T, "tileheight": T, "columns": floor_cols,
+             "tilecount": floor_cols * floor_rows, "margin": 0, "spacing": 0},
+            {"firstgid": first_obj, "name": "objects", "columns": 0, "tilecount": len(obj_tiles),
+             "tilewidth": 64, "tileheight": 48, "margin": 0, "spacing": 0, "grid": {"orientation": "orthogonal",
+             "width": 1, "height": 1}, "tiles": obj_tiles},
+        ],
+        "layers": [
+            {"id": 1, "name": "ground", "type": "tilelayer", "width": W, "height": H, "x": 0, "y": 0,
+             "opacity": 1, "visible": True, "data": ground()},
+            {"id": 2, "name": "objects", "type": "objectgroup", "draworder": "topdown", "opacity": 1,
+             "visible": True, "x": 0, "y": 0, "objects": objects},
+            {"id": 3, "name": "doors", "type": "objectgroup", "draworder": "topdown", "opacity": 1,
+             "visible": True, "x": 0, "y": 0, "objects": doors},
+            {"id": 4, "name": "spawn", "type": "objectgroup", "draworder": "topdown", "opacity": 1,
+             "visible": True, "x": 0, "y": 0, "objects": [spawn]},
+        ],
+    }
+    (OUT / "hub.tmj").write_text(json.dumps(tmj, indent=1), encoding="utf-8", newline="\n")
+    print(f"{OUT / 'hub.tmj'}: {W}x{H} tiles, {len(objects)} objects, {len(doors)} doors")
+
+
+if __name__ == "__main__":
+    main()
