@@ -129,3 +129,37 @@ Free and established (to check in the research):
   (Ink, Yarn Spinner and similar).
 - Free asset sources and licenses, including AI-training terms.
 - How the hub links into jaime (Nuxt routes, the composition rooms).
+
+## Rooms, dialogue and cast (Marco, 2026-11-24)
+
+Places and rooms:
+- Each place holds a selection of starters: jaime's favorited patterns (`favorite: true` in
+  `content/patterns/*.md`, served by `/api/patterns?favorite=true`). Its host offers them
+  through a dialogue in the scene that opens at the door.
+- Choosing a starter opens a fresh composition room: `/app/composition/<nanoid(10)>?load=<patternId>`,
+  the same link jaime's home page and Pattern Library use. Every pick is a new private room
+  (option C; fixed per-place or per-song room ids were considered and set aside). Chat history
+  stays as it is (not persisted). Browser Back returns to the hub, in front of the same door.
+- Places follow the starter themes: Gaming Shed (game soundtracks), 80s Stand (dance/electro),
+  Metal Garage (Radiohead, In Flames, At The Gates), Techno Cave (Strudel examples: Caverave,
+  Dinofunk, boulders...), Classical Parlour, Playground (kids songs), Hip-Hop Stand (no
+  starters yet: "come back soon"), jah's Studio (empty room), Arcade (the platformer later).
+- Main plaza: jah greets you on the first visit. Info booth: jah explains the mechanics.
+
+Dialogue: Ink (inkjs) from the start. One `.ink` file per place, compiled to JSON at build
+time; tags such as `# portrait:` and `# open: <patternId>` drive the scene without code.
+
+The band: four chibi characters (jah's canon proportions), reused as hosts.
+
+| Who | Look | Role | Hosts |
+| --- | --- | --- | --- |
+| jah (he) | anthro lion | vocals, MC | plaza, info booth, Hip-Hop Stand, jah's Studio |
+| Davvy (he) | anthro bear | bass, beats | Metal Garage, Techno Cave |
+| Lira (she) | plain human | keys | Classical Parlour, 80s Stand |
+| Pix (they) | anthro raccoon | synth, chiptune | Gaming Shed, Arcade, Playground |
+
+Artwork comes later (stage 6); until then free CC0 placeholders (Ninja Adventure characters
+and Facesets, interiors). Order: scaffolding first, then art.
+
+Stage 2 splits into 2a (inkjs, scene overlay and dialogue engine, plaza greeting, info booth,
+Gaming Shed end to end) and 2b (all places and their dialogue, map relaid for 9 places).
