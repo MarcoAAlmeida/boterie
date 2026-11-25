@@ -28,6 +28,7 @@ export async function loadMap(url) {
   const ground = new Container();
   const props = []; // sprites to y-sort with the player
   const doors = [];
+  const npcs = []; // characters standing on the map (feet position)
   let spawn = { x: 0, y: 0 };
   // walkability grid: true = blocked
   const solid = Array.from({ length: map.height }, () => new Array(map.width).fill(false));
@@ -59,8 +60,10 @@ export async function loadMap(url) {
             block(o.x + (o.type === 'tree' ? 8 : 0), o.y - h, o.width - (o.type === 'tree' ? 16 : 0), h);
           }
         } else if (o.type === 'door') {
-          doors.push({ id: o.name, label: prop(o, 'label', o.name), pattern: prop(o, 'pattern', ''),
+          doors.push({ id: o.name, label: prop(o, 'label', o.name), place: prop(o, 'place', o.name),
             x: o.x, y: o.y, w: o.width, h: o.height });
+        } else if (o.type === 'npc') {
+          npcs.push({ id: o.name, label: prop(o, 'label', o.name), place: prop(o, 'place', o.name), x: o.x, y: o.y });
         } else if (o.type === 'spawn') {
           spawn = { x: o.x, y: o.y };
         }
@@ -69,5 +72,5 @@ export async function loadMap(url) {
   }
 
   return { width: map.width * T, height: map.height * T, tile: T, cols: map.width, rows: map.height,
-    ground, props, doors, spawn, solid };
+    ground, props, doors, npcs, spawn, solid };
 }

@@ -8,7 +8,8 @@ this script overwrites it.
 Layers:
   ground     tile layer: grass, dirt paths (9-patch autotile), plaza
   objects    tile objects: houses and trees (property solid=true)
-  doors      rectangles in front of each house door: name, label, pattern (jaime pattern id)
+  doors      rectangles in front of each door: name, label, place (the scene to open:
+             studio/hub/src/ink/<place>.ink); also "npc" points (characters standing on the map)
   spawn      one point object
 
 Usage: python studio/scripts/make-hub-map.py
@@ -40,14 +41,19 @@ BUILDINGS = {
     "tree-round": ("Backgrounds/Tilesets/TilesetNature.png", (96, 0, 32, 32)),
 }
 
-# places: building, tile position (top-left), door label, jaime pattern id (placeholder ids)
+# places: building, tile position (top-left), door id, label, place (scene id)
 PLACES = [
+    ("booth", (20, 7), "booth", "Info booth", "booth"),
     ("house-red", (6, 4), "hiphop", "The Hip-Hop Stand", "hiphop"),
     ("shop-teal", (16, 3), "gaming", "The Gaming Shed", "gaming"),
     ("shop-green", (25, 4), "eighties", "The 80s Stand", "eighties"),
     ("house-orange", (7, 17), "studio", "jah's Studio", "studio"),
     ("house-round", (25, 17), "arcade", "The Arcade (platformer)", "arcade"),
 ]
+# characters standing on the map: id, label, feet position (px), place (scene id)
+NPCS = [("jah", "jah", (23 * T + 8, 10 * T + 14), "plaza")]
+# the info booth is composed from TilesetHouse parts: a cloth counter with two banners
+BOOTH = [((352, 320, 16, 32), (0, 0)), ((400, 320, 16, 32), (32, 0)), ((256, 256, 48, 32), (0, 16))]
 
 
 def ground():
@@ -63,6 +69,8 @@ def ground():
     rect(17, 6, 19, 23)      # north-south road
     rect(3, 21, 33, 23)      # south road, in front of the south houses' doors
     for name, (bx, by), *_ in PLACES:  # a short path from each door to the roads
+        if name == "booth":
+            continue  # stands on the plaza
         bw, bh = BUILDINGS[name][1][2:]
         cx = bx + bw // T // 2
         door_y = by + bh // T
@@ -97,10 +105,18 @@ def main():
         Image.open(NA / src).convert("RGBA").crop((x, y, x + w, y + h)).save(TILES / f"{name}.png")
         obj_tiles.append({"id": i, "image": f"tiles/{name}.png", "imagewidth": w, "imageheight": h})
         gid_of[name] = first_obj + i
+    house = Image.open(NA / "Backgrounds/Tilesets/TilesetHouse.png").convert("RGBA")
+    booth = Image.new("RGBA", (48, 48))
+    for (x, y, w, h), at in BOOTH:
+        booth.alpha_composite(house.crop((x, y, x + w, y + h)), at)
+    booth.save(TILES / "booth.png")
+    obj_tiles.append({"id": len(obj_tiles), "image": "tiles/booth.png", "imagewidth": 48, "imageheight": 48})
+    gid_of["booth"] = first_obj + len(obj_tiles) - 1
+    SIZES = {**{k: v[1][2:] for k, v in BUILDINGS.items()}, "booth": (48, 48)}
 
     objects, doors, oid = [], [], 1
-    for name, (bx, by), door, label, pattern in PLACES:
-        w, h = BUILDINGS[name][1][2:]
+    for name, (bx, by), door, label, place in PLACES:
+        w, h = SIZES[name]
         # Tiled tile objects are anchored bottom-left
         objects.append({"id": oid, "gid": gid_of[name], "x": bx * T, "y": by * T + h, "width": w, "height": h,
                         "name": door, "type": "building", "visible": True, "rotation": 0,
@@ -109,7 +125,13 @@ def main():
         doors.append({"id": oid, "name": door, "type": "door", "x": bx * T + w / 2 - 16, "y": by * T + h,
                       "width": 32, "height": 16, "visible": True, "rotation": 0,
                       "properties": [{"name": "label", "type": "string", "value": label},
-                                     {"name": "pattern", "type": "string", "value": pattern}]})
+                                     {"name": "place", "type": "string", "value": place}]})
+        oid += 1
+    for nid, label, (x, y), place in NPCS:
+        doors.append({"id": oid, "name": nid, "type": "npc", "point": True, "x": x, "y": y, "width": 0,
+                      "height": 0, "visible": True, "rotation": 0,
+                      "properties": [{"name": "label", "type": "string", "value": label},
+                                     {"name": "place", "type": "string", "value": place}]})
         oid += 1
     # a ring of trees, with gaps left open only where nothing is needed
     for x in range(0, W, 2):
