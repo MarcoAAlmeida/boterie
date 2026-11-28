@@ -71,6 +71,17 @@ Other rules:
   each session.
 - When I say I'm done, or go quiet in the middle of a session, ask whether to
   stop the pod. At the end, check with the MCP that nothing is left running.
+- You only run when I send a message: nothing watches the pod between turns.
+  So (added 2026-11-28, after an A40 idled ~10 h overnight on 2026-11-23):
+  - Every pod runs `studio/scripts/watchdog.sh` from bootstrap on. It stops
+    the pod after 20 min idle (ComfyUI queue empty, no training) or 3 h in
+    total. Test it on each new pod with `--check`, and tell me it's armed.
+  - Never end a turn with a pod running and a question waiting on me unless
+    the watchdog is armed. Harvest first; better, stop the pod before asking.
+  - Our pods have no volume disk, so a stop also clears the files: harvest
+    after every batch. The watchdog protects money, not files.
+  - At the start of every session, list pods. If one is stopped, tell me and
+    ask whether to terminate it.
 - If the balance runs out, RunPod stops pods; a pod without a network volume
   is terminated and its data lost. Warn me if the balance is getting low.
 
@@ -120,6 +131,9 @@ Each session follows these steps. Say which step we're on.
    ComfyUI can take 30–60 s after boot before 8188 answers; "Bad Gateway"
    before that is normal.
 3. Bootstrap. Over SSH:
+   - First, arm the watchdog: copy `studio/scripts/watchdog.sh` to the pod,
+     run it with `--check` (expect HTTP 200), then
+     `nohup bash watchdog.sh > /workspace/watchdog.log 2>&1 &`.
    - Find the ComfyUI install; don't assume a path (the template's layout has
      changed before). `models/checkpoints/` under it is where checkpoints go.
    - Run `studio/scripts/fetch-models.sh` (create it in the first session):
