@@ -1,0 +1,171 @@
+{
+ "1": {
+  "class_type": "LoadImage",
+  "inputs": {
+   "image": "clip1-last.png"
+  }
+ },
+ "6": {
+  "class_type": "UNETLoader",
+  "inputs": {
+   "unet_name": "minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+   "weight_dtype": "default"
+  }
+ },
+ "13": {
+  "class_type": "CLIPLoader",
+  "inputs": {
+   "clip_name": "qwen3vl_32b_minimax_h3_int8_convrot.safetensors",
+   "type": "minimax",
+   "device": "default"
+  }
+ },
+ "11": {
+  "class_type": "VAELoader",
+  "inputs": {
+   "vae_name": "minimax_h3_video_vae_fp16.safetensors"
+  }
+ },
+ "24": {
+  "class_type": "VAELoader",
+  "inputs": {
+   "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+  }
+ },
+ "104": {
+  "class_type": "MiniMaxH3ImageToVideo",
+  "inputs": {
+   "clip": [
+    "13",
+    0
+   ],
+   "vae": [
+    "11",
+    0
+   ],
+   "first_frame": [
+    "1",
+    0
+   ],
+   "width": 768,
+   "height": 576,
+   "length": 243,
+   "prompt": "Animate the supplied image as the opening frame of a retro 8-bit arcade platformer gameplay sequence. Maintain the original pixel art aesthetic, character designs, the jaime.stream title and HUD at the top, red girders, white ladders and black background throughout. Fixed full-screen gameplay camera on the lower levels, no zooming, panning or cuts. Authentic sprite-based animation with limited frames.\n\nTimeline:\n[0s-3s] Red drums roll down the sloped girders toward the lion with the huge crimson mane and denim jacket. He jumps over one drum, ducks under another bouncing drum, then runs to a ladder and climbs up one level.\n[3s-5s] From off-screen above comes a furious roar; the whole screen shakes as the monster throws a tantrum. Small debris pixels fall from the top of the screen.\n[5s-8s] A huge pixelated green energy beam blasts diagonally down across the entire screen from the top edge, with a white flash. It hits the lion.\n[8s-10s] The lion sprite flashes and spins in place with cartoon stars circling his head, then sits down dizzy with a goofy grin. The 1UP counter in the HUD blinks.\n\nAudio: energetic chiptune, bouncy 8-bit jump sounds, rolling drum rumble; the music stops for the roar; a rising 8-bit charge sound, a big laser blast, then a comedic descending wah-wah game-over jingle. No voices.\n\nAll motion is rendered as low-resolution pixel sprites. No photorealism, no 3D rendering."
+  }
+ },
+ "15": {
+  "class_type": "RandomNoise",
+  "inputs": {
+   "noise_seed": 627367481
+  }
+ },
+ "17": {
+  "class_type": "KSamplerSelect",
+  "inputs": {
+   "sampler_name": "res_multistep"
+  }
+ },
+ "9": {
+  "class_type": "BasicScheduler",
+  "inputs": {
+   "model": [
+    "6",
+    0
+   ],
+   "scheduler": "simple",
+   "steps": 20,
+   "denoise": 1.0
+  }
+ },
+ "16": {
+  "class_type": "BasicGuider",
+  "inputs": {
+   "model": [
+    "6",
+    0
+   ],
+   "conditioning": [
+    "104",
+    0
+   ]
+  }
+ },
+ "14": {
+  "class_type": "SamplerCustomAdvanced",
+  "inputs": {
+   "noise": [
+    "15",
+    0
+   ],
+   "guider": [
+    "16",
+    0
+   ],
+   "sampler": [
+    "17",
+    0
+   ],
+   "sigmas": [
+    "9",
+    0
+   ],
+   "latent_image": [
+    "104",
+    1
+   ]
+  }
+ },
+ "10": {
+  "class_type": "VAEDecode",
+  "inputs": {
+   "samples": [
+    "14",
+    0
+   ],
+   "vae": [
+    "11",
+    0
+   ]
+  }
+ },
+ "23": {
+  "class_type": "VAEDecodeAudio",
+  "inputs": {
+   "samples": [
+    "14",
+    0
+   ],
+   "vae": [
+    "24",
+    0
+   ]
+  }
+ },
+ "91": {
+  "class_type": "CreateVideo",
+  "inputs": {
+   "images": [
+    "10",
+    0
+   ],
+   "audio": [
+    "23",
+    0
+   ],
+   "fps": 24.0,
+   "bit_depth": 8
+  }
+ },
+ "92": {
+  "class_type": "SaveVideo",
+  "inputs": {
+   "video": [
+    "91",
+    0
+   ],
+   "filename_prefix": "video/kong-tall-clip2",
+   "format": "auto",
+   "codec": "auto"
+  }
+ }
+}

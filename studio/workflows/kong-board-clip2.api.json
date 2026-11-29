@@ -1,0 +1,181 @@
+{
+ "1": {
+  "class_type": "LoadImage",
+  "inputs": {
+   "image": "board-k2.png"
+  }
+ },
+ "6": {
+  "class_type": "UNETLoader",
+  "inputs": {
+   "unet_name": "minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+   "weight_dtype": "default"
+  }
+ },
+ "13": {
+  "class_type": "CLIPLoader",
+  "inputs": {
+   "clip_name": "qwen3vl_32b_minimax_h3_int8_convrot.safetensors",
+   "type": "minimax",
+   "device": "default"
+  }
+ },
+ "11": {
+  "class_type": "VAELoader",
+  "inputs": {
+   "vae_name": "minimax_h3_video_vae_fp16.safetensors"
+  }
+ },
+ "24": {
+  "class_type": "VAELoader",
+  "inputs": {
+   "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+  }
+ },
+ "104": {
+  "class_type": "MiniMaxH3ImageToVideo",
+  "inputs": {
+   "clip": [
+    "13",
+    0
+   ],
+   "vae": [
+    "11",
+    0
+   ],
+   "first_frame": [
+    "1",
+    0
+   ],
+   "width": 768,
+   "height": 576,
+   "length": 175,
+   "prompt": "Retro 8-bit arcade platformer gameplay. Maintain the original pixel art aesthetic, character\ndesigns, the jaime.stream title and HUD fixed at the top, red girders, white ladders and black\nbackground throughout. Authentic sprite-based animation with limited frames.\n\nSame game. The camera follows the lion upward.\n[0s-2s] The two drums roll in from the left; the lion jumps straight up and both drums roll under\nhim and away to the right.\n[2s-6s] The lion runs right to the nearest ladder and climbs quickly; the camera scrolls up with\nhim level by level, past the girders and ladders.\n[6s-7s] The camera settles on the top of the stage: the giant green monster on the top girder,\ntwo drums left in its stack, and the lion stepping off the ladder onto the girder below, seen\nfrom behind, facing the monster.\nAudio: chiptune speeding up, bouncy 8-bit jump sound, quick ladder-climbing blips. No voices.\n\nAll motion is rendered as low-resolution pixel sprites. No photorealism, no 3D rendering, no cuts.",
+   "last_frame": [
+    "2",
+    0
+   ]
+  }
+ },
+ "15": {
+  "class_type": "RandomNoise",
+  "inputs": {
+   "noise_seed": 627367483
+  }
+ },
+ "17": {
+  "class_type": "KSamplerSelect",
+  "inputs": {
+   "sampler_name": "res_multistep"
+  }
+ },
+ "9": {
+  "class_type": "BasicScheduler",
+  "inputs": {
+   "model": [
+    "6",
+    0
+   ],
+   "scheduler": "simple",
+   "steps": 20,
+   "denoise": 1.0
+  }
+ },
+ "16": {
+  "class_type": "BasicGuider",
+  "inputs": {
+   "model": [
+    "6",
+    0
+   ],
+   "conditioning": [
+    "104",
+    0
+   ]
+  }
+ },
+ "14": {
+  "class_type": "SamplerCustomAdvanced",
+  "inputs": {
+   "noise": [
+    "15",
+    0
+   ],
+   "guider": [
+    "16",
+    0
+   ],
+   "sampler": [
+    "17",
+    0
+   ],
+   "sigmas": [
+    "9",
+    0
+   ],
+   "latent_image": [
+    "104",
+    1
+   ]
+  }
+ },
+ "10": {
+  "class_type": "VAEDecode",
+  "inputs": {
+   "samples": [
+    "14",
+    0
+   ],
+   "vae": [
+    "11",
+    0
+   ]
+  }
+ },
+ "23": {
+  "class_type": "VAEDecodeAudio",
+  "inputs": {
+   "samples": [
+    "14",
+    0
+   ],
+   "vae": [
+    "24",
+    0
+   ]
+  }
+ },
+ "91": {
+  "class_type": "CreateVideo",
+  "inputs": {
+   "images": [
+    "10",
+    0
+   ],
+   "audio": [
+    "23",
+    0
+   ],
+   "fps": 24.0,
+   "bit_depth": 8
+  }
+ },
+ "92": {
+  "class_type": "SaveVideo",
+  "inputs": {
+   "video": [
+    "91",
+    0
+   ],
+   "filename_prefix": "video/board-clip2",
+   "format": "auto",
+   "codec": "auto"
+  }
+ },
+ "2": {
+  "class_type": "LoadImage",
+  "inputs": {
+   "image": "board-k3.png"
+  }
+ }
+}

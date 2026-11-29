@@ -1,0 +1,181 @@
+{
+ "1": {
+  "class_type": "LoadImage",
+  "inputs": {
+   "image": "board-k3.png"
+  }
+ },
+ "6": {
+  "class_type": "UNETLoader",
+  "inputs": {
+   "unet_name": "minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+   "weight_dtype": "default"
+  }
+ },
+ "13": {
+  "class_type": "CLIPLoader",
+  "inputs": {
+   "clip_name": "qwen3vl_32b_minimax_h3_int8_convrot.safetensors",
+   "type": "minimax",
+   "device": "default"
+  }
+ },
+ "11": {
+  "class_type": "VAELoader",
+  "inputs": {
+   "vae_name": "minimax_h3_video_vae_fp16.safetensors"
+  }
+ },
+ "24": {
+  "class_type": "VAELoader",
+  "inputs": {
+   "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+  }
+ },
+ "104": {
+  "class_type": "MiniMaxH3ImageToVideo",
+  "inputs": {
+   "clip": [
+    "13",
+    0
+   ],
+   "vae": [
+    "11",
+    0
+   ],
+   "first_frame": [
+    "1",
+    0
+   ],
+   "width": 768,
+   "height": 576,
+   "length": 175,
+   "prompt": "Retro 8-bit arcade platformer gameplay. Maintain the original pixel art aesthetic, character\ndesigns, the jaime.stream title and HUD fixed at the top, red girders, white ladders and black\nbackground throughout. Authentic sprite-based animation with limited frames.\n\nFixed camera, no scrolling.\n[0s-3s] The giant green monster sees the lion and throws a tantrum: it stomps its feet left,\nright, left, pounding its fists; every stomp shakes the whole screen.\n[3s-4s] The monster's mouth glows bright green as it charges.\n[4s-5s] It fires a huge pixelated green energy beam from its mouth diagonally down and to the\nright, straight at the lion on the girder below; white flash on impact.\n[5s-7s] The lion is knocked down and sits on the girder, dazed, with a goofy grin and cartoon\nstars circling his head; a little smoke along the girder. The monster folds its arms, smug.\nAudio: music stops; heavy 8-bit stomp thuds with rumble; a rising charge sound; a big laser\nblast; a comedic descending wah-wah game-over jingle. No voices.\n\nAll motion is rendered as low-resolution pixel sprites. No photorealism, no 3D rendering, no cuts.",
+   "last_frame": [
+    "2",
+    0
+   ]
+  }
+ },
+ "15": {
+  "class_type": "RandomNoise",
+  "inputs": {
+   "noise_seed": 627367484
+  }
+ },
+ "17": {
+  "class_type": "KSamplerSelect",
+  "inputs": {
+   "sampler_name": "res_multistep"
+  }
+ },
+ "9": {
+  "class_type": "BasicScheduler",
+  "inputs": {
+   "model": [
+    "6",
+    0
+   ],
+   "scheduler": "simple",
+   "steps": 20,
+   "denoise": 1.0
+  }
+ },
+ "16": {
+  "class_type": "BasicGuider",
+  "inputs": {
+   "model": [
+    "6",
+    0
+   ],
+   "conditioning": [
+    "104",
+    0
+   ]
+  }
+ },
+ "14": {
+  "class_type": "SamplerCustomAdvanced",
+  "inputs": {
+   "noise": [
+    "15",
+    0
+   ],
+   "guider": [
+    "16",
+    0
+   ],
+   "sampler": [
+    "17",
+    0
+   ],
+   "sigmas": [
+    "9",
+    0
+   ],
+   "latent_image": [
+    "104",
+    1
+   ]
+  }
+ },
+ "10": {
+  "class_type": "VAEDecode",
+  "inputs": {
+   "samples": [
+    "14",
+    0
+   ],
+   "vae": [
+    "11",
+    0
+   ]
+  }
+ },
+ "23": {
+  "class_type": "VAEDecodeAudio",
+  "inputs": {
+   "samples": [
+    "14",
+    0
+   ],
+   "vae": [
+    "24",
+    0
+   ]
+  }
+ },
+ "91": {
+  "class_type": "CreateVideo",
+  "inputs": {
+   "images": [
+    "10",
+    0
+   ],
+   "audio": [
+    "23",
+    0
+   ],
+   "fps": 24.0,
+   "bit_depth": 8
+  }
+ },
+ "92": {
+  "class_type": "SaveVideo",
+  "inputs": {
+   "video": [
+    "91",
+    0
+   ],
+   "filename_prefix": "video/board-clip3",
+   "format": "auto",
+   "codec": "auto"
+  }
+ },
+ "2": {
+  "class_type": "LoadImage",
+  "inputs": {
+   "image": "board-k4.png"
+  }
+ }
+}
