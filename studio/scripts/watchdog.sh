@@ -7,7 +7,7 @@
 # Check it:    tail /workspace/watchdog.log
 # Test auth:   bash watchdog.sh --check   (reads this pod's status with the pod-scoped key)
 # Disarm:      pkill -f watchdog.sh
-# Busy is: ComfyUI has running or pending prompts, or a training process (sd-scripts) runs.
+# Busy is: ComfyUI has running or pending prompts, or a training or download process runs.
 #
 # It STOPS the pod (never terminates). Our pods have no volume disk, so a stop also clears the
 # container disk: harvest after every batch. Stopped pods without a volume cost nothing.
@@ -18,7 +18,8 @@ IDLE_MIN=${IDLE_MIN:-20}     # stop after this many minutes idle
 MAX_HOURS=${MAX_HOURS:-3}    # stop after this many hours, busy or not
 EVERY=60                     # seconds between checks
 COMFY=${COMFY:-http://127.0.0.1:8188}
-TRAIN_PATTERN=${TRAIN_PATTERN:-sdxl_train_network|train_network\.py|accelerate launch}
+# training or model downloads also count as busy
+TRAIN_PATTERN=${TRAIN_PATTERN:-sdxl_train_network|train_network\.py|accelerate launch|wget |aria2c|hf download|huggingface-cli|fetch-models}
 
 # SSH shells may not inherit the container env: fall back to PID 1's environment.
 envof() { tr '\0' '\n' < /proc/1/environ 2>/dev/null | sed -n "s/^$1=//p" | head -n1; }
