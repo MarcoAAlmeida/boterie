@@ -1,0 +1,247 @@
+{
+ "13": {
+  "class_type": "CLIPLoader",
+  "inputs": {
+   "clip_name": "qwen3vl_32b_minimax_h3_int8_convrot.safetensors",
+   "type": "minimax",
+   "device": "default"
+  }
+ },
+ "6": {
+  "class_type": "UNETLoader",
+  "inputs": {
+   "unet_name": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+   "weight_dtype": "default"
+  }
+ },
+ "11": {
+  "class_type": "VAELoader",
+  "inputs": {
+   "vae_name": "minimax_h3_video_vae_fp16.safetensors"
+  }
+ },
+ "24": {
+  "class_type": "VAELoader",
+  "inputs": {
+   "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+  }
+ },
+ "15": {
+  "class_type": "RandomNoise",
+  "inputs": {
+   "noise_seed": 627367481
+  }
+ },
+ "17": {
+  "class_type": "KSamplerSelect",
+  "inputs": {
+   "sampler_name": "res_multistep"
+  }
+ },
+ "9": {
+  "class_type": "BasicScheduler",
+  "inputs": {
+   "model": [
+    "6",
+    0
+   ],
+   "scheduler": "simple",
+   "steps": 20,
+   "denoise": 1.0
+  }
+ },
+ "14": {
+  "class_type": "SamplerCustomAdvanced",
+  "inputs": {
+   "noise": [
+    "15",
+    0
+   ],
+   "guider": [
+    "16",
+    0
+   ],
+   "sampler": [
+    "17",
+    0
+   ],
+   "sigmas": [
+    "9",
+    0
+   ],
+   "latent_image": [
+    "104",
+    1
+   ]
+  }
+ },
+ "10": {
+  "class_type": "VAEDecode",
+  "inputs": {
+   "samples": [
+    "14",
+    0
+   ],
+   "vae": [
+    "11",
+    0
+   ]
+  }
+ },
+ "23": {
+  "class_type": "VAEDecodeAudio",
+  "inputs": {
+   "samples": [
+    "14",
+    0
+   ],
+   "vae": [
+    "24",
+    0
+   ]
+  }
+ },
+ "91": {
+  "class_type": "CreateVideo",
+  "inputs": {
+   "images": [
+    "10",
+    0
+   ],
+   "audio": [
+    "23",
+    0
+   ],
+   "fps": 24.0
+  }
+ },
+ "92": {
+  "class_type": "SaveVideo",
+  "inputs": {
+   "video": [
+    "91",
+    0
+   ],
+   "filename_prefix": "video/take1-s1",
+   "format": "auto",
+   "format.codec": "auto"
+  }
+ },
+ "L0": {
+  "class_type": "LoadImage",
+  "inputs": {
+   "image": "c2-k1.png"
+  }
+ },
+ "L1": {
+  "class_type": "LoadImage",
+  "inputs": {
+   "image": "c2-jah.png"
+  }
+ },
+ "L2": {
+  "class_type": "LoadImage",
+  "inputs": {
+   "image": "c2-k3.png"
+  }
+ },
+ "104": {
+  "class_type": "MiniMaxH3ReferenceToVideo",
+  "inputs": {
+   "clip": [
+    "13",
+    0
+   ],
+   "vae": [
+    "11",
+    0
+   ],
+   "audio_vae": [
+    "24",
+    0
+   ],
+   "prompt": "subject_definitions:\n<Subject 1> is the lion in <Picture 2>: a small chibi pixel-art sprite with a huge fluffy crimson red mane, orange fur, a light blue denim jacket, white t-shirt, dark jeans and red sneakers, about as tall as the gap between two girders.\n<Subject 2> is the giant green muscular monster with a dark red tuft on its head, on the top girder.\nThe drums are short red cylinders with white rims, stacked beside <Subject 2>; rolling, they stay red drums.\n<Picture 1> is the first frame: the top of the stage, <Subject 2> on the top girder beside its stack of red drums.\n<Picture 2> is a reference for <Subject 1> only (his look and size), not a frame.\n<Picture 3> is the last frame: the same top view, <Subject 1> standing on the girder just below <Subject 2>, at the right, facing it.\n\nsummary:\nOne continuous 10-second shot of retro 8-bit arcade platformer gameplay from <Picture 1> to <Picture 3>: <Subject 2> throws two red drums; the camera scrolls down a little to <Subject 1> two levels below; he hops over each drum as it rolls by, then climbs ONE ladder up one level, the camera scrolling back up with him, ending exactly on <Picture 3>.\n\nretention_analysis:\n<Picture 1> (first frame): fully_preserved. <Picture 3> (last frame): fully_preserved.\n<Subject 1> and <Subject 2>: fully_preserved identity, size and colours. The level layout never changes.\n\ndetailed_description:\nAuthentic low-resolution 8-bit pixel art, sprite-based animation with limited frames, crisp square pixels, flat colours, black background. The jaime.stream title and the score HUD stay fixed at the top. Arcade game rules: characters move at game speed, a hop is only as high as one drum, levels are changed only by climbing ladders. One continuous shot, no cuts.\n[00:00.000-00:03.000] From <Picture 1>. <Subject 2> bends down, grabs a red drum from its stack with both hands, lifts it over its head and hurls it down onto the girder below; then a second one. Both drums roll along the girders.\n[00:03.000-00:04.500] The camera scrolls slowly down about one level, until the girder two levels below <Subject 2> is in view, where <Subject 1> stands at the right.\n[00:04.500-00:07.000] The first red drum rolls toward <Subject 1>: he makes a small hop, just high enough to clear it, and lands on the same girder; the drum rolls on under him and away. The second drum comes; another small hop, same girder.\n[00:07.000-00:10.000] <Subject 1> walks to the ladder at the right and climbs it rung by rung, arms alternating, one level up. The camera scrolls slowly up with him. He steps off onto the girder just below <Subject 2> and turns to face it, as in <Picture 3>.\n\noverall_soundscape:\n8-bit effects: a grunt as the monster lifts, drum crashes, rolling rumble, two small hop blips, ladder-climbing blips. No voices.\n\nnon_diegetic_music:\nEnergetic retro chiptune.\n",
+   "width": 768,
+   "height": 576,
+   "length": 243,
+   "ref_image_size": "match",
+   "ref_images.ref_image_0": [
+    "L0",
+    0
+   ],
+   "ref_images.ref_image_1": [
+    "L1",
+    0
+   ],
+   "ref_images.ref_image_2": [
+    "L2",
+    0
+   ]
+  }
+ },
+ "G0": {
+  "class_type": "MiniMaxH3AddGuide",
+  "inputs": {
+   "positive": [
+    "104",
+    0
+   ],
+   "latent": [
+    "104",
+    1
+   ],
+   "vae": [
+    "11",
+    0
+   ],
+   "audio_vae": [
+    "24",
+    0
+   ],
+   "image": [
+    "L0",
+    0
+   ],
+   "frame_idx": 0
+  }
+ },
+ "G1": {
+  "class_type": "MiniMaxH3AddGuide",
+  "inputs": {
+   "positive": [
+    "G0",
+    0
+   ],
+   "latent": [
+    "104",
+    1
+   ],
+   "vae": [
+    "11",
+    0
+   ],
+   "audio_vae": [
+    "24",
+    0
+   ],
+   "image": [
+    "L2",
+    0
+   ],
+   "frame_idx": -1
+  }
+ },
+ "16": {
+  "class_type": "BasicGuider",
+  "inputs": {
+   "model": [
+    "6",
+    0
+   ],
+   "conditioning": [
+    "G1",
+    0
+   ]
+  }
+ }
+}
