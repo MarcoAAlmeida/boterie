@@ -8,7 +8,8 @@
 #
 # Every file is split into 4 byte ranges downloaded in parallel (curl | dd bs=16M), then joined.
 # One stream for a 21 GB file stalled at ~5 GB twice (2026-11-29); 4 ranges did 7.5 GB in ~20 s.
-# A range slower than 3 MB/s for 30 s is dropped and resumed. Ends with "all done" only when every
+# A range slower than 10 MB/s for 20 s is dropped and resumed on a new connection (a straggler
+# at ~1 MB/s hovered around a 3 MB/s limit on 2026-11-29; a fresh connection did 77 MB/s). Ends with "all done" only when every
 # file has its exact Hugging Face size and SHA-256 (x-linked-etag); otherwise "INCOMPLETE".
 set -u
 DEST=${DEST:-/models}
@@ -27,7 +28,7 @@ part() {  # $1 url, $2 out file, $3 first byte, $4 last byte
   for try in $(seq 1 20); do
     got=$(stat -c %s "$2" 2>/dev/null || echo 0)
     [ "$got" -ge "$need" ] && return 0
-    curl -sL --speed-limit 3000000 --speed-time 30 -r "$(($3 + got))-$4" "$1" \
+    curl -sL --speed-limit 10000000 --speed-time 20 -r "$(($3 + got))-$4" "$1" \
       | dd of="$2" bs=16M iflag=fullblock oflag=append conv=notrunc status=none
   done
   return 1
