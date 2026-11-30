@@ -1,0 +1,72 @@
+#!/usr/bin/env bash
+# Downloads public Hugging Face files into a ComfyUI models folder, 4 parallel byte ranges each,
+# verified by size and SHA-256 (same method as fetch-h3.sh). No token needed. Runs on the pod:
+#   DEST=/opt/comfyui-baked/models SET=qwen-edit nohup bash fetch-models-hf.sh > /workspace/fetch.log 2>&1 &
+# The name contains "fetch-models", so the watchdog counts it as busy.
+# Ends with "all done" only when every file matches; otherwise "INCOMPLETE".
+set -u
+DEST=${DEST:-/opt/comfyui-baked/models}
+SET=${SET:-qwen-edit}
+HF=https://huggingface.co
+
+# repo|path in repo|folder under models/
+case "$SET" in
+  qwen-edit) LIST="
+Comfy-Org/Qwen-Image-Edit_ComfyUI|split_files/diffusion_models/qwen_image_edit_2511_fp8mixed.safetensors|diffusion_models
+Comfy-Org/Qwen-Image_ComfyUI|split_files/text_encoders/qwen_2.5_vl_7b_fp8_scaled.safetensors|text_encoders
+Comfy-Org/Qwen-Image_ComfyUI|split_files/vae/qwen_image_vae.safetensors|vae
+lightx2v/Qwen-Image-Edit-2511-Lightning|Qwen-Image-Edit-2511-Lightning-4steps-V1.0-bf16.safetensors|loras
+Laxhar/noobai-XL-1.0|NoobAI-XL-v1.0.safetensors|checkpoints
+" ;;
+  *) echo "unknown SET $SET"; exit 1 ;;
+esac
+
+head_of() { curl -sIL "$1" | tr -d '\r'; }
+
+part() {  # $1 url, $2 out file, $3 first byte, $4 last byte
+  local need=$(($4 - $3 + 1)) got
+  for try in $(seq 1 20); do
+    got=$(stat -c %s "$2" 2>/dev/null || echo 0)
+    [ "$got" -ge "$need" ] && return 0
+    curl -sL --speed-limit 10000000 --speed-time 20 -r "$(($3 + got))-$4" "$1" \
+      | dd of="$2" bs=16M iflag=fullblock oflag=append conv=notrunc status=none
+  done
+  return 1
+}
+
+get() {  # $1 url, $2 out
+  local url=$1 out=$2 h want chunk
+  mkdir -p "$(dirname "$out")"
+  h=$(head_of "$url")
+  want=$(awk 'tolower($1)=="x-linked-size:"{print $2}' <<< "$h" | head -n1)
+  [ -z "$want" ] && want=$(awk 'tolower($1)=="content-length:"{print $2}' <<< "$h" | tail -n1)
+  [ "$(stat -c %s "$out" 2>/dev/null)" = "$want" ] && { echo "$(date -u +%H:%M:%S) have $(basename "$out")"; return 0; }
+  echo "$(date -u +%H:%M:%S) get  $(basename "$out") ($want bytes)"
+  rm -f "$out"; chunk=$(( (want + 3) / 4 ))
+  for i in 0 1 2 3; do
+    s=$((i * chunk)); e=$((s + chunk - 1)); [ $e -ge "$want" ] && e=$((want - 1))
+    part "$url" "$out.p$i" $s $e &
+  done
+  wait
+  cat "$out.p0" "$out.p1" "$out.p2" "$out.p3" > "$out" && rm -f "$out".p?
+  echo "$(date -u +%H:%M:%S) done $(basename "$out") ($(stat -c %s "$out") of $want bytes)"
+}
+
+for line in $LIST; do
+  IFS='|' read -r repo path dir <<< "$line"
+  get "$HF/$repo/resolve/main/$path" "$DEST/$dir/$(basename "$path")" &
+done
+wait
+
+ok=1
+for line in $LIST; do
+  IFS='|' read -r repo path dir <<< "$line"
+  out="$DEST/$dir/$(basename "$path")"
+  h=$(head_of "$HF/$repo/resolve/main/$path")
+  want=$(awk 'tolower($1)=="x-linked-size:"{print $2}' <<< "$h" | head -n1)
+  sha=$(awk 'tolower($1)=="x-linked-etag:"{print $2}' <<< "$h" | tr -d '"' | head -n1)
+  [ "$(stat -c %s "$out" 2>/dev/null)" = "$want" ] || { echo "size mismatch $out"; ok=0; continue; }
+  [ "$(sha256sum "$out" | cut -c1-64)" = "$sha" ] || { echo "sha256 mismatch $out"; ok=0; }
+done
+[ $ok = 1 ] && echo "$(date -u +%H:%M:%S) all done" || echo "$(date -u +%H:%M:%S) INCOMPLETE"
+du -sh "$DEST"

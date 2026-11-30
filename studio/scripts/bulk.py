@@ -88,6 +88,9 @@ def fill(wf_template, cfg, job, ref_name=None):
             inp["ckpt_name"] = m["ckpt"]
         elif ct == "CLIPTextEncode":
             inp["text"] = job["positive"] if title == "Positive" else m.get("negative", cfg["negative"])
+        elif ct == "TextEncodeQwenImageEditPlus":
+            # Qwen-Image-Edit: positive carries the instruction; the negative stays empty (cfg 1)
+            inp["prompt"] = job["positive"] if title == "Positive" else m.get("negative", cfg.get("negative", ""))
         elif ct == "EmptyLatentImage":
             inp.update(width=cfg["width"], height=cfg["height"], batch_size=cfg["batch_size"])
         elif ct == "KSampler":

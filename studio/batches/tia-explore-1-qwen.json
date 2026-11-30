@@ -1,0 +1,50 @@
+{
+  "name": "tia-explore-1-qwen",
+  "note": "Qwen-Image-Edit 2511 + Lightning 4-step: 5 styles x 2 refs x 4.",
+  "workflow": "studio/workflows/qwen-edit-2511.api.json",
+  "batches_per_cell": 1,
+  "batch_size": 4,
+  "steps": 4,
+  "sampler": "euler",
+  "scheduler": "simple",
+  "negative": "",
+  "same_seeds": true,
+  "prefix": "Redraw the clay figurine in the image as a ",
+  "models": {
+    "sd2": {
+      "ckpt": "-",
+      "cfg": 1.0,
+      "style": "super-deformed chibi illustration, 2 heads tall, with a huge head and a tiny body. "
+    },
+    "sd3": {
+      "ckpt": "-",
+      "cfg": 1.0,
+      "style": "cute chibi illustration, 3 heads tall. "
+    },
+    "sticker": {
+      "ckpt": "-",
+      "cfg": 1.0,
+      "style": "flat-colour chibi sticker with thick clean outlines and a white die-cut border. "
+    },
+    "painterly": {
+      "ckpt": "-",
+      "cfg": 1.0,
+      "style": "soft painterly chibi illustration with gentle watercolour shading. "
+    },
+    "flat": {
+      "ckpt": "-",
+      "cfg": 1.0,
+      "style": "flat-colour chibi game character with clean lineart, no shading and simple readable shapes. "
+    }
+  },
+  "concepts": {
+    "front": {
+      "text": "Same woman: short brown bob with a swept fringe and a low curled bun, a big red rose on the right side of her head, green eyes, a small smile, a simple floral tattoo on her right upper arm and a small blue tattoo on her left upper arm, red-and-white gingham off-the-shoulder blouse, high-waisted red pleated circle skirt, black heels. She is an adult woman drawn in a cute style. Remove the base, the pearls and the sign. Plain white background. Full body, keep her pose.",
+      "reference": "studio/characters/atelier/ref/prep/front.png"
+    },
+    "side": {
+      "text": "Same woman: short brown bob with a swept fringe and a low curled bun, a big red rose on the right side of her head, green eyes, a small smile, a simple floral tattoo on her right upper arm and a small blue tattoo on her left upper arm, red-and-white gingham off-the-shoulder blouse, high-waisted red pleated circle skirt, black heels. She is an adult woman drawn in a cute style. Remove the base, the pearls and the sign. Plain white background. Full body, seen from her left side, keep the pose.",
+      "reference": "studio/characters/atelier/ref/prep/side.png"
+    }
+  }
+}

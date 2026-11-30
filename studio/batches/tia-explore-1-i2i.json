@@ -1,0 +1,57 @@
+{
+  "name": "tia-explore-1-i2i",
+  "note": "img2img from statuette photos at denoise 0.7: 5 styles x 2 refs x 4.",
+  "workflow": "studio/workflows/sdxl-img2img.api.json",
+  "width": 864,
+  "height": 1152,
+  "prefix": "masterpiece, best quality, newest, absurdres, highres, safe, 1girl, solo, adult woman, brown hair, short hair, bob cut, swept bangs, low hair bun, green eyes, red flower, hair flower, big red rose on right side of head, small smile, floral tattoo on right upper arm, small blue tattoo on left upper arm, off-shoulder blouse, red and white gingham blouse, sweetheart neckline, high-waist skirt, red circle skirt, pleated skirt, black high heels, rockabilly, pin-up, 1950s (style), white background, simple background, ",
+  "models": {
+    "sd2": {
+      "ckpt": "NoobAI-XL-v1.0.safetensors",
+      "cfg": 5.5,
+      "style": "chibi, super deformed, 2-head proportion, huge head, tiny body, ",
+      "denoise": 0.7
+    },
+    "sd3": {
+      "ckpt": "NoobAI-XL-v1.0.safetensors",
+      "cfg": 5.5,
+      "style": "chibi, 3-head proportion, cute, ",
+      "denoise": 0.7
+    },
+    "sticker": {
+      "ckpt": "NoobAI-XL-v1.0.safetensors",
+      "cfg": 5.5,
+      "style": "chibi, sticker, white border, flat color, thick outlines, ",
+      "denoise": 0.7
+    },
+    "painterly": {
+      "ckpt": "NoobAI-XL-v1.0.safetensors",
+      "cfg": 5.5,
+      "style": "chibi, painterly, soft shading, watercolor (medium), ",
+      "denoise": 0.7
+    },
+    "flat": {
+      "ckpt": "NoobAI-XL-v1.0.safetensors",
+      "cfg": 5.5,
+      "style": "chibi, flat color, no shading, clean lineart, simple shapes, game sprite, ",
+      "denoise": 0.7
+    }
+  },
+  "concepts": {
+    "front": {
+      "text": "full body, standing, hand on hip",
+      "reference": "studio/characters/atelier/ref/prep/front.png"
+    },
+    "face": {
+      "text": "upper body, portrait, smile",
+      "reference": "studio/characters/atelier/ref/prep/face.png"
+    }
+  },
+  "batches_per_cell": 1,
+  "batch_size": 4,
+  "steps": 28,
+  "sampler": "euler_ancestral",
+  "scheduler": "normal",
+  "negative": "nsfw, worst quality, old, early, low quality, lowres, signature, username, logo, text, watermark, bad hands, mutated hands, mammal, anthro, furry, ambiguous form, feral, semi-anthro, cleavage, large breasts, loli, child, blue eyes",
+  "same_seeds": true
+}

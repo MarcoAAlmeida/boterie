@@ -75,3 +75,21 @@ Each needs Marco's yes before it is added here.
 
 - rpgchara: RPG Maker sprite sheets (3x4 grid: directions x 3 walk frames).
   Creator recommends 768x1280. SHA256 4AED8BF2CA7819DC1DABA5B072F52B72FEA35AFBE131D4C0E199D7D5254B3FEF.
+
+## Qwen-Image-Edit 2511 (approved 2026-11-29 for the Tia Retrô chibi exploration)
+
+Instruction image editor: photo + text instruction in, edited image out. Apache-2.0 (model and
+Lightning LoRA), so commercial use is fine; FLUX.1 Kontext dev was ruled out (non-commercial).
+Installed by `scripts/fetch-models-hf.sh` (SET=qwen-edit). Workflow: `workflows/qwen-edit-2511.api.json`,
+built from ComfyUI's template `image_qwen_image_edit_2511` (ComfyUI 0.45).
+
+| File | Source | Size | Folder |
+| --- | --- | --- | --- |
+| qwen_image_edit_2511_fp8mixed.safetensors | Comfy-Org/Qwen-Image-Edit_ComfyUI, split_files/diffusion_models | 20.5 GB | diffusion_models/ |
+| qwen_2.5_vl_7b_fp8_scaled.safetensors | Comfy-Org/Qwen-Image_ComfyUI, split_files/text_encoders | 9.4 GB | text_encoders/ |
+| qwen_image_vae.safetensors | Comfy-Org/Qwen-Image_ComfyUI, split_files/vae | 0.25 GB | vae/ |
+| Qwen-Image-Edit-2511-Lightning-4steps-V1.0-bf16.safetensors | lightx2v/Qwen-Image-Edit-2511-Lightning | 0.85 GB | loras/ |
+
+Settings: Lightning 4 steps, CFG 1.0, euler/simple, shift 3.1 (ModelSamplingAuraFlow), CFGNorm 1.
+Without the LoRA the template uses 20–40 steps at CFG 4. On an A40 (EU-SE-1) all files plus
+NoobAI downloaded in about 45 s.
