@@ -8,6 +8,8 @@ reference image of Tia in → these frames out. No manual pixel touch-up.
   local only).
 - Every frame carries a foot anchor and its own duration, so she doesn't slide between frames.
   The structure comes from IKEMEN GO's .air files. PixiJS plays the frames with AnimatedSprite.
+- Facing E (right), the rose shows on the side toward the camera (Marco, 2026-11-30). W is
+  E mirrored, so the rose faces the camera in both directions. Directions: E first, others later.
 - A fixed Tia palette for every frame, so the green eyes, red rose and outline colour never
   flicker.
 
