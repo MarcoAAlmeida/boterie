@@ -1,0 +1,33 @@
+{
+  "batches_per_cell": 1,
+  "batch_size": 4,
+  "steps": 4,
+  "sampler": "euler",
+  "scheduler": "simple",
+  "negative": "",
+  "same_seeds": true,
+  "prefix": "",
+  "name": "tia-pixel-1",
+  "workflow": "studio/workflows/qwen-edit-2511.api.json",
+  "note": "Master art -> pixel-art sprite, 3 wordings x 4.",
+  "models": {
+    "qwen": {
+      "ckpt": "-",
+      "cfg": 1.0
+    }
+  },
+  "concepts": {
+    "sprite": {
+      "reference": "studio/characters/atelier/ref/master-flat-side.png",
+      "text": "Redraw this character as a pixel-art game sprite for a 2D platformer, about 128 pixels tall, with crisp square pixels, a one-pixel dark outline, flat colours and a small palette, no anti-aliasing. Keep her exactly the same: short brown bob with a swept fringe and a low curled bun, a big red rose on the right side of her head, green eyes, small smile, small floral tattoo on her right upper arm, the same flat-colour chibi style with clean lineart. She is an adult woman drawn in a cute style. Seen from the side, facing right, standing. Plain white background. Full body."
+    },
+    "16bit": {
+      "reference": "studio/characters/atelier/ref/master-flat-side.png",
+      "text": "Convert this character into a 16-bit era pixel-art character sprite: chunky visible pixels, dark outline, limited palette, simple two-tone shading. Keep her exactly the same: short brown bob with a swept fringe and a low curled bun, a big red rose on the right side of her head, green eyes, small smile, small floral tattoo on her right upper arm, the same flat-colour chibi style with clean lineart. She is an adult woman drawn in a cute style. Side view facing right. Plain white background. Full body."
+    },
+    "side": {
+      "reference": "studio/characters/atelier/ref/master-flat-side.png",
+      "text": "Turn this character to a true side profile, facing right, standing relaxed with arms down. Keep her exactly the same: short brown bob with a swept fringe and a low curled bun, a big red rose on the right side of her head, green eyes, small smile, small floral tattoo on her right upper arm, the same flat-colour chibi style with clean lineart. She is an adult woman drawn in a cute style. Same outfit. Plain white background. Full body."
+    }
+  }
+}

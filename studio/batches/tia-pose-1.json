@@ -1,0 +1,71 @@
+{
+  "batches_per_cell": 1,
+  "batch_size": 4,
+  "steps": 4,
+  "sampler": "euler",
+  "scheduler": "simple",
+  "negative": "",
+  "same_seeds": true,
+  "prefix": "",
+  "name": "tia-pose-1",
+  "workflow": "studio/workflows/qwen-edit-2511-2img.api.json",
+  "note": "Pose frames: image1 master, image2 OpenPose skeleton (make-poses.py). Idle 2 + run 8, x 4.",
+  "models": {
+    "qwen": {
+      "ckpt": "-",
+      "cfg": 1.0
+    }
+  },
+  "concepts": {
+    "idle-1": {
+      "reference": "studio/characters/atelier/ref/master-flat-side.png",
+      "reference2": "studio/characters/atelier/poses/idle-1.png",
+      "text": "Redraw the woman from image 1 in the exact pose of the skeleton in image 2, seen from the side, facing right, standing relaxed. Keep her exactly the same: short brown bob with a swept fringe and a low curled bun, a big red rose on the right side of her head, green eyes, small smile, small floral tattoo on her right upper arm, the same flat-colour chibi style with clean lineart. She is an adult woman drawn in a cute style. Same outfit. Plain white background. Full body."
+    },
+    "idle-2": {
+      "reference": "studio/characters/atelier/ref/master-flat-side.png",
+      "reference2": "studio/characters/atelier/poses/idle-2.png",
+      "text": "Redraw the woman from image 1 in the exact pose of the skeleton in image 2, seen from the side, facing right, standing relaxed. Keep her exactly the same: short brown bob with a swept fringe and a low curled bun, a big red rose on the right side of her head, green eyes, small smile, small floral tattoo on her right upper arm, the same flat-colour chibi style with clean lineart. She is an adult woman drawn in a cute style. Same outfit. Plain white background. Full body."
+    },
+    "run-1": {
+      "reference": "studio/characters/atelier/ref/master-flat-side.png",
+      "reference2": "studio/characters/atelier/poses/run-1.png",
+      "text": "Redraw the woman from image 1 in the exact pose of the skeleton in image 2, seen from the side, facing right, running. Keep her exactly the same: short brown bob with a swept fringe and a low curled bun, a big red rose on the right side of her head, green eyes, small smile, small floral tattoo on her right upper arm, the same flat-colour chibi style with clean lineart. She is an adult woman drawn in a cute style. Same outfit. Plain white background. Full body."
+    },
+    "run-2": {
+      "reference": "studio/characters/atelier/ref/master-flat-side.png",
+      "reference2": "studio/characters/atelier/poses/run-2.png",
+      "text": "Redraw the woman from image 1 in the exact pose of the skeleton in image 2, seen from the side, facing right, running. Keep her exactly the same: short brown bob with a swept fringe and a low curled bun, a big red rose on the right side of her head, green eyes, small smile, small floral tattoo on her right upper arm, the same flat-colour chibi style with clean lineart. She is an adult woman drawn in a cute style. Same outfit. Plain white background. Full body."
+    },
+    "run-3": {
+      "reference": "studio/characters/atelier/ref/master-flat-side.png",
+      "reference2": "studio/characters/atelier/poses/run-3.png",
+      "text": "Redraw the woman from image 1 in the exact pose of the skeleton in image 2, seen from the side, facing right, running. Keep her exactly the same: short brown bob with a swept fringe and a low curled bun, a big red rose on the right side of her head, green eyes, small smile, small floral tattoo on her right upper arm, the same flat-colour chibi style with clean lineart. She is an adult woman drawn in a cute style. Same outfit. Plain white background. Full body."
+    },
+    "run-4": {
+      "reference": "studio/characters/atelier/ref/master-flat-side.png",
+      "reference2": "studio/characters/atelier/poses/run-4.png",
+      "text": "Redraw the woman from image 1 in the exact pose of the skeleton in image 2, seen from the side, facing right, running. Keep her exactly the same: short brown bob with a swept fringe and a low curled bun, a big red rose on the right side of her head, green eyes, small smile, small floral tattoo on her right upper arm, the same flat-colour chibi style with clean lineart. She is an adult woman drawn in a cute style. Same outfit. Plain white background. Full body."
+    },
+    "run-5": {
+      "reference": "studio/characters/atelier/ref/master-flat-side.png",
+      "reference2": "studio/characters/atelier/poses/run-5.png",
+      "text": "Redraw the woman from image 1 in the exact pose of the skeleton in image 2, seen from the side, facing right, running. Keep her exactly the same: short brown bob with a swept fringe and a low curled bun, a big red rose on the right side of her head, green eyes, small smile, small floral tattoo on her right upper arm, the same flat-colour chibi style with clean lineart. She is an adult woman drawn in a cute style. Same outfit. Plain white background. Full body."
+    },
+    "run-6": {
+      "reference": "studio/characters/atelier/ref/master-flat-side.png",
+      "reference2": "studio/characters/atelier/poses/run-6.png",
+      "text": "Redraw the woman from image 1 in the exact pose of the skeleton in image 2, seen from the side, facing right, running. Keep her exactly the same: short brown bob with a swept fringe and a low curled bun, a big red rose on the right side of her head, green eyes, small smile, small floral tattoo on her right upper arm, the same flat-colour chibi style with clean lineart. She is an adult woman drawn in a cute style. Same outfit. Plain white background. Full body."
+    },
+    "run-7": {
+      "reference": "studio/characters/atelier/ref/master-flat-side.png",
+      "reference2": "studio/characters/atelier/poses/run-7.png",
+      "text": "Redraw the woman from image 1 in the exact pose of the skeleton in image 2, seen from the side, facing right, running. Keep her exactly the same: short brown bob with a swept fringe and a low curled bun, a big red rose on the right side of her head, green eyes, small smile, small floral tattoo on her right upper arm, the same flat-colour chibi style with clean lineart. She is an adult woman drawn in a cute style. Same outfit. Plain white background. Full body."
+    },
+    "run-8": {
+      "reference": "studio/characters/atelier/ref/master-flat-side.png",
+      "reference2": "studio/characters/atelier/poses/run-8.png",
+      "text": "Redraw the woman from image 1 in the exact pose of the skeleton in image 2, seen from the side, facing right, running. Keep her exactly the same: short brown bob with a swept fringe and a low curled bun, a big red rose on the right side of her head, green eyes, small smile, small floral tattoo on her right upper arm, the same flat-colour chibi style with clean lineart. She is an adult woman drawn in a cute style. Same outfit. Plain white background. Full body."
+    }
+  }
+}

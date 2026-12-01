@@ -10,7 +10,8 @@ What it does:
      checkpoint can appear twice with two styles; "negative" overrides the
      batch negative for that entry; "denoise" (img2img) and "ipa_weight"
      (IP-Adapter) set those nodes. A batch "reference" image is uploaded to
-     ComfyUI first and fed to the LoadImage node.
+     ComfyUI first and fed to the LoadImage node. A concept "reference2" goes to
+     the LoadImage titled "Image 2" (Qwen edit's second input).
   2. Fills studio/workflows/<workflow> (API format) per job: checkpoint, CFG,
      prompts (SFW prefix + concept, @jah negative), size, random seed.
   3. Queues every job on ComfyUI (/prompt), waits on /history, downloads each
@@ -73,12 +74,13 @@ def build_jobs(cfg):
             for b in range(cfg["batches_per_cell"]):
                 jobs.append({"model": mkey, "concept": ckey, "batch": b,
                              "reference": concept.get("reference") if isinstance(concept, dict) else None,
+                             "reference2": concept.get("reference2") if isinstance(concept, dict) else None,
                              "seed": cfg["seed"] if "seed" in cfg else shared[(ckey, b)] if shared else rng.randrange(1, 2**32),
                              "positive": cfg["prefix"] + cfg["models"][mkey].get("style", "") + ctext})
     return jobs
 
 
-def fill(wf_template, cfg, job, ref_name=None):
+def fill(wf_template, cfg, job, ref_name=None, ref2_name=None):
     wf = json.loads(json.dumps(wf_template))
     m = cfg["models"][job["model"]]
     for node in wf.values():
@@ -99,6 +101,9 @@ def fill(wf_template, cfg, job, ref_name=None):
                        denoise=m.get("denoise", 1.0))
         elif ct == "RepeatLatentBatch":
             inp["amount"] = cfg["batch_size"]
+        elif ct == "LoadImage" and title == "Image 2":
+            # second input for Qwen edit (a dress photo or a pose skeleton): concept "reference2"
+            inp["image"] = ref2_name
         elif ct == "LoadImage" and ref_name:
             inp["image"] = ref_name
         elif ct == "LoraLoader" and title == "LoRA 2":
@@ -170,7 +175,12 @@ def main():
             if job["reference"] not in uploaded:
                 uploaded[job["reference"]] = upload_image(base, ROOT / job["reference"])
             ref = uploaded[job["reference"]]
-        r = http_json(f"{base}/prompt", {"prompt": fill(wf_template, cfg, job, ref), "client_id": client})
+        ref2 = None
+        if job["reference2"]:
+            if job["reference2"] not in uploaded:
+                uploaded[job["reference2"]] = upload_image(base, ROOT / job["reference2"])
+            ref2 = uploaded[job["reference2"]]
+        r = http_json(f"{base}/prompt", {"prompt": fill(wf_template, cfg, job, ref, ref2), "client_id": client})
         pending[r["prompt_id"]] = job
     print(f"queued {len(pending)} jobs ({len(jobs) - len(pending)} already done)")
 

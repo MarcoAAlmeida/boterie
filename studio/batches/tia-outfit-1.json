@@ -1,0 +1,36 @@
+{
+  "batches_per_cell": 1,
+  "batch_size": 4,
+  "steps": 4,
+  "sampler": "euler",
+  "scheduler": "simple",
+  "negative": "",
+  "same_seeds": true,
+  "prefix": "",
+  "name": "tia-outfit-1",
+  "workflow": "studio/workflows/qwen-edit-2511-2img.api.json",
+  "note": "Outfit swap: image1 master, image2 real dress photo. 3 dresses x 4.",
+  "models": {
+    "qwen": {
+      "ckpt": "-",
+      "cfg": 1.0
+    }
+  },
+  "concepts": {
+    "gingham-red": {
+      "reference": "studio/characters/atelier/ref/master-flat-side.png",
+      "reference2": "studio/characters/atelier/outfits/gingham-red.png",
+      "text": "Dress the woman from image 1 in the dress from image 2: a red-and-white gingham circle-skirt dress with a solid red sweetheart bodice with a folded collar, two gingham-covered buttons, wide straps and a red ruffle at the hem; draw the gingham as large simple checks. Keep her exactly the same: short brown bob with a swept fringe and a low curled bun, a big red rose on the right side of her head, green eyes, small smile, small floral tattoo on her right upper arm, the same flat-colour chibi style with clean lineart. She is an adult woman drawn in a cute style. Keep her pose and her black heels. Draw the dress in the same flat chibi style as the character. No mannequin. Plain white background. Full body."
+    },
+    "polka-pink": {
+      "reference": "studio/characters/atelier/ref/master-flat-side.png",
+      "reference2": "studio/characters/atelier/outfits/polka-pink.png",
+      "text": "Dress the woman from image 1 in the dress from image 2: a pink polka-dot circle-skirt dress with a white halter sweetheart top with a folded collar, two polka-dot buttons and a white ruffle at the hem; draw a few large simple dots. Keep her exactly the same: short brown bob with a swept fringe and a low curled bun, a big red rose on the right side of her head, green eyes, small smile, small floral tattoo on her right upper arm, the same flat-colour chibi style with clean lineart. She is an adult woman drawn in a cute style. Keep her pose and her black heels. Draw the dress in the same flat chibi style as the character. No mannequin. Plain white background. Full body."
+    },
+    "navy-solid": {
+      "reference": "studio/characters/atelier/ref/master-flat-side.png",
+      "reference2": "studio/characters/atelier/outfits/navy-solid.png",
+      "text": "Dress the woman from image 1 in the dress from image 2: a plain navy-blue circle-skirt dress with a sweetheart bodice with a folded collar, thin straps tied in small bows on the shoulders, and a waistband. Keep her exactly the same: short brown bob with a swept fringe and a low curled bun, a big red rose on the right side of her head, green eyes, small smile, small floral tattoo on her right upper arm, the same flat-colour chibi style with clean lineart. She is an adult woman drawn in a cute style. Keep her pose and her black heels. Draw the dress in the same flat chibi style as the character. No mannequin. Plain white background. Full body."
+    }
+  }
+}
