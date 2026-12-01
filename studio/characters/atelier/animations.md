@@ -29,6 +29,22 @@ reference image of Tia in → these frames out. No manual pixel touch-up.
 
 About 50–60 frames per outfit. Each new outfit repeats the whole set, so keep the list short.
 
+## Outfits
+
+Real dresses from the store, photos in outfits/ (`*-orig.jpg` as received; `*.png` with the
+Photoroom watermark painted out, used as Qwen edit input). All three share the store's cut:
+sweetheart neckline with a folded collar, high waistband, full circle skirt. So the animations
+are built once in one outfit, then each frame gets the new fabric: Qwen edit with the frame as
+image1 and the dress photo as image2 ("dress her in this dress, keep the pose").
+
+| Outfit | File | At 128 px |
+|---|---|---|
+| Red gingham, red bodice, fabric buttons, red ruffle | gingham-red | simplify (agreed with Marco 2026-11-30): bigger, fewer checks |
+| Pink polka dot, white halter top and ruffle | polka-pink | a few fixed dots, the same in every frame, so they don't shimmer |
+| Navy, plain, bows on the straps | navy-solid | lighter edge so the outline doesn't vanish into the dress |
+
+Sprites simplify patterns; dialogue portraits stay close to the real fabric.
+
 How to keep the frame count down (borrowed from IKEMEN):
 1. Hold a frame with a longer duration instead of drawing near-identical frames.
 2. Reuse frames: jump start and land share a crouch; rise and fall share poses with only the
