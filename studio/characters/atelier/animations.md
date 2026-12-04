@@ -33,6 +33,42 @@ reference image of Tia in → these frames out. No manual pixel touch-up.
 
 About 50–60 frames per outfit. Each new outfit repeats the whole set, so keep the list short.
 
+## How the frames are made (decided 2026-12-01)
+
+- One short Wan 2.2 image-to-video clip per action, not one long performance (long clips drift,
+  and each animation needs its own clean loop or ending).
+- Every clip starts from the same picture: the 128 px sprite enlarged exactly 4x, same spot,
+  flat bright blue background (0x0064ff). Blue, not green: Tia has green eyes and green rose
+  leaves; magenta clashes with the red skirt and the pink dress.
+- Processing: shrink each frame by exactly 4 (back onto her own pixel grid), key the blue, map
+  onto the fixed palette. No added outline: her own 1 px line from the sprite carries through
+  (Marco preferred it over an extra ring and over a thinned line). No head pasting: sprite-studio's
+  re-snap and head lock made the frames mushy, so it is not used for this.
+- Loops (idle, walk, run) are cut to one full cycle. One-offs start and end standing: given a
+  long enough clip the skirt settles on its own, and Wan's first-and-last-frame mode pins the
+  ending to the start pose.
+- 3 seeds per action; keep the one where she stays most herself. Nothing is touched by hand.
+
+## Clip list, direction E, red gingham
+
+Round 1 (now): playable.
+
+| Clip | Kind | What she does |
+|---|---|---|
+| idle | loop | stands relaxed, gentle breathing, a soft blink |
+| walk | loop | easy walk in place, arms relaxed close to the body, swinging gently and evenly |
+| run | loop | light quick run in place, leaning slightly forward, knees up, both feet briefly off the ground |
+| jump | back to standing | small crouch, springs straight up, skirt puffs on the way down, soft landing, skirt settles |
+
+Later rounds (agreed, not made yet):
+- Idle extras, played after a few idle seconds, each back to standing: yawn (hand over mouth),
+  look around (head toward the camera and back), smooth skirt (brushes it flat, a little proud),
+  sway (as if humming).
+- Round 2: dash (lunge forward, skirt trailing), turn (ends facing left, so the rose ends out of
+  view), hurt (small startled stumble back, nothing violent).
+- Round 3: twirl (full spin, skirt flares and settles; the outfit-change moment), wave, talk,
+  happy (little hop with clasped hands).
+
 ## Outfits
 
 Real dresses from the store, photos in outfits/ (`*-orig.jpg` as received; `*.png` with the

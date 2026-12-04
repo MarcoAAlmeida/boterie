@@ -1,0 +1,4 @@
+node_modules/
+dist/
+# Tia's frames show a real person's likeness: kept local until Marco decides to publish them
+public/tia/

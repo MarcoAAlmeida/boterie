@@ -14,23 +14,29 @@ same small palette stops colours flickering in the animation and keeps the eyes 
 import json
 import sys
 from pathlib import Path
-from PIL import Image, ImageFilter
+from PIL import Image, ImageDraw, ImageFilter
 
 EYE_GREEN = [(46, 125, 50), (102, 187, 106)]  # dark and light green, always in the palette
 OUTLINE = (40, 26, 22)  # dark brown outline
 
 
-def figure(path, thresh=235):
-    """Crop to the figure on a white background; returns RGBA with the background transparent."""
+def figure(path, thresh=40):
+    """Crop to the figure on a plain background; returns RGBA with the background transparent.
+    Only background connected to the image border is removed (flood fill from the corners), so
+    white inside the figure (gingham, eye whites) stays."""
     im = Image.open(path).convert("RGB")
-    px = im.load()
+    key = (255, 0, 255)
+    filled = im.copy()
+    for xy in [(0, 0), (im.width - 1, 0), (0, im.height - 1), (im.width - 1, im.height - 1)]:
+        if filled.getpixel(xy) != key:
+            ImageDraw.floodfill(filled, xy, key, thresh=thresh)
+    fp = filled.load()
     a = Image.new("L", im.size, 0)
     ap = a.load()
     for y in range(im.height):
         for x in range(im.width):
-            r, g, b = px[x, y]
-            ap[x, y] = 0 if min(r, g, b) > thresh else 255
-    a = a.filter(ImageFilter.MedianFilter(5))
+            ap[x, y] = 0 if fp[x, y] == key else 255
+    a = a.filter(ImageFilter.MedianFilter(3))
     box = a.getbbox()
     rgba = im.convert("RGBA")
     rgba.putalpha(a)
@@ -44,7 +50,7 @@ def build_palette(master, out, n=20):
     q = rgb.quantize(colors=n, method=Image.MEDIANCUT, dither=Image.NONE)
     pal = q.getpalette()[: 3 * n]
     cols = [tuple(pal[i:i + 3]) for i in range(0, len(pal), 3)]
-    cols = [c for c in cols if min(c) < 240] + EYE_GREEN + [OUTLINE]
+    cols = cols + EYE_GREEN + [OUTLINE]  # white stays: the gingham and the eyes need it
     Path(out).write_text(json.dumps({"colors": cols}, indent=1))
     print(f"{len(cols)} colours -> {out}")
 

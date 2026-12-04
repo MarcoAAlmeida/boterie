@@ -1,0 +1,35 @@
+{
+  "name": "tia-wan-e-1",
+  "note": "Wan 2.2 I2V 14B + lightx2v 4 steps: E run from the illustration and from the 128 px sprite, plus an idle.",
+  "workflow": "studio/workflows/wan22-i2v.api.json",
+  "width": 576,
+  "height": 720,
+  "frames": 49,
+  "negative": "blurry, low quality, shadow, ground line, camera movement, zoom, pan, moving across the screen, background change, extra limbs, deformed, motion blur, text, watermark, held object",
+  "clips": {
+    "run-illus": {
+      "start": "studio/characters/atelier/ref/start-e-illus.png",
+      "prompt": "Side view, facing right. The same cute chibi woman: brown bob with a low bun, a red rose in her hair, green eyes, red-and-white gingham off-the-shoulder top, full red circle skirt, black heels. She runs in place on the spot with a light, natural running cycle: legs stride alternately, arms swing opposite to the legs, the full skirt bounces and sways with each step, slight body bob. She stays centered in the frame and does not move across the screen. Static camera, flat solid green background, same outfit and colours throughout.",
+      "seeds": [
+        7,
+        21,
+        42
+      ]
+    },
+    "run-pixel": {
+      "start": "studio/characters/atelier/ref/start-e-pixel.png",
+      "prompt": "Pixel art game sprite. Side view, facing right. The same cute chibi woman: brown bob with a low bun, a red rose in her hair, green eyes, red-and-white gingham off-the-shoulder top, full red circle skirt, black heels. She runs in place on the spot with a light, natural running cycle: legs stride alternately, arms swing opposite to the legs, the full skirt bounces and sways with each step, slight body bob. She stays centered in the frame and does not move across the screen. Crisp blocky pixel art. Static camera, flat solid green background, same outfit and colours throughout.",
+      "seeds": [
+        7,
+        21
+      ]
+    },
+    "idle-illus": {
+      "start": "studio/characters/atelier/ref/start-e-illus.png",
+      "prompt": "Side view, facing right. The same cute chibi woman: brown bob with a low bun, a red rose in her hair, green eyes, red-and-white gingham off-the-shoulder top, full red circle skirt, black heels. She stands still in place with a gentle idle loop: soft breathing, a slight bob, a small sway of the skirt, she blinks once. Feet stay planted. Static camera, flat solid green background, same outfit and colours throughout.",
+      "seeds": [
+        7
+      ]
+    }
+  }
+}
