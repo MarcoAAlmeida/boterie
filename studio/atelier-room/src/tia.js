@@ -119,7 +119,8 @@ export class Tia {
     this.physics(input, want);
   }
 
-  jump() {
+  jump(auto = false) {
+    this.autoJump = auto; // an automatic hop always goes full height (no finger to let go)
     this.jumpKind = Math.abs(this.vx) > TIA.walkSpeed + 30 ? 'leap' : 'jump';
     this.vy = -TIA.jumpSpeed;
     this.coyote = 0;
@@ -134,7 +135,7 @@ export class Tia {
   }
 
   physics(input, want = 0) {
-    if (this.vy < 0 && !input.jumpHeld && this.state === 'rise' && this.lock === 0) this.vy *= TIA.jumpCut ** (STEP * 20);
+    if (this.vy < 0 && !input.jumpHeld && !this.autoJump && this.state === 'rise' && this.lock === 0) this.vy *= TIA.jumpCut ** (STEP * 20);
     this.vy = Math.min(this.state === 'slide' ? TIA.slideFall : TIA.maxFall, this.vy + TIA.gravity * STEP);
 
     const wasGround = this.onGround;
@@ -145,7 +146,10 @@ export class Tia {
     // walked into something on the ground
     if (hitX && this.onGround && (s === 'walk' || s === 'run')) {
       if (hitX.wall) { this.vx = -this.face * TIA.bump.speed; input.stop(); this.go('bump'); return; }
-      input.stop(); // a low box: she stops and waits for a jump
+      // a low box (spool, thimble): she hops onto it by herself, keeping her speed
+      this.vx = this.face * (input.run ? TIA.runSpeed : TIA.walkSpeed);
+      this.jump(true);
+      return;
     }
 
     if (s === 'bump' || s === 'turn') return;
