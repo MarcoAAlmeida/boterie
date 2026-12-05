@@ -8,7 +8,8 @@ export class Input {
   constructor(canvas, view, toWorld) {
     this.canvas = canvas;
     this.view = view;
-    this.toWorld = toWorld; // (clientX, clientY) -> {x, y} in game pixels
+    this.toScreen = toWorld; // (clientX, clientY) -> {x, y} in screen pixels (0-960, 0-540)
+    this.camX = 0; // set by main: the camera's left edge in the world
     this.tia = null; // set by main: {x, y, top} so a tap knows if it is above her
     this.target = null; // x she walks or runs to
     this.run = false;
@@ -41,8 +42,9 @@ export class Input {
   down(e) {
     e.preventDefault();
     if (this.onFirst) { const f = this.onFirst; this.onFirst = null; f(); return; } // "tap to start"
-    const p = this.toWorld(e.clientX, e.clientY);
-    if (this.ignore?.(p)) return; // a HUD button
+    const sp = this.toScreen(e.clientX, e.clientY);
+    if (this.ignore?.(sp)) return; // a HUD button
+    const p = { x: sp.x + this.camX, y: sp.y }; // the spot in the room
     this.any = true;
     const t = this.tia;
     if (t && Math.abs(p.x - t.x) < TAP.aboveX && p.y < t.top - TAP.aboveY) { // above her head: jump
@@ -52,13 +54,13 @@ export class Input {
     }
     const double = this.time - this.lastTap.t < TAP.double && Math.abs(p.x - this.lastTap.x) < 120;
     this.lastTap = { t: this.time, x: p.x };
-    this.press = { id: e.pointerId, t: this.time, x: p.x, y: p.y };
+    this.press = { id: e.pointerId, t: this.time, sx: sp.x }; // screen x: the target follows the finger as the camera moves
     this.target = p.x;
     this.run = double;
   }
 
   moveTo(e) {
-    if (this.press && e.pointerId === this.press.id) this.press.x = this.toWorld(e.clientX, e.clientY).x;
+    if (this.press && e.pointerId === this.press.id) this.press.sx = this.toScreen(e.clientX, e.clientY).x;
   }
 
   up(e) {
@@ -71,7 +73,7 @@ export class Input {
     this.time += dt;
     if (this.press) {
       if (this.time - this.press.t > TAP.hold) this.run = true; // held: run, following the finger
-      this.target = this.press.x;
+      this.target = this.press.sx + this.camX;
     }
     const left = this.keys.has('ArrowLeft') || this.keys.has('KeyA');
     const right = this.keys.has('ArrowRight') || this.keys.has('KeyD');
@@ -89,7 +91,7 @@ export class Input {
     return Math.sign(d);
   }
 
-  stop() { this.target = null; this.run = false; }
+  stop() { this.target = null; this.run = false; this.press = null; } // also lets go of a held finger
 
   endStep() { this.jump = false; this.any = false; }
 }

@@ -1,7 +1,7 @@
 import { Application, Assets, Container, Graphics, Text, TextureSource } from 'pixi.js';
 import { STEP, VIEW } from './config.js';
 import { Input } from './input.js';
-import { Room, ROOM } from './room.js';
+import { fromTiled, PARALLAX, Room } from './room.js';
 import { goFullscreen, isIOS, pointerToGame, portrait, standalone } from './screen.js';
 import { Tia } from './tia.js';
 
@@ -21,9 +21,21 @@ for (const [name, a] of Object.entries(list)) {
   anims[name] = { ...a, textures: Array.from({ length: a.frames }, (_, i) => textures[`${name}/${String(i).padStart(2, '0')}`]) };
 }
 
-const room = new Room(ROOM);
+// the room: a Tiled map (public/maps/room.tmj); see room.js
+const room = new Room(fromTiled(await fetch('maps/room.tmj').then((r) => r.json())), VIEW);
 const tia = new Tia(anims, room);
-app.stage.addChild(room.view, tia.view);
+const world = new Container(); // everything in the room; the camera moves it
+world.addChild(room.view, tia.view);
+app.stage.addChild(room.back, world);
+let camX = 0;
+const camera = (snap) => {
+  // keep her in the middle of the screen, clamped to the room's ends; ease toward it
+  const want = Math.max(0, Math.min(room.width - VIEW.width, tia.x - VIEW.width / 2));
+  camX = snap ? want : camX + (want - camX) * 0.12;
+  world.x = -Math.round(camX);
+  room.back.x = -Math.round(camX * PARALLAX);
+  input.camX = camX;
+};
 
 // HUD: buttons found, and a toggle between the two wall-slide styles (to compare them)
 const hud = new Container();
@@ -53,7 +65,8 @@ addEventListener('keydown', (e) => {
   if (!started) { started = true; input.onFirst = null; }
   if (e.code === 'KeyH') tia.hitbox.visible = !tia.hitbox.visible; // H: show the hitbox
 });
-globalThis.__game = { app, room, tia, input }; // for the browser console and tests
+globalThis.__game = { app, room, tia, input, world }; // for the browser console and tests
+camera(true);
 
 const tip = isIOS && !standalone ? '\n\niPhone: Share › Add to Home Screen plays it fullscreen' : '';
 let acc = 0, t = 0;
@@ -76,6 +89,7 @@ app.ticker.add((ticker) => {
     }
   }
   tia.render();
+  camera(false);
   room.buttons.forEach((btn) => { if (!btn.got) btn.view.y = btn.y + Math.sin(t * 3 + btn.x) * 4; });
   const got = room.buttons.filter((x) => x.got).length;
   count.text = `🔘 ${got}/${room.buttons.length}`;

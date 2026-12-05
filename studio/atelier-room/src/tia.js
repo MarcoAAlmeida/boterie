@@ -24,7 +24,7 @@ export class Tia {
   }
 
   reset() {
-    this.x = 480; this.y = this.room.floor;
+    this.x = this.room.spawn.x; this.y = this.room.spawn.y;
     this.vx = 0; this.vy = 0;
     this.face = 1; // 1 = E, -1 = W
     this.onGround = true;
