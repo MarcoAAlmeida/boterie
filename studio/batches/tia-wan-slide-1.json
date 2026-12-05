@@ -1,0 +1,43 @@
+{
+ "name": "tia-wan-slide-1",
+ "note": "Wall slide loops, both styles (facing the wall, facing away), E and W.",
+ "workflow": "studio/workflows/wan22-i2v.api.json",
+ "width": 576,
+ "height": 720,
+ "frames": 49,
+ "negative": "blurry, low quality, shadow, ground line, camera movement, zoom, pan, moving across the screen, background change, green background, extra limbs, deformed, motion blur, text, watermark, held object, arm stretched forward, wall, ground, falling off the screen",
+ "clips": {
+  "slide-face-e": {
+   "start": "studio/characters/atelier/ref/start-slide-face-e-blue.png",
+   "seeds": [
+    7,
+    21
+   ],
+   "prompt": "Pixel art game sprite. Side view, facing right. The same cute chibi woman: brown bob with a low bun, a red rose in her hair, green eyes, red-and-white gingham off-the-shoulder top, full red circle skirt, black heels. She is in a wall slide, clinging to an invisible wall in front of her with both palms flat on it, sliding down slowly: a gentle looping motion, her hair and full skirt flutter upward in the rising air, legs dangle a little, hands stay on the wall. She stays in the same spot in the frame and does not move across or down the screen. Crisp blocky pixel art. Static camera, flat solid bright blue background, same outfit and colours throughout."
+  },
+  "slide-face-w": {
+   "start": "studio/characters/atelier/ref/start-slide-face-w-blue.png",
+   "seeds": [
+    7,
+    21
+   ],
+   "prompt": "Pixel art game sprite. Side view, facing left. The same cute chibi woman: brown bob with a low bun, plain hair with no flower, green eyes, red-and-white gingham off-the-shoulder top, full red circle skirt, black heels. She is in a wall slide, clinging to an invisible wall in front of her with both palms flat on it, sliding down slowly: a gentle looping motion, her hair and full skirt flutter upward in the rising air, legs dangle a little, hands stay on the wall. She stays in the same spot in the frame and does not move across or down the screen. Crisp blocky pixel art. Static camera, flat solid bright blue background, same outfit and colours throughout."
+  },
+  "slide-away-e": {
+   "start": "studio/characters/atelier/ref/start-slide-away-e-blue.png",
+   "seeds": [
+    7,
+    21
+   ],
+   "prompt": "Pixel art game sprite. Side view, facing right. The same cute chibi woman: brown bob with a low bun, a red rose in her hair, green eyes, red-and-white gingham off-the-shoulder top, full red circle skirt, black heels. She is in a wall slide with her back hand and back foot pressed against an invisible wall behind her, sliding down slowly: a gentle looping motion, her hair and full skirt flutter upward in the rising air, she keeps looking ahead, ready to kick off. She stays in the same spot in the frame and does not move across or down the screen. Crisp blocky pixel art. Static camera, flat solid bright blue background, same outfit and colours throughout."
+  },
+  "slide-away-w": {
+   "start": "studio/characters/atelier/ref/start-slide-away-w-blue.png",
+   "seeds": [
+    7,
+    21
+   ],
+   "prompt": "Pixel art game sprite. Side view, facing left. The same cute chibi woman: brown bob with a low bun, plain hair with no flower, green eyes, red-and-white gingham off-the-shoulder top, full red circle skirt, black heels. She is in a wall slide with her back hand and back foot pressed against an invisible wall behind her, sliding down slowly: a gentle looping motion, her hair and full skirt flutter upward in the rising air, she keeps looking ahead, ready to kick off. She stays in the same spot in the frame and does not move across or down the screen. Crisp blocky pixel art. Static camera, flat solid bright blue background, same outfit and colours throughout."
+  }
+ }
+}

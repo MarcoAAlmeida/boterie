@@ -1,0 +1,28 @@
+{
+  "name": "tia-w-1",
+  "note": "W start pose (mirrored E master, rose and tattoo removed: they sit on her far side when she faces W) and the wall-slide still facing E. Qwen edit, 2 wordings x 4 for W, 4 for the slide.",
+  "workflow": "studio/workflows/qwen-edit-2511.api.json",
+  "batches_per_cell": 1,
+  "batch_size": 4,
+  "steps": 4,
+  "sampler": "euler",
+  "scheduler": "simple",
+  "negative": "",
+  "same_seeds": true,
+  "prefix": "",
+  "models": {"qwen": {"ckpt": "-", "cfg": 1.0}},
+  "concepts": {
+    "w-remove": {
+      "reference": "studio/characters/atelier/ref/master-side-w-mirror.png",
+      "text": "Remove the red rose and its green leaves from her hair, and fill that spot with her brown hair, same hairstyle: short brown bob with a swept fringe and a low curled bun. Also remove the small tattoo on her upper arm, plain skin there. Change nothing else: same face, green eyes, small smile, same pose facing left, same red-and-white gingham top, red skirt, black heels, same flat-colour chibi style with clean lineart. Plain white background. Full body."
+    },
+    "w-hidden": {
+      "reference": "studio/characters/atelier/ref/master-side-w-mirror.png",
+      "text": "This is the same character seen from her other side, facing left. From this side the rose in her hair is hidden behind her head and the arm tattoo is on the far arm, so neither is visible: draw her hair plain brown with no flower and no leaves, and her near arm with plain skin. Keep everything else exactly the same: short brown bob with a swept fringe and a low curled bun, green eyes, small smile, red-and-white gingham off-the-shoulder top, full red skirt, black heels, same flat-colour chibi style with clean lineart. Plain white background. Full body."
+    },
+    "slide-e": {
+      "reference": "studio/characters/atelier/ref/master-side-e.png",
+      "text": "Change her pose: she is sliding down a tall wall that is just behind her on the left side of the picture (do not draw the wall). Her back foot is pressed flat against the wall, her near hand is reaching back touching the wall, knees bent, body facing right and leaning slightly away from the wall, looking right, ready to kick off. Her full skirt is pushed upward by the air as she slides down. Keep her exactly the same: short brown bob with a swept fringe and a low curled bun, a big red rose in her hair, green eyes, small smile, red-and-white gingham off-the-shoulder top, red circle skirt, black heels, the same flat-colour chibi style with clean lineart. She is an adult woman drawn in a cute style. Side view facing right. Plain white background. Full body."
+    }
+  }
+}

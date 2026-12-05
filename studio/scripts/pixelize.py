@@ -14,6 +14,7 @@ same small palette stops colours flickering in the animation and keeps the eyes 
 import json
 import sys
 from pathlib import Path
+import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
 EYE_GREEN = [(46, 125, 50), (102, 187, 106)]  # dark and light green, always in the palette
@@ -30,7 +31,21 @@ def figure(path, thresh=40):
     for xy in [(0, 0), (im.width - 1, 0), (0, im.height - 1), (im.width - 1, im.height - 1)]:
         if filled.getpixel(xy) != key:
             ImageDraw.floodfill(filled, xy, key, thresh=thresh)
+    # Background can also be enclosed by the figure (the gap between an arm and the body). Those
+    # pockets are large near-white areas; gingham squares and eye whites are much smaller.
+    min_pocket = im.width * im.height // 400
     fp = filled.load()
+    pocket, seen = (0, 255, 255), (254, 254, 253)
+    for y in range(0, im.height, 4):
+        for x in range(0, im.width, 4):
+            if min(fp[x, y]) >= 235 and fp[x, y] not in (key, seen):
+                ImageDraw.floodfill(filled, (x, y), pocket, thresh=20)
+                arr = np.array(filled)
+                mask = np.all(arr == pocket, axis=2)
+                # large: background, keyed out; small: part of the figure, marked as seen
+                arr[mask] = key if mask.sum() >= min_pocket else seen
+                filled = Image.fromarray(arr)
+                fp = filled.load()
     a = Image.new("L", im.size, 0)
     ap = a.load()
     for y in range(im.height):

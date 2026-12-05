@@ -1,0 +1,87 @@
+import { Application, Assets, Container, Graphics, Text, TextureSource } from 'pixi.js';
+import { STEP, VIEW } from './config.js';
+import { Input } from './input.js';
+import { Room, ROOM } from './room.js';
+import { goFullscreen, isIOS, pointerToGame, portrait, standalone } from './screen.js';
+import { Tia } from './tia.js';
+
+TextureSource.defaultOptions.scaleMode = 'nearest'; // pixel art: no smoothing
+
+const app = new Application();
+await app.init({ width: VIEW.width, height: VIEW.height, background: '#f7e3d4', antialias: false, roundPixels: true });
+document.getElementById('game').appendChild(app.canvas);
+globalThis.__PIXI_APP__ = app; // PixiJS DevTools extension finds the app here
+
+// Tia's frames: packed spritesheets (studio/scripts/room_frames.py); anims.json lists the animations
+const { pages, anims: list } = await fetch('tia/anims.json').then((r) => r.json());
+const sheets = await Promise.all(Array.from({ length: pages }, (_, i) => Assets.load(`tia/atlas-${i}.json`)));
+const textures = Object.assign({}, ...sheets.map((s) => s.textures));
+const anims = {};
+for (const [name, a] of Object.entries(list)) {
+  anims[name] = { ...a, textures: Array.from({ length: a.frames }, (_, i) => textures[`${name}/${String(i).padStart(2, '0')}`]) };
+}
+
+const room = new Room(ROOM);
+const tia = new Tia(anims, room);
+app.stage.addChild(room.view, tia.view);
+
+// HUD: buttons found, and a toggle between the two wall-slide styles (to compare them)
+const hud = new Container();
+const pill = new Graphics().roundRect(52, 12, 110, 36, 12).fill({ color: 0x000000, alpha: 0.3 });
+const count = new Text({ text: '', style: { fontFamily: 'system-ui', fontWeight: 'bold', fontSize: 18, fill: 0xffffff } });
+count.position.set(66, 19);
+const toggleBox = { x: 690, y: 12, w: 218, h: 36 };
+const toggle = new Graphics().roundRect(toggleBox.x, toggleBox.y, toggleBox.w, toggleBox.h, 12).fill({ color: 0x000000, alpha: 0.3 });
+const toggleText = new Text({ text: '', style: { fontFamily: 'system-ui', fontWeight: 'bold', fontSize: 15, fill: 0xffffff } });
+toggleText.position.set(toggleBox.x + 12, toggleBox.y + 9);
+const msg = new Text({ text: '', style: { fontFamily: 'system-ui', fontWeight: 'bold', fontSize: 24, fill: 0x5a3d2b, align: 'center', lineHeight: 32 } });
+msg.anchor.set(0.5); msg.position.set(VIEW.width / 2, 250);
+const shade = new Graphics().rect(0, 0, VIEW.width, VIEW.height).fill({ color: 0xf7e3d4, alpha: 0.75 });
+hud.addChild(pill, count, toggle, toggleText, shade, msg);
+app.stage.addChild(hud);
+
+const input = new Input(app.canvas, VIEW, pointerToGame(app.canvas, VIEW));
+const inBox = (p, b) => p.x >= b.x && p.x <= b.x + b.w && p.y >= b.y && p.y <= b.y + b.h;
+input.ignore = (p) => {
+  if (!inBox(p, toggleBox)) return false;
+  tia.slideStyle = tia.slideStyle === 'away' ? 'face' : 'away';
+  return true;
+};
+let started = false;
+input.onFirst = () => { started = true; goFullscreen(); };
+addEventListener('keydown', (e) => {
+  if (!started) { started = true; input.onFirst = null; }
+  if (e.code === 'KeyH') tia.hitbox.visible = !tia.hitbox.visible; // H: show the hitbox
+});
+globalThis.__game = { app, room, tia, input }; // for the browser console and tests
+
+const tip = isIOS && !standalone ? '\n\niPhone: Share › Add to Home Screen plays it fullscreen' : '';
+let acc = 0, t = 0;
+app.ticker.add((ticker) => {
+  const paused = !started || portrait();
+  if (!paused) {
+    acc += Math.min(ticker.deltaMS / 1000, 0.1);
+    while (acc >= STEP) {
+      input.tia = { x: tia.x, top: tia.top };
+      input.step(STEP);
+      tia.update(input);
+      const b = tia.box();
+      for (const btn of room.buttons) { // collect on touch
+        if (!btn.got && btn.x > b.x - 14 && btn.x < b.x + b.w + 14 && btn.y > b.y - 14 && btn.y < b.y + b.h + 14) {
+          btn.got = true; btn.view.visible = false;
+        }
+      }
+      input.endStep();
+      acc -= STEP; t += STEP;
+    }
+  }
+  tia.render();
+  room.buttons.forEach((btn) => { if (!btn.got) btn.view.y = btn.y + Math.sin(t * 3 + btn.x) * 4; });
+  const got = room.buttons.filter((x) => x.got).length;
+  count.text = `🔘 ${got}/${room.buttons.length}`;
+  toggleText.text = `wall slide: ${tia.slideStyle === 'away' ? 'back to wall' : 'facing wall'}`;
+  shade.visible = !started;
+  msg.text = !started
+    ? `Tia's atelier room\n\ntap a spot: walk there · double tap or hold: run\ntap above her head: jump · jump at a wall: slide, then jump again${tip}\n\ntap to start`
+    : got === room.buttons.length ? 'All buttons found!' : '';
+});

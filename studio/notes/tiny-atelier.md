@@ -31,12 +31,23 @@ pincushion trampoline are the platforms. Simple, but cute.
 - Free assets checked (licences still to verify per page): unholymoly "Platformer with a mellow
   theme" (CC0), OpenGameArt 200+ Tiny Buttons (CC0). No sewing-prop packs exist, so props are ours.
 
-## Next: the mini room (asked 2026-12-04)
+## The mini room: Tia's Atelier Room (built 2026-12-04)
 
-- One screen, free movement E and W: tap a spot = walk, hold = run; jump; wall slide and wall jump.
+A second game, not a replacement: studio/atelier-room, live at https://jaime.stream/atelier-room/.
+- One screen, free movement E and W: tap a spot = walk, double tap or hold = run, tap above her
+  head = jump (hold for higher). Keyboard: arrows/A-D, Shift, Space.
 - Changing direction plays a turn, picked at random: frontal (face to camera) or back (face away).
-- Idle rotates: base idle loop plus random extras (yawn, look around, smooth skirt, sway).
-- W frames are generated (rose hidden), not flipped.
+- On the ground, running into a wall: bump, turn, walk back the way she came.
+- Wall slide and wall jump; two slide styles (back to the wall, facing it) with a toggle to compare.
+- Idle rotates three takes, plus random extras (yawn, look around, smooth skirt, sway).
+- W frames are generated (rose hidden), never mirrored.
+- Phones: fullscreen + landscape lock on the first tap (Android); rotate overlay when upright;
+  manifest for "Add to Home Screen" (the only fullscreen on iPhone).
+- Frames: studio/scripts/room_frames.py <out> (picks, trimming, jump split, spritesheets).
+
+## Later
+
+- A gallery that shows Tia's evolution (Marco, 2026-12-04). Keep every round's outputs.
 
 ## Open
 

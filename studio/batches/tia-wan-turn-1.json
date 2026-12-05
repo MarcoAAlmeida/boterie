@@ -1,0 +1,31 @@
+{
+ "name": "tia-wan-turn-1",
+ "note": "Turns E->W (play backwards for W->E): front (through facing the camera) and back (through facing away).",
+ "workflow": "studio/workflows/wan22-flf.api.json",
+ "width": 576,
+ "height": 720,
+ "frames": 33,
+ "negative": "blurry, low quality, shadow, ground line, camera movement, zoom, pan, moving across the screen, background change, green background, extra limbs, deformed, motion blur, text, watermark, held object, arm stretched forward",
+ "clips": {
+  "turn-front": {
+   "start": "studio/characters/atelier/ref/start-e-pixel-blue.png",
+   "end": "studio/characters/atelier/ref/start-w-pixel-blue.png",
+   "seeds": [
+    7,
+    21,
+    42
+   ],
+   "prompt": "Pixel art game sprite. The same cute chibi woman: brown bob with a low bun, green eyes, red-and-white gingham off-the-shoulder top, full red circle skirt, black heels. She starts in side view facing right with a red rose in her hair, and quickly turns around on the spot toward the viewer: for a moment she faces the camera directly with a smile, then keeps turning until she is in side view facing left. Quick, light turn, feet stay in place, the skirt swirls a little. She stays centered in the frame on the same spot. Crisp blocky pixel art. Static camera, flat solid bright blue background, same outfit and colours throughout."
+  },
+  "turn-back": {
+   "start": "studio/characters/atelier/ref/start-e-pixel-blue.png",
+   "end": "studio/characters/atelier/ref/start-w-pixel-blue.png",
+   "seeds": [
+    7,
+    21,
+    42
+   ],
+   "prompt": "Pixel art game sprite. The same cute chibi woman: brown bob with a low bun, green eyes, red-and-white gingham off-the-shoulder top, full red circle skirt, black heels. She starts in side view facing right with a red rose in her hair, and quickly turns around on the spot away from the viewer: for a moment we see her from behind, her back and her low bun, then she keeps turning until she is in side view facing left. Quick, light turn, feet stay in place, the skirt swirls a little. She stays centered in the frame on the same spot. Crisp blocky pixel art. Static camera, flat solid bright blue background, same outfit and colours throughout."
+  }
+ }
+}

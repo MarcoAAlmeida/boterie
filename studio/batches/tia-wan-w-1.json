@@ -1,0 +1,118 @@
+{
+ "name": "tia-wan-w-1",
+ "note": "W set from start-w-pixel-blue (W h3, rose hidden): Round 1 plus the mini-room extras.",
+ "workflow": "studio/workflows/wan22-i2v.api.json",
+ "width": 576,
+ "height": 720,
+ "frames": 49,
+ "negative": "blurry, low quality, shadow, ground line, camera movement, zoom, pan, moving across the screen, background change, green background, extra limbs, deformed, motion blur, text, watermark, held object, arm stretched forward, flower in hair, rose",
+ "clips": {
+  "idle": {
+   "start": "studio/characters/atelier/ref/start-w-pixel-blue.png",
+   "seeds": [
+    7,
+    21,
+    42
+   ],
+   "prompt": "Pixel art game sprite. Side view, facing left. The same cute chibi woman: brown bob with a low bun, plain hair with no flower, green eyes, red-and-white gingham off-the-shoulder top, full red circle skirt, black heels. She stands still in place, relaxed, with a gentle idle loop: soft breathing, a very slight bob, she blinks once softly, the skirt barely moves. Feet stay planted, arms rest at her sides. She stays centered in the frame and does not move across the screen. Crisp blocky pixel art. Static camera, flat solid bright blue background, same outfit and colours throughout."
+  },
+  "walk": {
+   "start": "studio/characters/atelier/ref/start-w-pixel-blue.png",
+   "seeds": [
+    7,
+    21,
+    42
+   ],
+   "prompt": "Pixel art game sprite. Side view, facing left. The same cute chibi woman: brown bob with a low bun, plain hair with no flower, green eyes, red-and-white gingham off-the-shoulder top, full red circle skirt, black heels. She walks in place on the spot with an easy, natural walking cycle: legs stride alternately, both arms relaxed and close to the body, swinging gently and evenly opposite to the legs, never reaching forward; the full skirt sways with each step, slight body bob. She stays centered in the frame and does not move across the screen. Crisp blocky pixel art. Static camera, flat solid bright blue background, same outfit and colours throughout."
+  },
+  "run": {
+   "start": "studio/characters/atelier/ref/start-w-pixel-blue.png",
+   "seeds": [
+    7,
+    21,
+    42
+   ],
+   "prompt": "Pixel art game sprite. Side view, facing left. The same cute chibi woman: brown bob with a low bun, plain hair with no flower, green eyes, red-and-white gingham off-the-shoulder top, full red circle skirt, black heels. She runs in place on the spot with a light, quick, energetic running cycle: body leaning slightly forward, knees lifting high, both feet leave the ground for a moment in every stride, elbows bent and arms pumping close to the body, the full skirt bounces up and down with each stride. She stays centered in the frame and does not move across the screen. Crisp blocky pixel art. Static camera, flat solid bright blue background, same outfit and colours throughout."
+  },
+  "jump": {
+   "start": "studio/characters/atelier/ref/start-w-pixel-blue.png",
+   "end": "studio/characters/atelier/ref/start-w-pixel-blue.png",
+   "workflow": "studio/workflows/wan22-flf.api.json",
+   "frames": 65,
+   "seeds": [
+    7,
+    21,
+    42
+   ],
+   "prompt": "Pixel art game sprite. Side view, facing left. The same cute chibi woman: brown bob with a low bun, plain hair with no flower, green eyes, red-and-white gingham off-the-shoulder top, full red circle skirt, black heels. She bends her knees into a small crouch, springs straight up into the air with both feet off the ground, her full skirt puffs up as she floats down, she lands softly on the same spot with knees bending, the skirt settles, and she stands relaxed again exactly as at the start. She stays centered in the frame and does not move sideways. Crisp blocky pixel art. Static camera, flat solid bright blue background, same outfit and colours throughout."
+  },
+  "yawn": {
+   "start": "studio/characters/atelier/ref/start-w-pixel-blue.png",
+   "end": "studio/characters/atelier/ref/start-w-pixel-blue.png",
+   "workflow": "studio/workflows/wan22-flf.api.json",
+   "frames": 65,
+   "seeds": [
+    7,
+    21
+   ],
+   "prompt": "Pixel art game sprite. Side view, facing left. The same cute chibi woman: brown bob with a low bun, plain hair with no flower, green eyes, red-and-white gingham off-the-shoulder top, full red circle skirt, black heels. She stands relaxed, then gives a big sleepy yawn: she raises one hand to cover her open mouth, closes her eyes, stretches a little with shoulders lifting, then lowers her hand and stands relaxed again exactly as at the start. Feet stay planted. She stays centered in the frame and does not move across the screen. Crisp blocky pixel art. Static camera, flat solid bright blue background, same outfit and colours throughout."
+  },
+  "look": {
+   "start": "studio/characters/atelier/ref/start-w-pixel-blue.png",
+   "end": "studio/characters/atelier/ref/start-w-pixel-blue.png",
+   "workflow": "studio/workflows/wan22-flf.api.json",
+   "frames": 65,
+   "seeds": [
+    7,
+    21
+   ],
+   "prompt": "Pixel art game sprite. Side view, facing left. The same cute chibi woman: brown bob with a low bun, plain hair with no flower, green eyes, red-and-white gingham off-the-shoulder top, full red circle skirt, black heels. She stands relaxed and looks around curiously: she turns her head to glance up, then back over her shoulder, then returns to looking straight ahead, and stands relaxed again exactly as at the start. Feet stay planted, body stays in side view. She stays centered in the frame and does not move across the screen. Crisp blocky pixel art. Static camera, flat solid bright blue background, same outfit and colours throughout."
+  },
+  "smooth": {
+   "start": "studio/characters/atelier/ref/start-w-pixel-blue.png",
+   "end": "studio/characters/atelier/ref/start-w-pixel-blue.png",
+   "workflow": "studio/workflows/wan22-flf.api.json",
+   "frames": 65,
+   "seeds": [
+    7,
+    21
+   ],
+   "prompt": "Pixel art game sprite. Side view, facing left. The same cute chibi woman: brown bob with a low bun, plain hair with no flower, green eyes, red-and-white gingham off-the-shoulder top, full red circle skirt, black heels. She stands relaxed, then looks down and smooths the front of her full red skirt with both hands, patting it neatly into place, then looks up again and stands relaxed exactly as at the start. Feet stay planted. She stays centered in the frame and does not move across the screen. Crisp blocky pixel art. Static camera, flat solid bright blue background, same outfit and colours throughout."
+  },
+  "sway": {
+   "start": "studio/characters/atelier/ref/start-w-pixel-blue.png",
+   "end": "studio/characters/atelier/ref/start-w-pixel-blue.png",
+   "workflow": "studio/workflows/wan22-flf.api.json",
+   "frames": 65,
+   "seeds": [
+    7,
+    21
+   ],
+   "prompt": "Pixel art game sprite. Side view, facing left. The same cute chibi woman: brown bob with a low bun, plain hair with no flower, green eyes, red-and-white gingham off-the-shoulder top, full red circle skirt, black heels. She stands relaxed and sways happily from side to side to a little tune, her full skirt swinging gently with the movement, a small smile, then settles and stands relaxed again exactly as at the start. Feet stay planted. She stays centered in the frame and does not move across the screen. Crisp blocky pixel art. Static camera, flat solid bright blue background, same outfit and colours throughout."
+  },
+  "bump": {
+   "start": "studio/characters/atelier/ref/start-w-pixel-blue.png",
+   "end": "studio/characters/atelier/ref/start-w-pixel-blue.png",
+   "workflow": "studio/workflows/wan22-flf.api.json",
+   "frames": 49,
+   "seeds": [
+    7,
+    21,
+    42
+   ],
+   "prompt": "Pixel art game sprite. Side view, facing left. The same cute chibi woman: brown bob with a low bun, plain hair with no flower, green eyes, red-and-white gingham off-the-shoulder top, full red circle skirt, black heels. She walks forward and bumps softly into an invisible wall right in front of her: she bounces back with a small startled hop away from it, rubs her nose with one hand, giggles, and stands relaxed again exactly as at the start. Cute and harmless. She stays centered in the frame and does not move across the screen. Crisp blocky pixel art. Static camera, flat solid bright blue background, same outfit and colours throughout."
+  },
+  "runjump": {
+   "start": "studio/characters/atelier/ref/start-w-pixel-blue.png",
+   "end": "studio/characters/atelier/ref/start-w-pixel-blue.png",
+   "workflow": "studio/workflows/wan22-flf.api.json",
+   "frames": 65,
+   "seeds": [
+    7,
+    21,
+    42
+   ],
+   "prompt": "Pixel art game sprite. Side view, facing left. The same cute chibi woman: brown bob with a low bun, plain hair with no flower, green eyes, red-and-white gingham off-the-shoulder top, full red circle skirt, black heels. She takes a running leap: one quick step, then she springs forward into a long graceful leap with one leg stretched forward and the other stretched back, arms out for balance, her full skirt flowing back, then she lands lightly on one foot and stands relaxed again exactly as at the start. She stays centered in the frame and does not move across the screen. Crisp blocky pixel art. Static camera, flat solid bright blue background, same outfit and colours throughout."
+  }
+ }
+}

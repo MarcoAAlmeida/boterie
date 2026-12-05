@@ -1,0 +1,29 @@
+{
+ "name": "tia-w-2",
+ "note": "Wall-slide still facing E, re-roll without a drawn wall.",
+ "workflow": "studio/workflows/qwen-edit-2511.api.json",
+ "batches_per_cell": 1,
+ "batch_size": 4,
+ "steps": 4,
+ "sampler": "euler",
+ "scheduler": "simple",
+ "negative": "",
+ "same_seeds": true,
+ "prefix": "",
+ "models": {
+  "qwen": {
+   "ckpt": "-",
+   "cfg": 1.0
+  }
+ },
+ "concepts": {
+  "slide-a": {
+   "reference": "studio/characters/atelier/ref/master-side-e.png",
+   "text": "Change her pose to a wall slide in mid-air, as if her back foot and one hand were pressed against an invisible wall on the left: her near hand reaches back to the left with the palm flat, one foot pushes back to the left, knees bent, body facing right, looking right, her full skirt blown upward. There is NO wall and nothing else in the picture: pure plain white background on all sides. Keep her exactly the same: short brown bob with a swept fringe and a low curled bun, a big red rose in her hair, green eyes, small smile, red-and-white gingham off-the-shoulder top, red circle skirt, black heels, the same flat-colour chibi style with clean lineart. She is an adult woman drawn in a cute style. Full body."
+  },
+  "slide-b": {
+   "reference": "studio/characters/atelier/ref/master-side-e.png",
+   "text": "Game character sprite pose 'wall slide', isolated on a pure white background with no wall, no ground and no scenery. Side view facing right. She is in the air, crouched with knees bent, her left hand stretched behind her to the left with the palm flat as if touching a surface, the sole of her back shoe pointing left, the skirt fluttering upward. Keep her exactly the same: short brown bob with a swept fringe and a low curled bun, a big red rose in her hair, green eyes, small smile, red-and-white gingham off-the-shoulder top, red circle skirt, black heels, the same flat-colour chibi style with clean lineart. She is an adult woman drawn in a cute style. Full body."
+  }
+ }
+}

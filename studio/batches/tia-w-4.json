@@ -1,0 +1,37 @@
+{
+ "name": "tia-w-4",
+ "note": "Wall slides with a solid bright blue wall (keyed out like the background): facing the wall and facing away, E and W.",
+ "workflow": "studio/workflows/qwen-edit-2511.api.json",
+ "batches_per_cell": 1,
+ "batch_size": 4,
+ "steps": 4,
+ "sampler": "euler",
+ "scheduler": "simple",
+ "negative": "",
+ "same_seeds": true,
+ "prefix": "",
+ "models": {
+  "qwen": {
+   "ckpt": "-",
+   "cfg": 1.0
+  }
+ },
+ "concepts": {
+  "face-e": {
+   "reference": "studio/characters/atelier/ref/master-side-e.png",
+   "text": "Change her pose to a wall slide: she clings to a wall right in front of her on the right, facing the right, both palms pressed flat against the wall at shoulder height, the toe of one shoe touching it, knees slightly bent, sliding down, her full skirt blown upward. Side view facing right. The wall is a flat vertical band of solid pure bright blue (#0064FF) along the right edge of the picture, with no texture, no lines, no shading and no shadow. Everything else is plain white. Keep her exactly the same: short brown bob with a swept fringe and a low curled bun, a big red rose in her hair, green eyes, small smile, red-and-white gingham off-the-shoulder top, red circle skirt, black heels, the same flat-colour chibi style with clean lineart. She is an adult woman drawn in a cute style. Full body."
+  },
+  "face-w": {
+   "reference": "studio/characters/atelier/ref/master-side-w.png",
+   "text": "Change her pose to a wall slide: she clings to a wall right in front of her on the left, facing the left, both palms pressed flat against the wall at shoulder height, the toe of one shoe touching it, knees slightly bent, sliding down, her full skirt blown upward. Side view facing left. The wall is a flat vertical band of solid pure bright blue (#0064FF) along the left edge of the picture, with no texture, no lines, no shading and no shadow. Everything else is plain white. Keep her exactly the same: short brown bob with a swept fringe and a low curled bun, no flower in her hair, green eyes, small smile, red-and-white gingham off-the-shoulder top, red circle skirt, black heels, the same flat-colour chibi style with clean lineart. She is an adult woman drawn in a cute style. Full body."
+  },
+  "away-e": {
+   "reference": "studio/characters/atelier/ref/master-side-e.png",
+   "text": "Change her pose to a wall slide: the wall is behind her on the left; her near hand reaches back with the palm flat on the wall, one foot pushes back against it, knees bent, body facing right, looking right, her full skirt blown upward. The wall is a flat vertical band of solid pure bright blue (#0064FF) along the left edge of the picture, with no texture, no lines, no shading and no shadow. Everything else is plain white. Keep her exactly the same: short brown bob with a swept fringe and a low curled bun, a big red rose in her hair, green eyes, small smile, red-and-white gingham off-the-shoulder top, red circle skirt, black heels, the same flat-colour chibi style with clean lineart. She is an adult woman drawn in a cute style. Full body."
+  },
+  "away-w": {
+   "reference": "studio/characters/atelier/ref/master-side-w.png",
+   "text": "Change her pose to a wall slide: the wall is behind her on the right; her near hand reaches back with the palm flat on the wall, one foot pushes back against it, knees bent, body facing left, looking left, her full skirt blown upward. The wall is a flat vertical band of solid pure bright blue (#0064FF) along the right edge of the picture, with no texture, no lines, no shading and no shadow. Everything else is plain white. Keep her exactly the same: short brown bob with a swept fringe and a low curled bun, no flower in her hair, green eyes, small smile, red-and-white gingham off-the-shoulder top, red circle skirt, black heels, the same flat-colour chibi style with clean lineart. She is an adult woman drawn in a cute style. Full body."
+  }
+ }
+}
