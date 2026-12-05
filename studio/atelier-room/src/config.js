@@ -2,6 +2,7 @@
 // The height is fixed at 540; the width follows the screen's shape (16:9 up to 21:9), so a wide
 // phone sees more of the room instead of dark bars. main.js updates VIEW.width on resize.
 export const VIEW = { width: 960, height: 540, minWidth: 960, maxWidth: 1280 };
+export const BAND = 110; // the UI band along the bottom (band.js); the room shows above it
 export const STEP = 1 / 60; // fixed physics step
 
 export const TIA = {
@@ -24,7 +25,8 @@ export const TIA = {
 
 export const TAP = {
   double: 0.3, // second tap within this many seconds (and near the first) = run
-  hold: 0.25, // a press held this long = run toward the finger
+  hold: 0.25, // a mouse button held this long in the room = run toward the pointer
+  holdRun: 0.6, // a walk button held this long = run
   aboveX: 80, // a tap within this distance of her x ...
   aboveY: 40, // ... and higher than this above her head = jump
 };
