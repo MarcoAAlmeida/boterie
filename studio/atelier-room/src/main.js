@@ -2,7 +2,7 @@ import { Application, Assets, Container, Graphics, Text, TextureSource } from 'p
 import { STEP, VIEW } from './config.js';
 import { Input } from './input.js';
 import { fromTiled, PARALLAX, Room } from './room.js';
-import { goFullscreen, isIOS, pointerToGame, portrait, standalone } from './screen.js';
+import { fit, goFullscreen, isIOS, pointerToGame, portrait, standalone } from './screen.js';
 import { Tia } from './tia.js';
 
 TextureSource.defaultOptions.scaleMode = 'nearest'; // pixel art: no smoothing
@@ -42,13 +42,18 @@ const hud = new Container();
 const pill = new Graphics().roundRect(52, 12, 110, 36, 12).fill({ color: 0x000000, alpha: 0.3 });
 const count = new Text({ text: '', style: { fontFamily: 'system-ui', fontWeight: 'bold', fontSize: 18, fill: 0xffffff } });
 count.position.set(66, 19);
-const toggleBox = { x: 690, y: 12, w: 218, h: 36 };
-const toggle = new Graphics().roundRect(toggleBox.x, toggleBox.y, toggleBox.w, toggleBox.h, 12).fill({ color: 0x000000, alpha: 0.3 });
+const toggleBox = { x: 690, y: 12, w: 218, h: 36 }; // x follows the right edge (layout below)
+const toggle = new Graphics().roundRect(0, 0, toggleBox.w, toggleBox.h, 12).fill({ color: 0x000000, alpha: 0.3 });
 const toggleText = new Text({ text: '', style: { fontFamily: 'system-ui', fontWeight: 'bold', fontSize: 15, fill: 0xffffff } });
-toggleText.position.set(toggleBox.x + 12, toggleBox.y + 9);
 const msg = new Text({ text: '', style: { fontFamily: 'system-ui', fontWeight: 'bold', fontSize: 24, fill: 0x5a3d2b, align: 'center', lineHeight: 32 } });
-msg.anchor.set(0.5); msg.position.set(VIEW.width / 2, 250);
-const shade = new Graphics().rect(0, 0, VIEW.width, VIEW.height).fill({ color: 0xf7e3d4, alpha: 0.75 });
+msg.anchor.set(0.5);
+const shade = new Graphics().rect(0, 0, VIEW.maxWidth, VIEW.height).fill({ color: 0xf7e3d4, alpha: 0.75 });
+const layout = () => { // HUD positions for the current view width
+  toggleBox.x = VIEW.width - toggleBox.w - 52;
+  toggle.position.set(toggleBox.x, toggleBox.y);
+  toggleText.position.set(toggleBox.x + 12, toggleBox.y + 9);
+  msg.position.set(VIEW.width / 2, 250);
+};
 hud.addChild(pill, count, toggle, toggleText, shade, msg);
 app.stage.addChild(hud);
 
@@ -60,13 +65,14 @@ input.ignore = (p) => {
   return true;
 };
 let started = false;
-input.onFirst = () => { started = true; goFullscreen(); };
+input.onFirst = () => { started = true; };
+addEventListener('pointerup', () => { if (started) goFullscreen(); }); // phones: fullscreen needs a finger lift
 addEventListener('keydown', (e) => {
   if (!started) { started = true; input.onFirst = null; }
   if (e.code === 'KeyH') tia.hitbox.visible = !tia.hitbox.visible; // H: show the hitbox
 });
 globalThis.__game = { app, room, tia, input, world }; // for the browser console and tests
-camera(true);
+fit(app, VIEW, () => { layout(); camera(true); });
 
 const tip = isIOS && !standalone ? '\n\niPhone: Share › Add to Home Screen plays it fullscreen' : '';
 let acc = 0, t = 0;

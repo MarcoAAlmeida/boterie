@@ -60,7 +60,7 @@ export class Room {
 
   drawBack(view) {
     const g = new Graphics();
-    const w = (this.width - view.width) * PARALLAX + view.width;
+    const w = (this.width - view.maxWidth) * PARALLAX + view.maxWidth + 200; // wide enough for the widest view
     g.rect(0, 0, w, view.height).fill(0xf7e3d4);
     for (let x = 0; x < w; x += 96) g.rect(x, 0, 48, view.height).fill(0xf3d9c9); // striped wallpaper
     for (let x = 300; x < w - 200; x += 640) { // windows
