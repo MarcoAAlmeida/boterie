@@ -1,0 +1,42 @@
+<!doctype html><meta charset=utf-8><title>review</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#1b1916;color:#eee;margin:1.5rem}
+h2{color:#f2b705;margin-top:2rem} .note{opacity:.7} h3{margin:.8rem 0 .3rem;font-weight:600}
+.row{display:flex;gap:.6rem;flex-wrap:wrap}
+figure{position:relative;margin:0;cursor:pointer}
+figure img{height:300px;border:4px solid #333;background:#ddd;display:block}
+figure:hover img{border-color:#777}
+figure.on img{border-color:#f2b705;box-shadow:0 0 12px #f2b705}
+figure span{position:absolute;left:8px;top:8px;background:#000c;padding:2px 8px;font-weight:700;user-select:all}
+figure.on span{background:#f2b705;color:#000}
+.full{position:absolute;right:8px;bottom:8px;background:#000c;color:#eee;padding:2px 6px;font-size:.8rem}
+#bar{position:sticky;top:0;z-index:5;background:#2b2722;border-bottom:3px solid #f2b705;padding:.6rem;display:flex;gap:.6rem;align-items:center}
+#picks{flex:1;font-family:monospace;min-height:1.2em}
+#bar button{font:inherit;padding:.3rem .9rem;background:#f2b705;border:0;cursor:pointer;font-weight:700}
+</style>
+<div id=bar><b>Picks:</b><span id=picks>(click images to pick)</span>
+<button id=copy>Copy</button><button id=clear>Clear</button></div>
+<h1>review</h1>
+<h2>A: last-fare</h2><section><h3>A1: rank</h3><div class=row><figure data-code='A1' data-label='rank'><img loading=lazy src='rank.png' style='height:420px'><span>A1</span><a class=full href='rank.png' target=_blank>full</a></figure></div></section><section><h3>A2: cab-back</h3><div class=row><figure data-code='A2' data-label='cab-back'><img loading=lazy src='cab-back.png' style='height:420px'><span>A2</span><a class=full href='cab-back.png' target=_blank>full</a></figure></div></section><section><h3>A3: pier</h3><div class=row><figure data-code='A3' data-label='pier'><img loading=lazy src='pier.png' style='height:420px'><span>A3</span><a class=full href='pier.png' target=_blank>full</a></figure></div></section><section><h3>A4: cab-front</h3><div class=row><figure data-code='A4' data-label='cab-front'><img loading=lazy src='cab-front.png' style='height:420px'><span>A4</span><a class=full href='cab-front.png' target=_blank>full</a></figure></div></section><section><h3>A5: roadblock</h3><div class=row><figure data-code='A5' data-label='roadblock'><img loading=lazy src='roadblock.png' style='height:420px'><span>A5</span><a class=full href='roadblock.png' target=_blank>full</a></figure></div></section><section><h3>A6: hotel</h3><div class=row><figure data-code='A6' data-label='hotel'><img loading=lazy src='hotel.png' style='height:420px'><span>A6</span><a class=full href='hotel.png' target=_blank>full</a></figure></div></section><section><h3>A7: bridge</h3><div class=row><figure data-code='A7' data-label='bridge'><img loading=lazy src='bridge.png' style='height:420px'><span>A7</span><a class=full href='bridge.png' target=_blank>full</a></figure></div></section><section><h3>A8: glow</h3><div class=row><figure data-code='A8' data-label='glow'><img loading=lazy src='glow.png' style='height:420px'><span>A8</span><a class=full href='glow.png' target=_blank>full</a></figure></div></section>
+<script>
+const KEY = "picks:" + location.pathname;
+const sel = new Set(JSON.parse(localStorage.getItem(KEY) || "[]"));
+const figs = [...document.querySelectorAll("figure")];
+const text = () => figs.filter(f => sel.has(f.dataset.code)).map(f => f.dataset.code + " (" + f.dataset.label + ")").join(", ");
+function render() {
+  figs.forEach(f => f.classList.toggle("on", sel.has(f.dataset.code)));
+  document.getElementById("picks").textContent = text() || "(click images to pick)";
+  localStorage.setItem(KEY, JSON.stringify([...sel]));
+}
+figs.forEach(f => f.addEventListener("click", e => {
+  if (e.target.classList.contains("full")) return;
+  const c = f.dataset.code; sel.has(c) ? sel.delete(c) : sel.add(c); render();
+}));
+document.getElementById("copy").onclick = async e => {
+  try { await navigator.clipboard.writeText(text()); }
+  catch { const t = document.createElement("textarea"); t.value = text(); document.body.append(t); t.select(); document.execCommand("copy"); t.remove(); }
+  e.target.textContent = "Copied"; setTimeout(() => e.target.textContent = "Copy", 1200);
+};
+document.getElementById("clear").onclick = () => { sel.clear(); render(); };
+render();
+</script>

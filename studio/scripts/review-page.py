@@ -1,6 +1,6 @@
 """Builds a local HTML review page for one or more batches, so picks can be made in a browser.
 
-Usage: python studio/scripts/review-page.py <out.html> <batch.json> [<batch.json> ...]
+Usage: python studio/scripts/review-page.py <out.html> <batch.json | picks folder> [...]
 Each batch becomes a section (letter A, B, ...); each concept a numbered row; each image gets a
 unique code like B3.2 (batch B, row 3, variation 2). Click an image to pick it (click again to
 unpick); the bar at the top lists the picks with a Copy button, to paste back into chat.
@@ -10,6 +10,7 @@ under studio/outputs/.
 import html
 import json
 import os
+import re
 import sys
 from pathlib import Path
 
@@ -20,8 +21,23 @@ def main():
     out = Path(sys.argv[1]).resolve()
     parts = []
     for bi, bf in enumerate(sys.argv[2:]):
-        b = json.load(open(bf, encoding="utf8"))
         letter = chr(ord("A") + bi)
+        if Path(bf).is_dir():
+            # A folder of picks (e.g. studio/storyboard/last-fare): one image per row, in the
+            # order its index.html shows them, else alphabetical.
+            d = Path(bf).resolve()
+            idx = d / "index.html"
+            names = re.findall(r'src="([^"]+\.png)"', idx.read_text(encoding="utf8")) if idx.exists() else []
+            files = [d / n for n in names] or sorted(d.glob("*.png"))
+            parts.append(f"<h2>{letter}: {html.escape(d.name)}</h2>")
+            for row, p in enumerate(files, 1):
+                rel = html.escape(os.path.relpath(p, out.parent).replace(os.sep, "/"))
+                code = f"{letter}{row}"
+                parts.append(f"<section><h3>{code}: {html.escape(p.stem)}</h3><div class=row>"
+                             f"<figure data-code='{code}' data-label='{html.escape(p.stem)}'><img loading=lazy src='{rel}' style='height:420px'>"
+                             f"<span>{code}</span><a class=full href='{rel}' target=_blank>full</a></figure></div></section>")
+            continue
+        b = json.load(open(bf, encoding="utf8"))
         bdir = ROOT / "studio" / "outputs" / b["name"]
         parts.append(f"<h2>{letter}: {html.escape(b['name'])}</h2><p class=note>{html.escape(b.get('note', ''))}</p>")
         row = 0
