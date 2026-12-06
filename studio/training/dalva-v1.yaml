@@ -1,7 +1,8 @@
 # Dalva LoRA v1 for Qwen-Image-Edit-2511, ostris/ai-toolkit (runs on the pod).
 # Based on ai-toolkit's config/examples/train_lora_qwen_image_edit_2509_32gb.yaml (no 2511 example
 # exists yet). Changes: model 2511; 8-bit quantization instead of 3-bit, since the A40 has 48 GB;
-# a 500-step smoke run with samples every 250 steps. Paths are the pod's.
+# a 500-step smoke run. 2026-12-06: the A40 run took 23 s/step at 1024 with low_vram,
+# so now 768 max, no low_vram, samples only at the end, on an L40S. Paths are the pod's.
 job: extension
 config:
   name: dalva-v1
@@ -24,7 +25,7 @@ config:
             - /workspace/lora-dalva-v1/control
           caption_ext: txt
           caption_dropout_rate: 0.05
-          resolution: [512, 768, 1024]
+          resolution: [512, 768]   # 1024 was ~23 s/step on an A40
       train:
         batch_size: 1
         cache_text_embeddings: true
@@ -39,18 +40,18 @@ config:
         lr: 1e-4
         dtype: bf16
       model:
-        name_or_path: Qwen/Qwen-Image-Edit-2511
+        name_or_path: /workspace/qwen-edit-2511   # local copy of Qwen/Qwen-Image-Edit-2511 (hf download)
         arch: qwen_image_edit_plus
         quantize: true
         qtype: qfloat8
         quantize_te: true
         qtype_te: qfloat8
-        low_vram: true
+        low_vram: false   # 48 GB is enough; low_vram swapped layers on every step
       sample:
         sampler: flowmatch
-        sample_every: 250
-        width: 832
-        height: 1248
+        sample_every: 500
+        width: 576
+        height: 864
         samples:
           - prompt: "Show dalvanina standing under a street lamp on a foggy night, full body."
             ctrl_img_1: /workspace/lora-dalva-v1/control/001.png
