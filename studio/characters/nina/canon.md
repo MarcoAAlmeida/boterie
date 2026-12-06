@@ -5,6 +5,10 @@ Picked by Marco on 2026-12-06: `ref-face-01.png`, from `outputs/dead-air-chars-2
 - Seed 903521649 (first image of the batch of 4).
 - Changes asked: age her to about 40; swap the yellow trench coat for Dalva's cab uniform.
 
+## Picks (2026-12-06)
+- `pick-01-harbor.png` (last-fare-chars-3, w030, nina-full #1) and `pick-02-clocktower.png`
+  (last-fare-chars-3, w040, nina-half #4). Next: put the cap on them with Qwen-Image-Edit.
+
 ## Look
 - About 40, a face with character: arched dark eyebrows, sharp sideways glance, a hint of a knowing half-smile.
 - Dark brown hair in 1950s waves, chin to shoulder length, swept back from the forehead.
@@ -12,6 +16,9 @@ Picked by Marco on 2026-12-06: `ref-face-01.png`, from `outputs/dead-air-chars-2
 - Not sexualised: practical clothes, competent before pretty.
 
 ## As Dalva
+- Cap (decided 2026-12-06): yellow, flat-topped and structured (chauffeur / military style), short glossy
+  black visor, thin black leather strap across the front with a brass button. No checkerboard, no TAXI
+  patch. Shape reference: a black product photo kept out of git (`studio/outputs/refs/cap-chauffeur-black.jpg`).
 - A fitted yellow taxi company uniform jacket with brass buttons, a matching yellow peaked cap,
   a white collar, dark trousers and driving gloves.
 - Prompt text: the `dalva` field in `games/last-fare/shots.json`.
