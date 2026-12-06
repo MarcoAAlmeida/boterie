@@ -13,11 +13,11 @@ VAR seen_by_car = false // o carro preto viu o táxi
 -> ponto
 
 === ponto ===
-# cutscene: rank # music: rank # amb: amb-rank
+# cutscene: rank # music: title # amb: amb-rank
 Duas da manhã, e a névoa já tinha engolido a cidade até a altura dos joelhos.
 Meu táxi era o último do ponto. Os outros tinham ido dormir, ou beber, que de madrugada dá no mesmo.
 Me chamo Dalva. # music: title
-Mulher, taxista, de madrugada, de quepe amarelo. Se isso fosse um filme, ninguém acreditaria.
+Repórter, sem jornal desde março. De madrugada, dirijo um táxi de quepe amarelo. Se isso fosse um filme, ninguém acreditaria.
 Mas a cidade não liga para o que é verossímil. O aluguel também não.
 Então ele apareceu. Terno bom, cara de três noites sem dormir, e uma mala de couro apertada contra o peito como se fosse um filho.
 # cutscene: cab-back # sfx: door
@@ -48,7 +48,7 @@ E sumiu na névoa. # sfx: door
     # cutscene: cab-front # sfx: ticking
     Fiquei. Rádio desligado, a mala no retrovisor, quieta feito um gato.
     Cinco minutos viraram doze. Cada carro que passava ao longe era o carro errado.
-* [Ir atrás dele.]
+* [Fazer o que repórter faz: ir atrás.]
     ~ saw_men = true
     Tranquei o táxi e fui rente aos armazéns, pisando leve. # sfx: steps
     # sfx: blackcar
@@ -80,6 +80,8 @@ Na avenida do porto, cavaletes e uma lanterna na minha cara. # sfx: flashlight
 # sfx: comic
 — Boa noite, motor... — Ele parou e olhou o quepe. — Motorista. Sargento Moura. — Ele apoiou o braço na minha janela. — Procuramos um homem com uma mala. Viu algum?
 No retrovisor, meu passageiro virou estátua.
+Moura apertou os olhos para mim. — A senhora não escrevia no Diário?
+— Escrevia. Agora dirijo.
 * [Acobertar.]
     ~ trust += 1
     — Este aqui? Vai para a maternidade, a mulher dele está dando à luz. É a mala do bebê.
@@ -198,6 +200,7 @@ Não vou dizer o que vi. Ainda não.
 { felt_hum:
     A mala tinha me avisado, lá no cais. Eu é que não quis ouvir.
 }
+Uma repórter sem jornal, com a maior história da cidade no colo.
 # hum: off
 Agora sim, eu estava encrencada.
 # end # music: end

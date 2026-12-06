@@ -1,5 +1,5 @@
 {
-  "note": "Sound cues for The Last Fare. A cue without 'file' shows its caption in the player.",
+  "note": "Sound cues for The Last Fare. 'file' plays a file from public/ ('start' = offset in s, 'max' = cut after s); 'synth' is made in code (src/audio.js); a cue with neither shows its caption.",
   "cues": {
     "title": {
       "type": "music",
@@ -8,12 +8,6 @@
       "desc": "Main theme, title_11 (ACE-Step 1.5 Base, no LoRA, seed 11).",
       "file": "/audio/music/title.mp3",
       "volume": 0.8
-    },
-    "rank": {
-      "type": "music",
-      "caption_pt": "piano e baixo, devagar",
-      "caption_en": "slow piano and bass",
-      "desc": "Underscore cut from title_11: piano and bass only, the trumpet (M1) enters on 'Me chamo Dalva'."
     },
     "pulse": {
       "type": "music",
@@ -51,7 +45,11 @@
       "type": "music",
       "caption_pt": "a última frase do tema",
       "caption_en": "the theme's last phrase",
-      "desc": "Ending tag cut from title_11, under FIM."
+      "desc": "Ending tag cut from title_11, under FIM. Uses title_11 from 0:44 to the end (tune 'start' by ear).",
+      "file": "/audio/music/title.mp3",
+      "start": 44,
+      "loop": false,
+      "volume": 0.8
     },
     "blackcar": {
       "type": "sfx",
@@ -66,49 +64,63 @@
       "type": "sfx",
       "caption_pt": "faróis na névoa, um acorde de metais",
       "caption_en": "headlights in the fog, a brass chord",
-      "desc": "Stinger on the headlights clip."
+      "desc": "Stinger on the headlights clip.",
+      "synth": "headlights"
     },
     "comic": {
       "type": "sfx",
       "caption_pt": "um pizzicato desajeitado",
       "caption_en": "a clumsy pizzicato",
-      "desc": "Small comic beat on Moura's 'Boa noite, motor...'."
+      "desc": "Small comic beat on Moura's 'Boa noite, motor...'.",
+      "synth": "comic"
     },
     "amb-rank": {
       "type": "amb",
       "caption_pt": "garoa no teto, um poste zumbindo",
       "caption_en": "drizzle on the roof, a buzzing streetlamp",
-      "desc": "Taxi rank at 2 a.m.: fog, drizzle, streetlamp hum, distant traffic."
+      "desc": "Taxi rank at 2 a.m.: fog, drizzle, streetlamp hum, distant traffic.",
+      "synth": "rain+buzz",
+      "volume": 0.5
     },
     "amb-pier": {
       "type": "amb",
       "caption_pt": "água batendo, um apito de navio ao longe",
       "caption_en": "lapping water, a distant foghorn",
-      "desc": "Pier: water, foghorn, creaking ropes."
+      "desc": "Pier: water, foghorn, creaking ropes.",
+      "synth": "water",
+      "volume": 0.6
     },
     "amb-road": {
       "type": "amb",
       "caption_pt": "motor em marcha lenta, vento",
       "caption_en": "idling engine, wind",
-      "desc": "Roadblock: engine idle, wind."
+      "desc": "Roadblock: engine idle, wind.",
+      "synth": "engine+wind",
+      "volume": 0.5
     },
     "amb-hotel": {
       "type": "amb",
       "caption_pt": "neon zumbindo, uma calha pingando",
       "caption_en": "buzzing neon, a dripping gutter",
-      "desc": "Hotel doorway."
+      "desc": "Hotel doorway.",
+      "synth": "buzz+drips",
+      "volume": 0.6
     },
     "amb-bridge": {
       "type": "amb",
       "caption_pt": "vento, o rio lá embaixo",
       "caption_en": "wind, the river below",
-      "desc": "Bridge at dawn: wind, river, a ship far away."
+      "desc": "Bridge at dawn: wind, river, a ship far away.",
+      "synth": "wind+water",
+      "volume": 0.5
     },
     "amb-garage": {
       "type": "amb",
       "caption_pt": "silêncio de garagem, um pingo",
       "caption_en": "garage silence, a drip",
-      "desc": "Garage at 6 a.m."
+      "desc": "Garage at 6 a.m.",
+      "synth": "drips",
+      "volume": 0.6
     },
     "door": {
       "type": "sfx",

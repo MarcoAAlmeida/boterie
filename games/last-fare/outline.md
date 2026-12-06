@@ -9,8 +9,10 @@ in Portuguese first, English second.
 
 ## Cast
 
-- Dalva: night cab driver, yellow cab-company uniform and peaked cap, brunette, red lips. Alone,
-  practical, short on money.
+- Dalva: a newspaper reporter out of work since March (she wrote for the Diário), driving a night
+  cab to pay the rent. Yellow cab-company uniform and peaked cap, brunette, red lips. Alone,
+  practical, curious, short on money. The episode is her typed account of that night, so the
+  player shows the text being typed (decided 2026-12-06).
 - Aurélio (placeholder name): the passenger. Well dressed, worn out, never lets go of the suitcase.
 - Sargento Moura: a cop at a roadblock. Tired, not stupid.
 - The black car: two men we never see clearly, only hats, cigarettes and headlights.

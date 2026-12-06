@@ -3,7 +3,7 @@
 import { Story } from "inkjs";
 import shotList from "../shots.json";
 import * as compiled from "./generated/index.js";
-import { initAudio, handleTag, stopAll, setMuted, isMuted } from "./audio.js";
+import { initAudio, handleTag, stopAll, setMuted, isMuted, typeKey, typeReturn, typeBell } from "./audio.js";
 
 const UI = {
   pt: {
@@ -87,6 +87,7 @@ function titleScreen(lang) {
 function play(lang) {
   story = new Story(compiled[lang]);
   pending = null;
+  stopTyping();
   taps = 0;
   lines = 0;
   app.innerHTML = `
@@ -142,13 +143,62 @@ function setStage(html) {
   stage.prepend(d);
 }
 
+// Dalva is typing her account: lines appear letter by letter with key clicks. A tap while
+// she types finishes the beat at once, so the tap count doesn't grow for impatient players.
+const CPS = 45;
+let typing = []; // [{ p, text, i }]
+let typer = null;
+let onTyped = null; // runs when the beat is fully on the page
+
 function addLine(line, cls = "") {
   if (cls !== "chosen") lines++;
   const p = document.createElement("p");
   if (cls) p.className = cls;
-  p.textContent = line;
   text.append(p);
+  if (cls === "chosen") {
+    p.textContent = line;
+    text.scrollTop = text.scrollHeight;
+    return;
+  }
+  p.classList.add("typing");
+  typing.push({ p, text: line, i: 0 });
+  if (!typer) typer = setInterval(typeTick, 1000 / CPS);
+}
+
+function typeTick() {
+  const cur = typing[0];
+  if (!cur) return doneTyping();
+  const ch = cur.text[cur.i++];
+  cur.p.textContent = cur.text.slice(0, cur.i);
+  if (ch && ch !== " ") typeKey();
+  if (cur.i >= cur.text.length) {
+    cur.p.classList.remove("typing");
+    typing.shift();
+    if (typing.length) typeReturn();
+    else {
+      typeBell();
+      return doneTyping();
+    }
+  }
   text.scrollTop = text.scrollHeight;
+}
+
+function stopTyping() {
+  if (typer) clearInterval(typer);
+  typer = null;
+  typing = [];
+  onTyped = null;
+}
+
+function doneTyping() {
+  for (const t of typing) {
+    t.p.textContent = t.text;
+    t.p.classList.remove("typing");
+  }
+  const f = onTyped;
+  stopTyping();
+  text.scrollTop = text.scrollHeight;
+  f?.();
 }
 
 // Each tap shows a short beat (lines up to about BEAT characters), stopping early
@@ -172,6 +222,7 @@ function render(line, tags) {
 }
 
 function step() {
+  if (typing.length) return doneTyping();
   if (choices.childElementCount) return;
   taps++;
   let shown = 0;
@@ -191,6 +242,12 @@ function step() {
     render(line, tags);
     shown += line.length;
   }
+  hint.hidden = true;
+  if (typing.length) onTyped = afterBeat;
+  else afterBeat();
+}
+
+function afterBeat() {
   if (story.canContinue || pending) {
     hint.hidden = false;
     return;
@@ -215,6 +272,7 @@ function step() {
     b.onclick = (e) => {
       e.stopPropagation();
       stopAll();
+      stopTyping();
       languageScreen();
     };
     choices.append(b);

@@ -3,11 +3,13 @@
 //   # amb: <id>|none     one ambience loop at a time, crossfaded
 //   # sfx: <id>          one-shot effect or stinger
 //   # hum: on|up|swell|off   the suitcase leitmotif, made with Web Audio (no file)
-// Cues live in sounds.json. A cue without a "file" shows a caption instead, so the
+// Cues live in sounds.json. A cue with neither "file" nor "synth" shows a caption instead, so the
 // game stays playable (and readable without sound) while assets are missing.
 import soundList from "../sounds.json";
 
 const FADE = 1.5; // seconds
+// Files live under public/; the game may be served from a sub-path (e.g. /last-fare/).
+const url = (f) => import.meta.env.BASE_URL + f.replace(/^\//, "");
 
 let ctx = null;
 let master = null;
@@ -68,7 +70,7 @@ function fadeOut(ch) {
     const t = ctx.currentTime;
     cur.gain.gain.setValueAtTime(cur.gain.gain.value, t);
     cur.gain.gain.linearRampToValueAtTime(0, t + FADE);
-    setTimeout(() => cur.el.pause(), FADE * 1000 + 50);
+    setTimeout(() => (cur.el ? cur.el.pause() : cur.stop?.()), FADE * 1000 + 50);
   }
 }
 
@@ -78,13 +80,18 @@ function playLoop(ch, id) {
   if (id === "none") return;
   const cue = soundList.cues[id];
   if (!cue) return console.warn("unknown sound", id);
+  if (cue.synth) {
+    channels[ch] = { id, ...startSynth(cue.synth, cue.volume ?? 0.5) };
+    return;
+  }
   if (!cue.file) {
     channels[ch] = { id, el: null, gain: null };
     caption(cue, true, ch);
     return;
   }
-  const el = new Audio(cue.file);
+  const el = new Audio(url(cue.file));
   el.loop = cue.loop !== false;
+  if (cue.start) el.currentTime = cue.start;
   const src = ctx.createMediaElementSource(el);
   const gain = ctx.createGain();
   gain.gain.value = 0;
@@ -97,8 +104,12 @@ function playLoop(ch, id) {
 function playOnce(id) {
   const cue = soundList.cues[id];
   if (!cue) return console.warn("unknown sound", id);
+  if (cue.synth) {
+    return oneShot(cue.synth, cue.volume ?? 0.6);
+  }
   if (!cue.file) return caption(cue, false);
-  const el = new Audio(cue.file);
+  const el = new Audio(url(cue.file));
+  if (cue.start) el.currentTime = cue.start;
   const src = ctx.createMediaElementSource(el);
   const gain = ctx.createGain();
   gain.gain.value = cue.volume ?? 1;
@@ -151,7 +162,6 @@ function humTo(level) {
     noise.connect(lp).connect(ng).connect(gain);
     [a, b, noise].forEach((n) => n.start());
     hum = { gain, nodes: [a, b, noise], theremin: null };
-    caption({ type: "sfx", caption_pt: "a mala zumbe", caption_en: "the suitcase hums" }, false);
   }
   const target = { on: 0.06, up: 0.14, swell: 0.22 }[level] ?? 0.06;
   hum.gain.gain.setTargetAtTime(target, t, 1.5);
@@ -173,7 +183,236 @@ function humTo(level) {
     vib.start();
     hum.nodes.push(th, vib);
     hum.theremin = th;
-    caption({ type: "sfx", caption_pt: "um teremim sobe de dentro da mala", caption_en: "a theremin rises from the suitcase" }, false);
+  }
+}
+
+// Typewriter, made in code: a key is a short filtered noise click with a little thump;
+// the return is a longer noise sweep; the bell is two decaying sines.
+let noiseBuf = null;
+function noise() {
+  if (!noiseBuf) {
+    noiseBuf = ctx.createBuffer(1, ctx.sampleRate * 0.5, ctx.sampleRate);
+    const d = noiseBuf.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  }
+  const n = ctx.createBufferSource();
+  n.buffer = noiseBuf;
+  return n;
+}
+function burst(freq, q, level, decay, offset = 0) {
+  const t = ctx.currentTime + offset;
+  const n = noise();
+  const f = ctx.createBiquadFilter();
+  f.type = "bandpass";
+  f.frequency.value = freq;
+  f.Q.value = q;
+  const g = ctx.createGain();
+  g.gain.setValueAtTime(level, t);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + decay);
+  n.connect(f).connect(g).connect(master);
+  n.start(t, Math.random() * 0.4);
+  n.stop(t + decay + 0.02);
+}
+export function typeKey() {
+  if (!ctx || muted) return;
+  burst(1800 + Math.random() * 1400, 1.2, 0.35, 0.025);
+  burst(180 + Math.random() * 60, 2, 0.25, 0.04);
+}
+export function typeReturn() {
+  if (!ctx || muted) return;
+  burst(900, 0.8, 0.12, 0.18);
+  burst(2600, 1, 0.08, 0.12, 0.05);
+}
+export function typeBell() {
+  if (!ctx || muted) return;
+  const t = ctx.currentTime;
+  for (const [fq, lv] of [[2350, 0.05], [3520, 0.025]]) {
+    const o = ctx.createOscillator();
+    o.frequency.value = fq;
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(lv, t);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.9);
+    o.connect(g).connect(master);
+    o.start(t);
+    o.stop(t + 1);
+  }
+}
+
+// ---- Ambience and a few effects made in code (no files): enough for the demo. ----
+function filtered(type, freq, q = 1) {
+  const f = ctx.createBiquadFilter();
+  f.type = type;
+  f.frequency.value = freq;
+  f.Q.value = q;
+  return f;
+}
+function loopNoise() {
+  const n = noise();
+  n.loop = true;
+  n.start(0, Math.random() * 0.4);
+  return n;
+}
+function lfo(rate, depth, target) {
+  const o = ctx.createOscillator();
+  o.frequency.value = rate;
+  const g = ctx.createGain();
+  g.gain.value = depth;
+  o.connect(g).connect(target);
+  o.start();
+  return o;
+}
+// Repeats fn every min..max seconds while the layer is alive.
+function every(min, max, fn, alive) {
+  const tick = () => {
+    if (!alive.on) return;
+    fn();
+    alive.t = setTimeout(tick, (min + Math.random() * (max - min)) * 1000);
+  };
+  alive.t = setTimeout(tick, (min + Math.random() * (max - min)) * 500);
+}
+function drip(out, level = 0.15) {
+  const t = ctx.currentTime;
+  const o = ctx.createOscillator();
+  o.frequency.setValueAtTime(1400 + Math.random() * 900, t);
+  o.frequency.exponentialRampToValueAtTime(500, t + 0.06);
+  const g = ctx.createGain();
+  g.gain.setValueAtTime(level, t);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + 0.09);
+  o.connect(g).connect(out);
+  o.start(t);
+  o.stop(t + 0.1);
+}
+function foghorn(out) {
+  const t = ctx.currentTime;
+  const g = ctx.createGain();
+  g.gain.setValueAtTime(0, t);
+  g.gain.linearRampToValueAtTime(0.12, t + 0.8);
+  g.gain.setValueAtTime(0.12, t + 2.6);
+  g.gain.linearRampToValueAtTime(0, t + 4);
+  const lp = filtered("lowpass", 500);
+  for (const f of [98, 98.6, 196]) {
+    const o = ctx.createOscillator();
+    o.type = "sawtooth";
+    o.frequency.value = f;
+    o.connect(lp);
+    o.start(t);
+    o.stop(t + 4.1);
+  }
+  lp.connect(g).connect(out);
+}
+const LAYERS = {
+  rain(out, alive) {
+    const n = loopNoise();
+    const g = ctx.createGain();
+    g.gain.value = 0.35;
+    n.connect(filtered("highpass", 1200)).connect(filtered("lowpass", 6000)).connect(g).connect(out);
+    every(0.05, 0.3, () => drip(out, 0.04), alive);
+    return [n];
+  },
+  buzz(out) {
+    const o = ctx.createOscillator();
+    o.type = "square";
+    o.frequency.value = 120;
+    const g = ctx.createGain();
+    g.gain.value = 0.012;
+    o.connect(filtered("bandpass", 240, 3)).connect(g).connect(out);
+    o.start();
+    return [o, lfo(0.3, 0.006, g.gain)];
+  },
+  water(out, alive) {
+    const n = loopNoise();
+    const lp = filtered("lowpass", 400);
+    const g = ctx.createGain();
+    g.gain.value = 0.35;
+    n.connect(lp).connect(g).connect(out);
+    every(14, 26, () => foghorn(out), alive);
+    return [n, lfo(0.17, 0.25, g.gain), lfo(0.11, 150, lp.frequency)];
+  },
+  wind(out) {
+    const n = loopNoise();
+    const bp = filtered("bandpass", 500, 0.7);
+    const g = ctx.createGain();
+    g.gain.value = 0.3;
+    n.connect(bp).connect(g).connect(out);
+    return [n, lfo(0.07, 300, bp.frequency), lfo(0.13, 0.15, g.gain)];
+  },
+  engine(out) {
+    const o = ctx.createOscillator();
+    o.type = "sawtooth";
+    o.frequency.value = 38;
+    const lp = filtered("lowpass", 180);
+    const g = ctx.createGain();
+    g.gain.value = 0.12;
+    o.connect(lp).connect(g).connect(out);
+    o.start();
+    return [o, lfo(11, 0.05, g.gain), lfo(0.4, 1.5, o.frequency)];
+  },
+  drips(out, alive) {
+    every(1.5, 5, () => drip(out, 0.12), alive);
+    return [];
+  },
+};
+function startSynth(spec, volume) {
+  const gain = ctx.createGain();
+  gain.gain.value = 0;
+  gain.connect(master);
+  gain.gain.linearRampToValueAtTime(volume, ctx.currentTime + FADE);
+  const alive = { on: true };
+  const nodes = spec.split("+").flatMap((k) => LAYERS[k](gain, alive));
+  const stop = () => {
+    alive.on = false;
+    clearTimeout(alive.t);
+    nodes.forEach((n) => n.stop?.());
+  };
+  return { el: null, gain, stop };
+}
+// One-shot effects in code.
+function oneShot(kind, volume) {
+  const t = ctx.currentTime;
+  const out = ctx.createGain();
+  out.gain.value = volume;
+  out.connect(master);
+  if (kind === "headlights") {
+    // a car approaching out of the fog, and a low brass chord swelling with it
+    const n = noise();
+    n.loop = true;
+    const lp = filtered("lowpass", 120);
+    lp.frequency.linearRampToValueAtTime(700, t + 3);
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.01, t);
+    g.gain.exponentialRampToValueAtTime(0.5, t + 3);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 5);
+    n.connect(lp).connect(g).connect(out);
+    n.start(t);
+    n.stop(t + 5.1);
+    const blp = filtered("lowpass", 300);
+    blp.frequency.linearRampToValueAtTime(1600, t + 2.6);
+    const bg = ctx.createGain();
+    bg.gain.setValueAtTime(0, t);
+    bg.gain.linearRampToValueAtTime(0.09, t + 2.6);
+    bg.gain.exponentialRampToValueAtTime(0.0001, t + 4.5);
+    blp.connect(bg).connect(out);
+    for (const f of [73.4, 110, 155.6, 293.7]) {
+      const o = ctx.createOscillator();
+      o.type = "sawtooth";
+      o.frequency.value = f;
+      o.connect(blp);
+      o.start(t);
+      o.stop(t + 4.6);
+    }
+  } else if (kind === "comic") {
+    // two plucks, a little clumsy: up, then a flat drop
+    [[392, 0], [277, 0.22]].forEach(([f, d]) => {
+      const o = ctx.createOscillator();
+      o.type = "triangle";
+      o.frequency.value = f;
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0.25, t + d);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + d + 0.25);
+      o.connect(g).connect(out);
+      o.start(t + d);
+      o.stop(t + d + 0.3);
+    });
   }
 }
 
