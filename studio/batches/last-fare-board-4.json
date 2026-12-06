@@ -1,0 +1,25 @@
+{
+  "batches_per_cell": 1,
+  "batch_size": 4,
+  "steps": 4,
+  "sampler": "euler",
+  "scheduler": "simple",
+  "negative": "",
+  "same_seeds": true,
+  "prefix": "",
+  "models": {
+    "qwen": {
+      "ckpt": "-",
+      "cfg": 1.0
+    }
+  },
+  "name": "last-fare/last-fare-board-4",
+  "workflow": "studio/workflows/qwen-edit-2511.api.json",
+  "note": "Cab-back from a code collage of board-3-2img #3: Aurélio moved to the rear seat, extra man removed.",
+  "concepts": {
+    "scene-cab-back": {
+      "reference": "studio/outputs/last-fare/refs/collage/cab-back-collage.png",
+      "text": "This is a rough collage of a scene inside a 1950s taxi at night, seen from the dashboard looking back. Turn it into one finished painting, keeping every person exactly where they are. The flat dark grey block on the left is the empty front passenger seat: paint it as an empty dark leather seat back and the side window behind it, nobody sitting there. The pasted rectangle with the man in the fedora is the rear bench seat seen through the gap between the front seats: blend it in so he sits alone on the rear seat, further away and smaller, hugging his suitcase. The woman in the yellow cap stays the driver on the right, hands on the wheel. Exactly two people. Keep both faces as they are. Render the whole picture as a 1950s pulp magazine cover painting: thick gouache and oil paint with visible brushstrokes, soft painted edges, no clean digital lines, dramatic chiaroscuro lighting, saturated warm colours against deep shadows, film noir mood. No text, no letters, no signs with writing."
+    }
+  }
+}
