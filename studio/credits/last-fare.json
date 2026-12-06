@@ -1,7 +1,7 @@
 {
   "src": "studio/outputs/last-fare",
   "exclude": ["refs", "credits-bg"],
-  "fps": 6,
+  "fps": 12,
   "finale": {
     "hold": 2.0,
     "zoom": 1.12,
