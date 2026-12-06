@@ -35,11 +35,12 @@ def call(url, body=None, raw=False):
 def workflow(cfg, cue, variant, seed, prefix):
     v = cfg["variants"][variant]
     c = cfg["cues"][cue]
-    return {
+    wf = {
         "104": {"class_type": "UNETLoader", "inputs": {"unet_name": cfg["model"], "weight_dtype": "default"}},
         "120": {"class_type": "LoraLoaderModelOnly",
                 "inputs": {"model": ["104", 0], "lora_name": cfg["lora"], "strength_model": v["lora_strength"]}},
-        "78": {"class_type": "ModelSamplingAuraFlow", "inputs": {"model": ["120", 0], "shift": cfg["shift"]}},
+        "78": {"class_type": "ModelSamplingAuraFlow",
+               "inputs": {"model": ["120", 0] if v.get("lora_strength") else ["104", 0], "shift": cfg["shift"]}},
         "105": {"class_type": "DualCLIPLoader", "inputs": {"clip_name1": "qwen_0.6b_ace15.safetensors",
                 "clip_name2": "qwen_1.7b_ace15.safetensors", "type": "ace", "device": "default"}},
         "106": {"class_type": "VAELoader", "inputs": {"vae_name": "ace_1.5_vae.safetensors"}},
@@ -56,6 +57,9 @@ def workflow(cfg, cue, variant, seed, prefix):
         "18": {"class_type": "VAEDecodeAudio", "inputs": {"samples": ["3", 0], "vae": ["106", 0]}},
         "9": {"class_type": "SaveAudioMP3", "inputs": {"audio": ["18", 0], "filename_prefix": prefix, "quality": "V0"}},
     }
+    if not v.get("lora_strength"):
+        del wf["120"]  # no LoRA file needed on the pod
+    return wf
 
 
 def main():
