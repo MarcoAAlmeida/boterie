@@ -1,0 +1,68 @@
+# Dalva LoRA v1 for Qwen-Image-Edit-2511, ostris/ai-toolkit (runs on the pod).
+# Based on ai-toolkit's config/examples/train_lora_qwen_image_edit_2509_32gb.yaml (no 2511 example
+# exists yet). Changes: model 2511; 8-bit quantization instead of 3-bit, since the A40 has 48 GB;
+# a 500-step smoke run with samples every 250 steps. Paths are the pod's.
+job: extension
+config:
+  name: dalva-v1
+  process:
+    - type: diffusion_trainer
+      training_folder: /workspace/lora-out
+      device: cuda:0
+      trigger_word: dalvanina
+      network:
+        type: lora
+        linear: 16
+        linear_alpha: 16
+      save:
+        dtype: float16
+        save_every: 250
+        max_step_saves_to_keep: 4
+      datasets:
+        - folder_path: /workspace/lora-dalva-v1/targets
+          control_path:
+            - /workspace/lora-dalva-v1/control
+          caption_ext: txt
+          caption_dropout_rate: 0.05
+          resolution: [512, 768, 1024]
+      train:
+        batch_size: 1
+        cache_text_embeddings: true
+        steps: 500
+        gradient_accumulation: 1
+        timestep_type: weighted
+        train_unet: true
+        train_text_encoder: false
+        gradient_checkpointing: true
+        noise_scheduler: flowmatch
+        optimizer: adamw8bit
+        lr: 1e-4
+        dtype: bf16
+      model:
+        name_or_path: Qwen/Qwen-Image-Edit-2511
+        arch: qwen_image_edit_plus
+        quantize: true
+        qtype: qfloat8
+        quantize_te: true
+        qtype_te: qfloat8
+        low_vram: true
+      sample:
+        sampler: flowmatch
+        sample_every: 250
+        width: 832
+        height: 1248
+        samples:
+          - prompt: "Show dalvanina standing under a street lamp on a foggy night, full body."
+            ctrl_img_1: /workspace/lora-dalva-v1/control/001.png
+          - prompt: "Show dalvanina, head and shoulders, sly half-smile, plain light grey background."
+            ctrl_img_1: /workspace/lora-dalva-v1/control/001.png
+          - prompt: "Show dalvanina sitting at the wheel of a yellow 1950s taxi at night, seen through the side window."
+            ctrl_img_1: /workspace/lora-dalva-v1/control/001.png
+        neg: ""
+        seed: 42
+        walk_seed: true
+        guidance_scale: 3
+        sample_steps: 25
+meta:
+  name: dalva-v1
+  version: "1.0"
