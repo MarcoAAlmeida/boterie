@@ -3,7 +3,7 @@
 // names and pictures in step. It runs from ROLL_FROM to ROLL_TO seconds; at COLOUR_AT the
 // greyed montage turns back to colour for the finale (the cab-back sequence and the push-in).
 // ?video: the montage alone, in colour, no roll.
-import { fit } from "./screen.js";
+import { fit, toggleFullscreen } from "./screen.js";
 
 const ROLL_FROM = 1.5;
 const ROLL_TO = 60; // FIM leaves the screen as the reel ends; the finale plays without text
@@ -74,7 +74,20 @@ function place() {
 }
 requestAnimationFrame(place);
 
+// full screen on every device: the tap on "Créditos" is the gesture browsers require
+function enterFullscreen() {
+  if (document.fullscreenElement) return;
+  document.documentElement.requestFullscreen?.({ navigationUI: "hide" })
+    .then(() => screen.orientation?.lock?.("landscape"))
+    .catch(() => {}); // iPhone Safari can't: the page still fills the window
+}
+const fs = document.getElementById("fs");
+fs.onclick = (e) => { e.stopPropagation(); toggleFullscreen(); };
+document.addEventListener("fullscreenchange", () => fs.classList.toggle("on", !!document.fullscreenElement));
+addEventListener("keydown", (e) => { if (e.key === "f" || e.key === "F") toggleFullscreen(); });
+
 start.onclick = () => {
+  enterFullscreen();
   start.hidden = true;
   bg.currentTime = 0;
   bg.play();
