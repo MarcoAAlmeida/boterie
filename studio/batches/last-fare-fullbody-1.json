@@ -1,0 +1,37 @@
+{
+  "batches_per_cell": 1,
+  "batch_size": 4,
+  "steps": 4,
+  "sampler": "euler",
+  "scheduler": "simple",
+  "negative": "",
+  "same_seeds": true,
+  "prefix": "",
+  "models": {
+    "qwen": {
+      "ckpt": "-",
+      "cfg": 1.0
+    }
+  },
+  "name": "last-fare-fullbody-1",
+  "workflow": "studio/workflows/qwen-edit-2511.api.json",
+  "note": "Full-body masters for Dalva and Aurelio from their face masters (Qwen-Image-Edit 2511).",
+  "concepts": {
+    "dalva-full-a": {
+      "reference": "studio/characters/nina/master-dalva-01.png",
+      "text": "Show this same woman as a full-length figure standing, seen from the front, the whole body from the top of her cap down to her shoes. She wears the same yellow cap, a matching fitted yellow taxi company uniform jacket with brass buttons over a white collar, dark straight-leg trousers, black leather driving gloves and black low-heeled shoes. Relaxed, confident stance, hands at her sides. Keep her face, age, expression, eyebrows, red lips, earrings, hair and the 1950s painted pulp illustration style with visible brushstrokes exactly the same. One single person, plain light grey background, nothing else in the picture, no text."
+    },
+    "dalva-full-b": {
+      "reference": "studio/characters/nina/master-dalva-01.png",
+      "text": "Zoom out and draw her whole body: a 1950s woman taxi driver standing at ease, head to toe, feet visible, slightly turned toward the viewer. Same yellow peaked cap and yellow uniform jacket with brass buttons, white collar, dark trousers, black driving gloves, black flat shoes. One gloved hand on her hip. Keep her face, age, expression, eyebrows, red lips, earrings, hair and the 1950s painted pulp illustration style with visible brushstrokes exactly the same. One single person, plain light grey background, nothing else in the picture, no text."
+    },
+    "aurelio-full-a": {
+      "reference": "studio/characters/aurelio/master-aurelio-01.png",
+      "text": "Show this same man as a full-length figure standing, seen from the front, the whole body from the top of his hat down to his shoes. He wears a grey fedora with a dark band, a pale grey-green single-breasted 1950s suit, white shirt, dark red tie and brown shoes, and hugs a brown leather suitcase to his chest with both arms. Worried, frightened expression. Keep his face, age, eyes, curled moustache, silver-streaked black hair (visible at the sides under the hat) and the 1950s painted pulp illustration style with visible brushstrokes exactly the same. One single person, plain light grey background, nothing else in the picture, no text."
+    },
+    "aurelio-full-b": {
+      "reference": "studio/characters/aurelio/master-aurelio-01.png",
+      "text": "Zoom out and draw his whole body: a nervous 1950s gentleman standing, head to toe, feet visible, slightly turned toward the viewer, glancing over his shoulder. Grey fedora with a dark band, pale grey-green suit, white shirt, dark red tie, brown shoes, a brown leather suitcase gripped tightly in his right hand. Keep his face, age, eyes, curled moustache, silver-streaked black hair (visible at the sides under the hat) and the 1950s painted pulp illustration style with visible brushstrokes exactly the same. One single person, plain light grey background, nothing else in the picture, no text."
+    }
+  }
+}
