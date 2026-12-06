@@ -6,6 +6,10 @@ Picked by Marco on 2026-12-06: `ref-face-01.png`, from `outputs/dead-air/dead-ai
 - Changes asked: age her to about 40; swap the yellow trench coat for Dalva's cab uniform.
 
 ## Master (2026-12-06)
+- Face reference (Marco, 2026-12-06): the storyboard rank and roadblock faces, `face/face-roadblock.png` and
+  `face/face-rank.png`. Keep her exactly that age. Don't write age cues (lines, wrinkles, weathered,
+  tired) into prompts: Qwen piles them on top of the reference and she comes out 55+ and grim
+  (last-fare-dalva-dataset-1, rejected).
 - Aged masters (current, Marco's picks): `master-aged-face.png` (last-fare-age-1, age-face #1) and
   `master-aged-full.png` (age-full #3). Early forties, fine lines, composed and tough, never sad, no glamour or pin-up poses.
 - Current masters (black hair, Marco's picks): `master-black-face.png` (last-fare-hair-2, hair-face #2) and
