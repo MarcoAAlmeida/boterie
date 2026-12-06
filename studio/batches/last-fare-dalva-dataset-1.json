@@ -1,0 +1,86 @@
+{
+  "batches_per_cell": 1,
+  "batch_size": 4,
+  "steps": 4,
+  "sampler": "euler",
+  "scheduler": "simple",
+  "negative": "",
+  "same_seeds": true,
+  "prefix": "",
+  "models": {
+    "qwen": {
+      "ckpt": "-",
+      "cfg": 1.0
+    }
+  },
+  "name": "last-fare/last-fare-dalva-dataset-1",
+  "workflow": "studio/workflows/qwen-edit-2511-2img.api.json",
+  "note": "Dalva LoRA dataset: every view and expression given the storyboard face (roadblock crop), plus three lighting portraits.",
+  "concepts": {
+    "front": {
+      "reference": "studio/characters/nina/master-aged-full.png",
+      "reference2": "studio/characters/nina/face/face-roadblock.png",
+      "text": "Give the woman in image 1 exactly the face of the woman in image 2: the same eyes, eyebrows, nose, mouth, red lips, jawline and early-forties skin with fine lines around the eyes and mouth, composed and tough, not sad. Keep image 1's pose, view, framing, expression, clothes, yellow cap, jet-black waved hair, earrings, background and painted style unchanged."
+    },
+    "34-left": {
+      "reference": "studio/characters/nina/sheet/34-left.png",
+      "reference2": "studio/characters/nina/face/face-roadblock.png",
+      "text": "Give the woman in image 1 exactly the face of the woman in image 2: the same eyes, eyebrows, nose, mouth, red lips, jawline and early-forties skin with fine lines around the eyes and mouth, composed and tough, not sad. Keep image 1's pose, view, framing, expression, clothes, yellow cap, jet-black waved hair, earrings, background and painted style unchanged."
+    },
+    "34-right": {
+      "reference": "studio/characters/nina/sheet/34-right.png",
+      "reference2": "studio/characters/nina/face/face-roadblock.png",
+      "text": "Give the woman in image 1 exactly the face of the woman in image 2: the same eyes, eyebrows, nose, mouth, red lips, jawline and early-forties skin with fine lines around the eyes and mouth, composed and tough, not sad. Keep image 1's pose, view, framing, expression, clothes, yellow cap, jet-black waved hair, earrings, background and painted style unchanged."
+    },
+    "profile": {
+      "reference": "studio/characters/nina/sheet/profile.png",
+      "reference2": "studio/characters/nina/face/face-roadblock.png",
+      "text": "Give the woman in image 1 exactly the face of the woman in image 2: the same eyes, eyebrows, nose, mouth, red lips, jawline and early-forties skin with fine lines around the eyes and mouth, composed and tough, not sad. Keep image 1's pose, view, framing, expression, clothes, yellow cap, jet-black waved hair, earrings, background and painted style unchanged."
+    },
+    "driving": {
+      "reference": "studio/characters/nina/sheet/driving-aged.png",
+      "reference2": "studio/characters/nina/face/face-roadblock.png",
+      "text": "Give the woman in image 1 exactly the face of the woman in image 2: the same eyes, eyebrows, nose, mouth, red lips, jawline and early-forties skin with fine lines around the eyes and mouth, composed and tough, not sad. Keep image 1's pose, view, framing, expression, clothes, yellow cap, jet-black waved hair, earrings, background and painted style unchanged."
+    },
+    "face-neutral": {
+      "reference": "studio/characters/nina/master-aged-face.png",
+      "reference2": "studio/characters/nina/face/face-roadblock.png",
+      "text": "Give the woman in image 1 exactly the face of the woman in image 2: the same eyes, eyebrows, nose, mouth, red lips, jawline and early-forties skin with fine lines around the eyes and mouth, composed and tough, not sad. Keep image 1's pose, view, framing, expression, clothes, yellow cap, jet-black waved hair, earrings, background and painted style unchanged."
+    },
+    "face-wary": {
+      "reference": "studio/characters/nina/sheet/face-wary.png",
+      "reference2": "studio/characters/nina/face/face-roadblock.png",
+      "text": "Give the woman in image 1 exactly the face of the woman in image 2: the same eyes, eyebrows, nose, mouth, red lips, jawline and early-forties skin with fine lines around the eyes and mouth, composed and tough, not sad. Keep image 1's pose, view, framing, expression, clothes, yellow cap, jet-black waved hair, earrings, background and painted style unchanged."
+    },
+    "face-sly": {
+      "reference": "studio/characters/nina/sheet/face-sly.png",
+      "reference2": "studio/characters/nina/face/face-roadblock.png",
+      "text": "Give the woman in image 1 exactly the face of the woman in image 2: the same eyes, eyebrows, nose, mouth, red lips, jawline and early-forties skin with fine lines around the eyes and mouth, composed and tough, not sad. Keep image 1's pose, view, framing, expression, clothes, yellow cap, jet-black waved hair, earrings, background and painted style unchanged."
+    },
+    "face-startled": {
+      "reference": "studio/characters/nina/sheet/face-startled.png",
+      "reference2": "studio/characters/nina/face/face-roadblock.png",
+      "text": "Give the woman in image 1 exactly the face of the woman in image 2: the same eyes, eyebrows, nose, mouth, red lips, jawline and early-forties skin with fine lines around the eyes and mouth, composed and tough, not sad. Keep image 1's pose, view, framing, expression, clothes, yellow cap, jet-black waved hair, earrings, background and painted style unchanged."
+    },
+    "face-awe": {
+      "reference": "studio/characters/nina/sheet/face-awe.png",
+      "reference2": "studio/characters/nina/face/face-roadblock.png",
+      "text": "Give the woman in image 1 exactly the face of the woman in image 2: the same eyes, eyebrows, nose, mouth, red lips, jawline and early-forties skin with fine lines around the eyes and mouth, composed and tough, not sad. Keep image 1's pose, view, framing, expression, clothes, yellow cap, jet-black waved hair, earrings, background and painted style unchanged."
+    },
+    "light-lamp": {
+      "reference": "studio/characters/nina/master-aged-face.png",
+      "reference2": "studio/characters/nina/face/face-roadblock.png",
+      "text": "Show the woman from image 2 as a half-body portrait standing under a street lamp on a foggy night, lit from above, dark background. She wears a yellow flat-topped peaked cap with a glossy black visor and a brass button, jet-black hair in 1950s waves, red lips, gold earrings, a yellow uniform jacket with brass buttons and a white collar, black driving gloves. Keep her face exactly as in image 2: early forties, composed and tough, not sad. 1950s pulp magazine painting, gouache and oil, visible brushstrokes, no text."
+    },
+    "light-dawn": {
+      "reference": "studio/characters/nina/master-aged-face.png",
+      "reference2": "studio/characters/nina/face/face-roadblock.png",
+      "text": "Show the woman from image 2 as a head-and-shoulders portrait at a grey dawn on a bridge, cold blue light, a warm glow on the horizon behind her. She wears a yellow flat-topped peaked cap with a glossy black visor and a brass button, jet-black hair in 1950s waves, red lips, gold earrings, a yellow uniform jacket with brass buttons and a white collar, black driving gloves. Keep her face exactly as in image 2: early forties, composed and tough, not sad. 1950s pulp magazine painting, gouache and oil, visible brushstrokes, no text."
+    },
+    "light-cab": {
+      "reference": "studio/characters/nina/master-aged-face.png",
+      "reference2": "studio/characters/nina/face/face-roadblock.png",
+      "text": "Show the woman from image 2 as a half-body portrait sitting at the wheel of a dark taxi at night, lit by passing city lights through the window. She wears a yellow flat-topped peaked cap with a glossy black visor and a brass button, jet-black hair in 1950s waves, red lips, gold earrings, a yellow uniform jacket with brass buttons and a white collar, black driving gloves. Keep her face exactly as in image 2: early forties, composed and tough, not sad. 1950s pulp magazine painting, gouache and oil, visible brushstrokes, no text."
+    }
+  }
+}
