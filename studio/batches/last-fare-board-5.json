@@ -1,0 +1,25 @@
+{
+  "batches_per_cell": 1,
+  "batch_size": 4,
+  "steps": 4,
+  "sampler": "euler",
+  "scheduler": "simple",
+  "negative": "",
+  "same_seeds": true,
+  "prefix": "",
+  "models": {
+    "qwen": {
+      "ckpt": "-",
+      "cfg": 1.0
+    }
+  },
+  "name": "last-fare/last-fare-board-5",
+  "workflow": "studio/workflows/qwen-edit-2511.api.json",
+  "note": "Cleanup of board-4 #4: remove the small figure in the rear window.",
+  "concepts": {
+    "scene-cab-back": {
+      "reference": "studio/outputs/last-fare/last-fare-board-4/qwen/scene-cab-back/scene-cab-back_00004_.png",
+      "text": "Remove the small person seen through the rear window behind the passenger, and paint only blurred city lights and fog there. Keep everything else exactly the same: the driver, the man in the fedora on the rear seat with his suitcase, the empty front seat, the light and the painted style."
+    }
+  }
+}
