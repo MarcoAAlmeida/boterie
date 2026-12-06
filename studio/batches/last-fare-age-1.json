@@ -1,0 +1,29 @@
+{
+  "batches_per_cell": 1,
+  "batch_size": 4,
+  "steps": 4,
+  "sampler": "euler",
+  "scheduler": "simple",
+  "negative": "",
+  "same_seeds": true,
+  "prefix": "",
+  "models": {
+    "qwen": {
+      "ckpt": "-",
+      "cfg": 1.0
+    }
+  },
+  "name": "last-fare/last-fare-age-1",
+  "workflow": "studio/workflows/qwen-edit-2511.api.json",
+  "note": "Dalva's masters aged to early forties, weathered, no glamour.",
+  "concepts": {
+    "age-face": {
+      "reference": "studio/characters/nina/master-black-face.png",
+      "text": "Make this woman look clearly in her early forties and weathered by night work: a tired face, fine lines around the eyes and at the corners of the mouth, faint shadows under the eyes, slightly thinner cheeks, a sober, unsmiling expression, no glamour and no pin-up look. Keep her identity, features, red lips, gold earrings, jet-black hair in 1950s waves, yellow cap with glossy black visor and brass button, yellow uniform jacket, the pose, the background and the painted 1950s illustration style exactly the same."
+    },
+    "age-full": {
+      "reference": "studio/characters/nina/master-black-full.png",
+      "text": "Make this woman look clearly in her early forties and weathered by night work: a tired face, fine lines around the eyes and at the corners of the mouth, faint shadows under the eyes, slightly thinner cheeks, a sober, unsmiling expression, no glamour and no pin-up look. Keep her identity, features, red lips, gold earrings, jet-black hair in 1950s waves, yellow cap with glossy black visor and brass button, yellow uniform jacket, the pose, the background and the painted 1950s illustration style exactly the same. Keep the dark trousers, black driving gloves and black shoes."
+    }
+  }
+}
