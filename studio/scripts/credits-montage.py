@@ -8,7 +8,8 @@ The video stays in colour: the player greys it out in CSS, e.g.
 
 Config (paths relative to "src"):
   src, exclude   every image under src (png/jpg/webp) except these top folders, batches in the
-                 order they were made (oldest file first), files by name inside a batch;
+                 order they were made (oldest file first), files by name inside a batch,
+                 exact duplicate files played once;
   fps            main reel speed (images per second), each image fitted whole on black;
   finale.images  played after the reel, in this order, full frame, "hold" s each, slow zoom
                  to "zoom"; left out of the main reel;
@@ -16,6 +17,7 @@ Config (paths relative to "src"):
                  fractions of the picture), then "rest" s still.
 Output: 1920x1080, 24 fps, H.264 yuv420p.
 """
+import hashlib
 import json
 import subprocess
 import sys
@@ -63,7 +65,12 @@ def main():
             if batch not in cfg.get("exclude", []):
                 batches.setdefault(batch, []).append(p)
     order = sorted(batches, key=lambda b: min(f.stat().st_mtime for f in batches[b]))
-    files = [f for b in order for f in sorted(batches[b])]
+    files, seen = [], set()
+    for f in (f for b in order for f in sorted(batches[b])):
+        h = hashlib.md5(f.read_bytes()).hexdigest()
+        if h not in seen:  # exact copies (e.g. a LoRA's repeated control image) read as a still
+            seen.add(h)
+            files.append(f)
     rep = round(FPS / cfg["fps"])
     print(f"reel: {len(files)} images from {len(order)} batches, {len(files) * rep / FPS:.0f} s")
 

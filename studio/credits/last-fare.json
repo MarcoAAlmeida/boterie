@@ -1,9 +1,12 @@
 {
   "src": "studio/outputs/last-fare",
-  "exclude": ["refs", "credits-bg"],
+  "exclude": [
+    "refs",
+    "credits-bg"
+  ],
   "fps": 12,
   "finale": {
-    "hold": 2.0,
+    "hold": 1.5833,
     "zoom": 1.12,
     "images": [
       "last-fare-board-1/qwen/scene-roadblock/scene-roadblock_00003_.png",
@@ -23,8 +26,15 @@
       "image": "last-fare-board-3-2img/qwen/scene-cab-back/scene-cab-back_00002_.png",
       "hold": 6.0,
       "zoom": 1.9,
-      "focus": [0.2, 0.42],
-      "rest": 1.0
+      "focus": [
+        0.2,
+        0.42
+      ],
+      "rest": 2.5
     }
+  },
+  "music": {
+    "file": "last-fare-credits-jazz-1/nolora/caper_83.mp3",
+    "note": "C4, ACE-Step 1.5 base, seed 83 (Marco's pick). Its final hit is at 85.0 s: reel 60 s + finale 12 x 38 frames (19 s) + star 6 s = 85.0 s, so the push-in ends on the hit."
   }
 }

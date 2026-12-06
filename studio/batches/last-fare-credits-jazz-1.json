@@ -1,0 +1,28 @@
+{
+  "name": "last-fare/last-fare-credits-jazz-1",
+  "model": "acestep_v1.5_base.safetensors",
+  "lora": "-",
+  "steps": 50,
+  "cfg": 6.0,
+  "shift": 3.0,
+  "duration": 95,
+  "seeds": [11, 29, 47, 83],
+  "variants": {"nolora": {"lora_strength": 0.0}},
+  "cues": {
+    "caper": {
+      "tags": "Instrumental. Funky 1950s jazz caper for an end credits montage: a bouncy walking upright bass, tight brushed snare with a backbeat, finger snaps, muted trumpet and baritone saxophone trading cheeky riffs, punchy horn stabs, playful and comedic, a big band shout chorus near the end, finishes with a short brassy button ending, ba-dum, no vocals",
+      "bpm": 132,
+      "key": "F major"
+    },
+    "shuffle": {
+      "tags": "Instrumental. Swing-funk shuffle, late 1950s soul jazz: Hammond organ comping, a greasy walking bass line, swinging ride cymbal and rimshots, honking tenor saxophone solo, bari sax and trumpet unison riffs, groovy and cheeky, builds to a final horn hit and a drum fill button ending, no vocals",
+      "bpm": 120,
+      "key": "Bb major"
+    },
+    "chase": {
+      "tags": "Instrumental. Frantic comic bebop chase from a 1950s crime caper: fast walking bass, rattling snare and crash, stabbing muted trumpet runs, slapstick trombone slides, saxophone section riffs, hectic but fun, a sudden stop with one last trombone wah-wah and a cymbal choke ending, no vocals",
+      "bpm": 168,
+      "key": "C minor"
+    }
+  }
+}
