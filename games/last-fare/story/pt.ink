@@ -43,6 +43,7 @@ Então ele apareceu. Terno bom, cara de três noites sem dormir, e uma mala de c
 # cutscene: pier # music: pulse # amb: amb-pier # sfx: page
 O cais cheirava a óleo e a mar parado. Parei longe do poste, como ele pediu.
 Ele abriu a porta, hesitou, e deixou a mala no banco.
+# cutscene: pier-leave
 — Fique de olho nela. Cinco minutos.
 E sumiu na névoa. # sfx: door # beat
 * [Esperar no carro.]
@@ -52,21 +53,23 @@ E sumiu na névoa. # sfx: door # beat
 * [Fazer o que repórter faz: ir atrás.]
     ~ saw_men = true
     Tranquei o táxi e fui rente aos armazéns, pisando leve. # sfx: steps
-    # sfx: blackcar
+    # cutscene: pier-men # sfx: blackcar
     Perto do sete, um carro preto de faróis acesos. Dois chapéus lá dentro, duas brasas de cigarro. # sfx: lighter
     Ele falou com eles pela janela. Ninguém entregou nada. Ninguém sorriu. # beat
     Voltei antes dele, com o coração na boca.
 * [Mexer na mala.]
     ~ felt_hum = true
     Eu só queria saber o peso. Juro.
+    # cutscene: pier-touch
     O fecho estava trancado. Mas o couro estava morno, como se tivesse ficado ao sol. Às duas da manhã.
     # music: none # hum: on
     E lá dentro alguma coisa zumbia. Baixinho, feito geladeira de bar.
     Tirei a mão como quem tira do fogão. # beat
-- Ele voltou pálido e abraçou a mala antes mesmo de fechar a porta.
+- # cutscene: cab-back
+  Ele voltou pálido e abraçou a mala antes mesmo de fechar a porta. # beat
 { trust > 0:
     ~ knows_name = true
-    — Aurélio — disse ele, do nada. — Meu nome. Se alguém perguntar, você nunca ouviu.
+    — Aurélio — disse ele, do nada. — Meu nome. Se alguém perguntar, você nunca ouviu. # beat
 - else:
     Não disse nada. Só bateu duas vezes no encosto do meu banco: em frente.
 }
@@ -80,7 +83,8 @@ E sumiu na névoa. # sfx: door # beat
 Na avenida do porto, cavaletes e uma lanterna na minha cara. # sfx: flashlight
 # sfx: comic
 — Boa noite, motor... — Ele parou e olhou o quepe. — Motorista. Sargento Moura. — Ele apoiou o braço na minha janela. — Procuramos um homem com uma mala. Viu algum?
-No retrovisor, meu passageiro virou estátua.
+No retrovisor, meu passageiro virou estátua. # beat
+# cutscene: moura
 Moura apertou os olhos para mim. — A senhora não escrevia no Diário?
 — Escrevia. Agora dirijo. # beat
 * [Acobertar.]
@@ -91,7 +95,9 @@ Moura apertou os olhos para mim. — A senhora não escrevia no Diário?
     * * [Insistir na história.]
         ~ heat += 1
         — Gêmeos, sargento. # beat
-        Ele riu sem vontade e mandou levantar o cavalete. Mas anotou a placa.
+        Ele riu sem vontade e mandou levantar o cavalete.
+        # cutscene: notebook # sfx: pencil
+        Mas anotou a placa. # beat
     * * [Mudar de assunto.]
         — O senhor vai segurar a gente até nascer? # beat
         Ele bateu duas vezes no teto do carro. Podíamos ir.
@@ -110,7 +116,9 @@ Moura apertou os olhos para mim. — A senhora não escrevia no Diário?
     { RANDOM(0, 1) == 1:
         ~ heat += 1
         — Advogado às duas da manhã? — Moura sorriu. — Então o doutor sabe que eu posso abrir.
-        Não abriu. Mas anotou a placa. # beat
+        Não abriu.
+        # cutscene: notebook # sfx: pencil
+        Mas anotou a placa. # beat
     - else:
         Moura deu de ombros. Advogado era um problema que ele não queria às duas da manhã.
     }
@@ -158,14 +166,16 @@ Parei no meio, desci com a mala e encostei no parapeito.
 }
 Era só soltar.
 # clip: headlights # sfx: headlights
-Então vieram os faróis, devagar, de dentro da névoa.
+Então vieram os faróis, devagar, de dentro da névoa. # beat
 {
 - heat >= 2:
+    # cutscene: reveal-police
     Uma viatura. Moura ao volante, sem sirene, sem pressa. # sfx: siren
 - seen_by_car:
+    # cutscene: reveal-blackcar
     O carro preto. # sfx: blackcar
 - else:
-    # sfx: bottles
+    # cutscene: reveal-milk # sfx: bottles
     Um caminhão de leite. Só isso. Meu coração não acreditou. # beat
 }
 Ainda estavam longe. Longe o bastante.
@@ -174,13 +184,14 @@ Ainda estavam longe. Longe o bastante.
     E não soltei. Até hoje não sei dizer por quê. # music: none # beat
 * [Voltar para o carro com ela.]
     Não pensei. Às vezes é melhor não pensar.
-- Joguei a mala no banco e acelerei para dentro da névoa. # music: none # sfx: tyres
+- # cutscene: getaway # sfx: tyres # music: title
+  Joguei a mala no banco e acelerei para dentro da névoa. # beat
 -> garagem
 
 === garagem ===
-# amb: amb-garage # sfx: garagedoor
+# cutscene: garage-out # amb: amb-garage # sfx: garagedoor
 Garagem da companhia, seis da manhã. Portão fechado, a mala no colo.
-# sfx: screwdriver # hum: on
+# cutscene: garage-in # music: none # sfx: screwdriver # hum: on
 Uma chave de fenda no fecho.
 # cutscene: glow # sfx: latch # hum: swell
 Abri. # beat
@@ -188,14 +199,14 @@ A luz subiu da mala e me pegou no rosto, quente feito um sol pequeno.
 Não vou dizer o que vi. Ainda não. # beat
 {
 - heat >= 2:
-    Moura tinha a minha placa.
+    Moura tinha a minha placa. # beat
 - seen_by_car:
-    O carro preto conhecia o meu táxi.
+    O carro preto conhecia o meu táxi. # beat
 - else:
-    Ninguém tinha me visto. Eu queria acreditar nisso.
+    Ninguém tinha me visto. Eu queria acreditar nisso. # beat
 }
 Uma repórter sem jornal, com a maior história da cidade no colo. # beat
-# hum: off
+# cutscene: garage-door # hum: off # sfx: headlights
 Agora sim, eu estava encrencada. # beat
 # end # music: end
 FIM DO EPISÓDIO 1

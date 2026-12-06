@@ -11,7 +11,7 @@
 import { Story } from "inkjs";
 import shotList from "../shots.json";
 import * as compiled from "./generated/index.js";
-import { initAudio, handleTag, stopAll, setVolume, getVolume, setMuted, isMuted, typeKey, typeReturn, typeBell } from "./audio.js";
+import { initAudio, handleTag, setVolume, getVolume, setMuted, isMuted, typeKey, typeReturn, typeBell } from "./audio.js";
 import { fit, goFullscreen, toggleFullscreen, isTouch } from "./screen.js";
 
 const UI = {
@@ -23,7 +23,6 @@ const UI = {
     tapToStart: "toque para começar",
     start: "Começar",
     resume: "Continuar",
-    restart: "Recomeçar",
     menu: "Menu",
     picture: "IMAGEM A GERAR",
     clip: "CLIPE A GERAR",
@@ -42,7 +41,6 @@ const UI = {
     tapToStart: "tap to start",
     start: "Start",
     resume: "Continue",
-    restart: "Start over",
     menu: "Menu",
     picture: "PICTURE TO MAKE",
     clip: "CLIP TO MAKE",
@@ -244,8 +242,10 @@ function play(save) {
 // ---------- pictures ----------
 
 function showShot(id, isClip, instant = false) {
-  shotId = id;
   const s = shotList.shots[id];
+  // no art yet: keep the current picture (placeholders only with ?prompts, for planning)
+  if (!s?.image && !s?.video && !SHOW_PROMPTS && el.pic.childElementCount) return;
+  shotId = id;
   const layer = document.createElement("div");
   layer.className = "shot" + (instant ? " in" : "");
   if (s?.video) {
@@ -406,12 +406,7 @@ function showChoices() {
       });
     }
   } else {
-    localStorage.removeItem(SAVE); // the episode is over
-    button(ui.restart, () => {
-      stopAll();
-      musicId = null;
-      play(null);
-    });
+    localStorage.removeItem(SAVE); // the episode is over: back to the title, nothing else
     button(ui.menu, () => menu());
   }
 }

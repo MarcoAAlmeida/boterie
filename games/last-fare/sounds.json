@@ -241,6 +241,12 @@
       "caption_pt": "virar de página",
       "caption_en": "a page turns",
       "desc": "Magazine page turn (scene change)."
+    },
+    "pencil": {
+      "type": "sfx",
+      "caption_pt": "um lápis no caderno",
+      "caption_en": "a pencil on a notebook",
+      "desc": "Moura writing the plate: short pencil scratch."
     }
   }
 }

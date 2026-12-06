@@ -74,6 +74,66 @@
       "first_frame": "an empty steel bridge at grey dawn in thick fog, seen from the middle of the road, {dalva} small at the railing on the right",
       "last_frame": "the same bridge, two car headlights close and bright cutting through the fog, {dalva} at the railing on the right shielding her eyes",
       "motion": "headlights slowly emerge from the fog and approach"
+    },
+    "pier-leave": {
+      "framing": "wide, night fog",
+      "prompt": "the brown leather suitcase alone on the back seat of a dark 1950s taxi parked on a foggy pier at night, through the open rear door a man's back in a good suit walking away into thick fog between warehouses",
+      "todo": true
+    },
+    "moura": {
+      "framing": "close-up, hard flashlight light",
+      "prompt": "close-up of a tired 1950s police sergeant with a moustache leaning on a taxi's open window at night, narrowed eyes, a flashlight in his hand, recognising someone",
+      "todo": true
+    },
+    "notebook": {
+      "framing": "insert, close-up",
+      "prompt": "close-up of a police sergeant's hands writing a car licence plate number in a small worn notebook with a pencil, at night, lit by a flashlight",
+      "todo": true
+    },
+    "reveal-police": {
+      "framing": "wide, grey dawn fog, far off",
+      "prompt": "a 1950s police car far off on a steel bridge in thick grey dawn fog, slow, its headlights on, a roof light off, seen from the middle of the bridge",
+      "todo": true
+    },
+    "reveal-blackcar": {
+      "framing": "wide, grey dawn fog, far off",
+      "prompt": "a black 1950s sedan far off on a steel bridge in thick grey dawn fog, headlights on, menacing, seen from the middle of the bridge",
+      "todo": true
+    },
+    "reveal-milk": {
+      "framing": "wide, grey dawn fog, far off",
+      "prompt": "a small boxy 1950s milk delivery truck far off on a steel bridge in thick grey dawn fog, headlights on, harmless, seen from the middle of the bridge",
+      "todo": true
+    },
+    "getaway": {
+      "framing": "interior, from the back seat",
+      "prompt": "inside a 1950s taxi seen from the back seat past {dalva}'s shoulder at the wheel, through the windscreen the city's outline at dawn through thinning fog; in the rear-view mirror two small headlight halos falling far behind",
+      "todo": true
+    },
+    "garage-out": {
+      "framing": "exterior, first light",
+      "prompt": "outside a 1950s taxi company garage at 6 a.m., wet street, a roll-up metal door half open, a yellow taxi pulling in, first grey light",
+      "todo": true
+    },
+    "garage-in": {
+      "framing": "interior, dim",
+      "prompt": "inside a dark garage, the back seat of a yellow 1950s taxi, a brown leather suitcase on {dalva}'s lap, a screwdriver at the latch, the garage door closed behind",
+      "todo": true
+    },
+    "garage-door": {
+      "framing": "wide, dark garage, the hook",
+      "prompt": "wide shot of a dark taxi garage, a yellow 1950s taxi with a warm golden light leaking from its windows, {dalva} small inside; under the gap of the closed roll-up door, two bright headlights waiting outside",
+      "todo": true
+    },
+    "pier-men": {
+      "framing": "wide, from cover, night fog",
+      "prompt": "seen from behind a warehouse corner on a foggy 1950s pier at night: a black sedan with headlights on, two men in fedoras inside, two cigarette embers glowing, a man in a good suit talking to them at the window",
+      "todo": true
+    },
+    "pier-touch": {
+      "framing": "insert, close-up",
+      "prompt": "close-up of a woman's hand in a yellow uniform sleeve resting on a worn brown leather suitcase on the back seat of a dark taxi, the brass latch locked, a faint warm glow at the seam",
+      "todo": true
     }
   }
 }
