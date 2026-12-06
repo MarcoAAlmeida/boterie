@@ -1,5 +1,5 @@
 {
-  "name": "jah-rpg-1",
+  "name": "jah/jah-rpg-1",
   "note": "@jah as an RPG sprite sheet: rpgchara 0.6 on NoobAI (Marco liked noob-s060 in rpgchara-test-1). Prompt-only vs stacked with jah-v2 epoch 8 at 0.4 / 0.7. Same seeds per column.",
   "workflow": "studio/workflows/sdxl-lora2.api.json",
   "width": 768,

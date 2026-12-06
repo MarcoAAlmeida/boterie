@@ -10,7 +10,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "outputs/kong-frame-1/start-jah-kong.png"
+OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "outputs/kong/kong-frame-1/start-jah-kong.png"
 FONT = next((ROOT / "hub/node_modules/.pnpm").glob(
     "@fontsource+press-start-2p@*/node_modules/@fontsource/press-start-2p/files/press-start-2p-latin-400-normal.woff2"))
 W, H, S = 256, 192, 3
@@ -93,7 +93,7 @@ def main():
     drum(d, 120, mid(120) - 10, side=True)
     drum(d, 190, bot(190) - 10, side=True)
     # characters
-    boss = sprite(ROOT / "outputs/kong-stills-1/03-A-d70_00001_.png", (148, 118, 432, 356), 64, (0, 0, 0), 90)
+    boss = sprite(ROOT / "outputs/kong/kong-stills-1/03-A-d70_00001_.png", (148, 118, 432, 356), 64, (0, 0, 0), 90)
     jah = sprite(ROOT / "characters/jah/keep/reference-anthro-sheet.png", (30, 968, 196, 1280), 44,
                  (255, 255, 255), 60, erase=[(140, 0, 166, 30)])
     scr.paste(boss, (32, top(60) - boss.height), boss)

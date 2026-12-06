@@ -1,5 +1,5 @@
 {
-  "name": "pet-scenes-1",
+  "name": "pet/pet-scenes-1",
   "note": "Pet shop chase storyboard, places and moments (side view, platformer feel). NoobAI 1.0, two styles.",
   "workflow": "studio/workflows/sdxl-basic.api.json",
   "width": 1216,

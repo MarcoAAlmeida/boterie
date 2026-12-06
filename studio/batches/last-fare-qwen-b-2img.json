@@ -13,12 +13,12 @@
       "cfg": 1.0
     }
   },
-  "name": "last-fare-qwen-b-2img",
+  "name": "last-fare/last-fare-qwen-b-2img",
   "workflow": "studio/workflows/qwen-edit-2511-2img.api.json",
   "note": "Test B, two characters: Aurelio in the back seat, Dalva in the mirror.",
   "concepts": {
     "scene-cab-back": {
-      "reference": "studio/outputs/refs/land/aurelio-front-land.png",
+      "reference": "studio/outputs/last-fare/refs/land/aurelio-front-land.png",
       "reference2": "studio/characters/nina/master-dalva-01.png",
       "text": "Inside a 1950s taxi cab at night, seen from the front passenger side: the man from image 1 sits in the back seat hugging the brown leather suitcase to his chest, frightened. In the rear-view mirror at the top of the picture we see only the eyes and the yellow cap visor of the driver, the woman from image 2. City lights streak past the windows. Keep his face, curled moustache, grey fedora, pale grey-green suit, dark red tie and the brown leather suitcase exactly as in the reference. Render the whole picture as a 1950s pulp magazine cover painting: gouache and oil paint with visible brushstrokes, dramatic chiaroscuro lighting, saturated warm colours against deep shadows, film noir mood. No text, no letters, no signs with writing."
     }

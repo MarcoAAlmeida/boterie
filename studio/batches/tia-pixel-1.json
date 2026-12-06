@@ -7,7 +7,7 @@
   "negative": "",
   "same_seeds": true,
   "prefix": "",
-  "name": "tia-pixel-1",
+  "name": "tia/tia-pixel-1",
   "workflow": "studio/workflows/qwen-edit-2511.api.json",
   "note": "Master art -> pixel-art sprite, 3 wordings x 4.",
   "models": {

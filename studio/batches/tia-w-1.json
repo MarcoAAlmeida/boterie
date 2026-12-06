@@ -1,5 +1,5 @@
 {
-  "name": "tia-w-1",
+  "name": "tia/tia-w-1",
   "note": "W start pose (mirrored E master, rose and tattoo removed: they sit on her far side when she faces W) and the wall-slide still facing E. Qwen edit, 2 wordings x 4 for W, 4 for the slide.",
   "workflow": "studio/workflows/qwen-edit-2511.api.json",
   "batches_per_cell": 1,

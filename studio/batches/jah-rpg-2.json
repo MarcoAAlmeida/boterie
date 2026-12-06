@@ -1,5 +1,5 @@
 {
-  "name": "jah-rpg-2",
+  "name": "jah/jah-rpg-2",
   "note": "Muzzle fix for jah-rpg-1: 'cream muzzle' drew a dog muzzle cage. Now 'cream snout' + muzzle/mask in the negative. rpgchara 0.6 + jah-v2 e08 0.7 on NoobAI, 8 images.",
   "workflow": "studio/workflows/sdxl-lora2.api.json",
   "width": 768,

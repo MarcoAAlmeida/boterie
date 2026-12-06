@@ -12,7 +12,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-BOARD = ROOT / "outputs/kong-board-2"
+BOARD = ROOT / "outputs/kong/kong-board-2"
 SECS = float(sys.argv[1]) if len(sys.argv) > 1 else 10.0
 FPS = 24
 LENGTH = (lambda n: n + (5 - n % 17) % 17)(max(5, round(SECS * FPS)))     # snap up to 17k+5

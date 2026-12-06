@@ -1,5 +1,5 @@
 {
- "name": "tia-wan-turn-1",
+ "name": "tia/tia-wan-turn-1",
  "note": "Turns E->W (play backwards for W->E): front (through facing the camera) and back (through facing away).",
  "workflow": "studio/workflows/wan22-flf.api.json",
  "width": 576,

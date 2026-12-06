@@ -1,7 +1,7 @@
 """Builds the LoRA v2 dataset for @jah from the kept LoRA v1 images (runs locally).
 
 Usage: python studio/scripts/make-dataset-v2.py
-Writes studio/outputs/lora-v2-dataset/<name>.png + <name>.txt (caption), each
+Writes studio/outputs/jah/lora-v2-dataset/<name>.png + <name>.txt (caption), each
 also mirrored, plus review.jpg (every original with its caption) for Marco.
 Captions never name the mane colour: coral is canon (2026-11-18), so it binds
 to the trigger word. They do name the view, so views can be asked for.
@@ -11,7 +11,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageOps
 
 ROOT = Path(__file__).resolve().parents[2]
 KEEP = ROOT / "studio/characters/jah/keep"
-OUT = ROOT / "studio/outputs/lora-v2-dataset"
+OUT = ROOT / "studio/outputs/jah/lora-v2-dataset"
 TRIGGER = "jahlion"
 SKIP = {"portrait-00001.png"}  # teal/navy mane, off canon
 

@@ -1,7 +1,7 @@
 """Chibi @jah pose skeletons, drawn two ways from the same joint data (runs locally).
 
 Usage: python studio/scripts/poses.py [version]   (e.g. v2: writes to poses/v2/ so a sheet under review isn't overwritten)
-Writes studio/outputs/poses/<pose>-block.png (block-mannequin sketch for Marco),
+Writes studio/outputs/jah/poses/<pose>-block.png (block-mannequin sketch for Marco),
 <pose>-openpose.png (OpenPose image for ControlNet) and sheet.jpg.
 
 Block style (Marco, 2026-11-17): oval head, rectangle torso, single-line limbs
@@ -15,7 +15,7 @@ from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parents[2]
 import sys
-OUT = ROOT / "studio/outputs/poses" / (sys.argv[1] if len(sys.argv) > 1 else "")  # optional version subfolder
+OUT = ROOT / "studio/outputs/jah/poses" / (sys.argv[1] if len(sys.argv) > 1 else "")  # optional version subfolder
 W, H = 832, 1216
 HEAD_R = 150  # chibi: head about as tall as the torso
 

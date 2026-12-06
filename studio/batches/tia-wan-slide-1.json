@@ -1,5 +1,5 @@
 {
- "name": "tia-wan-slide-1",
+ "name": "tia/tia-wan-slide-1",
  "note": "Wall slide loops, both styles (facing the wall, facing away), E and W.",
  "workflow": "studio/workflows/wan22-i2v.api.json",
  "width": 576,

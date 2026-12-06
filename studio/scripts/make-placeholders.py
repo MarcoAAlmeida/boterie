@@ -4,7 +4,7 @@ Placeholders only: they let the game run before real animation frames exist.
 Real frames replace the files in raw/<anim>/ later; nothing else changes.
 
 Usage: python studio/scripts/make-placeholders.py
-Needs studio/outputs/jah-crops/ (crops of the reference sheet).
+Needs studio/outputs/jah/jah-crops/ (crops of the reference sheet).
 """
 from pathlib import Path
 from PIL import Image, ImageOps

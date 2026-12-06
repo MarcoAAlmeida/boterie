@@ -1,5 +1,5 @@
 {
- "name": "tia-w-3",
+ "name": "tia/tia-w-3",
  "note": "Wall slide: facing the wall (E and W) and facing away for W.",
  "workflow": "studio/workflows/qwen-edit-2511.api.json",
  "batches_per_cell": 1,

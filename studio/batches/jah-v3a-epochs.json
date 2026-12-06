@@ -11,7 +11,7 @@
   "seed_base": 20261123,
   "negative": "nsfw, worst quality, old, early, low quality, lowres, signature, username, logo, text, watermark, bad hands, mutated hands, ambiguous form, semi-anthro, scarf, cannabis, marijuana, cannabis leaf, joint, bong, muzzle (object), mask, muzzle guard, multiple views, reference sheet, color swatches, 2girls, 2boys, multiple boys",
   "prefix": "masterpiece, best quality, newest, absurdres, highres, safe, jahlion, anthro, furry, male, lion, solo, chibi, ",
-  "name": "jah-v3a-epochs",
+  "name": "jah/jah-v3a-epochs",
   "note": "v3a epoch pick: 4 poses (one seen in training, three new) x epochs 4/6/8/10 at strength 1.0 x 4, same seeds per pose.",
   "models": {
     "e04": {

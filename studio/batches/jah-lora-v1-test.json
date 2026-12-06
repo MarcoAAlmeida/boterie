@@ -1,5 +1,5 @@
 {
-  "name": "jah-lora-v1-test",
+  "name": "jah/jah-lora-v1-test",
   "note": "Test grid for @jah LoRA v1: epochs 3/6/9/12 x strength 0.6/0.8/1.0 x 4 new scenes x 4 = 192 images. Short prompt: trigger + a few words + scene, so the LoRA carries the look.",
   "workflow": "studio/workflows/sdxl-lora.api.json",
   "width": 832,

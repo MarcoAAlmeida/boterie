@@ -2,7 +2,7 @@
 
 Each crop is enlarged onto a white canvas at SDXL size (832x1216 portrait, or 1216x832 for the
 lying/dash pose), ready for an img2img clean-up pass on the pod. Writes
-studio/outputs/jah-v3-src/<crop>.png, plus studio/batches/jah-v3-clean.json (one concept per crop,
+studio/outputs/jah/jah-v3-src/<crop>.png, plus studio/batches/jah-v3-clean.json (one concept per crop,
 with its own reference image and caption) and review.jpg.
 
 Captions: pose, view and expression only, never his looks, so the look binds to "jahlion".
@@ -13,8 +13,8 @@ from pathlib import Path
 from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parents[2]
-CROPS = ROOT / "studio/outputs/jah-crops"
-OUT = ROOT / "studio/outputs/jah-v3-src"
+CROPS = ROOT / "studio/outputs/jah/jah-crops"
+OUT = ROOT / "studio/outputs/jah/jah-v3-src"
 
 # crop -> caption (pose / view / expression). "tall": longer-legged body type in the sheet.
 CAPTIONS = {
@@ -51,7 +51,7 @@ for name, cap in CAPTIONS.items():
     canvas = Image.new("RGB", (W, H), "white")
     canvas.paste(big, ((W - big.width) // 2, H - big.height - round(H * 0.05)))
     canvas.save(OUT / f"{name}.png")
-    concepts[name] = {"text": cap + ", full body", "reference": f"studio/outputs/jah-v3-src/{name}.png"}
+    concepts[name] = {"text": cap + ", full body", "reference": f"studio/outputs/jah/jah-v3-src/{name}.png"}
     t = canvas.copy()
     t.thumbnail((180, 260))
     d = ImageDraw.Draw(t)

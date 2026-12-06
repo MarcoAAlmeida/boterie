@@ -13,7 +13,7 @@
       "cfg": 1.0
     }
   },
-  "name": "pet-qwen-5",
+  "name": "pet/pet-qwen-5",
   "workflow": "studio/workflows/qwen-edit-2511-2img.api.json",
   "note": "Night-shop look for the hamster (pet-qwen-4 hamster 3).",
   "concepts": {

@@ -1,5 +1,5 @@
 {
-  "name": "jah-rasta-1",
+  "name": "jah/jah-rasta-1",
   "note": "@jah as a roots-reggae musician: rasta colors, dreadlocks, instruments incl. turntables, a few relaxed pipe-smoking scenes (tobacco pipe; cannabis kept out via the negative). NoobAI only, three body styles: 'anthro' (soft anime-film animal, upright), 'anime' (anime animal mascot, not upright-human) and 'lionboy' (human with lion ears and tail). 3 styles x 11 scenes x 4 batches of 4 = 528 images. SFW prefix and @jah negative from profiles/sfw.md. No religious symbols, real people or studio names.",
   "workflow": "studio/workflows/sdxl-basic.api.json",
   "width": 832,

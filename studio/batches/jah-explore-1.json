@@ -1,5 +1,5 @@
 {
-  "name": "jah-explore-1",
+  "name": "jah/jah-explore-1",
   "note": "Snack-brand mascot direction for @jah (cartoon, attitude, no regal looks): 2 models x 10 looks x 5 batches of 4 = 400 images. SFW prefix and @jah negative from profiles/sfw.md. Original character only: no existing mascots, brands or logos.",
   "workflow": "studio/workflows/sdxl-basic.api.json",
   "width": 832,

@@ -1,5 +1,5 @@
 {
- "name": "tia-w-4",
+ "name": "tia/tia-w-4",
  "note": "Wall slides with a solid bright blue wall (keyed out like the background): facing the wall and facing away, E and W.",
  "workflow": "studio/workflows/qwen-edit-2511.api.json",
  "batches_per_cell": 1,

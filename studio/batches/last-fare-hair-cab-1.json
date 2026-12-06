@@ -1,0 +1,37 @@
+{
+  "batches_per_cell": 1,
+  "batch_size": 4,
+  "steps": 4,
+  "sampler": "euler",
+  "scheduler": "simple",
+  "negative": "",
+  "same_seeds": true,
+  "prefix": "",
+  "models": {
+    "qwen": {
+      "ckpt": "-",
+      "cfg": 1.0
+    }
+  },
+  "name": "last-fare/last-fare-hair-cab-1",
+  "workflow": "studio/workflows/qwen-edit-2511.api.json",
+  "note": "Dalva's hair black with the original waves; cab-front as the passenger's view.",
+  "concepts": {
+    "hair-face": {
+      "reference": "studio/characters/nina/master-dalva-01.png",
+      "text": "Change only the colour of her hair to deep jet black, with no brown, auburn or blonde tones anywhere. Keep exactly the same 1950s hairstyle: the same soft waves, the same length and the same shape around her face and under the cap. Keep her face, age, expression, red lips, earrings, cap, clothes, pose, background and the painting style exactly the same. Change nothing else."
+    },
+    "hair-full-front": {
+      "reference": "studio/characters/nina/master-full-front.png",
+      "text": "Change only the colour of her hair to deep jet black, with no brown, auburn or blonde tones anywhere. Keep exactly the same 1950s hairstyle: the same soft waves, the same length and the same shape around her face and under the cap. Keep her face, age, expression, red lips, earrings, cap, clothes, pose, background and the painting style exactly the same. Change nothing else."
+    },
+    "hair-full-hip": {
+      "reference": "studio/characters/nina/master-full-hip.png",
+      "text": "Change only the colour of her hair to deep jet black, with no brown, auburn or blonde tones anywhere. Keep exactly the same 1950s hairstyle: the same soft waves, the same length and the same shape around her face and under the cap. Keep her face, age, expression, red lips, earrings, cap, clothes, pose, background and the painting style exactly the same. Change nothing else."
+    },
+    "cab-front": {
+      "reference": "studio/outputs/last-fare/refs/land/dalva-front-land.png",
+      "text": "Show this woman driving a 1950s left-hand-drive taxi cab at night, as seen by her passenger from the back seat: the camera is on the rear seat looking forward through the windshield. She sits behind the steering wheel on the left, and we see her from behind: the back of her yellow cap, her black hair and her shoulders in the yellow jacket. Her eyes are reflected in the rear-view mirror at the top centre, looking back at the camera. In the lower foreground a brown leather suitcase rests on the back seat. Fog and blurred city lights ahead through the windshield. Nobody else in the car. Her hair is jet black in soft 1950s waves; keep her face, red lips, gold earrings, yellow cap with black visor and yellow uniform jacket as in the reference. Render the whole picture as a 1950s pulp magazine cover painting: gouache and oil paint with visible brushstrokes, dramatic chiaroscuro lighting, saturated warm colours against deep shadows, film noir mood. No text, no letters."
+    }
+  }
+}

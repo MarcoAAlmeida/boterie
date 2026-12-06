@@ -1,5 +1,5 @@
 {
-  "name": "jah-views-1",
+  "name": "jah/jah-views-1",
   "note": "Can LoRA v1 (epoch 9) draw @jah from other angles? 4 views x strength 0.8/1.0 x 8 = 64 images. Plain white background so keepers can become LoRA v2 data.",
   "workflow": "studio/workflows/sdxl-lora.api.json",
   "width": 832,

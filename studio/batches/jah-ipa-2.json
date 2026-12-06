@@ -1,5 +1,5 @@
 {
-  "name": "jah-ipa-2",
+  "name": "jah/jah-ipa-2",
   "note": "Last IP-Adapter try after jah-ipa-1 burnt out: square hero crop, weight 0.3, active for the first 60% of steps; 'style transfer' vs 'linear'. 2 settings x 2 scenes x 4 = 16 images.",
   "workflow": "studio/workflows/sdxl-ipadapter.api.json",
   "reference": "studio/characters/jah/hero/hero-square.png",

@@ -1,5 +1,5 @@
 {
-  "name": "tia-wan-e-1",
+  "name": "tia/tia-wan-e-1",
   "note": "Wan 2.2 I2V 14B + lightx2v 4 steps: E run from the illustration and from the 128 px sprite, plus an idle.",
   "workflow": "studio/workflows/wan22-i2v.api.json",
   "width": 576,

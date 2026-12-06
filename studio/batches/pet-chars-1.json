@@ -1,5 +1,5 @@
 {
-  "name": "pet-chars-1",
+  "name": "pet/pet-chars-1",
   "note": "Pet shop chase storyboard, characters: big shopkeeper (hippo / bear) and the escaping bird (parrot / cockatiel / toucan). NoobAI 1.0, two styles, same seeds per concept.",
   "workflow": "studio/workflows/sdxl-basic.api.json",
   "width": 832,

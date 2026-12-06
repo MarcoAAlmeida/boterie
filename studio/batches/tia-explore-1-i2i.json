@@ -1,5 +1,5 @@
 {
-  "name": "tia-explore-1-i2i",
+  "name": "tia/tia-explore-1-i2i",
   "note": "img2img from statuette photos at denoise 0.7: 5 styles x 2 refs x 4.",
   "workflow": "studio/workflows/sdxl-img2img.api.json",
   "width": 864,

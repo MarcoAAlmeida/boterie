@@ -1,0 +1,46 @@
+{
+  "name": "last-fare-music-2",
+  "model": "acestep_v1.5_base.safetensors",
+  "lora": "ace15_1951_1964_v02.safetensors",
+  "steps": 50,
+  "cfg": 6.0,
+  "shift": 3.0,
+  "duration": 60,
+  "seeds": [
+    11,
+    29,
+    47
+  ],
+  "variants": {
+    "nolora": {
+      "lora_strength": 0.0
+    }
+  },
+  "cues": {
+    "pulse": {
+      "tags": "Instrumental. Almost nothing: one slow upright bass note every two beats like a heartbeat, a faint brushed cymbal, long silences, a foggy harbour at night, suspense, very quiet underscore, 1950s film noir jazz score, intimate small combo recorded in a dark room, no vocals",
+      "bpm": 60,
+      "key": "D minor"
+    },
+    "tension": {
+      "tags": "Instrumental. Nervous suspense: a tense walking upright bass ostinato, short muted trumpet stabs, low piano clusters, brushed snare and soft hi-hat, a police roadblock at night, restrained but uneasy, 1950s film noir jazz score, intimate small combo recorded in a dark room, no vocals",
+      "bpm": 104,
+      "key": "D minor"
+    },
+    "radio": {
+      "tags": "Instrumental. A slow romantic 1950s bolero played by a small lounge orchestra, soft piano, maracas and bongos, gentle strings, as if heard on a small old radio in an empty hotel lobby, lo-fi, narrow band, a little crackle, melancholic, 1950s, no vocals",
+      "bpm": 76,
+      "key": "A minor"
+    },
+    "dawn": {
+      "tags": "Instrumental. A muted trumpet alone at grey dawn playing a slow sad melody, rubato, long notes and long silences, distant reverb, almost no accompaniment, one soft sustained bass note, tired and lonely, the end of a long night, 1950s film noir jazz score, intimate small combo recorded in a dark room, no vocals",
+      "bpm": 58,
+      "key": "D minor"
+    },
+    "blackcar": {
+      "tags": "Instrumental. A short ominous motif: two low notes on bass trombone and upright bass, a falling minor second, repeated slowly, dark and threatening, film noir villain theme, then silence, 1950s film noir jazz score, intimate small combo recorded in a dark room, no vocals",
+      "bpm": 60,
+      "key": "D minor"
+    }
+  }
+}

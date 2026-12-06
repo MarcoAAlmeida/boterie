@@ -13,7 +13,7 @@
       "cfg": 1.0
     }
   },
-  "name": "pet-qwen-6",
+  "name": "pet/pet-qwen-6",
   "workflow": "studio/workflows/qwen-edit-2511.api.json",
   "note": "Fixes and side masters: hamster sheet without the toucan legs/keyboards; side views facing right for hamster and hippo.",
   "concepts": {

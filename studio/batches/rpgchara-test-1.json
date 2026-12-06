@@ -1,5 +1,5 @@
 {
-  "name": "rpgchara-test-1",
+  "name": "jah/rpgchara-test-1",
   "note": "Third-party LoRA test: RPG Character Sprite (Civitai 1579416) on Illustrious v2.0 vs NoobAI, strength 0 (baseline) / 0.6 / 0.8 / 1.0, same seeds per row. Generic musician subject.",
   "workflow": "studio/workflows/sdxl-lora.api.json",
   "width": 768,

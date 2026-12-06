@@ -3,14 +3,14 @@ roars back a much larger golden-crimson beam that floors the monster. A MiniMax 
 continuation anchored on the last 22 frames of the chosen video (seed 1, kong-cont-2/tantrum-s1.mp4),
 three seeds. Reuses the graph helpers of kong-continue.py.
 
-Usage: python studio/scripts/kong-payback.py   -> outputs/kong-cont-3/take3-s{1,2,3}.json
+Usage: python studio/scripts/kong-payback.py   -> outputs/kong/kong-cont-3/take3-s{1,2,3}.json
 """
 import importlib.util
 import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "outputs/kong-cont-3"
+OUT = ROOT / "outputs/kong/kong-cont-3"
 spec = importlib.util.spec_from_file_location("kc", ROOT / "scripts/kong-continue.py")
 kc = importlib.util.module_from_spec(spec); spec.loader.exec_module(kc)
 SEEDS = [271828, 314159, 161803]

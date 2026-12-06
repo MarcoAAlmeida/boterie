@@ -8,7 +8,7 @@
   "same_seeds": true,
   "prefix": "a tasteful, fully clothed, family-friendly illustration, ",
   "negative": "nsfw, nudity, naked, cleavage, large breasts, lingerie, suggestive, gore, blood, anime, manga, cartoon, cel shading, chibi, 3d render, photograph, text, watermark, signature, logo, blurry, deformed, bad hands",
-  "name": "dead-air-chars-2",
+  "name": "dead-air/dead-air-chars-2",
   "width": 832,
   "height": 1216,
   "note": "Dead Air: SDXL 1.0 base (non-anime) with and without Pulp Cover Art. Plain-language prompts.",

@@ -8,7 +8,7 @@
   "prefix": "a tasteful, fully clothed, family-friendly illustration, pulp cover art, 1950s pulp magazine cover painting, gouache and oil paint, visible brushstrokes, realistic proportions, dramatic chiaroscuro lighting, saturated warm colors against deep shadows, film noir, foggy night in an American-style harbor city, ",
   "negative": "nsfw, nudity, naked, cleavage, large breasts, lingerie, suggestive, gore, blood, anime, manga, cartoon, cel shading, chibi, 3d render, photograph, text, watermark, signature, logo, blurry, deformed, bad hands, border, frame, canvas edge, police badge, microphone, readable text, dress, skirt, bare arms",
   "workflow": "studio/workflows/sdxl-lora.api.json",
-  "name": "last-fare-scenes-1-noref",
+  "name": "last-fare/last-fare-scenes-1-noref",
   "width": 1216,
   "height": 832,
   "note": "Scenes without a main character.",

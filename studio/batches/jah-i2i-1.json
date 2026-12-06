@@ -1,5 +1,5 @@
 {
-  "name": "jah-i2i-1",
+  "name": "jah/jah-i2i-1",
   "note": "img2img from the @jah hero: 4 denoise strengths x 8 scenes x 4 = 128 images. Prompt = SFW prefix + strict hero description + scene. Lower denoise keeps more of the hero (and his pose).",
   "workflow": "studio/workflows/sdxl-img2img.api.json",
   "reference": "studio/characters/jah/hero/hero-anime-acoustic-guitar-4.png",

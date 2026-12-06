@@ -13,7 +13,7 @@
       "cfg": 1.0
     }
   },
-  "name": "last-fare-fullbody-1",
+  "name": "last-fare/last-fare-fullbody-1",
   "workflow": "studio/workflows/qwen-edit-2511.api.json",
   "note": "Full-body masters for Dalva and Aurelio from their face masters (Qwen-Image-Edit 2511).",
   "concepts": {

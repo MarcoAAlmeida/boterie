@@ -1,5 +1,5 @@
 {
-  "name": "tia-wan-e-2",
+  "name": "tia/tia-wan-e-2",
   "note": "Round 1 (idle, walk, run, jump) from the 128 px sprite x4 on bright blue; one walk on green as the colour check.",
   "workflow": "studio/workflows/wan22-i2v.api.json",
   "width": 576,

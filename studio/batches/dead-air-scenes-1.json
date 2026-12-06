@@ -8,7 +8,7 @@
   "same_seeds": true,
   "prefix": "masterpiece, best quality, newest, absurdres, highres, safe, ",
   "negative": "nsfw, worst quality, low quality, lowres, signature, username, logo, text, watermark, bad hands, mutated hands, mammal, anthro, furry, ambiguous form, feral, semi-anthro, cleavage, gun, blood, anime, chibi",
-  "name": "dead-air-scenes-1",
+  "name": "dead-air/dead-air-scenes-1",
   "width": 1216,
   "height": 832,
   "note": "Dead Air (Sao Paulo, July 1954): locations. Same four variants as dead-air-chars-1.",

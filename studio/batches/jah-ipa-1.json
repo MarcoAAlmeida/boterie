@@ -1,5 +1,5 @@
 {
-  "name": "jah-ipa-1",
+  "name": "jah/jah-ipa-1",
   "note": "IP-Adapter (cubiq/ComfyUI_IPAdapter_plus, PLUS preset, ip-adapter-plus_sdxl_vit-h + CLIP ViT-H) with the @jah hero as reference: 3 weights x 8 scenes x 4 = 96 images. Prompt = SFW prefix + strict hero description + scene.",
   "workflow": "studio/workflows/sdxl-ipadapter.api.json",
   "reference": "studio/characters/jah/hero/hero-anime-acoustic-guitar-4.png",

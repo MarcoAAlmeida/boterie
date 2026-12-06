@@ -1,5 +1,5 @@
 {
-  "name": "jah-upright-1",
+  "name": "jah/jah-upright-1",
   "note": "Upright jah variants from the white-background sheet Marco liked (rpgchara-test-1 noob-s000 image 2, seed 903521649, no sprite LoRA): lionboy (kemonomimi) vs anthro lion, each without and with jah-v2 e08 0.5. No scarf, white background.",
   "workflow": "studio/workflows/sdxl-lora2.api.json",
   "width": 768,

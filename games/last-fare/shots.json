@@ -12,7 +12,7 @@
     ],
     "prefix": "a tasteful, fully clothed, family-friendly illustration, pulp cover art, 1950s pulp magazine cover painting, gouache and oil paint, visible brushstrokes, realistic proportions, dramatic chiaroscuro lighting, saturated warm colors against deep shadows, film noir, foggy night in an American-style harbor city,",
     "negative": "nsfw, nudity, naked, cleavage, large breasts, lingerie, suggestive, gore, blood, anime, manga, cartoon, cel shading, chibi, 3d render, photograph, text, watermark, signature, logo, blurry, deformed, bad hands, border, frame, canvas edge",
-    "dalva": "a 40-year-old woman taxi driver wearing a yellow flat-topped peaked cap with a stiff structured crown, a short glossy black visor and a thin black leather strap fastened with a brass button, middle-aged face with fine lines around the eyes, arched dark eyebrows, a sharp sideways glance, dark brown hair in 1950s waves under the cap, red lipstick, small gold earrings, a fitted yellow uniform jacket with brass buttons, white collar, dark trousers, driving gloves",
+    "dalva": "a 40-year-old woman taxi driver wearing a yellow flat-topped peaked cap with a stiff structured crown, a short glossy black visor and a thin black leather strap fastened with a brass button, middle-aged face with fine lines around the eyes, arched dark eyebrows, a sharp sideways glance, jet-black hair in 1950s waves under the cap, red lipstick, small gold earrings, a fitted yellow uniform jacket with brass buttons, white collar, dark trousers, driving gloves",
     "aurelio": "a handsome man in his forties with slicked-back black hair, a thin curled moustache, pale blue eyes, wearing a grey-green suit, white shirt and dark red tie",
     "references": {
       "dalva": "studio/characters/nina/ref-face-01.png",
@@ -26,13 +26,13 @@
       "negative_extra": "police, badge"
     },
     "cab-back": {
-      "framing": "interior, from the passenger side",
-      "prompt": "inside a 1950s taxi cab at night, {aurelio} and a fedora, looking nervous, sitting in the back seat hugging a leather suitcase to his chest, the driver's eyes visible in the rear-view mirror, street lights streaking past the windows",
+      "framing": "interior, camera on the dashboard looking back into the car",
+      "prompt": "seen from the dashboard of a 1950s left-hand-drive taxi at night, looking back into the car: {dalva} in the foreground at the wheel, in profile, glancing over her shoulder; behind her on the rear bench seat {aurelio} hugs a brown leather suitcase to his chest, frightened; city lights through the rear window; only these two people in the car",
       "negative_extra": "microphone"
     },
     "cab-front": {
-      "framing": "interior, from the back seat",
-      "prompt": "view from the back seat of a 1950s taxi cab at night, {dalva} at the steering wheel seen from behind and in profile, a leather suitcase on the back seat in the foreground, fog outside the windshield",
+      "framing": "interior, the passenger's view from the back seat looking forward",
+      "prompt": "view from the back seat of a 1950s left-hand-drive taxi cab at night, looking forward through the windshield; {dalva} drives, seen from behind: the back of her yellow cap and her shoulders; her eyes look back at us in the rear-view mirror; the passenger's brown leather suitcase on the back seat in the lower foreground; fog and city lights ahead",
       "negative_extra": "police, badge"
     },
     "pier": {

@@ -1,6 +1,6 @@
 # Nina Velásquez (plays Dalva in "The Last Fare")
 
-Picked by Marco on 2026-12-06: `ref-face-01.png`, from `outputs/dead-air-chars-2/pulp08/odete/odete_00001_.png`.
+Picked by Marco on 2026-12-06: `ref-face-01.png`, from `outputs/dead-air/dead-air-chars-2/pulp08/odete/odete_00001_.png`.
 - Recipe: SDXL 1.0 base + Pulp Cover Art 0.8, dpmpp_2m karras, CFG 7, 30 steps, 832×1216.
 - Seed 903521649 (first image of the batch of 4).
 - Changes asked: age her to about 40; swap the yellow trench coat for Dalva's cab uniform.
@@ -23,7 +23,7 @@ Picked by Marco on 2026-12-06: `ref-face-01.png`, from `outputs/dead-air-chars-2
 ## As Dalva
 - Cap (decided 2026-12-06): yellow, flat-topped and structured (chauffeur / military style), short glossy
   black visor, thin black leather strap across the front with a brass button. No checkerboard, no TAXI
-  patch. Shape reference: a black product photo kept out of git (`studio/outputs/refs/cap-chauffeur-black.jpg`).
+  patch. Shape reference: a black product photo kept out of git (`studio/outputs/last-fare/refs/cap-chauffeur-black.jpg`).
 - A fitted yellow taxi company uniform jacket with brass buttons, a matching yellow peaked cap,
   a white collar, dark trousers and driving gloves.
 - Prompt text: the `dalva` field in `games/last-fare/shots.json`.

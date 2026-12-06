@@ -8,7 +8,7 @@
   "same_seeds": true,
   "prefix": "masterpiece, best quality, newest, absurdres, highres, safe, ",
   "negative": "nsfw, worst quality, low quality, lowres, signature, username, logo, text, watermark, bad hands, mutated hands, mammal, anthro, furry, ambiguous form, feral, semi-anthro, cleavage, gun, blood, anime, chibi",
-  "name": "dead-air-chars-1",
+  "name": "dead-air/dead-air-chars-1",
   "width": 832,
   "height": 1216,
   "note": "Dead Air (Sao Paulo, July 1954): main cast looks. Illustrious v2.0; no LoRA vs Pulp Cover Art vs Arcana Press; pulp-old keeps 'old, early' in the negative.",

@@ -1,5 +1,5 @@
 {
-  "name": "jah-hero-1",
+  "name": "jah/jah-hero-1",
   "note": "Prompt test for the @jah hero (characters/jah/hero/hero-anime-acoustic-guitar-4.png, seed 677610115, 4th image of its batch). Two descriptive prompts (strict, medium) reverse-engineered from the hero, each on 4 scenes x 16 fresh seeds = 128 images. No cap, no rasta colors (Marco, 2026-11-17). Goal: which prompt brings back the same lion most often. NoobAI only. SFW prefix and @jah negative from profiles/sfw.md.",
   "workflow": "studio/workflows/sdxl-basic.api.json",
   "width": 832,

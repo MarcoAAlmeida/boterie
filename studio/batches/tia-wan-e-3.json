@@ -1,5 +1,5 @@
 {
- "name": "tia-wan-e-3",
+ "name": "tia/tia-wan-e-3",
  "note": "E extras for the mini room: idle extras (yawn, look, smooth, sway), bump (walks into a wall and recoils), running leap. All first-last-frame, so they end standing.",
  "workflow": "studio/workflows/wan22-i2v.api.json",
  "width": 576,

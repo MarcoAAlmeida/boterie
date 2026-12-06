@@ -10,13 +10,13 @@ Fixes after round 1 (jah flew several stories; the beam missed him):
 - references: a clean jah sprite (no props), the boss, the dazed pose; no picture with stray objects.
 
 Take 2 is anchored on the last 22 frames of take 1 (clip guide at frame 0); the join drops them.
-Usage: python studio/scripts/kong-continue.py   -> outputs/kong-cont-2/take{1,2}-s{1,2,3}.json
+Usage: python studio/scripts/kong-continue.py   -> outputs/kong/kong-cont-2/take{1,2}-s{1,2,3}.json
 """
 import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "outputs/kong-cont-2"
+OUT = ROOT / "outputs/kong/kong-cont-2"
 SEEDS = [627367481, 104729, 7919]
 snap = lambda s: (lambda n: n + (5 - n % 17) % 17)(max(5, round(s * 24)))   # 17k+5 frames
 STYLE = ("Authentic low-resolution 8-bit pixel art, sprite-based animation with limited frames, crisp square pixels, "

@@ -11,7 +11,7 @@
   "seed_base": 20261123,
   "negative": "nsfw, worst quality, old, early, low quality, lowres, signature, username, logo, text, watermark, bad hands, mutated hands, ambiguous form, semi-anthro, scarf, cannabis, marijuana, cannabis leaf, joint, bong, muzzle (object), mask, muzzle guard, multiple views, reference sheet, color swatches, 2girls, 2boys, multiple boys",
   "prefix": "masterpiece, best quality, newest, absurdres, highres, safe, jahlion, anthro, furry, male, lion, solo, chibi, ",
-  "name": "jah-v3a-poses",
+  "name": "jah/jah-v3a-poses",
   "note": "The 27 pose groups (32 prompts) with v3a, 4 each. Set EPOCH in models after the epoch pick. Marco picks on-model ones for v3.",
   "models": {
     "v3a": {

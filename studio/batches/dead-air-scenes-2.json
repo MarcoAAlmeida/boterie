@@ -8,7 +8,7 @@
   "same_seeds": true,
   "prefix": "a tasteful, fully clothed, family-friendly illustration, ",
   "negative": "nsfw, nudity, naked, cleavage, large breasts, lingerie, suggestive, gore, blood, anime, manga, cartoon, cel shading, chibi, 3d render, photograph, text, watermark, signature, logo, blurry, deformed, bad hands",
-  "name": "dead-air-scenes-2",
+  "name": "dead-air/dead-air-scenes-2",
   "width": 1216,
   "height": 832,
   "note": "Dead Air: SDXL 1.0 base locations, same three variants as dead-air-chars-2.",

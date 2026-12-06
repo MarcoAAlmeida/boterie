@@ -1,7 +1,7 @@
 """Builds the LoRA v1 dataset for @jah from the two picked images (runs locally).
 
 Usage: python studio/scripts/make-dataset.py
-Writes studio/outputs/lora-v1-dataset/<name>.png + <name>.txt (caption) and
+Writes studio/outputs/jah/lora-v1-dataset/<name>.png + <name>.txt (caption) and
 a contact sheet. Crops: full, upper body, head close-up; each also mirrored.
 Captions start with the trigger word and describe only what varies, so the
 fixed look (two-tone dreads, forehead dots, mint ears) binds to the trigger.
@@ -11,7 +11,7 @@ from PIL import Image, ImageOps
 
 ROOT = Path(__file__).resolve().parents[2]
 HERO = ROOT / "studio/characters/jah/hero"
-OUT = ROOT / "studio/outputs/lora-v1-dataset"
+OUT = ROOT / "studio/outputs/jah/lora-v1-dataset"
 TRIGGER = "jahlion"
 
 SOURCES = {

@@ -1,5 +1,5 @@
 {
- "name": "tia-w-2",
+ "name": "tia/tia-w-2",
  "note": "Wall-slide still facing E, re-roll without a drawn wall.",
  "workflow": "studio/workflows/qwen-edit-2511.api.json",
  "batches_per_cell": 1,

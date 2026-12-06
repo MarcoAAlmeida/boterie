@@ -12,7 +12,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "outputs/kong-tall-1"
+OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "outputs/kong/kong-tall-1"
 FONT = next((ROOT / "hub/node_modules/.pnpm").glob(
     "@fontsource+press-start-2p@*/node_modules/@fontsource/press-start-2p/files/press-start-2p-latin-400-normal.woff2"))
 W, H, WIN, S = 256, 456, 192, 3
@@ -100,7 +100,7 @@ def main():
         drum(d, x, y + 12)
     for x, row in [(120, 1), (60, 2), (200, 3), (110, 4), (180, 5)]:        # drums rolling on the way down
         drum(d, x, gs[row](x) - 10, side=True)
-    boss = sprite(ROOT / "outputs/kong-stills-1/03-A-d70_00001_.png", (148, 118, 432, 356), 64, (0, 0, 0), 90)
+    boss = sprite(ROOT / "outputs/kong/kong-stills-1/03-A-d70_00001_.png", (148, 118, 432, 356), 64, (0, 0, 0), 90)
     jah = sprite(ROOT / "characters/jah/keep/reference-anthro-sheet.png", (30, 968, 196, 1280), 44,
                  (255, 255, 255), 60, erase=[(140, 0, 166, 30)])
     lvl.paste(boss, (32, gs[0](60) - boss.height), boss)

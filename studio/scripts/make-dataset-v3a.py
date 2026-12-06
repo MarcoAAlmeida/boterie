@@ -3,7 +3,7 @@
 Picks: studio/lora/jah-v3a/picks.json, {"jah01": "d35/0", "jah02": "d50/1", ...}: crop -> model/image
 index (0 or 1, the order in the contact sheet). Captions come from prep-v3-sources.py: trigger
 "jahlion" + pose/view/expression, never his looks. Each image is also mirrored.
-Writes studio/outputs/lora-v3a-dataset/<name>.png + .txt and review.jpg.
+Writes studio/outputs/jah/lora-v3a-dataset/<name>.png + .txt and review.jpg.
 
 Usage: python studio/scripts/make-dataset-v3a.py
 """
@@ -12,8 +12,8 @@ from pathlib import Path
 from PIL import Image, ImageOps, ImageDraw
 
 ROOT = Path(__file__).resolve().parents[2]
-SRC = ROOT / "studio/outputs/jah-v3-clean"
-OUT = ROOT / "studio/outputs/lora-v3a-dataset"
+SRC = ROOT / "studio/outputs/jah/jah-v3-clean"
+OUT = ROOT / "studio/outputs/jah/lora-v3a-dataset"
 TRIGGER = "jahlion"
 
 CAPTIONS = {}  # read from prep-v3-sources.py, the single source of the captions

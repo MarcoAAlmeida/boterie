@@ -3,7 +3,7 @@
 Usage:
   python studio/scripts/room_frames.py <out_dir>        e.g. studio/atelier-room/public/tia
 
-The loose frames go to studio/outputs/room-frames/<anim>/ (for review); <out_dir> gets packed
+The loose frames go to studio/outputs/tia/room-frames/<anim>/ (for review); <out_dir> gets packed
 spritesheets atlas-N.png + atlas-N.json (PixiJS format, 2048 px pages) and anims.json, so a phone
 downloads a few files instead of a thousand.
 
@@ -27,7 +27,7 @@ from pathlib import Path
 
 from PIL import Image, ImageChops
 
-OUT = Path(__file__).resolve().parents[1] / "outputs"
+OUT = Path(__file__).resolve().parents[1] / "outputs" / "tia"
 
 # (anim name, batch, clip, kind, fps)
 PICKS = [

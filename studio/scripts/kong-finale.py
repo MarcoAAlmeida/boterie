@@ -3,7 +3,7 @@ fingertips, winks and gives a thumbs-up; afterwards a speech bubble "THAT WAS JU
 overlaid in post (drawn here in Press Start 2P, so the text is exact). MiniMax H3 ref2va continuation
 anchored on the last 22 frames of payback seed 3 (kong-cont-4/payback-s3.mp4, 533 frames), 3 seeds.
 
-Usage: python studio/scripts/kong-finale.py   -> outputs/kong-cont-4/take4-s{1,2,3}.json, bubble.png
+Usage: python studio/scripts/kong-finale.py   -> outputs/kong/kong-cont-4/take4-s{1,2,3}.json, bubble.png
 """
 import importlib.util
 import json
@@ -11,7 +11,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "outputs/kong-cont-4"
+OUT = ROOT / "outputs/kong/kong-cont-4"
 spec = importlib.util.spec_from_file_location("kc", ROOT / "scripts/kong-continue.py")
 kc = importlib.util.module_from_spec(spec); spec.loader.exec_module(kc)
 SEEDS = [11235, 58132, 13455]

@@ -13,7 +13,7 @@
       "cfg": 1.0
     }
   },
-  "name": "pet-qwen-2",
+  "name": "pet/pet-qwen-2",
   "workflow": "studio/workflows/qwen-edit-2511-2img.api.json",
   "note": "Night-shop look: the toucan sheet relit and pixelated like the pixel shop-night scenes Marco picked.",
   "concepts": {

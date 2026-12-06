@@ -194,7 +194,8 @@ studio/
   sessions/                 one file per session
   characters/jah/canon.md   the chosen recipe (Phase 2)
   characters/jah/keep/      curated images, committed
-  outputs/                  everything else, gitignored
+  outputs/<project>/<batch>/ everything else, gitignored; a batch's "name" is "<project>/<batch>"
+                            (projects: jah, tia, pet, kong, dead-air, last-fare)
 ```
 
 Create files when first needed. Session file:

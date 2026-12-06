@@ -1,5 +1,5 @@
 {
-  "name": "tia-explore-1-text",
+  "name": "tia/tia-explore-1-text",
   "note": "Text only: 5 chibi styles x 2 framings x 4, NoobAI 1.0.",
   "workflow": "studio/workflows/sdxl-basic.api.json",
   "width": 832,

@@ -1,5 +1,5 @@
 {
-  "name": "jah-v3-clean",
+  "name": "jah/jah-v3-clean",
   "note": "img2img clean-up of the reference crops (enlarged): sharper detail at SDXL size, mint ears. Two denoise levels; Marco picks one per crop for the v3a bootstrap dataset.",
   "workflow": "studio/workflows/sdxl-img2img.api.json",
   "batches_per_cell": 1,
@@ -27,79 +27,79 @@
   "concepts": {
     "jah01": {
       "text": "front view, standing, smile, looking at viewer, full body",
-      "reference": "studio/outputs/jah-v3-src/jah01.png"
+      "reference": "studio/outputs/jah/jah-v3-src/jah01.png"
     },
     "jah02": {
       "text": "from behind, standing, full body",
-      "reference": "studio/outputs/jah-v3-src/jah02.png"
+      "reference": "studio/outputs/jah/jah-v3-src/jah02.png"
     },
     "jah03": {
       "text": "from behind, standing, tail, full body",
-      "reference": "studio/outputs/jah-v3-src/jah03.png"
+      "reference": "studio/outputs/jah/jah-v3-src/jah03.png"
     },
     "jah04": {
       "text": "front view, standing, open mouth, smile, looking at viewer, full body",
-      "reference": "studio/outputs/jah-v3-src/jah04.png"
+      "reference": "studio/outputs/jah/jah-v3-src/jah04.png"
     },
     "jah07": {
       "text": "front view, standing, smile, one eye closed, full body",
-      "reference": "studio/outputs/jah-v3-src/jah07.png"
+      "reference": "studio/outputs/jah/jah-v3-src/jah07.png"
     },
     "jah08a": {
       "text": "three-quarter view, standing, hand on hip, smile, tall, full body",
-      "reference": "studio/outputs/jah-v3-src/jah08a.png"
+      "reference": "studio/outputs/jah/jah-v3-src/jah08a.png"
     },
     "jah09": {
       "text": "three-quarter view, walking, smirk, half-closed eyes, full body",
-      "reference": "studio/outputs/jah-v3-src/jah09.png"
+      "reference": "studio/outputs/jah/jah-v3-src/jah09.png"
     },
     "jah10": {
       "text": "three-quarter view, standing, open mouth, looking at viewer, full body",
-      "reference": "studio/outputs/jah-v3-src/jah10.png"
+      "reference": "studio/outputs/jah/jah-v3-src/jah10.png"
     },
     "jah11": {
       "text": "front view, standing, hands in pockets, one eye closed, tall, full body",
-      "reference": "studio/outputs/jah-v3-src/jah11.png"
+      "reference": "studio/outputs/jah/jah-v3-src/jah11.png"
     },
     "jah12": {
       "text": "front view, standing, grin, fang, full body",
-      "reference": "studio/outputs/jah-v3-src/jah12.png"
+      "reference": "studio/outputs/jah/jah-v3-src/jah12.png"
     },
     "jah13": {
       "text": "three-quarter view, walking, smug, grin, full body",
-      "reference": "studio/outputs/jah-v3-src/jah13.png"
+      "reference": "studio/outputs/jah/jah-v3-src/jah13.png"
     },
     "jah14": {
       "text": "lying on stomach, eyes closed, smile, full body",
-      "reference": "studio/outputs/jah-v3-src/jah14.png"
+      "reference": "studio/outputs/jah/jah-v3-src/jah14.png"
     },
     "jah15": {
       "text": "front view, standing, open mouth, smile, fang, full body",
-      "reference": "studio/outputs/jah-v3-src/jah15.png"
+      "reference": "studio/outputs/jah/jah-v3-src/jah15.png"
     },
     "jah16": {
       "text": "three-quarter view, standing, smile, full body",
-      "reference": "studio/outputs/jah-v3-src/jah16.png"
+      "reference": "studio/outputs/jah/jah-v3-src/jah16.png"
     },
     "jah17": {
       "text": "front view, standing, open mouth, smile, full body",
-      "reference": "studio/outputs/jah-v3-src/jah17.png"
+      "reference": "studio/outputs/jah/jah-v3-src/jah17.png"
     },
     "jah18": {
       "text": "front view, standing, hands in pockets, tall, full body",
-      "reference": "studio/outputs/jah-v3-src/jah18.png"
+      "reference": "studio/outputs/jah/jah-v3-src/jah18.png"
     },
     "jah19": {
       "text": "front view, standing, looking to the side, full body",
-      "reference": "studio/outputs/jah-v3-src/jah19.png"
+      "reference": "studio/outputs/jah/jah-v3-src/jah19.png"
     },
     "jah20": {
       "text": "three-quarter view, standing, smirk, half-closed eyes, full body",
-      "reference": "studio/outputs/jah-v3-src/jah20.png"
+      "reference": "studio/outputs/jah/jah-v3-src/jah20.png"
     },
     "jah21": {
       "text": "three-quarter view, standing, smug, half-closed eyes, full body",
-      "reference": "studio/outputs/jah-v3-src/jah21.png"
+      "reference": "studio/outputs/jah/jah-v3-src/jah21.png"
     }
   }
 }

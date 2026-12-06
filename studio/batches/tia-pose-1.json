@@ -7,7 +7,7 @@
   "negative": "",
   "same_seeds": true,
   "prefix": "",
-  "name": "tia-pose-1",
+  "name": "tia/tia-pose-1",
   "workflow": "studio/workflows/qwen-edit-2511-2img.api.json",
   "note": "Pose frames: image1 master, image2 OpenPose skeleton (make-poses.py). Idle 2 + run 8, x 4.",
   "models": {

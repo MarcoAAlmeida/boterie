@@ -1,5 +1,5 @@
 {
-  "name": "jah-lora-v2-test",
+  "name": "jah/jah-lora-v2-test",
   "note": "LoRA v2 check: epochs 6/8/10 at strength 1.0 x 4 views + 2 new scenes x 4 = 72 images. Looking for: coral every time, views on demand, a real back view, no mini lions.",
   "workflow": "studio/workflows/sdxl-lora.api.json",
   "width": 832,

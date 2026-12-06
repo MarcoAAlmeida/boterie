@@ -13,7 +13,7 @@
       "cfg": 1.0
     }
   },
-  "name": "pet-qwen-3",
+  "name": "pet/pet-qwen-3",
   "workflow": "studio/workflows/qwen-edit-2511-2img.api.json",
   "note": "Night-shop look for the shopkeeper candidates (bear 4, hippo 2 from pet-qwen-1).",
   "concepts": {

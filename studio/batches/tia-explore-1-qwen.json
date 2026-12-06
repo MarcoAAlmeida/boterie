@@ -1,5 +1,5 @@
 {
-  "name": "tia-explore-1-qwen",
+  "name": "tia/tia-explore-1-qwen",
   "note": "Qwen-Image-Edit 2511 + Lightning 4-step: 5 styles x 2 refs x 4.",
   "workflow": "studio/workflows/qwen-edit-2511.api.json",
   "batches_per_cell": 1,

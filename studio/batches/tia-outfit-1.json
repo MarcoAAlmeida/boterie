@@ -7,7 +7,7 @@
   "negative": "",
   "same_seeds": true,
   "prefix": "",
-  "name": "tia-outfit-1",
+  "name": "tia/tia-outfit-1",
   "workflow": "studio/workflows/qwen-edit-2511-2img.api.json",
   "note": "Outfit swap: image1 master, image2 real dress photo. 3 dresses x 4.",
   "models": {

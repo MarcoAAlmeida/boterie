@@ -15,7 +15,8 @@ What it does:
   2. Fills studio/workflows/<workflow> (API format) per job: checkpoint, CFG,
      prompts (SFW prefix + concept, @jah negative), size, random seed.
   3. Queues every job on ComfyUI (/prompt), waits on /history, downloads each
-     image from /view into studio/outputs/<batch>/<model>/<concept>/.
+     image from /view into studio/outputs/<name>/<model>/<concept>/, where
+     name is "<project>/<batch>" (e.g. "last-fare/last-fare-chars-1") so outputs group by project.
   4. Writes manifest.csv (file, model, concept, seed, prompt) and one contact
      sheet per model/concept (needs Pillow; skipped if missing).
 Re-running skips jobs whose images are already downloaded (resume after a drop).

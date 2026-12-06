@@ -3,20 +3,20 @@ keyframes rendered through a 256x192 camera window, and a 2x2 board with caption
 Each keyframe is a world state: camera y, actor poses and positions, drums, effects. The level and HUD
 never change, so clip seams can't drift. Private learning test.
 
-Outputs (outputs/kong-board-1/): k1.png .. k4.png (768x576, video frames), board.png (review sheet).
+Outputs (outputs/kong/kong-board-1/): k1.png .. k4.png (768x576, video frames), board.png (review sheet).
 Usage: python studio/scripts/compose-kong-board.py
 """
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "outputs/kong-board-2"
+OUT = ROOT / "outputs/kong/kong-board-2"
 FONT = next((ROOT / "hub/node_modules/.pnpm").glob(
     "@fontsource+press-start-2p@*/node_modules/@fontsource/press-start-2p/files/press-start-2p-latin-400-normal.woff2"))
 SHEET = ROOT / "characters/jah/keep/reference-anthro-sheet.png"
 # jah sitting dazed: frame 237 of last night's clip 2 (kong-tall-1), copied here; already pixel art at 3x
-DAZED_SRC = ROOT / "outputs/kong-board-1/jah-dazed-src.png"  # frame 237 of kong-tall clip 2
-BOSS_SRC = ROOT / "outputs/kong-stills-1/03-A-d70_00001_.png"
+DAZED_SRC = ROOT / "outputs/kong/kong-board-1/jah-dazed-src.png"  # frame 237 of kong-tall clip 2
+BOSS_SRC = ROOT / "outputs/kong/kong-stills-1/03-A-d70_00001_.png"
 W, H, WIN, S = 256, 310, 192, 3
 RED, DARK, WHITE, CYAN, PINK = (232, 40, 72), (120, 14, 40), (255, 255, 255), (40, 170, 255), (255, 80, 160)
 GLOW, YELLOW, SMOKE = (120, 255, 90), (255, 230, 0), (90, 90, 90)

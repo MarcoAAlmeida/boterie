@@ -13,7 +13,7 @@
       "cfg": 1.0
     }
   },
-  "name": "pet-qwen-1",
+  "name": "pet/pet-qwen-1",
   "workflow": "studio/workflows/qwen-edit-2511.api.json",
   "note": "Shopkeeper (hippo, bear) redrawn in the style of the toucan sheet Marco liked (pet-chars-1 canon toucan 4).",
   "concepts": {

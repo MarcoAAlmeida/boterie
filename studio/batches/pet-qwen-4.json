@@ -13,7 +13,7 @@
       "cfg": 1.0
     }
   },
-  "name": "pet-qwen-4",
+  "name": "pet/pet-qwen-4",
   "workflow": "studio/workflows/qwen-edit-2511.api.json",
   "note": "The fugitive: a hamster in the toucan sheet style (toucan becomes the catcher).",
   "concepts": {
