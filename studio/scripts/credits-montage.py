@@ -15,6 +15,7 @@ Config (paths relative to "src"):
                  to "zoom"; left out of the main reel;
   finale.star    the last picture: "hold" s, eased push-in to "zoom" toward "focus" (x, y as
                  fractions of the picture), then "rest" s still.
+  fade_out       optional {start, duration} fade to black; length: optional cut (s).
 Output: 1920x1080, 24 fps, H.264 yuv420p.
 """
 import hashlib
@@ -76,7 +77,12 @@ def main():
 
     cmd = [imageio_ffmpeg.get_ffmpeg_exe(), "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
            "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-pix_fmt", "yuv420p",
-           "-crf", "20", "-preset", "medium", "-movflags", "+faststart", out]
+           "-crf", "20", "-preset", "medium", "-movflags", "+faststart"]
+    if cfg.get("fade_out"):  # fade to black: {"start": s, "duration": s}
+        cmd += ["-vf", f"fade=t=out:st={cfg['fade_out']['start']}:d={cfg['fade_out']['duration']}"]
+    if cfg.get("length"):  # cut the video here (s)
+        cmd += ["-t", str(cfg["length"])]
+    cmd.append(out)
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     put = proc.stdin.write
 

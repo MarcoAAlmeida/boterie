@@ -36,5 +36,10 @@
   "music": {
     "file": "last-fare-credits-jazz-1/nolora/caper_83.mp3",
     "note": "C4, ACE-Step 1.5 base, seed 83 (Marco's pick). Its final hit is at 85.0 s: reel 60 s + finale 12 x 38 frames (19 s) + star 6 s = 85.0 s, so the push-in ends on the hit."
-  }
+  },
+  "fade_out": {
+    "start": 82,
+    "duration": 1
+  },
+  "length": 86
 }
