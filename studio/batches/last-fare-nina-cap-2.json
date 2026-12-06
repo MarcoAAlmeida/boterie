@@ -1,0 +1,53 @@
+{
+  "batches_per_cell": 1,
+  "batch_size": 4,
+  "steps": 4,
+  "sampler": "euler",
+  "scheduler": "simple",
+  "negative": "",
+  "same_seeds": true,
+  "prefix": "",
+  "models": {
+    "qwen": {
+      "ckpt": "-",
+      "cfg": 1.0
+    }
+  },
+  "name": "last-fare-nina-cap-2",
+  "workflow": "studio/workflows/qwen-edit-2511.api.json",
+  "note": "Second pass: make Dalva's cap bigger and seat it low on her head (Marco: too high, a bit too small).",
+  "concepts": {
+    "fit-a-1": {
+      "reference": "studio/outputs/refs/cap1/clock-cap-1.png",
+      "text": "Make her cap one size bigger and pull it down so it sits snugly on her head: the band rests across her forehead just above her eyebrows, the crown covers the top of her head and her hair, and only the dark waves at the sides and back show below it. The visor sits low and casts a slight shadow over her eyes. Keep the cap's design, its yellow colour, the glossy black visor, the strap and the brass button, and keep her face, age, expression, red lips, earrings, yellow jacket, the background, the lighting and the 1950s painted pulp illustration style exactly the same, with the same brushstrokes. Change nothing else."
+    },
+    "fit-b-1": {
+      "reference": "studio/outputs/refs/cap1/clock-cap-1.png",
+      "text": "Her cap is perched too high and is too small. Make it larger and seat it firmly on her head, worn low like a real 1950s chauffeur's cap: the band goes all the way round her head at forehead level, just above the eyebrows, the crown hides the top of her hair, and the visor comes down low over her brow. Keep the cap's design, its yellow colour, the glossy black visor, the strap and the brass button, and keep her face, age, expression, red lips, earrings, yellow jacket, the background, the lighting and the 1950s painted pulp illustration style exactly the same, with the same brushstrokes. Change nothing else."
+    },
+    "fit-a-2": {
+      "reference": "studio/outputs/refs/cap1/clock-cap-2.png",
+      "text": "Make her cap one size bigger and pull it down so it sits snugly on her head: the band rests across her forehead just above her eyebrows, the crown covers the top of her head and her hair, and only the dark waves at the sides and back show below it. The visor sits low and casts a slight shadow over her eyes. Keep the cap's design, its yellow colour, the glossy black visor, the strap and the brass button, and keep her face, age, expression, red lips, earrings, yellow jacket, the background, the lighting and the 1950s painted pulp illustration style exactly the same, with the same brushstrokes. Change nothing else."
+    },
+    "fit-b-2": {
+      "reference": "studio/outputs/refs/cap1/clock-cap-2.png",
+      "text": "Her cap is perched too high and is too small. Make it larger and seat it firmly on her head, worn low like a real 1950s chauffeur's cap: the band goes all the way round her head at forehead level, just above the eyebrows, the crown hides the top of her hair, and the visor comes down low over her brow. Keep the cap's design, its yellow colour, the glossy black visor, the strap and the brass button, and keep her face, age, expression, red lips, earrings, yellow jacket, the background, the lighting and the 1950s painted pulp illustration style exactly the same, with the same brushstrokes. Change nothing else."
+    },
+    "fit-a-3": {
+      "reference": "studio/outputs/refs/cap1/clock-cap-3.png",
+      "text": "Make her cap one size bigger and pull it down so it sits snugly on her head: the band rests across her forehead just above her eyebrows, the crown covers the top of her head and her hair, and only the dark waves at the sides and back show below it. The visor sits low and casts a slight shadow over her eyes. Keep the cap's design, its yellow colour, the glossy black visor, the strap and the brass button, and keep her face, age, expression, red lips, earrings, yellow jacket, the background, the lighting and the 1950s painted pulp illustration style exactly the same, with the same brushstrokes. Change nothing else."
+    },
+    "fit-b-3": {
+      "reference": "studio/outputs/refs/cap1/clock-cap-3.png",
+      "text": "Her cap is perched too high and is too small. Make it larger and seat it firmly on her head, worn low like a real 1950s chauffeur's cap: the band goes all the way round her head at forehead level, just above the eyebrows, the crown hides the top of her hair, and the visor comes down low over her brow. Keep the cap's design, its yellow colour, the glossy black visor, the strap and the brass button, and keep her face, age, expression, red lips, earrings, yellow jacket, the background, the lighting and the 1950s painted pulp illustration style exactly the same, with the same brushstrokes. Change nothing else."
+    },
+    "fit-a-4": {
+      "reference": "studio/outputs/refs/cap1/clock-cap-4.png",
+      "text": "Make her cap one size bigger and pull it down so it sits snugly on her head: the band rests across her forehead just above her eyebrows, the crown covers the top of her head and her hair, and only the dark waves at the sides and back show below it. The visor sits low and casts a slight shadow over her eyes. Keep the cap's design, its yellow colour, the glossy black visor, the strap and the brass button, and keep her face, age, expression, red lips, earrings, yellow jacket, the background, the lighting and the 1950s painted pulp illustration style exactly the same, with the same brushstrokes. Change nothing else."
+    },
+    "fit-b-4": {
+      "reference": "studio/outputs/refs/cap1/clock-cap-4.png",
+      "text": "Her cap is perched too high and is too small. Make it larger and seat it firmly on her head, worn low like a real 1950s chauffeur's cap: the band goes all the way round her head at forehead level, just above the eyebrows, the crown hides the top of her hair, and the visor comes down low over her brow. Keep the cap's design, its yellow colour, the glossy black visor, the strap and the brass button, and keep her face, age, expression, red lips, earrings, yellow jacket, the background, the lighting and the 1950s painted pulp illustration style exactly the same, with the same brushstrokes. Change nothing else."
+    }
+  }
+}
