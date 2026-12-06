@@ -1,0 +1,30 @@
+{
+  "src": "studio/outputs/last-fare",
+  "exclude": ["refs", "credits-bg"],
+  "fps": 6,
+  "finale": {
+    "hold": 2.0,
+    "zoom": 1.12,
+    "images": [
+      "last-fare-board-1/qwen/scene-roadblock/scene-roadblock_00003_.png",
+      "last-fare-board-1-2img/qwen/scene-cab-back/scene-cab-back_00001_.png",
+      "last-fare-board-1-2img/qwen/scene-cab-back/scene-cab-back_00002_.png",
+      "last-fare-board-1-2img/qwen/scene-cab-back/scene-cab-back_00003_.png",
+      "last-fare-board-1-2img/qwen/scene-cab-back/scene-cab-back_00004_.png",
+      "last-fare-board-2-2img/qwen/scene-cab-back/scene-cab-back_00001_.png",
+      "last-fare-board-2-2img/qwen/scene-cab-back/scene-cab-back_00002_.png",
+      "last-fare-board-2-2img/qwen/scene-cab-back/scene-cab-back_00003_.png",
+      "last-fare-board-2-2img/qwen/scene-cab-back/scene-cab-back_00004_.png",
+      "last-fare-board-3-2img/qwen/scene-cab-back/scene-cab-back_00001_.png",
+      "last-fare-board-3-2img/qwen/scene-cab-back/scene-cab-back_00003_.png",
+      "last-fare-board-3-2img/qwen/scene-cab-back/scene-cab-back_00004_.png"
+    ],
+    "star": {
+      "image": "last-fare-board-3-2img/qwen/scene-cab-back/scene-cab-back_00002_.png",
+      "hold": 6.0,
+      "zoom": 1.9,
+      "focus": [0.2, 0.42],
+      "rest": 1.0
+    }
+  }
+}
