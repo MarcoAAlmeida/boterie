@@ -1,0 +1,49 @@
+{
+  "batches_per_cell": 1,
+  "batch_size": 4,
+  "steps": 4,
+  "sampler": "euler",
+  "scheduler": "simple",
+  "negative": "",
+  "same_seeds": true,
+  "prefix": "",
+  "models": {
+    "qwen": {
+      "ckpt": "-",
+      "cfg": 1.0
+    }
+  },
+  "name": "last-fare/last-fare-board-1",
+  "workflow": "studio/workflows/qwen-edit-2511.api.json",
+  "note": "Storyboard from the character sheets: one-character scenes.",
+  "concepts": {
+    "scene-rank": {
+      "reference": "studio/outputs/last-fare/refs/land2/dalva-front.png",
+      "text": "Place this woman in a wide night scene: she leans against the front fender of her yellow 1950s taxi cab at an empty taxi rank, thick fog at knee height, a single street lamp, wet cobblestones reflecting the light. Seen from a distance, full figure, the cab and street filling the frame. Keep her face, age, jet-black hair in 1950s waves, red lips, gold earrings, yellow cap with glossy black visor, yellow uniform jacket with brass buttons, dark trousers and black driving gloves exactly as in the reference. Render the whole picture as a 1950s pulp magazine cover painting: thick gouache and oil paint with visible brushstrokes, soft painted edges, no clean digital lines, dramatic chiaroscuro lighting, saturated warm colours against deep shadows, film noir mood. No text, no letters, no signs with writing."
+    },
+    "scene-cab-front": {
+      "reference": "studio/outputs/last-fare/refs/land2/dalva-back.png",
+      "text": "Show this woman from behind, driving a 1950s left-hand-drive taxi cab at night, as seen by a passenger sitting on the back seat: the camera is on the rear seat looking forward through the windshield. She sits at the steering wheel on the left, we see the back of her yellow cap, her black waved hair and her shoulders. In the rear-view mirror at the top of the windshield we see her eyes looking back at the camera. In the lower foreground a brown leather suitcase rests on the back seat. Fog and blurred city lights through the windshield. Nobody else in the car. Keep her face, age, jet-black hair in 1950s waves, red lips, gold earrings, yellow cap with glossy black visor, yellow uniform jacket with brass buttons, dark trousers and black driving gloves exactly as in the reference. Render the whole picture as a 1950s pulp magazine cover painting: thick gouache and oil paint with visible brushstrokes, soft painted edges, no clean digital lines, dramatic chiaroscuro lighting, saturated warm colours against deep shadows, film noir mood. No text, no letters, no signs with writing."
+    },
+    "scene-pier": {
+      "reference": "studio/outputs/last-fare/refs/land2/aurelio-turn.png",
+      "text": "Place this man in a wide night scene on a foggy harbor pier with warehouses: he stands at the open window of a black 1950s sedan with its headlights on, talking to two men in fedoras sitting inside, their cigarette tips glowing. Seen from a distance, as if watched from behind a stack of crates. Keep his face, curled moustache, grey fedora, pale grey-green suit, dark red tie and brown leather suitcase exactly as in the reference. Render the whole picture as a 1950s pulp magazine cover painting: thick gouache and oil paint with visible brushstrokes, soft painted edges, no clean digital lines, dramatic chiaroscuro lighting, saturated warm colours against deep shadows, film noir mood. No text, no letters, no signs with writing."
+    },
+    "scene-roadblock": {
+      "reference": "studio/outputs/last-fare/refs/land2/dalva-driving.png",
+      "text": "Place this woman at the wheel of her yellow 1950s taxi at a night police roadblock with wooden barriers, seen from outside the car through the open driver's window. A burly police sergeant in a 1950s uniform and peaked police cap leans on the window frame and shines a flashlight on her face; she squints into the light. Hard light, fog, the barriers behind. Keep her face, age, jet-black hair in 1950s waves, red lips, gold earrings, yellow cap with glossy black visor, yellow uniform jacket with brass buttons, dark trousers and black driving gloves exactly as in the reference. Render the whole picture as a 1950s pulp magazine cover painting: thick gouache and oil paint with visible brushstrokes, soft painted edges, no clean digital lines, dramatic chiaroscuro lighting, saturated warm colours against deep shadows, film noir mood. No text, no letters, no signs with writing."
+    },
+    "scene-hotel": {
+      "reference": "studio/outputs/last-fare/refs/land2/dalva-driving.png",
+      "text": "Make a wide night scene: the entrance of a cheap 1950s hotel, a flickering neon sign with burnt-out letters that spell nothing readable, fog on the street, nobody at the door. A yellow 1950s taxi waits at the curb, and this woman sits at its wheel, small in the frame, watching the door. Keep her face, age, jet-black hair in 1950s waves, red lips, gold earrings, yellow cap with glossy black visor, yellow uniform jacket with brass buttons, dark trousers and black driving gloves exactly as in the reference. Render the whole picture as a 1950s pulp magazine cover painting: thick gouache and oil paint with visible brushstrokes, soft painted edges, no clean digital lines, dramatic chiaroscuro lighting, saturated warm colours against deep shadows, film noir mood. No text, no letters, no signs with writing."
+    },
+    "scene-bridge": {
+      "reference": "studio/outputs/last-fare/refs/land2/dalva-front.png",
+      "text": "Place this woman in a wide scene at grey dawn: she stands at the railing of a steel bridge holding a brown leather suitcase with both hands over the river, a misty river below, cold blue light with a warm glow on the horizon. Full figure, seen from the side at a distance. She still wears her yellow cap. Keep her face, age, jet-black hair in 1950s waves, red lips, gold earrings, yellow cap with glossy black visor, yellow uniform jacket with brass buttons, dark trousers and black driving gloves exactly as in the reference. Render the whole picture as a 1950s pulp magazine cover painting: thick gouache and oil paint with visible brushstrokes, soft painted edges, no clean digital lines, dramatic chiaroscuro lighting, saturated warm colours against deep shadows, film noir mood. No text, no letters, no signs with writing."
+    },
+    "scene-glow": {
+      "reference": "studio/outputs/last-fare/refs/land2/dalva-awe.png",
+      "text": "Make a close-up of this woman sitting in the back seat of a dark taxi inside a dim garage, an open suitcase on her lap, looking down into it. Her face is lit from below by a warm golden glow coming from inside the suitcase; the contents are not visible, only light. Awe and fear in her eyes. Keep her face, age, jet-black hair in 1950s waves, red lips, gold earrings, yellow cap with glossy black visor, yellow uniform jacket with brass buttons, dark trousers and black driving gloves exactly as in the reference. Render the whole picture as a 1950s pulp magazine cover painting: thick gouache and oil paint with visible brushstrokes, soft painted edges, no clean digital lines, dramatic chiaroscuro lighting, saturated warm colours against deep shadows, film noir mood. No text, no letters, no signs with writing."
+    }
+  }
+}
