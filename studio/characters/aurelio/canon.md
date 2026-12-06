@@ -13,10 +13,10 @@ Picked by Marco on 2026-12-06: `ref-face-01.png`, from `outputs/dead-air/dead-ai
 
 ## Sheet (2026-12-06)
 - `sheet.png`, composed by `scripts/compose-sheet.py` from `sheet.json`. Views and expressions are in
-  `sheet/` (Marco's picks from last-fare-sheet-aurelio-1): profile #3, other-side #4, seated #3,
+  `sheet/` (Marco's picks from last-fare-sheet-aurelio-1): profile #3, seated #3,
   face-frightened #3, face-pleading #4, face-guarded #4, face-relieved #2. Front, half-turn and neutral are the masters.
-- To redo: back (case hung too low, the handle would have to be very long), other side (came out facing
-  the same way as the half-turn). Batch: last-fare-sheet-aurelio-2.
+- Back #3 and other-side #3 from last-fare-sheet-aurelio-2 (redo: in the first batch the case hung too low,
+  and the other side faced the same way as the half-turn).
 - Expression faces keep the half-body master's look (bare head, orange background); kept as is by Marco.
 
 ## Look
