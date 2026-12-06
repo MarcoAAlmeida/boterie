@@ -7,7 +7,7 @@
 // - Text is Dalva typing her account: letters with key clicks; a tap while she types finishes the
 //   beat. Each tap shows the next beat (up to about BEAT characters, never across a shot change).
 // - Controls: hide/show the interface (to look at the picture), sound on/off and volume,
-//   fullscreen (desktop), menu. The game saves at every choice.
+//   fullscreen (desktop), menu. No saving: every visit starts at the beginning.
 import { Story } from "inkjs";
 import shotList from "../shots.json";
 import * as compiled from "./generated/index.js";
@@ -22,7 +22,6 @@ const UI = {
     episode: "Episódio 1",
     tapToStart: "toque para começar",
     start: "Começar",
-    resume: "Continuar",
     menu: "Menu",
     credits: "Créditos",
     picture: "IMAGEM A GERAR",
@@ -41,7 +40,6 @@ const UI = {
     episode: "Episode 1",
     tapToStart: "tap to start",
     start: "Start",
-    resume: "Continue",
     menu: "Menu",
     credits: "Credits",
     picture: "PICTURE TO MAKE",
@@ -55,7 +53,8 @@ const UI = {
   },
 };
 
-const SAVE = "lf-save-v1";
+const OLD_SAVE = "lf-save-v1"; // saving was dropped (2026-12-06): clear leftovers
+localStorage.removeItem(OLD_SAVE);
 const BEAT = 400; // characters per tap at most; the box size usually decides first (fits)
 const CPS = 45; // typing speed, letters per second
 const SHOW_PROMPTS = new URLSearchParams(location.search).has("prompts");
@@ -102,7 +101,6 @@ function splash() {
 }
 
 function menu() {
-  const saved = localStorage.getItem(SAVE);
   stage.innerHTML = `
     <section class="cover">
       <div class="cover-art" style="background-image:url('${url("art/cover.jpg")}')"></div>
@@ -125,9 +123,8 @@ function menu() {
     };
     box.append(b);
   };
-  if (saved) add(ui.resume, () => play(JSON.parse(saved)));
   for (const [code, t] of Object.entries(UI)) {
-    add(compiled[code] ? `${ui.start} · ${t.name}` : `${t.name} (${t.soon})`, () => setLang(code) || play(null), !compiled[code]);
+    add(compiled[code] ? `${ui.start} · ${t.name}` : `${t.name} (${t.soon})`, () => setLang(code) || play(), !compiled[code]);
   }
   wireVolume(stage.querySelector(".volume"));
 }
@@ -183,8 +180,7 @@ function setLang(code) {
   document.documentElement.lang = code === "pt" ? "pt-BR" : "en";
 }
 
-function play(save) {
-  if (save) setLang(save.lang);
+function play() {
   story = new Story(compiled[lang]);
   pending = null;
   history = [];
@@ -225,17 +221,7 @@ function play(save) {
     step();
   };
 
-  if (save) {
-    story.state.LoadJson(save.state);
-    history = save.history || [];
-    if (save.shot) showShot(save.shot, false, true);
-    if (save.music) {
-      handleTag("music", save.music);
-      musicId = save.music;
-    }
-    el.text.textContent = save.text || "";
-    showChoices();
-  } else {
+  {
     if (musicId !== "title") handleTag("music", "title");
     step();
   }
@@ -398,7 +384,6 @@ function showChoices() {
   el.choices.innerHTML = "";
   const list = story.currentChoices;
   if (list.length) {
-    save();
     for (const c of list) {
       button(c.text, () => {
         history.push({ text: "› " + c.text, cls: "chosen" });
@@ -408,7 +393,7 @@ function showChoices() {
       });
     }
   } else {
-    localStorage.removeItem(SAVE); // the episode is over: the credits, or back to the title
+    // the episode is over: the credits, or back to the title
     button(ui.credits, () => {
       stopAll();
       location.href = "credits.html"; // relative: works at / locally and at /last-fare/ on jaime
@@ -427,12 +412,6 @@ function button(label, fn) {
   el.choices.append(b);
 }
 
-function save() {
-  localStorage.setItem(
-    SAVE,
-    JSON.stringify({ lang, state: story.state.toJson(), shot: shotId, music: musicId, text: el.text.textContent, history }),
-  );
-}
 
 
 document.addEventListener("keydown", (e) => {
