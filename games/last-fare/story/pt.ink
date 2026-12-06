@@ -18,7 +18,7 @@ Duas da manhã, e a névoa já tinha engolido a cidade até a altura dos joelhos
 Meu táxi era o último do ponto. Os outros tinham ido dormir, ou beber, que de madrugada dá no mesmo.
 Me chamo Dalva. # music: title
 Repórter, sem jornal desde março. De madrugada, dirijo um táxi de quepe amarelo. Se isso fosse um filme, ninguém acreditaria.
-Mas a cidade não liga para o que é verossímil. O aluguel também não.
+O aluguel não quer saber.
 Então ele apareceu. Terno bom, cara de três noites sem dormir, e uma mala de couro apertada contra o peito como se fosse um filho.
 # cutscene: cab-back # sfx: door
 — Três paradas — disse ele, já no banco de trás. — Antes do amanhecer. Pago o triplo.
@@ -167,6 +167,7 @@ Então vieram os faróis, devagar, de dentro da névoa.
     # sfx: bottles
     Um caminhão de leite. Só isso. Meu coração não acreditou.
 }
+Ainda estavam longe. Longe o bastante.
 * [Jogar a mala no rio.]
     Levantei a mala acima do parapeito e fiquei assim, de braços tremendo.
     E não soltei. Até hoje não sei dizer por quê. # music: none
