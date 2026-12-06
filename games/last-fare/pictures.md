@@ -25,9 +25,11 @@ beats; those wait for the Dalva LoRA (other terminal). [branch] = only on that p
 | 17 | Bridge | Clip: headlights at the far end of the bridge, about 5 s (below) | something is coming |
 | 18 | Bridge | Reveal, one of three, still far off in the fog: Moura's police car / the black car / a milk truck | whose car it is |
 | 19 | Bridge | [throw] ★ her arms raised holding the case over the river | she can't let go |
-| 20 | Garage | The garage door coming down, the case on her lap, a screwdriver | alone with it |
+| 19b | Bridge to city | Driving away: from the back seat, past Dalva's shoulder, the windscreen with the city's outline at dawn through thinning fog; in the rear-view mirror, the two halos falling behind (on "acelerei para dentro da névoa") | the getaway |
+| 20a | Garage | Outside the cab company's garage at 6 a.m.: wet street, a roll-up door half open, the yellow cab pulling in, first light (on "Garagem da companhia, seis da manhã") | a safe place, for now |
+| 20 | Garage | Inside: the garage door coming down, the case on her lap, a screwdriver | alone with it |
 | 21 | Garage | ★ The glow on her face | the opening (have: glow) |
-| 22 | Garage | Last line, "Agora sim, eu estava encrencada": wide, the dark garage, the cab with light leaking from its windows, Dalva small inside; under the gap of the closed garage door, two headlights waiting outside | the hook (decided: option A, headlights) |
+| 22 | Garage | Last line (same door as 20a, now from inside), "Agora sim, eu estava encrencada": wide, the dark garage, the cab with light leaking from its windows, Dalva small inside; under the gap of the closed garage door, two headlights waiting outside | the hook (decided: option A, headlights) |
 
 The magazine closing card (Revista Tal Qual, "continua no próximo número") is for another session.
 
