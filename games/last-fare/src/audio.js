@@ -13,9 +13,12 @@ const url = (f) => import.meta.env.BASE_URL + f.replace(/^\//, "");
 
 let ctx = null;
 let master = null;
-let muted = false;
-// Overall volume, kept between visits. Default is low: AI music comes out mastered loud.
+// Volume and mute are kept between visits. The slider's full range is scaled by HEADROOM:
+// AI music comes out mastered loud, so 100% on the slider is still moderate.
+const HEADROOM = 0.5;
+let muted = localStorage.getItem("lf-muted") === "1";
 let volume = Number(localStorage.getItem("lf-volume") ?? 0.25);
+const level = () => (muted ? 0 : volume * HEADROOM);
 let lang = "pt";
 let captionBox = null;
 const channels = { music: null, amb: null }; // { id, el, gain }
@@ -31,19 +34,34 @@ export function initAudio(language, box) {
     master.connect(ctx.destination);
   }
   ctx.resume();
-  master.gain.value = muted ? 0 : volume;
+  master.gain.value = level();
 }
+
+// A hidden tab is silent: the audio clock pauses and resumes when the tab comes back.
+document.addEventListener("visibilitychange", () => {
+  if (!ctx) return;
+  for (const ch of Object.values(channels)) {
+    if (!ch?.el) continue;
+    if (document.hidden) {
+      ch.wasPlaying = !ch.el.paused;
+      ch.el.pause();
+    } else if (ch.wasPlaying) ch.el.play().catch(() => {});
+  }
+  if (document.hidden) ctx.suspend();
+  else ctx.resume();
+});
 
 export function setMuted(m) {
   muted = m;
-  if (master) master.gain.setTargetAtTime(m ? 0 : volume, ctx.currentTime, 0.1);
+  localStorage.setItem("lf-muted", m ? "1" : "0");
+  if (master) master.gain.setTargetAtTime(level(), ctx.currentTime, 0.1);
 }
 export const isMuted = () => muted;
 export function setVolume(v) {
   volume = v;
   localStorage.setItem("lf-volume", String(v));
-  muted = v === 0;
-  if (master) master.gain.setTargetAtTime(v, ctx.currentTime, 0.05);
+  if (v > 0 && muted) setMuted(false);
+  if (master) master.gain.setTargetAtTime(level(), ctx.currentTime, 0.05);
 }
 export const getVolume = () => volume;
 
@@ -103,7 +121,7 @@ function playLoop(ch, id) {
     return;
   }
   const el = new Audio(url(cue.file));
-  el.loop = cue.loop !== false;
+  el.loop = cue.loop === true; // music plays once, then silence, unless a cue asks to loop
   if (cue.start) el.currentTime = cue.start;
   const src = ctx.createMediaElementSource(el);
   const gain = ctx.createGain();

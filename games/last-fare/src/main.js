@@ -6,11 +6,12 @@
 //   lower third; choices appear over the picture.
 // - Text is Dalva typing her account: letters with key clicks; a tap while she types finishes the
 //   beat. Each tap shows the next beat (up to about BEAT characters, never across a shot change).
-// - Comforts: history log, auto-advance, volume, fullscreen, and a save at every choice.
+// - Controls: hide/show the interface (to look at the picture), sound on/off and volume,
+//   fullscreen (desktop), menu. The game saves at every choice.
 import { Story } from "inkjs";
 import shotList from "../shots.json";
 import * as compiled from "./generated/index.js";
-import { initAudio, handleTag, stopAll, setVolume, getVolume, typeKey, typeReturn, typeBell } from "./audio.js";
+import { initAudio, handleTag, stopAll, setVolume, getVolume, setMuted, isMuted, typeKey, typeReturn, typeBell } from "./audio.js";
 import { fit, goFullscreen, toggleFullscreen, isTouch } from "./screen.js";
 
 const UI = {
@@ -26,10 +27,8 @@ const UI = {
     menu: "Menu",
     picture: "IMAGEM A GERAR",
     clip: "CLIPE A GERAR",
-    log: "Registro",
-    auto: "Auto",
+    hide: "Esconder textos",
     full: "Tela cheia",
-    close: "Fechar",
     sound: "Som",
     soon: "em breve",
   },
@@ -45,10 +44,8 @@ const UI = {
     menu: "Menu",
     picture: "PICTURE TO MAKE",
     clip: "CLIP TO MAKE",
-    log: "Log",
-    auto: "Auto",
+    hide: "Hide the text",
     full: "Fullscreen",
-    close: "Close",
     sound: "Sound",
     soon: "soon",
   },
@@ -74,8 +71,6 @@ let pending = null; // a line whose cutscene/clip tag waits for the next tap
 let shotId = null;
 let musicId = null;
 let history = []; // [{ text, cls }]
-let autoOn = false;
-let autoTimer = null;
 let taps = 0;
 let lines = 0;
 Object.defineProperty(window, "__taps", { get: () => ({ taps, lines }) });
@@ -112,7 +107,7 @@ function menu() {
         <h1>${ui.title}</h1>
         <p class="sub">${ui.episode}</p>
         <div class="menu"></div>
-        <label class="volume">🔊 <input type="range" min="0" max="1" step="0.05" value="${getVolume()}"></label>
+        ${volumeHtml()}
       </div>
     </section>`;
   const box = stage.querySelector(".menu");
@@ -130,7 +125,31 @@ function menu() {
   for (const [code, t] of Object.entries(UI)) {
     add(compiled[code] ? `${ui.start} · ${t.name}` : `${t.name} (${t.soon})`, () => setLang(code) || play(null), !compiled[code]);
   }
-  stage.querySelector(".volume input").oninput = (e) => setVolume(Number(e.target.value));
+  wireVolume(stage.querySelector(".volume"));
+}
+
+// Speaker button = sound on/off; slider = level. Shared by the menu and the game.
+function volumeHtml() {
+  return `<div class="volume"><button class="b-mute" title="${ui.sound}">${isMuted() ? "🔇" : "🔊"}</button>
+    <input type="range" min="0" max="1" step="0.05" value="${getVolume()}"></div>`;
+}
+function wireVolume(box) {
+  const btn = box.querySelector(".b-mute");
+  const range = box.querySelector("input");
+  const show = () => {
+    btn.textContent = isMuted() ? "🔇" : "🔊";
+    box.classList.toggle("muted", isMuted());
+  };
+  box.onclick = (e) => e.stopPropagation();
+  btn.onclick = () => {
+    setMuted(!isMuted());
+    show();
+  };
+  range.oninput = () => {
+    setVolume(Number(range.value));
+    show();
+  };
+  show();
 }
 
 function setLang(code) {
@@ -152,40 +171,34 @@ function play(save) {
       <div class="pic"></div>
       <div class="captions"></div>
       <div class="hud">
-        <button class="b-log" title="${ui.log}">☰ ${ui.log}</button>
-        <button class="b-auto" title="${ui.auto}">▶ ${ui.auto}</button>
-        <label class="volume" title="${ui.sound}">🔊 <input type="range" min="0" max="1" step="0.05" value="${getVolume()}"></label>
+        <button class="b-hide" title="${ui.hide}">👁</button>
+        ${volumeHtml()}
         <button class="b-full" title="${ui.full}">⛶</button>
         <button class="b-menu" title="${ui.menu}">✕</button>
       </div>
       <div class="box"><div class="text"></div><div class="text measure" aria-hidden="true"></div><div class="hint">▼</div></div>
       <div class="choices"></div>
-      <div class="log" hidden><div class="log-inner"></div><button class="b-close">${ui.close}</button></div>
     </section>`;
   el = Object.fromEntries(
-    ["pic", "captions", "box", "text", "measure", "hint", "choices", "log"].map((k) => [k, stage.querySelector("." + k)]),
+    ["pic", "captions", "box", "text", "measure", "hint", "choices"].map((k) => [k, stage.querySelector("." + k)]),
   );
   initAudio(lang, el.captions);
+  const game = stage.querySelector(".game");
   const hud = stage.querySelector(".hud");
   hud.onclick = (e) => e.stopPropagation();
-  hud.querySelector(".volume input").oninput = (e) => setVolume(Number(e.target.value));
-  hud.querySelector(".b-log").onclick = openLog;
-  hud.querySelector(".b-auto").onclick = (e) => {
-    autoOn = !autoOn;
-    e.currentTarget.classList.toggle("on", autoOn);
-    if (autoOn && !typing.length && !el.choices.childElementCount) scheduleAuto();
-    if (!autoOn) clearTimeout(autoTimer);
-  };
+  wireVolume(hud.querySelector(".volume"));
+  // hide the interface to look at the picture; any tap brings it back
+  hud.querySelector(".b-hide").onclick = () => game.classList.add("clean");
   hud.querySelector(".b-full").onclick = toggleFullscreen;
   if (isTouch) hud.querySelector(".b-full").hidden = true; // phones go fullscreen by themselves
   hud.querySelector(".b-menu").onclick = () => {
-    clearTimeout(autoTimer);
-    stopTyping();
+      stopTyping();
     menu();
   };
-  el.log.onclick = (e) => e.stopPropagation();
-  el.log.querySelector(".b-close").onclick = () => (el.log.hidden = true);
-  stage.querySelector(".game").onclick = () => step();
+  game.onclick = () => {
+    if (game.classList.contains("clean")) return game.classList.remove("clean");
+    step();
+  };
 
   if (save) {
     story.state.LoadJson(save.state);
@@ -299,11 +312,9 @@ function render(line, tags) {
 // ---------- flow ----------
 
 function step() {
-  if (!el.log.hidden) return;
   if (typing.length) return doneTyping();
   if (el.choices.childElementCount) return;
   if (!story.canContinue && !pending) return;
-  clearTimeout(autoTimer);
   taps++;
   goFullscreen(); // phones: needs a tap, and works only from a finger lift (screen.js)
   el.text.innerHTML = "";
@@ -346,17 +357,11 @@ function fits(line) {
 function afterBeat() {
   if (story.canContinue || pending) {
     el.hint.hidden = false;
-    if (autoOn) scheduleAuto();
     return;
   }
   showChoices();
 }
 
-function scheduleAuto() {
-  clearTimeout(autoTimer);
-  const len = el.text.textContent.length;
-  autoTimer = setTimeout(() => autoOn && step(), 1200 + len * 35);
-}
 
 function showChoices() {
   el.hint.hidden = true;
@@ -400,22 +405,12 @@ function save() {
   );
 }
 
-function openLog() {
-  const inner = el.log.querySelector(".log-inner");
-  inner.innerHTML = history.map((h) => `<p class="${h.cls}">${esc(h.text)}</p>`).join("");
-  el.log.hidden = false;
-  inner.scrollTop = inner.scrollHeight;
-}
 
 document.addEventListener("keydown", (e) => {
   if (!el.text?.isConnected) return;
   if (e.key === " " || e.key === "Enter") {
     e.preventDefault();
     step();
-  } else if (e.key === "h" || e.key === "H") {
-    el.log.hidden ? openLog() : (el.log.hidden = true);
-  } else if (e.key === "Escape") {
-    el.log.hidden = true;
   }
 });
 

@@ -26,8 +26,10 @@ button {
 button:hover:not(:disabled) { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 var(--red); }
 button:disabled { opacity: 0.45; cursor: default; box-shadow: none; }
 
-.volume { display: inline-flex; align-items: center; gap: 10px; font-size: 26px; }
-.volume input { width: 160px; accent-color: var(--yellow); }
+.volume { display: inline-flex; align-items: center; gap: 12px; }
+.volume .b-mute { font-size: 30px; padding: 4px 12px; margin: 0; background: none; border: none; box-shadow: none; }
+.volume input { width: 170px; height: 30px; accent-color: var(--yellow); }
+.volume.muted input { opacity: 0.35; }
 
 /* ---- cover, splash and menu ---- */
 .cover { position: absolute; inset: 0; cursor: pointer;
@@ -74,14 +76,18 @@ button:disabled { opacity: 0.45; cursor: default; box-shadow: none; }
 .ph-framing { font-size: 28px; font-style: italic; opacity: 0.55; }
 .prompt { font-family: var(--type); font-size: 20px; opacity: 0.6; max-width: 1200px; margin-top: 20px; }
 
+/* hidden interface: only the picture; any tap brings it back */
+.game.clean .box, .game.clean .hud, .game.clean .choices, .game.clean .captions { opacity: 0; pointer-events: none; }
+.game.clean .choices button { pointer-events: none; }
+.box, .hud, .choices, .captions { transition: opacity 0.3s ease; }
+
 /* top-right controls */
 .hud { position: absolute; top: 18px; right: 18px; display: flex; align-items: center; gap: 10px; z-index: 5;
   cursor: default; }
 .hud button { font-size: 30px; padding: 10px 20px; margin: 0; background: rgba(21, 17, 13, 0.75);
   color: var(--paper); border: 2px solid rgba(242, 183, 5, 0.7); box-shadow: none; }
-.hud button.on { background: var(--yellow); color: var(--ink); }
-.hud .volume { background: rgba(21, 17, 13, 0.75); padding: 10px 20px; border: 2px solid rgba(242, 183, 5, 0.7); font-size: 30px; }
-.hud .volume input { width: 170px; height: 30px; }
+.hud .volume { background: rgba(21, 17, 13, 0.75); padding: 2px 16px 2px 4px; border: 2px solid rgba(242, 183, 5, 0.7); }
+.hud .volume .b-mute { border: none; background: none; padding: 4px 10px; }
 
 /* text box over the lower third */
 .box { position: absolute; left: 50px; right: 50px; bottom: 34px; height: 250px; z-index: 3;
@@ -111,15 +117,6 @@ button:disabled { opacity: 0.45; cursor: default; box-shadow: none; }
 .caption.music { border-left-color: var(--red); font-style: italic; }
 .caption.sfx { animation: fadecap 3.5s forwards; }
 @keyframes fadecap { 0%, 75% { opacity: 1; } 100% { opacity: 0; } }
-
-/* history log */
-.log { position: absolute; inset: 0; z-index: 6; background: rgba(12, 9, 7, 0.95); padding: 70px 140px 120px;
-  cursor: default; }
-.log-inner { height: 100%; overflow-y: auto; font-family: var(--type); font-size: 28px; line-height: 1.45;
-  user-select: text; -webkit-user-select: text; padding-right: 20px; }
-.log-inner p { margin: 0 0 10px; }
-.log-inner p.chosen { color: var(--yellow); font-style: italic; }
-.log .b-close { position: absolute; right: 60px; bottom: 30px; }
 
 /* phones held upright: ask to rotate */
 #rotate { display: none; position: fixed; inset: 0; z-index: 10; background: var(--ink); color: var(--paper);
