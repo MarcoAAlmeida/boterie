@@ -1,0 +1,44 @@
+{
+  "name": "last-fare-music-1",
+  "model": "acestep_v1.5_base.safetensors",
+  "lora": "ace15_1951_1964_v02.safetensors",
+  "steps": 50,
+  "cfg": 6.0,
+  "shift": 3.0,
+  "duration": 60,
+  "seeds": [
+    11,
+    29
+  ],
+  "variants": {
+    "nolora": {
+      "lora_strength": 0.0
+    },
+    "lora": {
+      "lora_strength": 1.0,
+      "prefix": "19511964, "
+    }
+  },
+  "cues": {
+    "title": {
+      "tags": "Instrumental. A lonely muted trumpet plays a slow, melancholic melody with long held notes and long silences, heavy reverb like an empty street at night, a slow walking upright bass, sparse piano chords, brushes barely touching the snare, minor key, unhurried, improvised feel, late night fog, 1950s film noir jazz score, intimate small combo recorded in a dark room, no vocals",
+      "bpm": 66,
+      "key": "D minor"
+    },
+    "tension": {
+      "tags": "Instrumental. Nervous suspense: a tense walking upright bass ostinato, short muted trumpet stabs, low piano clusters, brushed snare and soft hi-hat, a police roadblock at night, restrained but uneasy, 1950s film noir jazz score, intimate small combo recorded in a dark room, no vocals",
+      "bpm": 104,
+      "key": "C minor"
+    },
+    "dawn": {
+      "tags": "Instrumental. A solo trumpet alone at grey dawn, rubato, distant reverb, almost no accompaniment, one soft sustained bass note, tired and lonely, the end of a long night, 1950s film noir jazz score, intimate small combo recorded in a dark room, no vocals",
+      "bpm": 58,
+      "key": "F minor"
+    },
+    "hotel": {
+      "tags": "Instrumental. A cheap hotel lobby at night: a soft piano trio ballad, gentle brushes, upright bass, a slightly out-of-tune piano, distant and a little sad, neon buzzing outside, 1950s film noir jazz score, intimate small combo recorded in a dark room, no vocals",
+      "bpm": 78,
+      "key": "A minor"
+    }
+  }
+}
