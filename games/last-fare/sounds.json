@@ -132,13 +132,19 @@
       "type": "sfx",
       "caption_pt": "porta do carro",
       "caption_en": "car door",
-      "desc": "Cab door."
+      "desc": "Cab door.",
+      "file": "/audio/sfx/door.wav",
+      "volume": 0.35,
+      "source": "BigSoundBank #0655 \"Car door, slammed, recorded inside the car\", by Joseph Sardin, CC0 (bigsoundbank.com); cut, faded and normalised in last-fare-sfx-1"
     },
     "meter": {
       "type": "sfx",
       "caption_pt": "a bandeira do taxímetro desce",
       "caption_en": "the meter flag clicks down",
-      "desc": "1950s taximeter flag ('bandeira')."
+      "desc": "1950s taximeter flag ('bandeira').",
+      "file": "/audio/sfx/meter.wav",
+      "volume": 0.3,
+      "source": "BigSoundBank #0795 \"Large ratchet (two clicks, as the meter flag)\", by Joseph Sardin, CC0 (bigsoundbank.com); cut, faded and normalised in last-fare-sfx-1"
     },
     "engine": {
       "type": "sfx",
@@ -174,7 +180,10 @@
       "type": "sfx",
       "caption_pt": "clique de lanterna",
       "caption_en": "a flashlight click",
-      "desc": "Flashlight switched on."
+      "desc": "Flashlight switched on.",
+      "file": "/audio/sfx/flashlight.wav",
+      "volume": 0.3,
+      "source": "BigSoundBank #0321 \"Switch #5\", by Joseph Sardin, CC0 (bigsoundbank.com); cut, faded and normalised in last-fare-sfx-1"
     },
     "barrier": {
       "type": "sfx",
@@ -186,7 +195,10 @@
       "type": "sfx",
       "caption_pt": "um telefone fora do gancho",
       "caption_en": "a phone off the hook",
-      "desc": "Dial tone from a dangling receiver."
+      "desc": "Dial tone from a dangling receiver.",
+      "file": "/audio/sfx/phone.wav",
+      "volume": 0.12,
+      "source": "BigSoundBank #0767 \"French Dial Tone (the off-hook tone)\", by Joseph Sardin, CC0 (bigsoundbank.com); cut, faded and normalised in last-fare-sfx-1"
     },
     "backdoor": {
       "type": "sfx",
@@ -198,7 +210,10 @@
       "type": "sfx",
       "caption_pt": "pneus na rua molhada",
       "caption_en": "tyres on the wet street",
-      "desc": "Car pulling away fast."
+      "desc": "Car pulling away fast.",
+      "file": "/audio/sfx/tyres.wav",
+      "volume": 0.3,
+      "source": "BigSoundBank #2368 \"Screeching Tires #1\", by Joseph Sardin, CC0 (bigsoundbank.com); cut, faded and normalised in last-fare-sfx-1"
     },
     "horn": {
       "type": "sfx",
@@ -222,7 +237,10 @@
       "type": "sfx",
       "caption_pt": "o portão da garagem desce",
       "caption_en": "the garage door rolls down",
-      "desc": "Rolling garage door."
+      "desc": "Rolling garage door.",
+      "file": "/audio/sfx/garagedoor.wav",
+      "volume": 0.3,
+      "source": "BigSoundBank #2473 \"Manual roller shutter, closing, inside #2\", by Joseph Sardin, CC0 (bigsoundbank.com); cut, faded and normalised in last-fare-sfx-1"
     },
     "screwdriver": {
       "type": "sfx",
@@ -234,7 +252,10 @@
       "type": "sfx",
       "caption_pt": "o fecho cede",
       "caption_en": "the latch gives",
-      "desc": "Latch snapping open."
+      "desc": "Latch snapping open.",
+      "file": "/audio/sfx/latch.wav",
+      "volume": 0.45,
+      "source": "BigSoundBank #0037 \"Interior door lock\", by Joseph Sardin, CC0 (bigsoundbank.com); cut, faded and normalised in last-fare-sfx-1"
     },
     "page": {
       "type": "sfx",
@@ -246,7 +267,10 @@
       "type": "sfx",
       "caption_pt": "um lápis no caderno",
       "caption_en": "a pencil on a notebook",
-      "desc": "Moura writing the plate: short pencil scratch."
+      "desc": "Moura writing the plate: short pencil scratch.",
+      "file": "/audio/sfx/pencil.wav",
+      "volume": 0.4,
+      "source": "BigSoundBank #3234 \"Pencil #3\", by Joseph Sardin, CC0 (bigsoundbank.com); cut, faded and normalised in last-fare-sfx-1"
     }
   }
 }

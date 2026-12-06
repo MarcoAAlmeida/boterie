@@ -11,7 +11,12 @@ Started 2026-12-06 (forked session; the visual work happens in the other termina
   - a short motif for the black car (The Killers);
   - one odd instrument for the suitcase, the theremin (The Third Man, Kiss Me Deadly);
   - the cab radio as a music source inside the story (Touch of Evil).
-- Ambience and effects: Freesound CC0 recordings. The suitcase hum is made in code (Web Audio).
+- Effects: 8 CC0 recordings from BigSoundBank (no login), only where the sound tells something:
+  door, meter, flashlight, pencil, phone, tyres, garagedoor, latch. Each is cut to its first hit,
+  faded and normalised in the browser (Web Audio, no ffmpeg) to a short WAV in
+  `public/audio/sfx/`; source ids in `sounds.json` (`source`). Candidates and the listening page:
+  `studio/outputs/last-fare/last-fare-sfx-1/` (gitignored). The other effects stay silent.
+- Ambience: parked (`off`) until real recordings. The suitcase hum is made in code (Web Audio).
 - Player: ink tags `# amb:`, `# sfx:`, `# music:`, with captions while a file is missing.
 
 ## Creative Commons candidates (Free Music Archive, checked 2026-12-06)
