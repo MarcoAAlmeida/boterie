@@ -59,3 +59,4 @@ studio/references/inspiration/
 __pycache__/
 # third-party asset downloads (re-fetch with the browser script; see studio/assets/README.md)
 studio/assets/*/
+.playwright-cli/
