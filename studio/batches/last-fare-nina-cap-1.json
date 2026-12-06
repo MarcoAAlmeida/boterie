@@ -1,0 +1,41 @@
+{
+  "batches_per_cell": 1,
+  "batch_size": 4,
+  "steps": 4,
+  "sampler": "euler",
+  "scheduler": "simple",
+  "negative": "",
+  "same_seeds": true,
+  "prefix": "",
+  "models": {
+    "qwen": {
+      "ckpt": "-",
+      "cfg": 1.0
+    }
+  },
+  "name": "last-fare-nina-cap-1",
+  "workflow": "studio/workflows/qwen-edit-2511-2img.api.json",
+  "note": "Put Dalva's yellow structured cap on Marco's two Nina picks with Qwen-Image-Edit 2511 (cap photo as shape reference only).",
+  "concepts": {
+    "clock-cap": {
+      "reference": "studio/characters/nina/pick-02-clocktower.png",
+      "reference2": "studio/outputs/refs/cap-chauffeur-black.jpg",
+      "text": "Replace the yellow pillbox hat on the woman in image 1 with a cap shaped like the cap in image 2, but in yellow: a yellow flat-topped structured peaked cap with a short glossy black visor and a thin black leather strap across the front fastened with a small brass button, sitting level on her head, slightly forward. Keep her face, age, expression, eyebrows, red lips, hair, earrings, yellow jacket, the background, the lighting and the 1950s painted pulp illustration style exactly the same, with the same visible brushstrokes. Change nothing else."
+    },
+    "clock-cap-b": {
+      "reference": "studio/characters/nina/pick-02-clocktower.png",
+      "reference2": "studio/outputs/refs/cap-chauffeur-black.jpg",
+      "text": "The woman in image 1 is a 1950s taxi driver. Take off her pillbox hat and give her a uniform cap with the shape of the cap in image 2, painted in the same yellow as her jacket: a yellow flat-topped structured peaked cap with a short glossy black visor and a thin black leather strap across the front fastened with a small brass button, sitting level on her head, slightly forward. Keep her face, age, expression, eyebrows, red lips, hair, earrings, yellow jacket, the background, the lighting and the 1950s painted pulp illustration style exactly the same, with the same visible brushstrokes. Change nothing else."
+    },
+    "harbor-cap": {
+      "reference": "studio/characters/nina/pick-01-harbor.png",
+      "reference2": "studio/outputs/refs/cap-chauffeur-black.jpg",
+      "text": "Put a cap shaped like the cap in image 2 on the woman in image 1, but in yellow: a yellow flat-topped structured peaked cap with a short glossy black visor and a thin black leather strap across the front fastened with a small brass button, sitting level on her head, slightly forward. Her hair stays visible below the cap. Keep her face, age, expression, eyebrows, red lips, hair, earrings, yellow jacket, the background, the lighting and the 1950s painted pulp illustration style exactly the same, with the same visible brushstrokes. Change nothing else."
+    },
+    "harbor-cap-b": {
+      "reference": "studio/characters/nina/pick-01-harbor.png",
+      "reference2": "studio/outputs/refs/cap-chauffeur-black.jpg",
+      "text": "The woman in image 1 is a 1950s taxi driver. Give her a uniform cap with the shape of the cap in image 2, painted in the same yellow as her blouse: a yellow flat-topped structured peaked cap with a short glossy black visor and a thin black leather strap across the front fastened with a small brass button, sitting level on her head, slightly forward. Her hair stays visible below the cap. Keep her face, age, expression, eyebrows, red lips, hair, earrings, yellow jacket, the background, the lighting and the 1950s painted pulp illustration style exactly the same, with the same visible brushstrokes. Change nothing else."
+    }
+  }
+}
