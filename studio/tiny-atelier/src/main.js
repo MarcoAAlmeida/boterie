@@ -2,6 +2,7 @@ import { Application, Assets, Container, Graphics, Text, TextureSource } from 'p
 import { STEP, TIA, VIEW } from './config.js';
 import { Input } from './input.js';
 import { Room, ROOM1 } from './room.js';
+import { fit, goFullscreen, portrait } from './screen.js';
 import { Tia } from './tia.js';
 
 TextureSource.defaultOptions.scaleMode = 'nearest'; // pixel art: no smoothing
@@ -10,6 +11,8 @@ const app = new Application();
 await app.init({ width: VIEW.width, height: VIEW.height, background: '#f7e3d4', antialias: false, roundPixels: true });
 document.getElementById('game').appendChild(app.canvas);
 globalThis.__PIXI_APP__ = app; // PixiJS DevTools extension finds the app here
+fit(app, VIEW); // fill the window (phones: fullscreen and landscape, see screen.js)
+addEventListener('pointerup', () => goFullscreen()); // phones: fullscreen needs a finger lift
 
 // Tia's frames: public/tia/anims.json lists each animation; frames are public/tia/<name>/NN.png
 const list = await fetch('tia/anims.json').then((r) => r.json());
@@ -47,7 +50,7 @@ function restart() {
 
 let acc = 0, t = 0;
 app.ticker.add((ticker) => {
-  acc += Math.min(ticker.deltaMS / 1000, 0.1);
+  if (!portrait()) acc += Math.min(ticker.deltaMS / 1000, 0.1); // held upright: paused behind the rotate notice
   while (acc >= STEP) {
     if (tia.done && input.pressed) restart();
     else tia.update(input);

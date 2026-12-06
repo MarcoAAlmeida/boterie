@@ -1,5 +1,5 @@
 // All tuning numbers in one place. Units: pixels and seconds, at the game's native resolution.
-export const VIEW = { width: 960, height: 540 }; // landscape phone, shown at 2x on 1080p
+export const VIEW = { width: 960, height: 540, minWidth: 960, maxWidth: 960 }; // landscape phone, shown at 2x on 1080p; fixed width (screen.js fit)
 export const STEP = 1 / 60; // fixed physics step
 
 export const TIA = {
