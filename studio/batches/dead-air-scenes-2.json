@@ -1,0 +1,46 @@
+{
+  "workflow": "studio/workflows/sdxl-lora.api.json",
+  "batches_per_cell": 1,
+  "batch_size": 4,
+  "steps": 30,
+  "sampler": "dpmpp_2m",
+  "scheduler": "karras",
+  "same_seeds": true,
+  "prefix": "a tasteful, fully clothed, family-friendly illustration, ",
+  "negative": "nsfw, nudity, naked, cleavage, large breasts, lingerie, suggestive, gore, blood, anime, manga, cartoon, cel shading, chibi, 3d render, photograph, text, watermark, signature, logo, blurry, deformed, bad hands",
+  "name": "dead-air-scenes-2",
+  "width": 1216,
+  "height": 832,
+  "note": "Dead Air: SDXL 1.0 base locations, same three variants as dead-air-chars-2.",
+  "models": {
+    "base": {
+      "ckpt": "sd_xl_base_1.0.safetensors",
+      "cfg": 7.0,
+      "lora": "Pulp_Cover_Art.safetensors",
+      "lora_strength": 0.0,
+      "style": "1950s pulp magazine cover painting, gouache and oil paint, visible brushstrokes, realistic proportions, dramatic chiaroscuro lighting, saturated warm colors against deep shadows, film noir, cold foggy night in Sao Paulo, "
+    },
+    "pulp08": {
+      "ckpt": "sd_xl_base_1.0.safetensors",
+      "cfg": 7.0,
+      "lora": "Pulp_Cover_Art.safetensors",
+      "lora_strength": 0.8,
+      "style": "pulp cover art, 1950s pulp magazine cover painting, gouache and oil paint, visible brushstrokes, realistic proportions, dramatic chiaroscuro lighting, saturated warm colors against deep shadows, film noir, cold foggy night in Sao Paulo, "
+    },
+    "pulp10": {
+      "ckpt": "sd_xl_base_1.0.safetensors",
+      "cfg": 7.0,
+      "lora": "Pulp_Cover_Art.safetensors",
+      "lora_strength": 1.0,
+      "style": "pulp cover art, 1950s pulp magazine cover painting, gouache and oil paint, visible brushstrokes, realistic proportions, dramatic chiaroscuro lighting, saturated warm colors against deep shadows, film noir, cold foggy night in Sao Paulo, "
+    }
+  },
+  "concepts": {
+    "viaduto": "wide high-angle view of a 1950s art deco city at night, a viaduct over a broad avenue, streetcars with glowing headlights, neon signs, wet pavement reflecting the lights, a tiny figure of a woman in a yellow trench coat and yellow hat crossing the viaduct",
+    "radio": "close-up of a 1940s wooden tabletop tube radio with a glowing amber dial in a dark room, a woman's gloved hand reaching for the knob",
+    "calcada": "close-up of a man's black fedora lying alone on a wet cobblestone sidewalk at night, puddles, fog, the red glow of a distant police light",
+    "redacao": "a 1950s radio newsroom at night, typewriters and desk lamps, a group of journalists gathered around a large radio cabinet, a woman in a yellow trench coat at the center, wall clock near midnight",
+    "auditorio": "an empty 1950s radio auditorium, a single microphone on a stand in a spotlight on the stage, red velvet curtains, rows of empty seats, a faded poster on the wall",
+    "bixiga": "a narrow hillside street in an old Italian neighborhood of Sao Paulo at night, stone stairs, two-story townhouses, a cantina sign, string lights, cobblestones, fog"
+  }
+}

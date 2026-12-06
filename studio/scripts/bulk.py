@@ -23,6 +23,7 @@ Standard library only, except Pillow for contact sheets.
 """
 import csv
 import json
+import os
 import random
 import sys
 import time
@@ -34,6 +35,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 # The RunPod proxy (Cloudflare) answers 403 to urllib's default User-Agent.
 UA = {"User-Agent": "Mozilla/5.0 (bulk-runner)"}
+# ComfyUI images 2.x put a password proxy on 8188: pass the pod's COMFYUI_PASSWORD in the env.
+if os.environ.get("COMFYUI_PASSWORD"):
+    UA["Authorization"] = "Bearer " + os.environ["COMFYUI_PASSWORD"]
 
 
 def http_json(url, body=None):

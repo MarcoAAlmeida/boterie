@@ -45,3 +45,20 @@ rating_questionable, rating_explicit, nsfw
 
 For @jah, the Pony page suggests `source_furry` or `source_anime` to steer
 style. Try them as a variation, not as a default.
+
+## SDXL 1.0 base
+
+Source: none; the base model has no rating tags (it was not trained on Danbooru), so the
+safety lives in the wording and the negative. Added 2026-12-05 for Dead Air.
+
+Positive prefix:
+
+```
+a tasteful, fully clothed, family-friendly illustration,
+```
+
+Negative:
+
+```
+nsfw, nudity, naked, cleavage, large breasts, lingerie, suggestive, gore, blood, anime, manga, cartoon, cel shading, chibi, 3d render, photograph, text, watermark, signature, logo, blurry, deformed, bad hands
+```

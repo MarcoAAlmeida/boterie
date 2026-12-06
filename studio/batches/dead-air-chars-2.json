@@ -1,0 +1,42 @@
+{
+  "workflow": "studio/workflows/sdxl-lora.api.json",
+  "batches_per_cell": 1,
+  "batch_size": 4,
+  "steps": 30,
+  "sampler": "dpmpp_2m",
+  "scheduler": "karras",
+  "same_seeds": true,
+  "prefix": "a tasteful, fully clothed, family-friendly illustration, ",
+  "negative": "nsfw, nudity, naked, cleavage, large breasts, lingerie, suggestive, gore, blood, anime, manga, cartoon, cel shading, chibi, 3d render, photograph, text, watermark, signature, logo, blurry, deformed, bad hands",
+  "name": "dead-air-chars-2",
+  "width": 832,
+  "height": 1216,
+  "note": "Dead Air: SDXL 1.0 base (non-anime) with and without Pulp Cover Art. Plain-language prompts.",
+  "models": {
+    "base": {
+      "ckpt": "sd_xl_base_1.0.safetensors",
+      "cfg": 7.0,
+      "lora": "Pulp_Cover_Art.safetensors",
+      "lora_strength": 0.0,
+      "style": "1950s pulp magazine cover painting, gouache and oil paint, visible brushstrokes, realistic proportions, dramatic chiaroscuro lighting, saturated warm colors against deep shadows, film noir, cold foggy night in Sao Paulo, "
+    },
+    "pulp08": {
+      "ckpt": "sd_xl_base_1.0.safetensors",
+      "cfg": 7.0,
+      "lora": "Pulp_Cover_Art.safetensors",
+      "lora_strength": 0.8,
+      "style": "pulp cover art, 1950s pulp magazine cover painting, gouache and oil paint, visible brushstrokes, realistic proportions, dramatic chiaroscuro lighting, saturated warm colors against deep shadows, film noir, cold foggy night in Sao Paulo, "
+    },
+    "pulp10": {
+      "ckpt": "sd_xl_base_1.0.safetensors",
+      "cfg": 7.0,
+      "lora": "Pulp_Cover_Art.safetensors",
+      "lora_strength": 1.0,
+      "style": "pulp cover art, 1950s pulp magazine cover painting, gouache and oil paint, visible brushstrokes, realistic proportions, dramatic chiaroscuro lighting, saturated warm colors against deep shadows, film noir, cold foggy night in Sao Paulo, "
+    }
+  },
+  "concepts": {
+    "odete": "half-length portrait of a woman in her thirties, a radio reporter, short wavy dark brown hair, red lipstick, wearing a yellow fedora and a buttoned yellow trench coat with belt, leather gloves, holding a small notebook, determined look, standing under a streetlamp on a wet city street",
+    "lauro": "half-length portrait of a handsome middle-aged man, a fallen radio soap opera star, slicked-back black hair, thin mustache, tired eyes, gray suit with loosened tie, standing at a vintage radio microphone in a dark studio lit by a red on-air light"
+  }
+}

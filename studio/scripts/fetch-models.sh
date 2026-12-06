@@ -18,8 +18,11 @@ MODELS=(
   "illustrious|Illustrious-XL-v2.0.safetensors|https://huggingface.co/OnomaAIResearch/Illustrious-XL-v2.0/resolve/main/Illustrious-XL-v2.0.safetensors|6938040674|HF_TOKEN"
   "noobai|NoobAI-XL-v1.0.safetensors|https://huggingface.co/Laxhar/noobai-XL-1.0/resolve/main/NoobAI-XL-v1.0.safetensors|6938040416|HF_TOKEN"
   "noobai-vpred|NoobAI-XL-Vpred-v1.0.safetensors|https://huggingface.co/Laxhar/noobai-XL-Vpred-1.0/resolve/main/NoobAI-XL-Vpred-v1.0.safetensors|7105350110|HF_TOKEN"
+  "sdxl-base|sd_xl_base_1.0.safetensors|https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0/resolve/main/sd_xl_base_1.0.safetensors|6938078334|HF_TOKEN"
   "pony|ponyDiffusionV6XL.safetensors|https://civitai.com/api/download/models/290640?type=Model&format=SafeTensor|6938041050|CIVITAI_TOKEN"
   "lora:rpgchara|rpgchara_v1.safetensors|https://civitai.com/api/download/models/1579416?type=Model&format=SafeTensor|228466106|CIVITAI_TOKEN"
+  "lora:pulpcover|Pulp_Cover_Art.safetensors|https://civitai.com/api/download/models/277353?type=Model&format=SafeTensor|228625340|CIVITAI_TOKEN"
+  "lora:arcanapress|Arcana_Press_V2.safetensors|https://civitai.com/api/download/models/3088909?type=Model&format=SafeTensor|456500740|CIVITAI_TOKEN"
 )
 
 find_comfy() {

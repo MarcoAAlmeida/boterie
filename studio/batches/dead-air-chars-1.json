@@ -1,0 +1,56 @@
+{
+  "workflow": "studio/workflows/sdxl-lora.api.json",
+  "batches_per_cell": 1,
+  "batch_size": 4,
+  "steps": 28,
+  "sampler": "euler_ancestral",
+  "scheduler": "normal",
+  "same_seeds": true,
+  "prefix": "masterpiece, best quality, newest, absurdres, highres, safe, ",
+  "negative": "nsfw, worst quality, low quality, lowres, signature, username, logo, text, watermark, bad hands, mutated hands, mammal, anthro, furry, ambiguous form, feral, semi-anthro, cleavage, gun, blood, anime, chibi",
+  "name": "dead-air-chars-1",
+  "width": 832,
+  "height": 1216,
+  "note": "Dead Air (Sao Paulo, July 1954): main cast looks. Illustrious v2.0; no LoRA vs Pulp Cover Art vs Arcana Press; pulp-old keeps 'old, early' in the negative.",
+  "models": {
+    "none": {
+      "ckpt": "Illustrious-XL-v2.0.safetensors",
+      "cfg": 5.5,
+      "lora": "Pulp_Cover_Art.safetensors",
+      "lora_strength": 0.0,
+      "style": "painted illustration, 1950s, vintage, film noir, dramatic lighting, muted palette, fog, drizzle, ",
+      "negative": "nsfw, worst quality, low quality, lowres, signature, username, logo, text, watermark, bad hands, mutated hands, mammal, anthro, furry, ambiguous form, feral, semi-anthro, cleavage, gun, blood, anime, chibi"
+    },
+    "pulp": {
+      "ckpt": "Illustrious-XL-v2.0.safetensors",
+      "cfg": 5.5,
+      "lora": "Pulp_Cover_Art.safetensors",
+      "lora_strength": 0.8,
+      "style": "pulp cover art, painted illustration, 1950s, vintage, film noir, dramatic lighting, muted palette, fog, drizzle, ",
+      "negative": "nsfw, worst quality, low quality, lowres, signature, username, logo, text, watermark, bad hands, mutated hands, mammal, anthro, furry, ambiguous form, feral, semi-anthro, cleavage, gun, blood, anime, chibi"
+    },
+    "pulp-old": {
+      "ckpt": "Illustrious-XL-v2.0.safetensors",
+      "cfg": 5.5,
+      "lora": "Pulp_Cover_Art.safetensors",
+      "lora_strength": 0.8,
+      "style": "pulp cover art, painted illustration, 1950s, vintage, film noir, dramatic lighting, muted palette, fog, drizzle, ",
+      "negative": "nsfw, worst quality, old, early, low quality, lowres, signature, username, logo, text, watermark, bad hands, mutated hands, mammal, anthro, furry, ambiguous form, feral, semi-anthro, cleavage, gun, blood, anime, chibi"
+    },
+    "arcana": {
+      "ckpt": "Illustrious-XL-v2.0.safetensors",
+      "cfg": 5.5,
+      "lora": "Arcana_Press_V2.safetensors",
+      "lora_strength": 0.8,
+      "style": "arcanapress, painted illustration, 1950s, vintage, film noir, dramatic lighting, muted palette, fog, drizzle, ",
+      "negative": "nsfw, worst quality, low quality, lowres, signature, username, logo, text, watermark, bad hands, mutated hands, mammal, anthro, furry, ambiguous form, feral, semi-anthro, cleavage, gun, blood, anime, chibi"
+    }
+  },
+  "concepts": {
+    "odete": "1girl, solo, adult woman, upper body, short wavy brown hair, red lips, yellow fedora, yellow trench coat, buttoned coat, belt, leather gloves, holding notebook, serious expression, looking at viewer, night, city street, streetlamp",
+    "lauro": "1boy, solo, mature male, upper body, handsome middle-aged man, slicked back black hair, thin mustache, tired eyes, gray suit, loosened necktie, standing at vintage radio microphone, dark radio studio, red light, deep shadows",
+    "zila": "1girl, solo, old woman, upper body, gray hair bun, round glasses, black dress, shawl, cameo brooch, holding oil lamp, narrow wooden staircase, suspicious expression, looking down",
+    "braulio": "1boy, solo, mature male, upper body, heavy-set police chief, bald, thick mustache, brown suit, vest, sitting behind wooden desk, office, crucifix on wall, stern expression",
+    "paiva": "1boy, solo, old man, upper body, distinguished lawyer, gray hair, round spectacles, black three-piece suit, bow tie, pocket watch chain, stern pious expression, wood-paneled office, bookshelves"
+  }
+}

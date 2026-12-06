@@ -9,6 +9,7 @@ All three are SDXL-based checkpoints and go in `ComfyUI/models/checkpoints/`.
 | illustrious | Illustrious-XL-v2.0.safetensors | https://huggingface.co/OnomaAIResearch/Illustrious-XL-v2.0/resolve/main/Illustrious-XL-v2.0.safetensors | 6938040674 | none (not gated) |
 | noobai | NoobAI-XL-v1.0.safetensors | https://huggingface.co/Laxhar/noobai-XL-1.0/resolve/main/NoobAI-XL-v1.0.safetensors | 6938040416 | none (not gated) |
 | noobai-vpred | NoobAI-XL-Vpred-v1.0.safetensors | https://huggingface.co/Laxhar/noobai-XL-Vpred-1.0/resolve/main/NoobAI-XL-Vpred-v1.0.safetensors | 7105350110 | none (not gated) |
+| sdxl-base | sd_xl_base_1.0.safetensors | https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0/resolve/main/sd_xl_base_1.0.safetensors | 6938078334 | none (not gated; OpenRAIL++). Approved 2026-12-05 for Dead Air: painted, non-anime base for Pulp Cover Art |
 | pony | ponyDiffusionV6XL.safetensors (Civitai name: v6.safetensors) | https://civitai.com/api/download/models/290640?type=Model&format=SafeTensor | 6938041050 | CIVITAI_TOKEN |
 
 Pony is Civitai model 257749, version 290640 "V6 (start with this one)",
@@ -72,9 +73,18 @@ Each needs Marco's yes before it is added here.
 | Key | File | Civitai | Base | Bytes | Trigger | License |
 | --- | --- | --- | --- | --- | --- | --- |
 | lora:rpgchara | rpgchara_v1.safetensors | model 1397312, version 1579416 "Illustrious v0.1" | Illustrious | 228466106 | `rpgchara, transparent background, multiple views, chibi, reference sheet,` | rent only, no selling images; learning use. Approved 2026-11-21 |
+| lora:pulpcover | Pulp_Cover_Art.safetensors | model 245862, version 277353 "Pulp Cover Art" | SDXL 1.0 | 228625340 | `pulp cover art` | images, rent, sell all allowed. Approved 2026-12-05 (Dead Air) |
+| lora:arcanapress | Arcana_Press_V2.safetensors | model 2701936, version 3088909 "Illustrious V.2" | Illustrious | 456500740 | `arcanapress` | images allowed, rent on Civitai only. Approved 2026-12-05 (Dead Air) |
 
 - rpgchara: RPG Maker sprite sheets (3x4 grid: directions x 3 walk frames).
   Creator recommends 768x1280. SHA256 4AED8BF2CA7819DC1DABA5B072F52B72FEA35AFBE131D4C0E199D7D5254B3FEF.
+- pulpcover: trained on original 1930–1960 pulp cover paintings; author suggests strength ~0.8.
+  Base SDXL, not Illustrious: loads on Illustrious but may come out weaker.
+  SHA256 C78DD2F6134B159E1239F8B4C3D5414EE01778F086F3D001314F68DD863A902A.
+- arcanapress: vintage pulp horror / mid-century print style. Other versions exist for Anima and
+  Krea 2; we use the Illustrious one. SHA256 8466CE670039FC5A28FA84478EAF7BA30F1F8E2B15BDB19008EF2A92F8A70A56.
+- Both model pages carry some mature sample images (Civitai nsfwLevel 7 and 15); the LoRAs are
+  style-only. Our SFW prefix and negative stay on every prompt.
 
 ## Qwen-Image-Edit 2511 (approved 2026-11-29 for the Tia Retrô chibi exploration)
 

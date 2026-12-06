@@ -1,0 +1,57 @@
+{
+  "workflow": "studio/workflows/sdxl-lora.api.json",
+  "batches_per_cell": 1,
+  "batch_size": 4,
+  "steps": 28,
+  "sampler": "euler_ancestral",
+  "scheduler": "normal",
+  "same_seeds": true,
+  "prefix": "masterpiece, best quality, newest, absurdres, highres, safe, ",
+  "negative": "nsfw, worst quality, low quality, lowres, signature, username, logo, text, watermark, bad hands, mutated hands, mammal, anthro, furry, ambiguous form, feral, semi-anthro, cleavage, gun, blood, anime, chibi",
+  "name": "dead-air-scenes-1",
+  "width": 1216,
+  "height": 832,
+  "note": "Dead Air (Sao Paulo, July 1954): locations. Same four variants as dead-air-chars-1.",
+  "models": {
+    "none": {
+      "ckpt": "Illustrious-XL-v2.0.safetensors",
+      "cfg": 5.5,
+      "lora": "Pulp_Cover_Art.safetensors",
+      "lora_strength": 0.0,
+      "style": "painted illustration, 1950s, vintage, film noir, dramatic lighting, muted palette, fog, drizzle, ",
+      "negative": "nsfw, worst quality, low quality, lowres, signature, username, logo, text, watermark, bad hands, mutated hands, mammal, anthro, furry, ambiguous form, feral, semi-anthro, cleavage, gun, blood, anime, chibi"
+    },
+    "pulp": {
+      "ckpt": "Illustrious-XL-v2.0.safetensors",
+      "cfg": 5.5,
+      "lora": "Pulp_Cover_Art.safetensors",
+      "lora_strength": 0.8,
+      "style": "pulp cover art, painted illustration, 1950s, vintage, film noir, dramatic lighting, muted palette, fog, drizzle, ",
+      "negative": "nsfw, worst quality, low quality, lowres, signature, username, logo, text, watermark, bad hands, mutated hands, mammal, anthro, furry, ambiguous form, feral, semi-anthro, cleavage, gun, blood, anime, chibi"
+    },
+    "pulp-old": {
+      "ckpt": "Illustrious-XL-v2.0.safetensors",
+      "cfg": 5.5,
+      "lora": "Pulp_Cover_Art.safetensors",
+      "lora_strength": 0.8,
+      "style": "pulp cover art, painted illustration, 1950s, vintage, film noir, dramatic lighting, muted palette, fog, drizzle, ",
+      "negative": "nsfw, worst quality, old, early, low quality, lowres, signature, username, logo, text, watermark, bad hands, mutated hands, mammal, anthro, furry, ambiguous form, feral, semi-anthro, cleavage, gun, blood, anime, chibi"
+    },
+    "arcana": {
+      "ckpt": "Illustrious-XL-v2.0.safetensors",
+      "cfg": 5.5,
+      "lora": "Arcana_Press_V2.safetensors",
+      "lora_strength": 0.8,
+      "style": "arcanapress, painted illustration, 1950s, vintage, film noir, dramatic lighting, muted palette, fog, drizzle, ",
+      "negative": "nsfw, worst quality, low quality, lowres, signature, username, logo, text, watermark, bad hands, mutated hands, mammal, anthro, furry, ambiguous form, feral, semi-anthro, cleavage, gun, blood, anime, chibi"
+    }
+  },
+  "concepts": {
+    "viaduto": "scenery, night, 1950s city, viaduct over avenue, art deco skyscrapers, streetlamps, neon signs, vintage tram, headlights, wet pavement, reflections, high angle, wide shot, 1girl, tiny figure, yellow trench coat, yellow fedora",
+    "radio": "still life, close-up, vintage tube radio, glowing dial, dark room, hand reaching for knob, warm light, deep shadows",
+    "calcada": "no humans, black fedora on wet sidewalk, puddles, cobblestone, police car headlights in background, low angle, night",
+    "redacao": "indoors, night, 1950s newsroom, typewriters, desk lamps, wall clock, large vintage radio cabinet, multiple people listening to radio, 1girl, brown hair, red lips, yellow trench coat",
+    "auditorio": "no humans, empty theater stage, single vintage microphone on stand, spotlight, red velvet curtains, rows of empty seats, faded poster on wall",
+    "bixiga": "no humans, night, narrow hillside street, stone stairs, old townhouses, cantina sign, string lights, cobblestone"
+  }
+}
