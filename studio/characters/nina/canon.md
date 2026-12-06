@@ -5,6 +5,11 @@ Picked by Marco on 2026-12-06: `ref-face-01.png`, from `outputs/dead-air-chars-2
 - Seed 903521649 (first image of the batch of 4).
 - Changes asked: age her to about 40; swap the yellow trench coat for Dalva's cab uniform.
 
+## Master (2026-12-06)
+- `master-dalva-01.png`: Marco's pick ("perfect"). From pick-02-clocktower → Qwen cap edit
+  (last-fare-nina-cap-1, clock-cap #2) → Qwen fit pass (last-fare-nina-cap-2, fit-b-2 #4). This is the
+  reference for everything that follows: face, age, cap, uniform.
+
 ## Picks (2026-12-06)
 - `pick-01-harbor.png` (last-fare-chars-3, w030, nina-full #1) and `pick-02-clocktower.png`
   (last-fare-chars-3, w040, nina-half #4). Next: put the cap on them with Qwen-Image-Edit.
