@@ -40,3 +40,7 @@ html, body { margin: 0; height: 100%; background: #000; overflow: hidden; color:
   background: rgba(21, 17, 13, 0.6); color: var(--paper); border: 2px solid rgba(242, 183, 5, 0.7);
   opacity: 0.25; transition: opacity 0.3s; }
 #fs:hover { opacity: 1; }
+#back { position: absolute; left: 50%; top: calc(50% + 90px); transform: translateX(-50%); z-index: 3;
+  font: italic 26px Georgia, serif; color: var(--paper); text-decoration: none; opacity: 0.8; }
+#back:hover { opacity: 1; color: var(--yellow); }
+#back[hidden] { display: none; }

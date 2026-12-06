@@ -92,6 +92,7 @@ start.onclick = () => {
   bg.currentTime = 0;
   bg.play();
 };
-bg.onended = () => { start.textContent = "↺ De novo"; start.hidden = false; };
+const back = document.getElementById("back");
+bg.onended = () => { start.textContent = "↺ De novo"; start.hidden = false; back.hidden = false; };
 // tap the picture to pause or resume
 bg.onclick = () => (bg.paused ? bg.play() : bg.pause());

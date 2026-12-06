@@ -11,7 +11,7 @@
 import { Story } from "inkjs";
 import shotList from "../shots.json";
 import * as compiled from "./generated/index.js";
-import { initAudio, handleTag, setVolume, getVolume, setMuted, isMuted, typeKey, typeReturn, typeBell } from "./audio.js";
+import { initAudio, handleTag, stopAll, setVolume, getVolume, setMuted, isMuted, typeKey, typeReturn, typeBell } from "./audio.js";
 import { fit, goFullscreen, toggleFullscreen, isTouch } from "./screen.js";
 
 const UI = {
@@ -24,6 +24,7 @@ const UI = {
     start: "Começar",
     resume: "Continuar",
     menu: "Menu",
+    credits: "Créditos",
     picture: "IMAGEM A GERAR",
     clip: "CLIPE A GERAR",
     hide: "Esconder textos",
@@ -42,6 +43,7 @@ const UI = {
     start: "Start",
     resume: "Continue",
     menu: "Menu",
+    credits: "Credits",
     picture: "PICTURE TO MAKE",
     clip: "CLIP TO MAKE",
     hide: "Hide the text",
@@ -406,7 +408,11 @@ function showChoices() {
       });
     }
   } else {
-    localStorage.removeItem(SAVE); // the episode is over: back to the title, nothing else
+    localStorage.removeItem(SAVE); // the episode is over: the credits, or back to the title
+    button(ui.credits, () => {
+      stopAll();
+      location.href = "credits.html"; // relative: works at / locally and at /last-fare/ on jaime
+    });
     button(ui.menu, () => menu());
   }
 }
