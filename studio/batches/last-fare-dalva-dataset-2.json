@@ -1,0 +1,91 @@
+{
+  "batches_per_cell": 1,
+  "batch_size": 4,
+  "steps": 4,
+  "sampler": "euler",
+  "scheduler": "simple",
+  "negative": "",
+  "same_seeds": true,
+  "prefix": "",
+  "models": {
+    "qwen": {
+      "ckpt": "-",
+      "cfg": 1.0
+    }
+  },
+  "name": "last-fare/last-fare-dalva-dataset-2",
+  "workflow": "studio/workflows/qwen-edit-2511-2img.api.json",
+  "note": "Dalva LoRA dataset, take 2: every image described whole from the roadblock face, no age words.",
+  "concepts": {
+    "front": {
+      "reference": "studio/characters/nina/master-aged-full.png",
+      "reference2": "studio/characters/nina/face/face-roadblock.png",
+      "text": "Show the woman from image 2 standing, full body from head to toe, facing the viewer, arms relaxed at her sides. She wears a yellow flat-topped peaked cap with a glossy black visor, a thin black strap and a brass button, jet-black hair in 1950s waves, red lips, gold drop earrings, a fitted yellow uniform jacket with brass buttons and a white collar, dark trousers, black driving gloves, black low-heeled shoes. She is the same woman as in image 2, with the same face and the same age as in image 2. Plain light grey background, nothing else in the picture. 1950s pulp magazine painting, gouache and oil, visible brushstrokes, no text."
+    },
+    "34-left": {
+      "reference": "studio/characters/nina/master-aged-full.png",
+      "reference2": "studio/characters/nina/face/face-roadblock.png",
+      "text": "Show the woman from image 2 standing, full body from head to toe, in a three-quarter view turned to the left. She wears a yellow flat-topped peaked cap with a glossy black visor, a thin black strap and a brass button, jet-black hair in 1950s waves, red lips, gold drop earrings, a fitted yellow uniform jacket with brass buttons and a white collar, dark trousers, black driving gloves, black low-heeled shoes. She is the same woman as in image 2, with the same face and the same age as in image 2. Plain light grey background, nothing else in the picture. 1950s pulp magazine painting, gouache and oil, visible brushstrokes, no text."
+    },
+    "34-right": {
+      "reference": "studio/characters/nina/master-aged-full.png",
+      "reference2": "studio/characters/nina/face/face-roadblock.png",
+      "text": "Show the woman from image 2 standing, full body from head to toe, in a three-quarter view turned to the right. She wears a yellow flat-topped peaked cap with a glossy black visor, a thin black strap and a brass button, jet-black hair in 1950s waves, red lips, gold drop earrings, a fitted yellow uniform jacket with brass buttons and a white collar, dark trousers, black driving gloves, black low-heeled shoes. She is the same woman as in image 2, with the same face and the same age as in image 2. Plain light grey background, nothing else in the picture. 1950s pulp magazine painting, gouache and oil, visible brushstrokes, no text."
+    },
+    "profile": {
+      "reference": "studio/characters/nina/master-aged-full.png",
+      "reference2": "studio/characters/nina/face/face-roadblock.png",
+      "text": "Show the woman from image 2 standing, full body from head to toe, in a true side profile facing left. She wears a yellow flat-topped peaked cap with a glossy black visor, a thin black strap and a brass button, jet-black hair in 1950s waves, red lips, gold drop earrings, a fitted yellow uniform jacket with brass buttons and a white collar, dark trousers, black driving gloves, black low-heeled shoes. She is the same woman as in image 2, with the same face and the same age as in image 2. Plain light grey background, nothing else in the picture. 1950s pulp magazine painting, gouache and oil, visible brushstrokes, no text."
+    },
+    "back": {
+      "reference": "studio/characters/nina/master-aged-full.png",
+      "reference2": "studio/characters/nina/face/face-roadblock.png",
+      "text": "Show the woman from image 2 standing, full body from head to toe, seen from directly behind: the back of her cap, her black waved hair and the back of her yellow jacket. She wears a yellow flat-topped peaked cap with a glossy black visor, a thin black strap and a brass button, jet-black hair in 1950s waves, red lips, gold drop earrings, a fitted yellow uniform jacket with brass buttons and a white collar, dark trousers, black driving gloves, black low-heeled shoes. She is the same woman as in image 2, with the same face and the same age as in image 2. Plain light grey background, nothing else in the picture. 1950s pulp magazine painting, gouache and oil, visible brushstrokes, no text."
+    },
+    "half-front": {
+      "reference": "studio/characters/nina/master-aged-face.png",
+      "reference2": "studio/characters/nina/face/face-roadblock.png",
+      "text": "Show the woman from image 2 in a half-body portrait, facing the viewer, calm and composed. She wears a yellow flat-topped peaked cap with a glossy black visor, a thin black strap and a brass button, jet-black hair in 1950s waves, red lips, gold drop earrings, a fitted yellow uniform jacket with brass buttons and a white collar, dark trousers, black driving gloves, black low-heeled shoes. She is the same woman as in image 2, with the same face and the same age as in image 2. Plain light grey background, nothing else in the picture. 1950s pulp magazine painting, gouache and oil, visible brushstrokes, no text."
+    },
+    "face-wary": {
+      "reference": "studio/characters/nina/master-aged-face.png",
+      "reference2": "studio/characters/nina/face/face-roadblock.png",
+      "text": "Show the woman from image 2 in a head-and-shoulders portrait, glancing sideways, eyes narrowed with suspicion, lips pressed together. She wears a yellow flat-topped peaked cap with a glossy black visor, a thin black strap and a brass button, jet-black hair in 1950s waves, red lips, gold drop earrings, a fitted yellow uniform jacket with brass buttons and a white collar, dark trousers, black driving gloves, black low-heeled shoes. She is the same woman as in image 2, with the same face and the same age as in image 2. Plain light grey background, nothing else in the picture. 1950s pulp magazine painting, gouache and oil, visible brushstrokes, no text."
+    },
+    "face-sly": {
+      "reference": "studio/characters/nina/master-aged-face.png",
+      "reference2": "studio/characters/nina/face/face-roadblock.png",
+      "text": "Show the woman from image 2 in a head-and-shoulders portrait with a sly, knowing half-smile, one corner of the mouth raised, amused eyes. She wears a yellow flat-topped peaked cap with a glossy black visor, a thin black strap and a brass button, jet-black hair in 1950s waves, red lips, gold drop earrings, a fitted yellow uniform jacket with brass buttons and a white collar, dark trousers, black driving gloves, black low-heeled shoes. She is the same woman as in image 2, with the same face and the same age as in image 2. Plain light grey background, nothing else in the picture. 1950s pulp magazine painting, gouache and oil, visible brushstrokes, no text."
+    },
+    "face-startled": {
+      "reference": "studio/characters/nina/master-aged-face.png",
+      "reference2": "studio/characters/nina/face/face-roadblock.png",
+      "text": "Show the woman from image 2 in a head-and-shoulders portrait, startled: eyes wide open, eyebrows raised high, lips parted in a gasp. She wears a yellow flat-topped peaked cap with a glossy black visor, a thin black strap and a brass button, jet-black hair in 1950s waves, red lips, gold drop earrings, a fitted yellow uniform jacket with brass buttons and a white collar, dark trousers, black driving gloves, black low-heeled shoes. She is the same woman as in image 2, with the same face and the same age as in image 2. Plain light grey background, nothing else in the picture. 1950s pulp magazine painting, gouache and oil, visible brushstrokes, no text."
+    },
+    "face-laugh": {
+      "reference": "studio/characters/nina/master-aged-face.png",
+      "reference2": "studio/characters/nina/face/face-roadblock.png",
+      "text": "Show the woman from image 2 in a head-and-shoulders portrait, laughing openly, eyes crinkled with amusement. She wears a yellow flat-topped peaked cap with a glossy black visor, a thin black strap and a brass button, jet-black hair in 1950s waves, red lips, gold drop earrings, a fitted yellow uniform jacket with brass buttons and a white collar, dark trousers, black driving gloves, black low-heeled shoes. She is the same woman as in image 2, with the same face and the same age as in image 2. Plain light grey background, nothing else in the picture. 1950s pulp magazine painting, gouache and oil, visible brushstrokes, no text."
+    },
+    "light-lamp": {
+      "reference": "studio/characters/nina/master-aged-face.png",
+      "reference2": "studio/characters/nina/face/face-roadblock.png",
+      "text": "Show the woman from image 2 in a half-body portrait standing under a street lamp on a foggy night, lit from above. She wears a yellow flat-topped peaked cap with a glossy black visor, a thin black strap and a brass button, jet-black hair in 1950s waves, red lips, gold drop earrings, a fitted yellow uniform jacket with brass buttons and a white collar, dark trousers, black driving gloves, black low-heeled shoes. She is the same woman as in image 2, with the same face and the same age as in image 2. Dark foggy street behind her. 1950s pulp magazine painting, gouache and oil, visible brushstrokes, no text."
+    },
+    "light-dawn": {
+      "reference": "studio/characters/nina/master-aged-face.png",
+      "reference2": "studio/characters/nina/face/face-roadblock.png",
+      "text": "Show the woman from image 2 in a head-and-shoulders portrait on a steel bridge at grey dawn, cold blue light. She wears a yellow flat-topped peaked cap with a glossy black visor, a thin black strap and a brass button, jet-black hair in 1950s waves, red lips, gold drop earrings, a fitted yellow uniform jacket with brass buttons and a white collar, dark trousers, black driving gloves, black low-heeled shoes. She is the same woman as in image 2, with the same face and the same age as in image 2. A pale sky with a warm glow on the horizon behind her. 1950s pulp magazine painting, gouache and oil, visible brushstrokes, no text."
+    },
+    "light-cab": {
+      "reference": "studio/characters/nina/master-aged-face.png",
+      "reference2": "studio/characters/nina/face/face-roadblock.png",
+      "text": "Show the woman from image 2 in a half-body portrait sitting at the wheel of a dark taxi at night, both gloved hands on the steering wheel, lit by passing city lights. She wears a yellow flat-topped peaked cap with a glossy black visor, a thin black strap and a brass button, jet-black hair in 1950s waves, red lips, gold drop earrings, a fitted yellow uniform jacket with brass buttons and a white collar, dark trousers, black driving gloves, black low-heeled shoes. She is the same woman as in image 2, with the same face and the same age as in image 2. The dark interior of the cab around her. 1950s pulp magazine painting, gouache and oil, visible brushstrokes, no text."
+    },
+    "light-glow": {
+      "reference": "studio/characters/nina/master-aged-face.png",
+      "reference2": "studio/characters/nina/face/face-roadblock.png",
+      "text": "Show the woman from image 2 in a close-up, looking down in awe, her face lit from below by a warm golden glow. She wears a yellow flat-topped peaked cap with a glossy black visor, a thin black strap and a brass button, jet-black hair in 1950s waves, red lips, gold drop earrings, a fitted yellow uniform jacket with brass buttons and a white collar, dark trousers, black driving gloves, black low-heeled shoes. She is the same woman as in image 2, with the same face and the same age as in image 2. Darkness around her. 1950s pulp magazine painting, gouache and oil, visible brushstrokes, no text."
+    }
+  }
+}
