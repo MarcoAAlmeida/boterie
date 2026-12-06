@@ -39,7 +39,8 @@ const UI = {
 
 const app = document.getElementById("app");
 const recipe = shotList.recipe;
-const fill = (s) => (s || "").replaceAll("{dalva}", "Dalva");
+const NAMES = { dalva: "Dalva", aurelio: "Aurélio" };
+const fill = (s) => (s || "").replace(/\{(\w+)\}/g, (m, k) => NAMES[k] || m);
 const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
 let story, ui, stage, text, choices, hint;

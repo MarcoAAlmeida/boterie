@@ -6,10 +6,18 @@
     "sampler": "dpmpp_2m karras",
     "cfg": 7,
     "steps": 30,
-    "size": [1216, 832],
+    "size": [
+      1216,
+      832
+    ],
     "prefix": "a tasteful, fully clothed, family-friendly illustration, pulp cover art, 1950s pulp magazine cover painting, gouache and oil paint, visible brushstrokes, realistic proportions, dramatic chiaroscuro lighting, saturated warm colors against deep shadows, film noir, foggy night in an American-style harbor city,",
     "negative": "nsfw, nudity, naked, cleavage, large breasts, lingerie, suggestive, gore, blood, anime, manga, cartoon, cel shading, chibi, 3d render, photograph, text, watermark, signature, logo, blurry, deformed, bad hands, border, frame, canvas edge",
-    "dalva": "a young brunette woman taxi driver with red lips, wearing a fitted yellow taxi company uniform jacket with brass buttons and a matching yellow peaked cap, white collar, dark trousers, driving gloves"
+    "dalva": "a woman in her early forties with a face full of character, arched dark eyebrows, a sharp sideways glance, dark brown hair in 1950s waves swept back, fair skin, red lipstick, small gold earrings, working as a taxi driver, wearing a fitted yellow taxi company uniform jacket with brass buttons and a matching yellow peaked cap, white collar, dark trousers, driving gloves",
+    "aurelio": "a handsome man in his forties with slicked-back black hair, a thin curled moustache, pale blue eyes, wearing a grey-green suit, white shirt and dark red tie",
+    "references": {
+      "dalva": "studio/characters/nina/ref-face-01.png",
+      "aurelio": "studio/characters/aurelio/ref-face-01.png"
+    }
   },
   "shots": {
     "rank": {
@@ -19,8 +27,8 @@
     },
     "cab-back": {
       "framing": "interior, from the passenger side",
-      "prompt": "inside a 1950s taxi cab at night, a nervous well-dressed man in a fedora and suit sitting in the back seat hugging a leather suitcase to his chest, the driver's eyes visible in the rear-view mirror, street lights streaking past the windows",
-      "negative_extra": ""
+      "prompt": "inside a 1950s taxi cab at night, {aurelio} and a fedora, looking nervous, sitting in the back seat hugging a leather suitcase to his chest, the driver's eyes visible in the rear-view mirror, street lights streaking past the windows",
+      "negative_extra": "microphone"
     },
     "cab-front": {
       "framing": "interior, from the back seat",
@@ -29,7 +37,7 @@
     },
     "pier": {
       "framing": "wide, silhouettes",
-      "prompt": "a foggy harbor pier at night with warehouses, a black 1950s sedan with its headlights on, two men in fedoras inside with glowing cigarette tips, a man in a suit talking at the car window, seen from a distance",
+      "prompt": "a foggy harbor pier at night with warehouses, a black 1950s sedan with its headlights on, two men in fedoras inside with glowing cigarette tips, {aurelio} talking at the car window, seen from a distance",
       "negative_extra": ""
     },
     "roadblock": {
