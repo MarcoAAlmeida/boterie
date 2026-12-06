@@ -1,0 +1,29 @@
+{
+  "batches_per_cell": 1,
+  "batch_size": 4,
+  "steps": 4,
+  "sampler": "euler",
+  "scheduler": "simple",
+  "negative": "",
+  "same_seeds": true,
+  "prefix": "",
+  "models": {
+    "qwen": {
+      "ckpt": "-",
+      "cfg": 1.0
+    }
+  },
+  "workflow": "studio/workflows/qwen-edit-2511.api.json",
+  "name": "last-fare/last-fare-board-3",
+  "note": "Rank: smoking inside the cab, seen through the window, fog. Aged driving view for cab-back.",
+  "concepts": {
+    "scene-rank": {
+      "reference": "studio/outputs/last-fare/refs/land2/dalva-aged-face.png",
+      "text": "Make a night scene seen from outside a parked yellow 1950s taxi cab at an empty taxi rank, looking in through the closed driver's side window: this woman sits behind the wheel in the dark cab, smoking a cigarette, waiting for a fare. Cigarette smoke drifts against the inside of the glass, the faint glow of the cigarette lights her face from below. Outside, thick fog, a single street lamp blurred in the fog, wet cobblestones, deep black shadows. Keep her face exactly as in the reference: early forties, fine lines around the eyes and mouth, composed and tough, not sad, no glamour. Keep her red lips, gold earrings, jet-black waved hair, yellow cap with glossy black visor and brass button, yellow uniform jacket with brass buttons, dark trousers and black driving gloves. Dark, lonely night mood. Render the whole picture as a 1950s pulp magazine cover painting: thick gouache and oil paint with visible brushstrokes, soft painted edges, no clean digital lines, dramatic chiaroscuro lighting, saturated warm colours against deep shadows, film noir mood. No text, no letters, no signs with writing."
+    },
+    "aged-driving": {
+      "reference": "studio/characters/nina/master-aged-full.png",
+      "text": "Show this same woman seated as a driver, seen from her left side in profile, looking ahead, full figure. Both gloved hands hold the rim of a large 1950s steering wheel that stands upright in front of her, facing her, so from the side we see the wheel edge-on as a thin ellipse. Draw only her, the seat and the steering wheel on its column, no car body. Keep her face exactly as in the reference: early forties, fine lines around the eyes and mouth, composed and tough, not sad, no glamour. Keep her red lips, gold earrings, jet-black waved hair, yellow cap with glossy black visor and brass button, yellow uniform jacket with brass buttons, dark trousers and black driving gloves. Plain light grey background, nothing else, no text."
+    }
+  }
+}

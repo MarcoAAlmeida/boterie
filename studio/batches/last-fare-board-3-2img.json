@@ -1,0 +1,26 @@
+{
+  "batches_per_cell": 1,
+  "batch_size": 4,
+  "steps": 4,
+  "sampler": "euler",
+  "scheduler": "simple",
+  "negative": "",
+  "same_seeds": true,
+  "prefix": "",
+  "models": {
+    "qwen": {
+      "ckpt": "-",
+      "cfg": 1.0
+    }
+  },
+  "name": "last-fare/last-fare-board-3-2img",
+  "workflow": "studio/workflows/qwen-edit-2511-2img.api.json",
+  "note": "Cab-back from the aged driving pose, wheel the right way round.",
+  "concepts": {
+    "scene-cab-back": {
+      "reference": "studio/outputs/last-fare/refs/land2/aurelio-seated.png",
+      "reference2": "studio/characters/nina/sheet/driving-aged.png",
+      "text": "Inside a 1950s left-hand-drive taxi cab at night, seen from a camera on the dashboard looking back into the car. The driver is the woman from image 2, in her yellow cap and yellow uniform jacket: she sits in the front seat on the right side of the picture, in profile, her gloved hands on the steering wheel, glancing back over her shoulder. The steering wheel is in front of her and we see it edge-on, only its thin rim. Behind her, alone on the rear bench seat, the man from image 1 sits hugging his brown leather suitcase to his chest, frightened. Exactly two people in the car: she is the driver, he is the only passenger, nobody else, no other men. Keep his face, curled moustache, grey fedora, grey-green suit and red tie as in image 1, and her face, age, black waved hair and uniform as in image 2. City lights and fog through the rear window. Render the whole picture as a 1950s pulp magazine cover painting: thick gouache and oil paint with visible brushstrokes, soft painted edges, no clean digital lines, dramatic chiaroscuro lighting, saturated warm colours against deep shadows, film noir mood. No text, no letters, no signs with writing."
+    }
+  }
+}
