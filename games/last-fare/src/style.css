@@ -1,0 +1,69 @@
+:root {
+  --ink: #15110d;
+  --paper: #efe3c4;
+  --yellow: #f2b705;
+  --red: #b3261e;
+  --smoke: #2b2722;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--ink); color: var(--paper); }
+body { font-family: Georgia, "Times New Roman", serif; }
+button {
+  font: inherit; cursor: pointer; padding: 0.6em 1.2em; margin: 0.3em;
+  background: var(--yellow); color: var(--ink); border: 3px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--red); text-align: left;
+}
+button:hover:not(:disabled) { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--red); }
+button:disabled { opacity: 0.45; cursor: default; box-shadow: none; }
+
+/* Cover screens */
+.cover {
+  min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; padding: 2rem;
+  background: radial-gradient(circle at 50% 40%, #4a3b22 0%, var(--ink) 70%);
+}
+.kicker { letter-spacing: 0.3em; text-transform: uppercase; color: var(--yellow); margin: 0; }
+.cover h1 {
+  font-size: clamp(2.2rem, 7vw, 4.5rem); margin: 0.3em 0; color: var(--yellow);
+  text-shadow: 4px 4px 0 var(--red); text-transform: uppercase; line-height: 1.05;
+}
+.cover h1 span { font-size: 0.4em; color: var(--paper); text-shadow: none; letter-spacing: 0.2em; }
+.episode { font-style: italic; margin: 0 0 1.5rem; }
+.langs { display: flex; flex-wrap: wrap; justify-content: center; }
+
+/* Game */
+.game { height: 100vh; display: flex; flex-direction: column; max-width: 1216px; margin: 0 auto; }
+.stage {
+  flex: 0 0 auto; width: 100%; aspect-ratio: 1216 / 832; max-height: 62vh;
+  display: flex; align-items: center; justify-content: center; background: var(--smoke); overflow: hidden;
+}
+.stage img { width: 100%; height: 100%; object-fit: cover; }
+.card {
+  width: 100%; height: 100%; padding: 1.5rem 2rem; overflow: auto;
+  background:
+    radial-gradient(circle, rgba(0,0,0,0.18) 1px, transparent 1.5px) 0 0 / 6px 6px,
+    linear-gradient(160deg, #e9d39a, #c9a85a);
+  color: var(--ink); border: 6px solid var(--ink);
+}
+.card.clip { background:
+    radial-gradient(circle, rgba(0,0,0,0.25) 1px, transparent 1.5px) 0 0 / 6px 6px,
+    linear-gradient(160deg, #9fb3bf, #5c7380); }
+.badge {
+  display: inline-block; background: var(--red); color: var(--paper); padding: 0.2em 0.6em;
+  font-family: "Courier New", monospace; font-weight: bold; letter-spacing: 0.08em;
+}
+.framing { font-style: italic; margin: 0.6rem 0; }
+.card p { font-family: "Courier New", monospace; font-size: 0.95rem; line-height: 1.45; }
+.neg { opacity: 0.75; }
+
+.textbox {
+  flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column;
+  background: var(--paper); color: var(--ink); border-top: 6px solid var(--yellow);
+  padding: 1rem 1.4rem; cursor: pointer;
+}
+.text { flex: 1 1 auto; overflow-y: auto; font-size: 1.15rem; line-height: 1.5; }
+.text p { margin: 0 0 0.6em; }
+.text p.chosen { font-style: italic; color: var(--red); }
+.text p.end { text-align: center; font-weight: bold; letter-spacing: 0.2em; margin-top: 1em; }
+.choices { display: flex; flex-direction: column; align-items: flex-start; }
+.hint { text-align: right; font-size: 0.85rem; opacity: 0.6; }

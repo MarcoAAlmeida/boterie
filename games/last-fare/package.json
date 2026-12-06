@@ -1,0 +1,15 @@
+{
+  "name": "last-fare",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "ink": "node scripts/compile.mjs",
+    "check": "node scripts/check.mjs",
+    "dev": "pnpm ink && vite --port 5173",
+    "build": "pnpm ink && vite build"
+  },
+  "devDependencies": {
+    "inkjs": "^2.3.0",
+    "vite": "^8.4.1"
+  }
+}

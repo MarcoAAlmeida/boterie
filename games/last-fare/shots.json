@@ -1,0 +1,63 @@
+{
+  "recipe": {
+    "checkpoint": "sd_xl_base_1.0.safetensors",
+    "lora": "Pulp_Cover_Art.safetensors",
+    "lora_strength": 0.8,
+    "sampler": "dpmpp_2m karras",
+    "cfg": 7,
+    "steps": 30,
+    "size": [1216, 832],
+    "prefix": "a tasteful, fully clothed, family-friendly illustration, pulp cover art, 1950s pulp magazine cover painting, gouache and oil paint, visible brushstrokes, realistic proportions, dramatic chiaroscuro lighting, saturated warm colors against deep shadows, film noir, foggy night in an American-style harbor city,",
+    "negative": "nsfw, nudity, naked, cleavage, large breasts, lingerie, suggestive, gore, blood, anime, manga, cartoon, cel shading, chibi, 3d render, photograph, text, watermark, signature, logo, blurry, deformed, bad hands, border, frame, canvas edge",
+    "dalva": "a young brunette woman taxi driver with red lips, wearing a fitted yellow taxi company uniform jacket with brass buttons and a matching yellow peaked cap, white collar, dark trousers, driving gloves"
+  },
+  "shots": {
+    "rank": {
+      "framing": "wide, cover image",
+      "prompt": "{dalva} leaning against a yellow 1950s taxi cab at an empty taxi rank at night, thick fog, a single street lamp, wet cobblestones",
+      "negative_extra": "police, badge"
+    },
+    "cab-back": {
+      "framing": "interior, from the passenger side",
+      "prompt": "inside a 1950s taxi cab at night, a nervous well-dressed man in a fedora and suit sitting in the back seat hugging a leather suitcase to his chest, the driver's eyes visible in the rear-view mirror, street lights streaking past the windows",
+      "negative_extra": ""
+    },
+    "cab-front": {
+      "framing": "interior, from the back seat",
+      "prompt": "view from the back seat of a 1950s taxi cab at night, {dalva} at the steering wheel seen from behind and in profile, a leather suitcase on the back seat in the foreground, fog outside the windshield",
+      "negative_extra": "police, badge"
+    },
+    "pier": {
+      "framing": "wide, silhouettes",
+      "prompt": "a foggy harbor pier at night with warehouses, a black 1950s sedan with its headlights on, two men in fedoras inside with glowing cigarette tips, a man in a suit talking at the car window, seen from a distance",
+      "negative_extra": ""
+    },
+    "roadblock": {
+      "framing": "medium, at the driver's window",
+      "prompt": "a police sergeant in a 1950s uniform and cap shining a flashlight into the window of a yellow taxi at a night roadblock with wooden barriers, {dalva} squinting at the wheel, hard light and fog",
+      "negative_extra": ""
+    },
+    "hotel": {
+      "framing": "wide",
+      "prompt": "the entrance of a cheap 1950s hotel at night, a flickering neon sign with burnt-out letters, fog on the street, a yellow taxi waiting at the curb, nobody at the door",
+      "negative_extra": "people, crowd, readable text"
+    },
+    "bridge": {
+      "framing": "wide, cold dawn light",
+      "prompt": "{dalva} standing at the railing of a steel bridge at grey dawn holding a leather suitcase, a misty river below, cold blue light with a warm glow on the horizon",
+      "negative_extra": "police, badge"
+    },
+    "glow": {
+      "framing": "close-up, the ending",
+      "prompt": "close-up of {dalva} sitting in the back seat of a dark taxi, looking down into an open suitcase on her lap, her face lit from below by a warm golden glow coming from inside the suitcase, the contents not visible, awe and fear in her eyes",
+      "negative_extra": "police, badge, visible contents"
+    },
+    "headlights": {
+      "type": "clip",
+      "framing": "MiniMax first and last frame, about 5 s",
+      "first_frame": "an empty steel bridge at grey dawn in thick fog, seen from the middle of the road, {dalva} small at the railing on the right",
+      "last_frame": "the same bridge, two car headlights close and bright cutting through the fog, {dalva} at the railing on the right shielding her eyes",
+      "motion": "headlights slowly emerge from the fog and approach"
+    }
+  }
+}

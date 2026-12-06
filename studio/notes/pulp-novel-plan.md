@@ -3,7 +3,49 @@
 Started 2026-12-05. A playable crime-noir novel for jaime.stream: the player makes choices,
 painted pulp-cover cutscenes, short video clips at key moments.
 
-## Decided
+## Change of scope (2026-12-06)
+
+Marco dropped the São Paulo 1954 setting: it needs too much research, and the goal now is only to
+prove the format (a short playable pulp-noir novel with cutscenes). The style from run 2 stays.
+A new short story will be picked; the "Decided" list and `storyboard-dead-air-1.md` below are kept
+for reference only.
+
+## Picked: "The Last Fare" (A Última Corrida), 2026-12-06
+
+- She drives a night taxi; a nervous man with a suitcase pays for three stops before dawn
+  (pier, hotel doorway, bridge at dawn). At each stop: wait, follow him, or open the case.
+- The suitcase is a MacGuffin: everyone wants it, what's inside matters less.
+- Cast: her, the passenger, a cop at a roadblock. Cab interior recurs (consistency test).
+- Clip: headlights through the fog.
+- Wardrobe: yellow cab-company uniform (fitted jacket, peaked cap). No yellow fedora or trench
+  coat: the Dick Tracy nod stays subdued; the yellow comes from her job (the cab livery).
+- Brunette, red lips, not sexualized, same as before. Name: Dalva.
+- Code and story live in `games/last-fare/` (outline: `games/last-fare/outline.md`).
+- Player picks the language (PT/EN) at the start.
+- Meta frame (decided 2026-12-06): "The Last Fare" is an episode of a 1950s TV show; Dalva is a
+  role. The actress who plays her (name to pick) can play other characters in other novels, and
+  shares the player's doubts about suspension of disbelief (a woman cab driver at night in the
+  1950s). Episode 1 only winks at it; a next episode would reveal the set. Satiric tone allowed.
+- Show title: "Revista Tal Qual" (nod to Nelson Rodrigues' column "A Vida Como Ela É...": life
+  shown "tal qual"; "revista" = magazine, as in pulp magazine, and teatro de revista).
+- Actress surname: Velásquez (Spanish patronymic like Rodríguez; also Velázquez, the painter of
+  Las Meninas, the classic meta picture). Full name: Nina Velásquez.
+- Layers, not synchronous (decided 2026-12-06): Revista Tal Qual is the 1950s magazine that
+  serialized the original stories; the TV show is a contemporary adaptation, where Nina plays
+  Dalva. The game shows the 1950s story; a later episode can cut to today's set.
+- In the 1950s original the driver was a man; the TV remake recasts the role as a woman, as
+  remakes do today. That explains the implausibility and gives Nina something to say about it.
+- Revista Tal Qual borrows from real magazines of the time (format, layout, genre conventions,
+  look) with our own content. Original period material only if it's verified public domain.
+- Player: one tap shows a beat of about 220 characters, never across a shot change. A full
+  playthrough takes about 20 taps instead of about 54 (one per line).
+- Ending (decided): she opens the suitcase; the contents are never shown, only the glow on her
+  face (nod to Kiss Me Deadly / Pulp Fiction) and her thought that now she's really in trouble.
+  Hook for later episodes.
+- Order of work (decided): story first, playable with placeholders (each cutscene shows its id
+  and generation prompt), then images. No GPU spend until the story reads well.
+
+## Decided (Dead Air, superseded)
 
 - Heroine: original character. Brunette, red lips, yellow fedora and yellow trench coat (homage
   to a friend who loves that look). Subtle, not sexualized. No Dick Tracy names, villains or art.
