@@ -76,10 +76,10 @@
     },
     "amb-rank": {
       "type": "amb",
-      "caption_pt": "garoa no teto, um poste zumbindo",
-      "caption_en": "drizzle on the roof, a buzzing streetlamp",
+      "caption_pt": "a cidade ao longe, um poste zumbindo",
+      "caption_en": "the city far off, a buzzing streetlamp",
       "desc": "Taxi rank at 2 a.m.: fog, drizzle, streetlamp hum, distant traffic.",
-      "synth": "rain+buzz",
+      "synth": "night+buzz",
       "volume": 0.3
     },
     "amb-pier": {
@@ -100,10 +100,10 @@
     },
     "amb-hotel": {
       "type": "amb",
-      "caption_pt": "neon zumbindo, uma calha pingando",
-      "caption_en": "buzzing neon, a dripping gutter",
+      "caption_pt": "neon zumbindo",
+      "caption_en": "buzzing neon",
       "desc": "Hotel doorway.",
-      "synth": "buzz+drips",
+      "synth": "night+buzz",
       "volume": 0.36
     },
     "amb-bridge": {
@@ -116,11 +116,11 @@
     },
     "amb-garage": {
       "type": "amb",
-      "caption_pt": "silêncio de garagem, um pingo",
-      "caption_en": "garage silence, a drip",
+      "caption_pt": "silêncio de garagem",
+      "caption_en": "garage silence",
       "desc": "Garage at 6 a.m.",
-      "synth": "drips",
-      "volume": 0.36
+      "synth": "night",
+      "volume": 0.2
     },
     "door": {
       "type": "sfx",

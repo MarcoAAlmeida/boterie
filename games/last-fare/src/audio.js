@@ -279,18 +279,6 @@ function every(min, max, fn, alive) {
   };
   alive.t = setTimeout(tick, (min + Math.random() * (max - min)) * 500);
 }
-function drip(out, level = 0.15) {
-  const t = ctx.currentTime;
-  const o = ctx.createOscillator();
-  o.frequency.setValueAtTime(1400 + Math.random() * 900, t);
-  o.frequency.exponentialRampToValueAtTime(500, t + 0.06);
-  const g = ctx.createGain();
-  g.gain.setValueAtTime(level, t);
-  g.gain.exponentialRampToValueAtTime(0.0001, t + 0.09);
-  o.connect(g).connect(out);
-  o.start(t);
-  o.stop(t + 0.1);
-}
 function foghorn(out) {
   const t = ctx.currentTime;
   const g = ctx.createGain();
@@ -310,14 +298,6 @@ function foghorn(out) {
   lp.connect(g).connect(out);
 }
 const LAYERS = {
-  rain(out, alive) {
-    const n = loopNoise();
-    const g = ctx.createGain();
-    g.gain.value = 0.35;
-    n.connect(filtered("highpass", 1200)).connect(filtered("lowpass", 6000)).connect(g).connect(out);
-    every(0.05, 0.3, () => drip(out, 0.04), alive);
-    return [n];
-  },
   buzz(out) {
     const o = ctx.createOscillator();
     o.type = "square";
@@ -356,9 +336,14 @@ const LAYERS = {
     o.start();
     return [o, lfo(11, 0.05, g.gain), lfo(0.4, 1.5, o.frequency)];
   },
-  drips(out, alive) {
-    every(1.5, 5, () => drip(out, 0.12), alive);
-    return [];
+  // distant city at night: a low rumble that swells and settles, no detail
+  night(out) {
+    const n = loopNoise();
+    const lp = filtered("lowpass", 220);
+    const g = ctx.createGain();
+    g.gain.value = 0.25;
+    n.connect(lp).connect(g).connect(out);
+    return [n, lfo(0.05, 0.1, g.gain)];
   },
 };
 function startSynth(spec, volume) {
