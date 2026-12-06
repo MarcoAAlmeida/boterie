@@ -1,0 +1,217 @@
+{
+  "note": "Sound cues for The Last Fare. A cue without 'file' shows its caption in the player.",
+  "cues": {
+    "title": {
+      "type": "music",
+      "caption_pt": "tema de Dalva",
+      "caption_en": "Dalva's theme",
+      "desc": "Main theme, title_11 (ACE-Step 1.5 Base, no LoRA, seed 11).",
+      "file": "/audio/music/title.mp3",
+      "volume": 0.8
+    },
+    "rank": {
+      "type": "music",
+      "caption_pt": "piano e baixo, devagar",
+      "caption_en": "slow piano and bass",
+      "desc": "Underscore cut from title_11: piano and bass only, the trumpet (M1) enters on 'Me chamo Dalva'."
+    },
+    "pulse": {
+      "type": "music",
+      "caption_pt": "um baixo lento, como um coração",
+      "caption_en": "a slow bass pulse, like a heartbeat",
+      "desc": "Pier: one slow bass pulse, almost nothing."
+    },
+    "tension": {
+      "type": "music",
+      "caption_pt": "baixo nervoso, trompete abafado",
+      "caption_en": "nervous bass, muted trumpet stabs",
+      "desc": "Roadblock: walking bass ostinato, muted trumpet stabs, brushes."
+    },
+    "radio": {
+      "type": "music",
+      "caption_pt": "um bolero baixinho no rádio do saguão",
+      "caption_en": "a bolero playing low on the lobby radio",
+      "desc": "Hotel: diegetic 1950s bolero or samba-canção through a small radio."
+    },
+    "dawn": {
+      "type": "music",
+      "caption_pt": "trompete sozinho, ao amanhecer",
+      "caption_en": "a lone trumpet at dawn",
+      "desc": "Bridge: M1 on a solo trumpet, rubato, very sparse."
+    },
+    "end": {
+      "type": "music",
+      "caption_pt": "a última frase do tema",
+      "caption_en": "the theme's last phrase",
+      "desc": "Ending tag cut from title_11, under FIM."
+    },
+    "blackcar": {
+      "type": "sfx",
+      "caption_pt": "duas notas graves: o carro preto",
+      "caption_en": "two low notes: the black car",
+      "desc": "M3: two low notes, bass and low brass."
+    },
+    "headlights": {
+      "type": "sfx",
+      "caption_pt": "faróis na névoa, um acorde de metais",
+      "caption_en": "headlights in the fog, a brass chord",
+      "desc": "Stinger on the headlights clip."
+    },
+    "comic": {
+      "type": "sfx",
+      "caption_pt": "um pizzicato desajeitado",
+      "caption_en": "a clumsy pizzicato",
+      "desc": "Small comic beat on Moura's 'Boa noite, motor...'."
+    },
+    "amb-rank": {
+      "type": "amb",
+      "caption_pt": "garoa no teto, um poste zumbindo",
+      "caption_en": "drizzle on the roof, a buzzing streetlamp",
+      "desc": "Taxi rank at 2 a.m.: fog, drizzle, streetlamp hum, distant traffic."
+    },
+    "amb-pier": {
+      "type": "amb",
+      "caption_pt": "água batendo, um apito de navio ao longe",
+      "caption_en": "lapping water, a distant foghorn",
+      "desc": "Pier: water, foghorn, creaking ropes."
+    },
+    "amb-road": {
+      "type": "amb",
+      "caption_pt": "motor em marcha lenta, vento",
+      "caption_en": "idling engine, wind",
+      "desc": "Roadblock: engine idle, wind."
+    },
+    "amb-hotel": {
+      "type": "amb",
+      "caption_pt": "neon zumbindo, uma calha pingando",
+      "caption_en": "buzzing neon, a dripping gutter",
+      "desc": "Hotel doorway."
+    },
+    "amb-bridge": {
+      "type": "amb",
+      "caption_pt": "vento, o rio lá embaixo",
+      "caption_en": "wind, the river below",
+      "desc": "Bridge at dawn: wind, river, a ship far away."
+    },
+    "amb-garage": {
+      "type": "amb",
+      "caption_pt": "silêncio de garagem, um pingo",
+      "caption_en": "garage silence, a drip",
+      "desc": "Garage at 6 a.m."
+    },
+    "door": {
+      "type": "sfx",
+      "caption_pt": "porta do carro",
+      "caption_en": "car door",
+      "desc": "Cab door."
+    },
+    "meter": {
+      "type": "sfx",
+      "caption_pt": "a bandeira do taxímetro desce",
+      "caption_en": "the meter flag clicks down",
+      "desc": "1950s taximeter flag ('bandeira')."
+    },
+    "engine": {
+      "type": "sfx",
+      "caption_pt": "o motor pega",
+      "caption_en": "the engine starts",
+      "desc": "Engine start."
+    },
+    "banknote": {
+      "type": "sfx",
+      "caption_pt": "uma nota no painel",
+      "caption_en": "a banknote on the dashboard",
+      "desc": "Paper note dropped on the dash."
+    },
+    "ticking": {
+      "type": "sfx",
+      "caption_pt": "o taxímetro tiquetaqueando",
+      "caption_en": "the meter ticking",
+      "desc": "Taximeter ticking while she waits."
+    },
+    "steps": {
+      "type": "sfx",
+      "caption_pt": "passos no cais",
+      "caption_en": "footsteps on the pier",
+      "desc": "Footsteps on wet planks."
+    },
+    "lighter": {
+      "type": "sfx",
+      "caption_pt": "um isqueiro",
+      "caption_en": "a lighter",
+      "desc": "Cigarette lighter in the black car."
+    },
+    "flashlight": {
+      "type": "sfx",
+      "caption_pt": "clique de lanterna",
+      "caption_en": "a flashlight click",
+      "desc": "Flashlight switched on."
+    },
+    "barrier": {
+      "type": "sfx",
+      "caption_pt": "o cavalete se levanta",
+      "caption_en": "the barrier lifts",
+      "desc": "Wooden roadblock barrier."
+    },
+    "phone": {
+      "type": "sfx",
+      "caption_pt": "um telefone fora do gancho",
+      "caption_en": "a phone off the hook",
+      "desc": "Dial tone from a dangling receiver."
+    },
+    "backdoor": {
+      "type": "sfx",
+      "caption_pt": "a porta dos fundos batendo",
+      "caption_en": "the back door banging",
+      "desc": "Door banging in the wind."
+    },
+    "tyres": {
+      "type": "sfx",
+      "caption_pt": "pneus na rua molhada",
+      "caption_en": "tyres on the wet street",
+      "desc": "Car pulling away fast."
+    },
+    "horn": {
+      "type": "sfx",
+      "caption_pt": "uma buzina",
+      "caption_en": "a horn",
+      "desc": "Car horn."
+    },
+    "siren": {
+      "type": "sfx",
+      "caption_pt": "uma sirene baixa",
+      "caption_en": "a low siren",
+      "desc": "1950s police siren, low and slow."
+    },
+    "bottles": {
+      "type": "sfx",
+      "caption_pt": "garrafas de leite tilintando",
+      "caption_en": "milk bottles clinking",
+      "desc": "Milk truck: clinking glass bottles."
+    },
+    "garagedoor": {
+      "type": "sfx",
+      "caption_pt": "o portão da garagem desce",
+      "caption_en": "the garage door rolls down",
+      "desc": "Rolling garage door."
+    },
+    "screwdriver": {
+      "type": "sfx",
+      "caption_pt": "chave de fenda no fecho",
+      "caption_en": "a screwdriver on the latch",
+      "desc": "Screwdriver forcing a latch."
+    },
+    "latch": {
+      "type": "sfx",
+      "caption_pt": "o fecho cede",
+      "caption_en": "the latch gives",
+      "desc": "Latch snapping open."
+    },
+    "page": {
+      "type": "sfx",
+      "caption_pt": "virar de página",
+      "caption_en": "a page turns",
+      "desc": "Magazine page turn (scene change)."
+    }
+  }
+}

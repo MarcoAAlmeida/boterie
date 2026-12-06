@@ -3,6 +3,7 @@
 import { Story } from "inkjs";
 import shotList from "../shots.json";
 import * as compiled from "./generated/index.js";
+import { initAudio, handleTag, stopAll, setMuted, isMuted } from "./audio.js";
 
 const UI = {
   pt: {
@@ -19,6 +20,7 @@ const UI = {
     motion: "Movimento",
     negative: "Negativo extra",
     tap: "toque para continuar",
+    sound: "som",
   },
   en: {
     name: "English",
@@ -34,6 +36,7 @@ const UI = {
     motion: "Motion",
     negative: "Extra negative",
     tap: "tap to continue",
+    sound: "sound",
   },
 };
 
@@ -73,7 +76,11 @@ function titleScreen(lang) {
       <h1>${ui.title}</h1>
       <p class="episode">${ui.episode}</p>
       <div class="langs"><button>${ui.start}</button></div>
+      <div class="captions cover-captions"></div>
     </section>`;
+  // The language click is a user gesture, so audio can start here.
+  initAudio(lang, app.querySelector(".captions"));
+  handleTag("music", "title");
   app.querySelector("button").onclick = () => play(lang);
 }
 
@@ -84,13 +91,20 @@ function play(lang) {
   lines = 0;
   app.innerHTML = `
     <div class="game">
-      <div class="stage"></div>
+      <div class="stage"><div class="captions"></div><button class="mute" title="${ui.sound}">${isMuted() ? "🔇" : "🔊"}</button></div>
       <div class="textbox"><div class="text"></div><div class="choices"></div><div class="hint">${ui.tap} ▼</div></div>
     </div>`;
   stage = app.querySelector(".stage");
   text = app.querySelector(".text");
   choices = app.querySelector(".choices");
   hint = app.querySelector(".hint");
+  initAudio(lang, app.querySelector(".stage .captions"));
+  const mute = app.querySelector(".mute");
+  mute.onclick = (e) => {
+    e.stopPropagation();
+    setMuted(!isMuted());
+    mute.textContent = isMuted() ? "🔇" : "🔊";
+  };
   app.querySelector(".textbox").onclick = () => step();
   step();
 }
@@ -98,11 +112,11 @@ function play(lang) {
 function showShot(id, isClip) {
   const s = shotList.shots[id];
   if (!s) {
-    stage.innerHTML = `<div class="card"><div class="badge">?? ${esc(id)}</div></div>`;
+    setStage(`<div class="card"><div class="badge">?? ${esc(id)}</div></div>`);
     return;
   }
   if (s.image) {
-    stage.innerHTML = `<img src="${esc(s.image)}" alt="${esc(id)}">`;
+    setStage(`<img src="${esc(s.image)}" alt="${esc(id)}">`);
     return;
   }
   const neg = s.negative_extra ? `<p class="neg">${ui.negative}: ${esc(s.negative_extra)}</p>` : "";
@@ -111,12 +125,21 @@ function showShot(id, isClip) {
        <p><b>${ui.last}:</b> ${esc(fill(s.last_frame))}</p>
        <p><b>${ui.motion}:</b> ${esc(s.motion)}</p>`
     : `<p class="prompt">${esc(fill(s.prompt))}</p>${neg}`;
-  stage.innerHTML = `
+  setStage(`
     <div class="card${isClip ? " clip" : ""}">
       <div class="badge">${isClip ? "▶ " + ui.clip : ui.image} · ${esc(id)}</div>
       <div class="framing">${esc(s.framing || "")}</div>
       ${body}
-    </div>`;
+    </div>`);
+}
+
+// Replaces the picture but keeps the caption layer and the mute button.
+function setStage(html) {
+  stage.querySelector(".shot")?.remove();
+  const d = document.createElement("div");
+  d.className = "shot";
+  d.innerHTML = html;
+  stage.prepend(d);
 }
 
 function addLine(line, cls = "") {
@@ -141,6 +164,8 @@ function render(line, tags) {
       showShot(val, false);
     } else if (key === "clip") {
       showShot(val, true);
+    } else {
+      handleTag(key, val);
     }
   }
   if (line) addLine(line, tags.some((t) => t.trim() === "end") ? "end" : "");
@@ -189,6 +214,7 @@ function step() {
     b.textContent = ui.restart;
     b.onclick = (e) => {
       e.stopPropagation();
+      stopAll();
       languageScreen();
     };
     choices.append(b);
