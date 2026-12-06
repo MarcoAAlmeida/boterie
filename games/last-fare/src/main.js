@@ -1,9 +1,17 @@
-// Placeholder player: ink story + shot cards. Real images replace cards when
-// shots.json gets an "image" path (served from public/).
+// The Last Fare player: a landscape visual novel.
+// - One stage, 900 logical px tall; its width follows the screen shape (3:2 to 20:9), then the
+//   whole stage is scaled to fit the window (screen.js fit), so it reads the same on desktop and
+//   on a phone held sideways.
+// - The picture fills the stage (crossfade + slow pan between shots); the text box sits over the
+//   lower third; choices appear over the picture.
+// - Text is Dalva typing her account: letters with key clicks; a tap while she types finishes the
+//   beat. Each tap shows the next beat (up to about BEAT characters, never across a shot change).
+// - Comforts: history log, auto-advance, volume, fullscreen, and a save at every choice.
 import { Story } from "inkjs";
 import shotList from "../shots.json";
 import * as compiled from "./generated/index.js";
 import { initAudio, handleTag, stopAll, setVolume, getVolume, typeKey, typeReturn, typeBell } from "./audio.js";
+import { fit, goFullscreen, toggleFullscreen, isTouch } from "./screen.js";
 
 const UI = {
   pt: {
@@ -11,155 +19,230 @@ const UI = {
     presents: "Revista Tal Qual apresenta",
     title: "A Última Corrida",
     episode: "Episódio 1",
+    tapToStart: "toque para começar",
     start: "Começar",
+    resume: "Continuar",
     restart: "Recomeçar",
-    image: "IMAGEM A GERAR",
+    menu: "Menu",
+    picture: "IMAGEM A GERAR",
     clip: "CLIPE A GERAR",
-    first: "Primeiro quadro",
-    last: "Último quadro",
-    motion: "Movimento",
-    negative: "Negativo extra",
-    tap: "toque para continuar",
-    sound: "som",
+    log: "Registro",
+    auto: "Auto",
+    full: "Tela cheia",
+    close: "Fechar",
+    sound: "Som",
+    soon: "em breve",
   },
   en: {
     name: "English",
     presents: "Revista Tal Qual presents",
     title: "The Last Fare",
     episode: "Episode 1",
+    tapToStart: "tap to start",
     start: "Start",
+    resume: "Continue",
     restart: "Start over",
-    image: "IMAGE TO GENERATE",
-    clip: "CLIP TO GENERATE",
-    first: "First frame",
-    last: "Last frame",
-    motion: "Motion",
-    negative: "Extra negative",
-    tap: "tap to continue",
-    sound: "sound",
+    menu: "Menu",
+    picture: "PICTURE TO MAKE",
+    clip: "CLIP TO MAKE",
+    log: "Log",
+    auto: "Auto",
+    full: "Fullscreen",
+    close: "Close",
+    sound: "Sound",
+    soon: "soon",
   },
 };
 
-const app = document.getElementById("app");
-const recipe = shotList.recipe;
+const SAVE = "lf-save-v1";
+const BEAT = 400; // characters per tap at most; the box size usually decides first (fits)
+const CPS = 45; // typing speed, letters per second
+const SHOW_PROMPTS = new URLSearchParams(location.search).has("prompts");
 const NAMES = { dalva: "Dalva", aurelio: "Aurélio" };
 const fill = (s) => (s || "").replace(/\{(\w+)\}/g, (m, k) => NAMES[k] || m);
-const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const url = (f) => import.meta.env.BASE_URL + f.replace(/^\//, "");
 
-let story, ui, stage, text, choices, hint;
-let taps = 0, lines = 0; // exposed for the click-count test (old player: one tap per line)
+const stage = document.getElementById("stage");
+fit(stage);
+
+let lang = "pt";
+let ui = UI.pt;
+let story = null;
+let el = {}; // the game screen's elements
+let pending = null; // a line whose cutscene/clip tag waits for the next tap
+let shotId = null;
+let musicId = null;
+let history = []; // [{ text, cls }]
+let autoOn = false;
+let autoTimer = null;
+let taps = 0;
+let lines = 0;
 Object.defineProperty(window, "__taps", { get: () => ({ taps, lines }) });
 
-function languageScreen() {
-  app.innerHTML = `
+// ---------- screens ----------
+
+function splash() {
+  stage.innerHTML = `
     <section class="cover">
-      <p class="kicker">Revista Tal Qual</p>
-      <h1>A Última Corrida<br><span>The Last Fare</span></h1>
-      <div class="langs"></div>
+      <div class="cover-art" style="background-image:url('${url("art/cover.jpg")}')"></div>
+      <div class="cover-text">
+        <p class="kicker">Revista Tal Qual</p>
+        <h1>A Última Corrida</h1>
+        <p class="sub">The Last Fare</p>
+        <p class="blink">toque para começar · tap to start</p>
+      </div>
     </section>`;
-  const box = app.querySelector(".langs");
-  for (const [code, t] of Object.entries(UI)) {
+  stage.onclick = () => {
+    stage.onclick = null;
+    initAudio(lang, null);
+    handleTag("music", "title");
+    musicId = "title";
+    menu();
+  };
+}
+
+function menu() {
+  const saved = localStorage.getItem(SAVE);
+  stage.innerHTML = `
+    <section class="cover">
+      <div class="cover-art" style="background-image:url('${url("art/cover.jpg")}')"></div>
+      <div class="cover-text">
+        <p class="kicker">${ui.presents}</p>
+        <h1>${ui.title}</h1>
+        <p class="sub">${ui.episode}</p>
+        <div class="menu"></div>
+        <label class="volume">🔊 <input type="range" min="0" max="1" step="0.05" value="${getVolume()}"></label>
+      </div>
+    </section>`;
+  const box = stage.querySelector(".menu");
+  const add = (label, fn, disabled = false) => {
     const b = document.createElement("button");
-    b.textContent = compiled[code] ? t.name : `${t.name} (em breve / soon)`;
-    b.disabled = !compiled[code];
-    b.onclick = () => titleScreen(code);
+    b.textContent = label;
+    b.disabled = disabled;
+    b.onclick = (e) => {
+      e.stopPropagation();
+      fn();
+    };
     box.append(b);
+  };
+  if (saved) add(ui.resume, () => play(JSON.parse(saved)));
+  for (const [code, t] of Object.entries(UI)) {
+    add(compiled[code] ? `${ui.start} · ${t.name}` : `${t.name} (${t.soon})`, () => setLang(code) || play(null), !compiled[code]);
   }
+  stage.querySelector(".volume input").oninput = (e) => setVolume(Number(e.target.value));
 }
 
-function titleScreen(lang) {
-  ui = UI[lang];
-  document.documentElement.lang = lang === "pt" ? "pt-BR" : "en";
-  app.innerHTML = `
-    <section class="cover">
-      <p class="kicker">${ui.presents}</p>
-      <h1>${ui.title}</h1>
-      <p class="episode">${ui.episode}</p>
-      <div class="langs"><button>${ui.start}</button></div>
-      <div class="captions cover-captions"></div>
-      <label class="volume cover-volume">🔊<input type="range" min="0" max="1" step="0.05" value="${getVolume()}"></label>
-    </section>`;
-  // The language click is a user gesture, so audio can start here.
-  initAudio(lang, app.querySelector(".captions"));
-  handleTag("music", "title");
-  app.querySelector(".cover-volume input").oninput = (e) => setVolume(Number(e.target.value));
-  app.querySelector("button").onclick = () => play(lang);
+function setLang(code) {
+  lang = code;
+  ui = UI[code];
+  document.documentElement.lang = code === "pt" ? "pt-BR" : "en";
 }
 
-function play(lang) {
+function play(save) {
+  if (save) setLang(save.lang);
   story = new Story(compiled[lang]);
   pending = null;
-  stopTyping();
+  history = [];
   taps = 0;
   lines = 0;
-  app.innerHTML = `
-    <div class="game">
-      <div class="stage"><div class="captions"></div><label class="volume" title="${ui.sound}">🔊<input type="range" min="0" max="1" step="0.05" value="${getVolume()}"></label></div>
-      <div class="textbox"><div class="text"></div><div class="choices"></div><div class="hint">${ui.tap} ▼</div></div>
-    </div>`;
-  stage = app.querySelector(".stage");
-  text = app.querySelector(".text");
-  choices = app.querySelector(".choices");
-  hint = app.querySelector(".hint");
-  initAudio(lang, app.querySelector(".stage .captions"));
-  const vol = app.querySelector(".volume");
-  vol.onclick = (e) => e.stopPropagation();
-  vol.querySelector("input").oninput = (e) => setVolume(Number(e.target.value));
-  app.querySelector(".textbox").onclick = () => step();
-  step();
+  stopTyping();
+  stage.innerHTML = `
+    <section class="game">
+      <div class="pic"></div>
+      <div class="captions"></div>
+      <div class="hud">
+        <button class="b-log" title="${ui.log}">☰ ${ui.log}</button>
+        <button class="b-auto" title="${ui.auto}">▶ ${ui.auto}</button>
+        <label class="volume" title="${ui.sound}">🔊 <input type="range" min="0" max="1" step="0.05" value="${getVolume()}"></label>
+        <button class="b-full" title="${ui.full}">⛶</button>
+        <button class="b-menu" title="${ui.menu}">✕</button>
+      </div>
+      <div class="box"><div class="text"></div><div class="text measure" aria-hidden="true"></div><div class="hint">▼</div></div>
+      <div class="choices"></div>
+      <div class="log" hidden><div class="log-inner"></div><button class="b-close">${ui.close}</button></div>
+    </section>`;
+  el = Object.fromEntries(
+    ["pic", "captions", "box", "text", "measure", "hint", "choices", "log"].map((k) => [k, stage.querySelector("." + k)]),
+  );
+  initAudio(lang, el.captions);
+  const hud = stage.querySelector(".hud");
+  hud.onclick = (e) => e.stopPropagation();
+  hud.querySelector(".volume input").oninput = (e) => setVolume(Number(e.target.value));
+  hud.querySelector(".b-log").onclick = openLog;
+  hud.querySelector(".b-auto").onclick = (e) => {
+    autoOn = !autoOn;
+    e.currentTarget.classList.toggle("on", autoOn);
+    if (autoOn && !typing.length && !el.choices.childElementCount) scheduleAuto();
+    if (!autoOn) clearTimeout(autoTimer);
+  };
+  hud.querySelector(".b-full").onclick = toggleFullscreen;
+  if (isTouch) hud.querySelector(".b-full").hidden = true; // phones go fullscreen by themselves
+  hud.querySelector(".b-menu").onclick = () => {
+    clearTimeout(autoTimer);
+    stopTyping();
+    menu();
+  };
+  el.log.onclick = (e) => e.stopPropagation();
+  el.log.querySelector(".b-close").onclick = () => (el.log.hidden = true);
+  stage.querySelector(".game").onclick = () => step();
+
+  if (save) {
+    story.state.LoadJson(save.state);
+    history = save.history || [];
+    if (save.shot) showShot(save.shot, false, true);
+    if (save.music) {
+      handleTag("music", save.music);
+      musicId = save.music;
+    }
+    el.text.textContent = save.text || "";
+    showChoices();
+  } else {
+    if (musicId !== "title") handleTag("music", "title");
+    step();
+  }
 }
 
-function showShot(id, isClip) {
+// ---------- pictures ----------
+
+function showShot(id, isClip, instant = false) {
+  shotId = id;
   const s = shotList.shots[id];
-  if (!s) {
-    setStage(`<div class="card"><div class="badge">?? ${esc(id)}</div></div>`);
-    return;
+  const layer = document.createElement("div");
+  layer.className = "shot" + (instant ? " in" : "");
+  if (s?.video) {
+    layer.innerHTML = `<video src="${esc(url(s.video))}" autoplay muted playsinline></video>`;
+  } else if (s?.image) {
+    layer.innerHTML = `<img src="${esc(url(s.image))}" alt="">`;
+    layer.classList.add("kb", `kb${Math.floor(Math.random() * 4)}`); // slow pan/zoom, varied
+  } else {
+    layer.classList.add("placeholder", isClip ? "is-clip" : "is-pic");
+    const detail = SHOW_PROMPTS && s ? `<p class="prompt">${esc(fill(isClip ? s.motion || s.first_frame : s.prompt))}</p>` : "";
+    layer.innerHTML = `
+      <div class="ph-label">${isClip ? "▶ " + ui.clip : ui.picture}</div>
+      <div class="ph-id">${esc(id)}</div>
+      <div class="ph-framing">${esc(s?.framing || "")}</div>${detail}`;
   }
-  if (s.image) {
-    setStage(`<img src="${esc(s.image)}" alt="${esc(id)}">`);
-    return;
-  }
-  const neg = s.negative_extra ? `<p class="neg">${ui.negative}: ${esc(s.negative_extra)}</p>` : "";
-  const body = isClip
-    ? `<p><b>${ui.first}:</b> ${esc(fill(s.first_frame))}</p>
-       <p><b>${ui.last}:</b> ${esc(fill(s.last_frame))}</p>
-       <p><b>${ui.motion}:</b> ${esc(s.motion)}</p>`
-    : `<p class="prompt">${esc(fill(s.prompt))}</p>${neg}`;
-  setStage(`
-    <div class="card${isClip ? " clip" : ""}">
-      <div class="badge">${isClip ? "▶ " + ui.clip : ui.image} · ${esc(id)}</div>
-      <div class="framing">${esc(s.framing || "")}</div>
-      ${body}
-    </div>`);
+  el.pic.append(layer);
+  requestAnimationFrame(() => layer.classList.add("in"));
+  // drop older layers once the new one has faded in
+  const old = [...el.pic.children].slice(0, -1);
+  setTimeout(() => old.forEach((o) => o.remove()), 900);
 }
 
-// Replaces the picture but keeps the caption layer and the mute button.
-function setStage(html) {
-  stage.querySelector(".shot")?.remove();
-  const d = document.createElement("div");
-  d.className = "shot";
-  d.innerHTML = html;
-  stage.prepend(d);
-}
+// ---------- text ----------
 
-// Dalva is typing her account: lines appear letter by letter with key clicks. A tap while
-// she types finishes the beat at once, so the tap count doesn't grow for impatient players.
-const CPS = 45;
 let typing = []; // [{ p, text, i }]
 let typer = null;
-let onTyped = null; // runs when the beat is fully on the page
+let onTyped = null;
 
 function addLine(line, cls = "") {
-  if (cls !== "chosen") lines++;
+  lines++;
+  history.push({ text: line, cls });
   const p = document.createElement("p");
   if (cls) p.className = cls;
-  text.append(p);
-  if (cls === "chosen") {
-    p.textContent = line;
-    text.scrollTop = text.scrollHeight;
-    return;
-  }
   p.classList.add("typing");
+  el.text.append(p);
   typing.push({ p, text: line, i: 0 });
   if (!typer) typer = setInterval(typeTick, 1000 / CPS);
 }
@@ -179,7 +262,6 @@ function typeTick() {
       return doneTyping();
     }
   }
-  text.scrollTop = text.scrollHeight;
 }
 
 function stopTyping() {
@@ -196,36 +278,40 @@ function doneTyping() {
   }
   const f = onTyped;
   stopTyping();
-  text.scrollTop = text.scrollHeight;
   f?.();
 }
 
-// Each tap shows a short beat (lines up to about BEAT characters), stopping early
-// when a new shot comes so the picture never changes under unread text.
-const BEAT = 220;
-let pending = null; // a line whose cutscene/clip tag must wait for the next tap
-
 function render(line, tags) {
   for (const tag of tags) {
-    const [key, val] = tag.split(":").map((x) => x.trim());
-    if (key === "cutscene") {
-      text.innerHTML = "";
-      showShot(val, false);
-    } else if (key === "clip") {
-      showShot(val, true);
-    } else {
-      handleTag(key, val);
-    }
+    const [key, ...rest] = tag.split(":");
+    const k = key.trim();
+    const val = rest.join(":").trim();
+    if (k === "cutscene") showShot(val, false);
+    else if (k === "clip") showShot(val, true);
+    else if (k === "music") {
+      musicId = val === "none" ? null : val;
+      handleTag(k, val);
+    } else handleTag(k, val);
   }
   if (line) addLine(line, tags.some((t) => t.trim() === "end") ? "end" : "");
 }
 
+// ---------- flow ----------
+
 function step() {
+  if (!el.log.hidden) return;
   if (typing.length) return doneTyping();
-  if (choices.childElementCount) return;
+  if (el.choices.childElementCount) return;
+  if (!story.canContinue && !pending) return;
+  clearTimeout(autoTimer);
   taps++;
+  goFullscreen(); // phones: needs a tap, and works only from a finger lift (screen.js)
+  el.text.innerHTML = "";
+  el.measure.innerHTML = "";
+  el.hint.hidden = true;
   let shown = 0;
   if (pending) {
+    fits(pending.line);
     render(pending.line, pending.tags);
     shown += pending.line.length;
     pending = null;
@@ -234,55 +320,103 @@ function step() {
     const line = story.Continue().trim();
     const tags = [...story.currentTags];
     const newShot = tags.some((t) => /^(cutscene|clip)\s*:/.test(t.trim()));
-    if (newShot && shown > 0) {
+    // a new shot, or a line that would overflow the box, waits for the next tap
+    if (shown > 0 && (newShot || (line && !fits(line)))) {
       pending = { line, tags };
       break;
     }
+    if (shown === 0) fits(line);
     render(line, tags);
     shown += line.length;
   }
-  hint.hidden = true;
   if (typing.length) onTyped = afterBeat;
   else afterBeat();
 }
 
+// Adds the line to the hidden copy of the text box; false (and removed) if it would overflow.
+function fits(line) {
+  const p = document.createElement("p");
+  p.textContent = line;
+  el.measure.append(p);
+  if (el.measure.scrollHeight <= el.text.clientHeight + 2) return true;
+  p.remove();
+  return false;
+}
+
 function afterBeat() {
   if (story.canContinue || pending) {
-    hint.hidden = false;
+    el.hint.hidden = false;
+    if (autoOn) scheduleAuto();
     return;
   }
-  hint.hidden = true;
-  if (story.currentChoices.length) {
-    for (const c of story.currentChoices) {
-      const b = document.createElement("button");
-      b.textContent = c.text;
-      b.onclick = (e) => {
-        e.stopPropagation();
-        choices.innerHTML = "";
-        addLine("› " + c.text, "chosen");
+  showChoices();
+}
+
+function scheduleAuto() {
+  clearTimeout(autoTimer);
+  const len = el.text.textContent.length;
+  autoTimer = setTimeout(() => autoOn && step(), 1200 + len * 35);
+}
+
+function showChoices() {
+  el.hint.hidden = true;
+  el.choices.innerHTML = "";
+  const list = story.currentChoices;
+  if (list.length) {
+    save();
+    for (const c of list) {
+      button(c.text, () => {
+        history.push({ text: "› " + c.text, cls: "chosen" });
+        el.choices.innerHTML = "";
         story.ChooseChoiceIndex(c.index);
         step();
-      };
-      choices.append(b);
+      });
     }
   } else {
-    const b = document.createElement("button");
-    b.textContent = ui.restart;
-    b.onclick = (e) => {
-      e.stopPropagation();
+    localStorage.removeItem(SAVE); // the episode is over
+    button(ui.restart, () => {
       stopAll();
-      stopTyping();
-      languageScreen();
-    };
-    choices.append(b);
+      musicId = null;
+      play(null);
+    });
+    button(ui.menu, () => menu());
   }
 }
 
+function button(label, fn) {
+  const b = document.createElement("button");
+  b.textContent = label;
+  b.onclick = (e) => {
+    e.stopPropagation();
+    fn();
+  };
+  el.choices.append(b);
+}
+
+function save() {
+  localStorage.setItem(
+    SAVE,
+    JSON.stringify({ lang, state: story.state.toJson(), shot: shotId, music: musicId, text: el.text.textContent, history }),
+  );
+}
+
+function openLog() {
+  const inner = el.log.querySelector(".log-inner");
+  inner.innerHTML = history.map((h) => `<p class="${h.cls}">${esc(h.text)}</p>`).join("");
+  el.log.hidden = false;
+  inner.scrollTop = inner.scrollHeight;
+}
+
 document.addEventListener("keydown", (e) => {
-  if ((e.key === " " || e.key === "Enter") && story && text?.isConnected) {
+  if (!el.text?.isConnected) return;
+  if (e.key === " " || e.key === "Enter") {
     e.preventDefault();
     step();
+  } else if (e.key === "h" || e.key === "H") {
+    el.log.hidden ? openLog() : (el.log.hidden = true);
+  } else if (e.key === "Escape") {
+    el.log.hidden = true;
   }
 });
 
-languageScreen();
+splash();
