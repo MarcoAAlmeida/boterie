@@ -1,0 +1,53 @@
+{
+  "batches_per_cell": 1,
+  "batch_size": 4,
+  "steps": 4,
+  "sampler": "euler",
+  "scheduler": "simple",
+  "negative": "",
+  "same_seeds": true,
+  "prefix": "",
+  "models": {
+    "qwen": {
+      "ckpt": "-",
+      "cfg": 1.0
+    }
+  },
+  "name": "last-fare/last-fare-dalva-dataset-3",
+  "workflow": "studio/workflows/qwen-edit-2511.api.json",
+  "note": "Dalva dataset close-ups: single-image edits from a head-and-shoulders crop of dataset front #1.",
+  "concepts": {
+    "close-neutral": {
+      "reference": "studio/outputs/last-fare/refs/dalva-headshoulders-crop.png",
+      "text": "Her expression is calm and composed, looking straight at the viewer. Redraw this picture as a sharp, detailed head-and-shoulders painting of the same woman, at the same camera distance as this crop, the camera at eye level. Keep her face, age, jet-black waved hair, yellow cap with black visor and brass button, gold earrings, red lips, yellow jacket and white collar exactly the same. Plain light grey background. 1950s pulp magazine painting, gouache and oil, visible brushstrokes, no text."
+    },
+    "close-wary": {
+      "reference": "studio/outputs/last-fare/refs/dalva-headshoulders-crop.png",
+      "text": "Her expression is wary: eyes narrowed with suspicion, glancing sideways, lips pressed together. Redraw this picture as a sharp, detailed head-and-shoulders painting of the same woman, at the same camera distance as this crop, the camera at eye level. Keep her face, age, jet-black waved hair, yellow cap with black visor and brass button, gold earrings, red lips, yellow jacket and white collar exactly the same. Plain light grey background. 1950s pulp magazine painting, gouache and oil, visible brushstrokes, no text."
+    },
+    "close-sly": {
+      "reference": "studio/outputs/last-fare/refs/dalva-headshoulders-crop.png",
+      "text": "Her expression is a sly, knowing half-smile, one corner of the mouth raised, amused eyes. Redraw this picture as a sharp, detailed head-and-shoulders painting of the same woman, at the same camera distance as this crop, the camera at eye level. Keep her face, age, jet-black waved hair, yellow cap with black visor and brass button, gold earrings, red lips, yellow jacket and white collar exactly the same. Plain light grey background. 1950s pulp magazine painting, gouache and oil, visible brushstrokes, no text."
+    },
+    "close-startled": {
+      "reference": "studio/outputs/last-fare/refs/dalva-headshoulders-crop.png",
+      "text": "Her expression is startled: eyes wide open, eyebrows raised high, lips parted in a gasp. Redraw this picture as a sharp, detailed head-and-shoulders painting of the same woman, at the same camera distance as this crop, the camera at eye level. Keep her face, age, jet-black waved hair, yellow cap with black visor and brass button, gold earrings, red lips, yellow jacket and white collar exactly the same. Plain light grey background. 1950s pulp magazine painting, gouache and oil, visible brushstrokes, no text."
+    },
+    "close-laugh": {
+      "reference": "studio/outputs/last-fare/refs/dalva-headshoulders-crop.png",
+      "text": "She laughs openly, eyes crinkled with amusement, mouth open. Redraw this picture as a sharp, detailed head-and-shoulders painting of the same woman, at the same camera distance as this crop, the camera at eye level. Keep her face, age, jet-black waved hair, yellow cap with black visor and brass button, gold earrings, red lips, yellow jacket and white collar exactly the same. Plain light grey background. 1950s pulp magazine painting, gouache and oil, visible brushstrokes, no text."
+    },
+    "close-glow": {
+      "reference": "studio/outputs/last-fare/refs/dalva-headshoulders-crop.png",
+      "text": "She looks down in awe, lips parted, her face lit from below by a warm golden glow; the background dark instead of grey. Redraw this picture as a sharp, detailed head-and-shoulders painting of the same woman, at the same camera distance as this crop, the camera at eye level. Keep her face, age, jet-black waved hair, yellow cap with black visor and brass button, gold earrings, red lips, yellow jacket and white collar exactly the same. Plain light grey background. 1950s pulp magazine painting, gouache and oil, visible brushstrokes, no text."
+    },
+    "close-34": {
+      "reference": "studio/outputs/last-fare/refs/dalva-headshoulders-crop.png",
+      "text": "Her head and shoulders are turned to a three-quarter view to the left, calm expression. Redraw this picture as a sharp, detailed head-and-shoulders painting of the same woman, at the same camera distance as this crop, the camera at eye level. Keep her face, age, jet-black waved hair, yellow cap with black visor and brass button, gold earrings, red lips, yellow jacket and white collar exactly the same. Plain light grey background. 1950s pulp magazine painting, gouache and oil, visible brushstrokes, no text."
+    },
+    "close-profile": {
+      "reference": "studio/outputs/last-fare/refs/dalva-headshoulders-crop.png",
+      "text": "Her head and shoulders are turned to a true side profile facing left, calm expression. Redraw this picture as a sharp, detailed head-and-shoulders painting of the same woman, at the same camera distance as this crop, the camera at eye level. Keep her face, age, jet-black waved hair, yellow cap with black visor and brass button, gold earrings, red lips, yellow jacket and white collar exactly the same. Plain light grey background. 1950s pulp magazine painting, gouache and oil, visible brushstrokes, no text."
+    }
+  }
+}
