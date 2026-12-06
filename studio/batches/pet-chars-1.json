@@ -1,0 +1,35 @@
+{
+  "name": "pet-chars-1",
+  "note": "Pet shop chase storyboard, characters: big shopkeeper (hippo / bear) and the escaping bird (parrot / cockatiel / toucan). NoobAI 1.0, two styles, same seeds per concept.",
+  "workflow": "studio/workflows/sdxl-basic.api.json",
+  "width": 832,
+  "height": 1216,
+  "batches_per_cell": 1,
+  "batch_size": 4,
+  "steps": 28,
+  "sampler": "euler_ancestral",
+  "scheduler": "normal",
+  "same_seeds": true,
+  "prefix": "masterpiece, best quality, newest, absurdres, highres, safe, solo, full body, standing, white background, simple background, ",
+  "negative": "nsfw, worst quality, old, early, low quality, lowres, signature, username, logo, text, watermark, bad hands, mutated hands, ambiguous form, semi-anthro, feral, animal focus, quadruped, realistic, photo, cleavage, cigarette, weapon, gun, police, handcuffs",
+  "models": {
+    "canon": {
+      "ckpt": "NoobAI-XL-v1.0.safetensors",
+      "cfg": 5.5,
+      "style": "chibi, super deformed, 2-head proportion, soft flat colors, thin dark outlines, light cel shading, "
+    },
+    "sprite": {
+      "ckpt": "NoobAI-XL-v1.0.safetensors",
+      "cfg": 5.5,
+      "style": "chibi, flat color, thick outlines, simple shading, game sprite style, "
+    }
+  },
+  "concepts": {
+    "hippo": "anthro hippopotamus, male, huge round body, very tall and wide, gentle smile, small round ears, lavender purple skin, light pink snout, overalls, denim overalls with chest pocket, small hamster peeking out of chest pocket, striped shirt, rolled sleeves, big boots, holding a long-handled butterfly net",
+    "bear": "anthro bear, male, huge round body, very tall and wide, gentle smile, slate blue fur, cream snout, fluffy beard, overalls, denim overalls with chest pocket, small hamster peeking out of chest pocket, flannel shirt, rolled sleeves, big boots, holding a long-handled butterfly net",
+    "hippo-apron": "anthro hippopotamus, male, huge round body, very tall and wide, cheerful, round glasses, periwinkle blue skin, light pink snout, long shop apron with pockets, name tag, bow tie, holding a bag of birdseed, bass guitar strap on back",
+    "parrot": "anthro parrot, bird, small and slim, teal and green feathers, yellow beak, red tail feathers, cheeky grin, wings as arms, tiny sneakers, open vest, mid-air, flapping wings",
+    "cockatiel": "anthro cockatiel, bird, small and slim, green feathers, yellow crest, orange cheek patches, cheeky grin, wings as arms, tiny sneakers, small scarf-free hoodie, jumping",
+    "toucan": "anthro toucan, bird, small and slim, teal and black feathers, big orange and yellow beak, cheeky grin, wings as arms, tiny sneakers, keyboard keytar strapped on back, running"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "batches_per_cell": 1,
+  "batch_size": 4,
+  "steps": 4,
+  "sampler": "euler",
+  "scheduler": "simple",
+  "negative": "",
+  "same_seeds": true,
+  "prefix": "",
+  "models": {
+    "qwen": {
+      "ckpt": "-",
+      "cfg": 1.0
+    }
+  },
+  "name": "pet-qwen-6",
+  "workflow": "studio/workflows/qwen-edit-2511.api.json",
+  "note": "Fixes and side masters: hamster sheet without the toucan legs/keyboards; side views facing right for hamster and hippo.",
+  "concepts": {
+    "hamster-fix": {
+      "reference": "studio/characters/pet/ref/hamster-pick.png",
+      "text": "Fix this character sheet: in the back view at the top left, replace the long black legs and the sneakers with the same short stubby hamster legs and tiny pink feet as in the other views, so the whole hamster is short and round. Remove both keyboards on the right side and leave plain white there. Change nothing else."
+    },
+    "hamster-side": {
+      "reference": "studio/characters/pet/ref/hamster-pick.png",
+      "text": "Draw this hamster once, standing, seen exactly from the side, facing right, in profile, as a game sprite reference. Keep him exactly the same: golden orange and cream fur, big round black eyes, pink blush cheeks, small round pink ears, red hoodie with drawstrings and a front pocket, yellow sunflower backpack, short stubby legs with tiny pink feet, no shoes, small round chibi body, thick black outlines, flat colours. Full body, plain white background, nothing else in the picture, one single character, no text."
+    },
+    "hamster-side-run": {
+      "reference": "studio/characters/pet/ref/hamster-pick.png",
+      "text": "Draw this hamster once, running fast to the right, seen exactly from the side, in profile, leaning forward, ears back. Keep him exactly the same: golden orange and cream fur, big round black eyes, pink blush cheeks, small round pink ears, red hoodie with drawstrings and a front pocket, yellow sunflower backpack, short stubby legs with tiny pink feet, no shoes, small round chibi body, thick black outlines, flat colours. Full body, plain white background, nothing else in the picture, one single character, no text."
+    },
+    "hippo-side": {
+      "reference": "studio/characters/pet/ref/hippo-pick.png",
+      "text": "Draw this hippo once, standing, seen exactly from the side, facing right, in profile, as a game sprite reference, the net held upright in his front hand. Keep him exactly the same: lavender purple skin, big light pink snout, small pink ears, sleepy half-closed eyes, gentle smile, light blue and white striped shirt with rolled sleeves, blue denim overalls with a chest pocket where a tiny hamster peeks out, teal high-top sneakers, very wide round body, holding the long-handled butterfly net, thick black outlines, flat colours. Full body, plain white background, nothing else in the picture, one single character, no text."
+    },
+    "hippo-side-walk": {
+      "reference": "studio/characters/pet/ref/hippo-pick.png",
+      "text": "Draw this hippo once, walking to the right with a determined stride, seen exactly from the side, in profile, the net raised ready to swoop. Keep him exactly the same: lavender purple skin, big light pink snout, small pink ears, sleepy half-closed eyes, gentle smile, light blue and white striped shirt with rolled sleeves, blue denim overalls with a chest pocket where a tiny hamster peeks out, teal high-top sneakers, very wide round body, holding the long-handled butterfly net, thick black outlines, flat colours. Full body, plain white background, nothing else in the picture, one single character, no text."
+    }
+  }
+}

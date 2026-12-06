@@ -1,0 +1,35 @@
+{
+  "name": "pet-scenes-1",
+  "note": "Pet shop chase storyboard, places and moments (side view, platformer feel). NoobAI 1.0, two styles.",
+  "workflow": "studio/workflows/sdxl-basic.api.json",
+  "width": 1216,
+  "height": 832,
+  "batches_per_cell": 1,
+  "batch_size": 4,
+  "steps": 28,
+  "sampler": "euler_ancestral",
+  "scheduler": "normal",
+  "same_seeds": true,
+  "prefix": "masterpiece, best quality, newest, absurdres, highres, safe, side view, 2d platformer game screenshot, wide shot, ",
+  "negative": "nsfw, worst quality, old, early, low quality, lowres, signature, username, logo, text, watermark, bad hands, mutated hands, ambiguous form, semi-anthro, feral, animal focus, quadruped, realistic, photo, cleavage, cigarette, weapon, gun, police, handcuffs",
+  "models": {
+    "canon": {
+      "ckpt": "NoobAI-XL-v1.0.safetensors",
+      "cfg": 5.5,
+      "style": "soft flat colors, thin dark outlines, light cel shading, cute, "
+    },
+    "pixel": {
+      "ckpt": "NoobAI-XL-v1.0.safetensors",
+      "cfg": 5.5,
+      "style": "pixel art, 16-bit, retro game, "
+    }
+  },
+  "concepts": {
+    "shop-floor": "scenery, no humans, cozy pet shop interior, cross-section view, two floors, wooden stairs, birdcages, fish tanks, shelves of pet food bags, hamster cages, potted plants, warm lighting",
+    "shop-tall": "scenery, no humans, tall pet shop building cross-section, three floors, small elevator, ladders, shelves, aquariums, birdcages, rooftop with open window, daytime",
+    "shop-night": "scenery, no humans, pet shop at closing time, cross-section view, dim lamps, moonlight through windows, cages, aquarium glow, long hallway",
+    "chase": "anthro hippopotamus, huge round body, lavender purple skin, overalls, butterfly net, chasing a small anthro parrot with teal and green feathers, parrot flying above shelves, pet shop interior, motion lines, comedic",
+    "near-miss": "anthro hippopotamus, huge round body, overalls, swinging butterfly net, small anthro parrot with teal and green feathers dodging, feathers flying, birdcages, pet shop interior, comedic, dynamic pose",
+    "escape": "small anthro parrot with teal and green feathers flying out of an open shop window toward a sunny street, big anthro hippopotamus in overalls waving from inside, smiling, pet shop, happy ending"
+  }
+}

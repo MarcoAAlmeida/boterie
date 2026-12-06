@@ -1,0 +1,31 @@
+{
+  "batches_per_cell": 1,
+  "batch_size": 4,
+  "steps": 4,
+  "sampler": "euler",
+  "scheduler": "simple",
+  "negative": "",
+  "same_seeds": true,
+  "prefix": "",
+  "models": {
+    "qwen": {
+      "ckpt": "-",
+      "cfg": 1.0
+    }
+  },
+  "name": "pet-qwen-2",
+  "workflow": "studio/workflows/qwen-edit-2511-2img.api.json",
+  "note": "Night-shop look: the toucan sheet relit and pixelated like the pixel shop-night scenes Marco picked.",
+  "concepts": {
+    "toucan-night1": {
+      "reference": "studio/characters/pet/ref/toucan-sheet.png",
+      "reference2": "studio/characters/pet/ref/night-1.png",
+      "text": "Redraw the character from picture 1 as 16-bit pixel art lit like the night scene in picture 2: deep blue and cyan night palette, soft cyan rim light, warm orange lamp highlights, the same pixel texture. Keep the character exactly the same design, pose and proportions. Plain flat dark navy background, no room."
+    },
+    "toucan-night3": {
+      "reference": "studio/characters/pet/ref/toucan-sheet.png",
+      "reference2": "studio/characters/pet/ref/night-3.png",
+      "text": "Redraw the character from picture 1 as 16-bit pixel art lit like the night scene in picture 2: deep blue and cyan night palette, soft cyan rim light, warm orange lamp highlights, the same pixel texture. Keep the character exactly the same design, pose and proportions. Plain flat dark navy background, no room."
+    }
+  }
+}

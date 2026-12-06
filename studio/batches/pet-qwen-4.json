@@ -1,0 +1,29 @@
+{
+  "batches_per_cell": 1,
+  "batch_size": 4,
+  "steps": 4,
+  "sampler": "euler",
+  "scheduler": "simple",
+  "negative": "",
+  "same_seeds": true,
+  "prefix": "",
+  "models": {
+    "qwen": {
+      "ckpt": "-",
+      "cfg": 1.0
+    }
+  },
+  "name": "pet-qwen-4",
+  "workflow": "studio/workflows/qwen-edit-2511.api.json",
+  "note": "The fugitive: a hamster in the toucan sheet style (toucan becomes the catcher).",
+  "concepts": {
+    "hamster": {
+      "reference": "studio/characters/pet/ref/toucan-sheet.png",
+      "text": "Replace the toucan with a new character, a small, round, cheeky anthro hamster, golden orange and cream fur, big round dark eyes, chubby cheeks, tiny pink nose, small round ears, wearing a tiny red hoodie and teal high-top sneakers, a little backpack with sunflower seeds. Much smaller and rounder than the toucan, chibi proportions. Draw him in exactly the same drawing style as this picture: thick black outlines, flat colours with soft gradients, lanky cartoon proportions, chunky high-top sneakers, the same character-sheet layout (a big standing view, a back view, a close-up of the head and a small action pose), plain white background. Keep it friendly and cute, not scary."
+    },
+    "hamster-sporty": {
+      "reference": "studio/characters/pet/ref/toucan-sheet.png",
+      "text": "Replace the toucan with a new character, a small, round, cheeky anthro hamster, golden orange and cream fur, big round dark eyes, chubby cheeks, tiny pink nose, small round ears, wearing a sporty tank top and a sweatband and teal high-top sneakers, a little backpack with sunflower seeds. Much smaller and rounder than the toucan, chibi proportions. Draw him in exactly the same drawing style as this picture: thick black outlines, flat colours with soft gradients, lanky cartoon proportions, chunky high-top sneakers, the same character-sheet layout (a big standing view, a back view, a close-up of the head and a small action pose), plain white background. Keep it friendly and cute, not scary."
+    }
+  }
+}

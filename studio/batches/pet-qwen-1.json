@@ -1,0 +1,33 @@
+{
+  "batches_per_cell": 1,
+  "batch_size": 4,
+  "steps": 4,
+  "sampler": "euler",
+  "scheduler": "simple",
+  "negative": "",
+  "same_seeds": true,
+  "prefix": "",
+  "models": {
+    "qwen": {
+      "ckpt": "-",
+      "cfg": 1.0
+    }
+  },
+  "name": "pet-qwen-1",
+  "workflow": "studio/workflows/qwen-edit-2511.api.json",
+  "note": "Shopkeeper (hippo, bear) redrawn in the style of the toucan sheet Marco liked (pet-chars-1 canon toucan 4).",
+  "concepts": {
+    "hippo": {
+      "reference": "studio/characters/pet/ref/toucan-sheet.png",
+      "text": "Replace the toucan with a new character, a huge, round, gentle anthro hippopotamus pet-shop keeper, lavender purple skin, light pink snout, tiny round ears, small sleepy eyes, wearing denim overalls with a chest pocket where a tiny hamster peeks out, a striped shirt with rolled sleeves, teal high-top sneakers, holding a long-handled butterfly net. Draw him in exactly the same drawing style as this picture: thick black outlines, flat colours with soft gradients, lanky cartoon proportions, chunky high-top sneakers, the same character-sheet layout (a big standing view, a back view, a close-up of the head and a small action pose), plain white background. Keep it friendly and cute, not scary."
+    },
+    "bear": {
+      "reference": "studio/characters/pet/ref/toucan-sheet.png",
+      "text": "Replace the toucan with a new character, a huge, round, gentle anthro bear pet-shop keeper, slate blue fur, cream snout, fluffy beard, small sleepy eyes, wearing denim overalls with a chest pocket where a tiny hamster peeks out, a flannel shirt with rolled sleeves, teal high-top sneakers, holding a long-handled butterfly net. Draw him in exactly the same drawing style as this picture: thick black outlines, flat colours with soft gradients, lanky cartoon proportions, chunky high-top sneakers, the same character-sheet layout (a big standing view, a back view, a close-up of the head and a small action pose), plain white background. Keep it friendly and cute, not scary."
+    },
+    "hippo-wide": {
+      "reference": "studio/characters/pet/ref/toucan-sheet.png",
+      "text": "Replace the toucan with a new character, a enormous, very wide and round, twice as wide as the toucan, gentle anthro hippopotamus pet-shop keeper, lavender purple skin, light pink snout, tiny round ears, small sleepy eyes, wearing denim overalls with a chest pocket where a tiny hamster peeks out, a striped shirt with rolled sleeves, teal high-top sneakers, holding a long-handled butterfly net. Draw him in exactly the same drawing style as this picture: thick black outlines, flat colours with soft gradients, lanky cartoon proportions, chunky high-top sneakers, the same character-sheet layout (a big standing view, a back view, a close-up of the head and a small action pose), plain white background. Keep it friendly and cute."
+    }
+  }
+}
