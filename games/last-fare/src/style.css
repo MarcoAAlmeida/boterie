@@ -26,10 +26,16 @@ button {
 button:hover:not(:disabled) { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 var(--red); }
 button:disabled { opacity: 0.45; cursor: default; box-shadow: none; }
 
-.volume { display: inline-flex; align-items: center; gap: 12px; }
-.volume .b-mute { font-size: 30px; padding: 4px 12px; margin: 0; background: none; border: none; box-shadow: none; }
-.volume input { width: 170px; height: 30px; accent-color: var(--yellow); }
+.volume { position: relative; display: inline-block; }
+.vol-panel { position: absolute; right: 0; top: calc(100% + 10px); z-index: 7; display: flex; flex-direction: column;
+  align-items: stretch; gap: 16px; padding: 18px 20px; background: rgba(16, 12, 9, 0.94);
+  border: 2px solid rgba(242, 183, 5, 0.7); cursor: default; }
+.vol-panel[hidden] { display: none; }
+.vol-panel .b-mute { margin: 0; font-size: 26px; white-space: nowrap; text-align: left; }
+.vol-panel input { width: 260px; height: 36px; accent-color: var(--yellow); }
 .volume.muted input { opacity: 0.35; }
+.cover .vol-panel { top: auto; bottom: calc(100% + 10px); left: 0; right: auto; }
+.cover .b-sound { font-size: 26px; padding: 8px 16px; margin: 0; }
 
 /* ---- cover, splash and menu ---- */
 .cover { position: absolute; inset: 0; cursor: pointer;
@@ -86,8 +92,8 @@ button:disabled { opacity: 0.45; cursor: default; box-shadow: none; }
   cursor: default; }
 .hud button { font-size: 30px; padding: 10px 20px; margin: 0; background: rgba(21, 17, 13, 0.75);
   color: var(--paper); border: 2px solid rgba(242, 183, 5, 0.7); box-shadow: none; }
-.hud .volume { background: rgba(21, 17, 13, 0.75); padding: 2px 16px 2px 4px; border: 2px solid rgba(242, 183, 5, 0.7); }
-.hud .volume .b-mute { border: none; background: none; padding: 4px 10px; }
+.hud .vol-panel .b-mute { background: var(--yellow); color: var(--ink); border: 3px solid var(--ink); }
+.hud .volume.muted .vol-panel .b-mute { background: rgba(21, 17, 13, 0.75); color: var(--paper); border-color: rgba(242, 183, 5, 0.7); }
 
 /* text box over the lower third */
 .box { position: absolute; left: 50px; right: 50px; bottom: 34px; height: 250px; z-index: 3;

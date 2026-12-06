@@ -34,27 +34,48 @@ export function initAudio(language, box) {
     master.connect(ctx.destination);
   }
   ctx.resume();
-  master.gain.value = level();
+  master.gain.cancelScheduledValues(ctx.currentTime);
+  master.gain.setValueAtTime(level(), ctx.currentTime);
 }
+// for tests: the music element's state
+window.__music = () => channels.music?.el && { paused: channels.music.el.paused, t: channels.music.el.currentTime };
 
 // A hidden tab is silent: the audio clock pauses and resumes when the tab comes back.
-document.addEventListener("visibilitychange", () => {
-  if (!ctx) return;
+// Muted or hidden, the music pauses (instead of playing on in silence and running out), and
+// resumes where it stopped.
+function holdMusic(hold) {
   for (const ch of Object.values(channels)) {
     if (!ch?.el) continue;
-    if (document.hidden) {
-      ch.wasPlaying = !ch.el.paused;
-      ch.el.pause();
-    } else if (ch.wasPlaying) ch.el.play().catch(() => {});
+    if (hold) {
+      if (!ch.el.paused) {
+        ch.held = true;
+        ch.el.pause();
+      }
+    } else if (ch.held) {
+      ch.held = false;
+      ch.el.play().catch(() => {});
+    }
   }
-  if (document.hidden) ctx.suspend();
-  else ctx.resume();
+}
+document.addEventListener("visibilitychange", () => {
+  if (!ctx) return;
+  if (document.hidden) {
+    holdMusic(true);
+    ctx.suspend();
+  } else {
+    ctx.resume();
+    if (!muted) holdMusic(false);
+  }
 });
 
 export function setMuted(m) {
   muted = m;
   localStorage.setItem("lf-muted", m ? "1" : "0");
-  if (master) master.gain.setTargetAtTime(level(), ctx.currentTime, 0.1);
+  if (!master) return;
+  ctx.resume();
+  master.gain.cancelScheduledValues(ctx.currentTime);
+  master.gain.setTargetAtTime(level(), ctx.currentTime, 0.1);
+  holdMusic(m);
 }
 export const isMuted = () => muted;
 export function setVolume(v) {
@@ -128,8 +149,8 @@ function playLoop(ch, id) {
   gain.gain.value = 0;
   src.connect(gain).connect(master);
   gain.gain.linearRampToValueAtTime(cue.volume ?? 0.8, ctx.currentTime + FADE);
-  el.play().catch(() => {});
-  channels[ch] = { id, el, gain };
+  channels[ch] = { id, el, gain, held: muted };
+  if (!muted) el.play().catch(() => {});
 }
 
 function playOnce(id) {

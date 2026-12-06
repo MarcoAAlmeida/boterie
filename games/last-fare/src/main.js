@@ -30,6 +30,8 @@ const UI = {
     hide: "Esconder textos",
     full: "Tela cheia",
     sound: "Som",
+    soundOn: "Som ligado",
+    soundOff: "Sem som",
     soon: "em breve",
   },
   en: {
@@ -47,6 +49,8 @@ const UI = {
     hide: "Hide the text",
     full: "Fullscreen",
     sound: "Sound",
+    soundOn: "Sound on",
+    soundOff: "Muted",
     soon: "soon",
   },
 };
@@ -128,20 +132,41 @@ function menu() {
   wireVolume(stage.querySelector(".volume"));
 }
 
-// Speaker button = sound on/off; slider = level. Shared by the menu and the game.
+// Sound control: one speaker button like the others; it opens a small panel with the
+// on/off switch and the level slider. A tap anywhere else closes it.
 function volumeHtml() {
-  return `<div class="volume"><button class="b-mute" title="${ui.sound}">${isMuted() ? "🔇" : "🔊"}</button>
-    <input type="range" min="0" max="1" step="0.05" value="${getVolume()}"></div>`;
+  return `<div class="volume">
+    <button class="b-sound" title="${ui.sound}"></button>
+    <div class="vol-panel" hidden>
+      <button class="b-mute"></button>
+      <input type="range" min="0" max="1" step="0.05" value="${getVolume()}">
+    </div></div>`;
 }
 function wireVolume(box) {
-  const btn = box.querySelector(".b-mute");
+  const open = box.querySelector(".b-sound");
+  const panel = box.querySelector(".vol-panel");
+  const mute = box.querySelector(".b-mute");
   const range = box.querySelector("input");
   const show = () => {
-    btn.textContent = isMuted() ? "🔇" : "🔊";
+    open.textContent = isMuted() ? "🔇" : "🔊";
+    mute.textContent = isMuted() ? `🔇 ${ui.soundOff}` : `🔊 ${ui.soundOn}`;
     box.classList.toggle("muted", isMuted());
   };
   box.onclick = (e) => e.stopPropagation();
-  btn.onclick = () => {
+  // a tap outside closes the panel and does nothing else (it doesn't advance the story)
+  const outside = (e) => {
+    if (box.contains(e.target)) return;
+    e.stopPropagation();
+    e.preventDefault();
+    toggle(false);
+  };
+  const toggle = (on) => {
+    panel.hidden = !on;
+    if (on) document.addEventListener("click", outside, true);
+    else document.removeEventListener("click", outside, true);
+  };
+  open.onclick = () => toggle(panel.hidden);
+  mute.onclick = () => {
     setMuted(!isMuted());
     show();
   };
