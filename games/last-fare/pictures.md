@@ -20,9 +20,9 @@ in pt.ink and shots.json (`"todo": true`), the game keeps the previous picture u
 | id | Scene | Picture | Turn | Status |
 | --- | --- | --- | --- | --- |
 | rank | Rank | ★ Dalva alone in the last cab, fog, cigarette | setup | have |
-| arrival | Rank | Aurélio coming out of the fog, case clutched to his chest | his arrival | planned |
+| arrival | Rank | Aurélio coming out of the fog, case clutched to his chest | his arrival | tagged |
 | cab-back | Rank | Back seat: Aurélio with the case, Dalva at the wheel | the deal; also his pale return at the pier | have |
-| banknote | Rank | [four times the fare] a banknote dropped on the dashboard | he doesn't haggle | planned |
+| banknote | Rank | [four times the fare] a banknote dropped on the dashboard | he doesn't haggle | tagged |
 | pier | Pier | The pier at night, warehouses, fog | arrival at the pier | have |
 | pier-leave | Pier | The case alone on the back seat, his back vanishing into fog | he leaves it with her | tagged |
 | cab-front | Pier | [wait] the case in the rear-view mirror | "quieta feito um gato" | have |
@@ -32,21 +32,21 @@ in pt.ink and shots.json (`"todo": true`), the game keeps the previous picture u
 | moura | Roadblock | Moura, close, recognising her ("não escrevia no Diário?") | her past catches up | tagged |
 | notebook | Roadblock | [heat] Moura writing her plate in his notebook | consequence planted | tagged |
 | hotel | Hotel | Neon with two dead letters | arrival | have |
-| handoff | Hotel | He sets the case on the front seat beside her | the handoff | planned |
-| hotel-car | Hotel | [wait] the black car across the street, lights off | the threat returns | planned |
-| lobby | Hotel | [go in] empty lobby, the phone swinging on its cord | Aurélio is gone | planned |
-| red-light | Hotel | [drive off] running a red light past a parked police car | heat rises | planned |
+| handoff | Hotel | He sets the case on the front seat beside her | the handoff | tagged |
+| hotel-car | Hotel | [wait] the black car across the street, lights off | the threat returns | tagged |
+| lobby | Hotel | [go in] empty lobby, the phone swinging on its cord | Aurélio is gone | tagged |
+| red-light | Hotel | [drive off] running a red light past a parked police car | heat rises | tagged |
 | bridge | Bridge | ★ Dalva at the railing with the case at grey dawn, her cab beside her, engine running | the decision | have |
 | headlights | Bridge | Clip, about 5 s: headlights at the far end of the bridge (below) | something is coming | tagged (clip) |
 | reveal-police / reveal-blackcar / reveal-milk | Bridge | One of three, still far off in the fog | whose car it is | tagged |
-| throw | Bridge | [throw] ★ her arms raised holding the case over the river | she can't let go | planned |
+| throw | Bridge | [throw] ★ her arms raised holding the case over the river | she can't let go | tagged |
 | getaway | Bridge to city | Still (a clip later, if the headlights clip works): from the back seat past her shoulder, the city at dawn through thinning fog, two halos falling behind in the mirror | the getaway | tagged |
 | garage-out | Garage | Outside the cab company's garage at 6 a.m., roll-up door half open, the cab pulling in | safe, for now | tagged |
 | garage-in | Garage | Inside, the case on her lap, a screwdriver at the latch | alone with it | tagged |
 | glow | Garage | ★ The glow on her face | the opening | have |
 | garage-door | Garage | Last line, "Agora sim, eu estava encrencada": the dark garage, light leaking from the cab, Dalva small inside; under the closed door (the same as garage-out), two headlights waiting | the hook | tagged |
 
-Count: 8 have, 12 tagged (+1 clip), 8 planned (incl. key art). Faces (★) to redo with the LoRA:
+Count: 8 have, 19 tagged (+1 clip), key art planned. Faces (★) to redo with the LoRA:
 key-art, rank, roadblock, bridge, throw, glow (and Dalva small or from behind in getaway,
 garage-in, garage-door).
 

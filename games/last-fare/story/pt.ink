@@ -20,6 +20,7 @@ Meu táxi era o último do ponto. Os outros tinham ido dormir, ou beber, que de 
 Me chamo Dalva. # music: title
 Repórter, sem jornal desde março. De madrugada, dirijo um táxi de quepe amarelo. Se isso fosse um filme, ninguém acreditaria.
 O aluguel não quer saber. # beat
+# cutscene: arrival
 Então ele apareceu. Terno bom, cara de três noites sem dormir, e uma mala de couro apertada contra o peito como se fosse um filho.
 # cutscene: cab-back # sfx: door
 — Três paradas — disse ele, já no banco de trás. — Antes do amanhecer. Pago o triplo.
@@ -34,6 +35,7 @@ Então ele apareceu. Terno bom, cara de três noites sem dormir, e uma mala de c
     O triplo pagava o aluguel. Liguei o motor. # sfx: engine
 * [Pedir o quádruplo.]
     — O triplo é pouco para quem não diz aonde vai.
+    # cutscene: banknote
     Ele tirou uma nota do bolso e deixou no painel, sem discutir. # sfx: banknote
     Quem não discute preço está com pressa. Ou com medo. # beat
 - — O cais — disse ele. — Armazém sete.
@@ -128,12 +130,13 @@ Moura apertou os olhos para mim. — A senhora não escrevia no Diário?
 === hotel ===
 # cutscene: hotel # music: radio # amb: amb-hotel # sfx: page
 Hotel Avenida. Neon com duas letras queimadas, porteiro nenhum.
+# cutscene: handoff
 Ele desceu e levou a mala até a porta. Então parou, voltou e a deixou no banco da frente, do meu lado.
 — Se eu não voltar em dez minutos, vai até a ponte e joga ela no rio. Sem abrir. — Uma pausa. — Principalmente sem abrir. # beat
 E entrou.
 * [Esperar.]
     ~ seen_by_car = true
-    # sfx: blackcar
+    # cutscene: hotel-car # sfx: blackcar
     Esperei. Nove minutos. No décimo, um carro preto encostou do outro lado da rua, de faróis apagados.
     { saw_men:
         Eu conhecia aquele carro. # beat
@@ -143,7 +146,7 @@ E entrou.
     Engatei a primeira antes de pensar.
 * [Entrar atrás dele.]
     ~ seen_by_car = true
-    # sfx: phone
+    # cutscene: lobby # sfx: phone
     Saguão vazio. Um telefone fora do gancho, balançando no fio. Do outro lado, ninguém.
     A porta dos fundos batia com o vento. # sfx: backdoor
     Ele tinha ido embora. Por vontade própria ou não, isso eu nunca soube.
@@ -151,6 +154,7 @@ E entrou.
 * [Ir embora agora.]
     ~ heat += 1
     Dez minutos é muito tempo numa rua como aquela. Arranquei com dois. # music: none # sfx: tyres
+    # cutscene: red-light
     Furei um sinal na frente de uma viatura parada. Ótimo. # sfx: horn # beat
     No retrovisor, o neon do hotel se apagou na névoa.
 - Ele não ia voltar. Eu soube do jeito que a gente sabe que vai chover. # beat
@@ -180,6 +184,7 @@ Então vieram os faróis, devagar, de dentro da névoa. # beat
 }
 Ainda estavam longe. Longe o bastante.
 * [Jogar a mala no rio.]
+    # cutscene: throw
     Levantei a mala acima do parapeito e fiquei assim, de braços tremendo.
     E não soltei. Até hoje não sei dizer por quê. # music: none # beat
 * [Voltar para o carro com ela.]

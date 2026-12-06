@@ -134,6 +134,41 @@
       "framing": "insert, close-up",
       "prompt": "close-up of a woman's hand in a yellow uniform sleeve resting on a worn brown leather suitcase on the back seat of a dark taxi, the brass latch locked, a faint warm glow at the seam",
       "todo": true
+    },
+    "arrival": {
+      "framing": "wide, night fog",
+      "prompt": "a tired man in a good 1950s suit walking out of thick night fog toward a taxi rank, a brown leather suitcase clutched to his chest with both arms, a streetlamp behind him",
+      "todo": true
+    },
+    "banknote": {
+      "framing": "insert, close-up",
+      "prompt": "close-up of a man's hand dropping a folded banknote on the dashboard of a 1950s taxi at night, the taximeter beside it, dim green dashboard light",
+      "todo": true
+    },
+    "handoff": {
+      "framing": "interior, from the driver's seat",
+      "prompt": "inside a 1950s taxi at night outside a hotel with a buzzing neon sign with two dead letters, a man in a good suit leaning in through the passenger door, setting a brown leather suitcase on the front seat",
+      "todo": true
+    },
+    "hotel-car": {
+      "framing": "wide, night, across the street",
+      "prompt": "seen through a taxi windscreen at night: across a wet street, a black 1950s sedan parked with its headlights off, two shapes in fedoras inside, a dark hotel facade with a half-dead neon sign",
+      "todo": true
+    },
+    "lobby": {
+      "framing": "interior, empty, dim",
+      "prompt": "an empty 1950s hotel lobby at night, the reception desk unattended, a black telephone receiver hanging off the hook swinging on its cord, a back door ajar",
+      "todo": true
+    },
+    "red-light": {
+      "framing": "wide, night, motion",
+      "prompt": "a yellow 1950s taxi speeding through a red traffic light on a wet night street, a parked police car at the corner, neon reflections",
+      "todo": true
+    },
+    "throw": {
+      "framing": "medium, grey dawn, low angle",
+      "prompt": "{dalva} at a steel bridge railing at grey dawn in fog, both arms raised holding a brown leather suitcase over the river, arms trembling, her face strained",
+      "todo": true
     }
   }
 }
