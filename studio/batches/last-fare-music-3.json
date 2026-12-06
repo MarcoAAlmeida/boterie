@@ -1,0 +1,31 @@
+{
+  "name": "last-fare/last-fare-music-3",
+  "model": "acestep_v1.5_base.safetensors",
+  "lora": "ace15_1951_1964_v02.safetensors",
+  "steps": 50,
+  "cfg": 6.0,
+  "shift": 3.0,
+  "duration": 30,
+  "seeds": [
+    11,
+    29,
+    47
+  ],
+  "variants": {
+    "nolora": {
+      "lora_strength": 0.0
+    }
+  },
+  "cues": {
+    "blackcar_ostinato": {
+      "tags": "Instrumental. A menacing villain motif: low staccato upright bass and bass trombone hammering two notes a half step apart, insistent and relentless, tremolo low strings underneath, a timpani roll that swells, a sharp dissonant brass stab, tight and threatening, danger approaching in the dark, 1950s film noir score, no vocals",
+      "bpm": 96,
+      "key": "D minor"
+    },
+    "blackcar_stalk": {
+      "tags": "Instrumental. Slow stalking suspense: two low piano notes a half step apart struck hard and repeated, a heartbeat kick drum, muted trumpet growl with a dissonant cluster, rising tremolo strings building pressure, stops abruptly, ominous and cold, 1950s film noir score, no vocals",
+      "bpm": 72,
+      "key": "D minor"
+    }
+  }
+}
