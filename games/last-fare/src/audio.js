@@ -52,8 +52,11 @@ export function stopAll() {
   humTo("off");
 }
 
+// Captions for sounds not made yet: off by default (they cover the art); add ?captions to the URL.
+const CAPTIONS = new URLSearchParams(location.search).has("captions");
+
 function caption(cue, persistent, channel) {
-  if (!captionBox) return;
+  if (!captionBox || !CAPTIONS) return;
   const text = (lang === "en" ? cue.caption_en : cue.caption_pt) || cue.caption_pt || "";
   const el = document.createElement("div");
   el.className = "caption " + cue.type;

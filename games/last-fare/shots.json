@@ -23,42 +23,50 @@
     "rank": {
       "framing": "wide, cover image",
       "prompt": "{dalva} leaning against a yellow 1950s taxi cab at an empty taxi rank at night, thick fog, a single street lamp, wet cobblestones",
-      "negative_extra": "police, badge"
+      "negative_extra": "police, badge",
+      "image": "art/shots/rank.jpg"
     },
     "cab-back": {
       "framing": "interior, camera on the dashboard looking back into the car",
       "prompt": "seen from the dashboard of a 1950s left-hand-drive taxi at night, looking back into the car: {dalva} in the foreground at the wheel, in profile, glancing over her shoulder; behind her on the rear bench seat {aurelio} hugs a brown leather suitcase to his chest, frightened; city lights through the rear window; only these two people in the car",
-      "negative_extra": "microphone"
+      "negative_extra": "microphone",
+      "image": "art/shots/cab-back.jpg"
     },
     "cab-front": {
       "framing": "interior, the passenger's view from the back seat looking forward",
       "prompt": "view from the back seat of a 1950s left-hand-drive taxi cab at night, looking forward through the windshield; {dalva} drives, seen from behind: the back of her yellow cap and her shoulders; her eyes look back at us in the rear-view mirror; the passenger's brown leather suitcase on the back seat in the lower foreground; fog and city lights ahead",
-      "negative_extra": "police, badge"
+      "negative_extra": "police, badge",
+      "image": "art/shots/cab-front.jpg"
     },
     "pier": {
       "framing": "wide, silhouettes",
       "prompt": "a foggy harbor pier at night with warehouses, a black 1950s sedan with its headlights on, two men in fedoras inside with glowing cigarette tips, {aurelio} talking at the car window, seen from a distance",
-      "negative_extra": ""
+      "negative_extra": "",
+      "image": "art/shots/pier.jpg"
     },
     "roadblock": {
       "framing": "medium, at the driver's window",
       "prompt": "a police sergeant in a 1950s uniform and cap shining a flashlight into the window of a yellow taxi at a night roadblock with wooden barriers, {dalva} squinting at the wheel, hard light and fog",
-      "negative_extra": ""
+      "negative_extra": "",
+      "image": "art/shots/roadblock.jpg"
     },
     "hotel": {
       "framing": "wide",
       "prompt": "the entrance of a cheap 1950s hotel at night, a flickering neon sign with burnt-out letters, fog on the street, a yellow taxi waiting at the curb, nobody at the door",
-      "negative_extra": "people, crowd, readable text"
+      "negative_extra": "people, crowd, readable text",
+      "image": "art/shots/hotel.jpg"
     },
     "bridge": {
       "framing": "wide, cold dawn light",
       "prompt": "{dalva} standing at the railing of a steel bridge at grey dawn holding a leather suitcase, a misty river below, cold blue light with a warm glow on the horizon",
-      "negative_extra": "police, badge"
+      "negative_extra": "police, badge",
+      "image": "art/shots/bridge.jpg"
     },
     "glow": {
       "framing": "close-up, the ending",
       "prompt": "close-up of {dalva} sitting in the back seat of a dark taxi, looking down into an open suitcase on her lap, her face lit from below by a warm golden glow coming from inside the suitcase, the contents not visible, awe and fear in her eyes",
-      "negative_extra": "police, badge, visible contents"
+      "negative_extra": "police, badge, visible contents",
+      "image": "art/shots/glow.jpg"
     },
     "headlights": {
       "type": "clip",
