@@ -25,7 +25,7 @@ beats; those wait for the Dalva LoRA (other terminal). [branch] = only on that p
 | 17 | Bridge | Clip: headlights at the far end of the bridge, about 5 s (below) | something is coming |
 | 18 | Bridge | Reveal, one of three, still far off in the fog: Moura's police car / the black car / a milk truck | whose car it is |
 | 19 | Bridge | [throw] ★ her arms raised holding the case over the river | she can't let go |
-| 19b | Bridge to city | Driving away: from the back seat, past Dalva's shoulder, the windscreen with the city's outline at dawn through thinning fog; in the rear-view mirror, the two halos falling behind (on "acelerei para dentro da névoa") | the getaway |
+| 19b | Bridge to city | Still for now (a clip later, if the headlights clip turns out well). Driving away: from the back seat, past Dalva's shoulder, the windscreen with the city's outline at dawn through thinning fog; in the rear-view mirror, the two halos falling behind (on "acelerei para dentro da névoa") | the getaway |
 | 20a | Garage | Outside the cab company's garage at 6 a.m.: wet street, a roll-up door half open, the yellow cab pulling in, first light (on "Garagem da companhia, seis da manhã") | a safe place, for now |
 | 20 | Garage | Inside: the garage door coming down, the case on her lap, a screwdriver | alone with it |
 | 21 | Garage | ★ The glow on her face | the opening (have: glow) |
@@ -46,3 +46,7 @@ She must have time to get away, so the lights never reach her on the bridge:
   finds her later is the one under the garage door (22).
 - The clip never shows the car's shape: one clip serves all three branches.
 - One simple motion, no camera move (what MiniMax first/last frame does best).
+- Camera (decided): low, behind and to the side of Dalva at the railing, her cab's tail lights
+  beside her, the bridge vanishing into fog ahead. First frame: only fog. Last frame: two distant
+  halos. Her face isn't needed.
+- Text (added): after the reveal line, "Ainda estavam longe. Longe o bastante." 
