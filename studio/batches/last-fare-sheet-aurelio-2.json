@@ -1,0 +1,29 @@
+{
+  "batches_per_cell": 1,
+  "batch_size": 4,
+  "steps": 4,
+  "sampler": "euler",
+  "scheduler": "simple",
+  "negative": "",
+  "same_seeds": true,
+  "prefix": "",
+  "models": {
+    "qwen": {
+      "ckpt": "-",
+      "cfg": 1.0
+    }
+  },
+  "name": "last-fare/last-fare-sheet-aurelio-2",
+  "workflow": "studio/workflows/qwen-edit-2511.api.json",
+  "note": "Redo of Aurelio's back view (case too low) and other side (came out facing the same way as the half-turn).",
+  "concepts": {
+    "aur-back": {
+      "reference": "studio/characters/aurelio/master-full-turn.png",
+      "text": "Show this same man from directly behind, full body standing, head to toe: the back of his fedora, his shoulders and the back of his suit. He holds the suitcase by its short handle in his right hand, arm hanging straight down at his side, so the case hangs beside his right leg at knee height, clearly to the side of his body, not between or behind his legs. Keep his face, age, silver-streaked black hair, curled moustache, blue-green eyes, grey fedora with dark band, pale grey-green suit, white shirt, dark red tie, brown shoes, the brown leather suitcase and the painted 1950s illustration style exactly the same. Plain light grey background, one single person, nothing else in the picture, no text."
+    },
+    "aur-other-side": {
+      "reference": "studio/outputs/last-fare/refs/mirror/aurelio-turn-mirror.png",
+      "text": "Keep the exact orientation of this picture: his body faces the right-hand side of the image and he glances back over his shoulder toward the viewer, the suitcase hanging from his hand by its short handle. Do not flip or turn him the other way. Fix only the details so the suit, tie and buttons look natural for this side. Keep his face, age, silver-streaked black hair, curled moustache, blue-green eyes, grey fedora with dark band, pale grey-green suit, white shirt, dark red tie, brown shoes, the brown leather suitcase and the painted 1950s illustration style exactly the same. Plain light grey background, one single person, nothing else in the picture, no text."
+    }
+  }
+}

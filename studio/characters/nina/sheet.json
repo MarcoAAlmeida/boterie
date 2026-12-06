@@ -1,0 +1,54 @@
+{
+ "title": "Dalva (Nina Velásquez) — The Last Fare",
+ "out": "studio/characters/nina/sheet.png",
+ "rows": [
+  [
+   [
+    "front",
+    "studio/characters/nina/master-black-full.png"
+   ],
+   [
+    "3/4 left",
+    "studio/characters/nina/sheet/34-left.png"
+   ],
+   [
+    "3/4 right",
+    "studio/characters/nina/sheet/34-right.png"
+   ],
+   [
+    "profile",
+    "studio/characters/nina/sheet/profile.png"
+   ],
+   [
+    "back",
+    "studio/characters/nina/sheet/back.png"
+   ],
+   [
+    "driving",
+    "studio/characters/nina/sheet/driving.png"
+   ]
+  ],
+  [
+   [
+    "neutral",
+    "studio/characters/nina/master-black-face.png"
+   ],
+   [
+    "wary",
+    "studio/characters/nina/sheet/face-wary.png"
+   ],
+   [
+    "sly",
+    "studio/characters/nina/sheet/face-sly.png"
+   ],
+   [
+    "startled",
+    "studio/characters/nina/sheet/face-startled.png"
+   ],
+   [
+    "awe",
+    "studio/characters/nina/sheet/face-awe.png"
+   ]
+  ]
+ ]
+}

@@ -11,6 +11,14 @@ Picked by Marco on 2026-12-06: `ref-face-01.png`, from `outputs/dead-air/dead-ai
   moustache, blue-green eyes, pale suit, dark red tie. Note: that batch had the reference-name
   collision, but this is his own face (the Nina reference was the one overwritten).
 
+## Sheet (2026-12-06)
+- `sheet.png`, composed by `scripts/compose-sheet.py` from `sheet.json`. Views and expressions are in
+  `sheet/` (Marco's picks from last-fare-sheet-aurelio-1): profile #3, other-side #4, seated #3,
+  face-frightened #3, face-pleading #4, face-guarded #4, face-relieved #2. Front, half-turn and neutral are the masters.
+- To redo: back (case hung too low, the handle would have to be very long), other side (came out facing
+  the same way as the half-turn). Batch: last-fare-sheet-aurelio-2.
+- Expression faces keep the half-body master's look (bare head, orange background); kept as is by Marco.
+
 ## Look
 - In his forties and handsome: slicked-back black hair, a thin curled moustache, pale blue eyes,
   a strong jaw, a smile that has started to slip.

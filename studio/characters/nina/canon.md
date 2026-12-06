@@ -16,9 +16,14 @@ Picked by Marco on 2026-12-06: `ref-face-01.png`, from `outputs/dead-air/dead-ai
 - `pick-01-harbor.png` (last-fare-chars-3, w030, nina-full #1) and `pick-02-clocktower.png`
   (last-fare-chars-3, w040, nina-half #4). Next: put the cap on them with Qwen-Image-Edit.
 
+## Sheet (2026-12-06)
+- `sheet.png`, composed by `scripts/compose-sheet.py` from `sheet.json`. Views and expressions are in
+  `sheet/` (Marco's picks from last-fare-sheet-dalva-1): 34-left #2, 34-right #4, profile #3, back #3,
+  driving #1, face-wary #3, face-sly #3, face-startled #2, face-awe #3. Front and neutral are the masters.
+
 ## Look
 - About 40, a face with character: arched dark eyebrows, sharp sideways glance, a hint of a knowing half-smile.
-- Dark brown hair in 1950s waves, chin to shoulder length, swept back from the forehead.
+- Jet-black hair in 1950s waves, chin to shoulder length, swept back from the forehead.
 - Fair skin with warm cheeks, red lipstick (her one signature), small gold earrings.
 - Not sexualised: practical clothes, competent before pretty.
 

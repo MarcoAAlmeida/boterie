@@ -1,0 +1,54 @@
+{
+ "title": "Aurélio — The Last Fare",
+ "out": "studio/characters/aurelio/sheet.png",
+ "rows": [
+  [
+   [
+    "front",
+    "studio/characters/aurelio/master-full-front.png"
+   ],
+   [
+    "half-turn",
+    "studio/characters/aurelio/master-full-turn.png"
+   ],
+   [
+    "other side",
+    "studio/characters/aurelio/sheet/other-side.png"
+   ],
+   [
+    "profile",
+    "studio/characters/aurelio/sheet/profile.png"
+   ],
+   [
+    "back",
+    "studio/characters/aurelio/sheet/back.png"
+   ],
+   [
+    "seated",
+    "studio/characters/aurelio/sheet/seated.png"
+   ]
+  ],
+  [
+   [
+    "neutral",
+    "studio/characters/aurelio/master-aurelio-01.png"
+   ],
+   [
+    "frightened",
+    "studio/characters/aurelio/sheet/face-frightened.png"
+   ],
+   [
+    "pleading",
+    "studio/characters/aurelio/sheet/face-pleading.png"
+   ],
+   [
+    "guarded",
+    "studio/characters/aurelio/sheet/face-guarded.png"
+   ],
+   [
+    "relieved",
+    "studio/characters/aurelio/sheet/face-relieved.png"
+   ]
+  ]
+ ]
+}
