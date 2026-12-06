@@ -84,7 +84,11 @@ def main():
         cmd += ["-t", str(cfg["length"])]
     cmd.append(out)
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
-    put = proc.stdin.write
+    def put(b):
+        try:
+            proc.stdin.write(b)
+        except BrokenPipeError:  # ffmpeg reached "length" and stopped reading: the rest is cut anyway
+            pass
 
     for i, f in enumerate(files):
         try:
@@ -118,7 +122,10 @@ def main():
         last = zoom_frame(big, s["zoom"], fx, fy).tobytes()
         for _ in range(round(s.get("rest", 0) * FPS)):
             put(last)
-    proc.stdin.close()
+    try:
+        proc.stdin.close()
+    except BrokenPipeError:
+        pass
     proc.wait()
     print("done:", out)
 
