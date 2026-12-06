@@ -104,6 +104,13 @@ function playOnce(id) {
   gain.gain.value = cue.volume ?? 1;
   src.connect(gain).connect(master);
   el.play().catch(() => {});
+  if (cue.max) {
+    // Long takes used as stingers: keep the first "max" seconds, then fade out.
+    setTimeout(() => {
+      gain.gain.setTargetAtTime(0, ctx.currentTime, 0.6);
+      setTimeout(() => el.pause(), 3000);
+    }, cue.max * 1000);
+  }
 }
 
 // The suitcase: two low detuned sines (a slow beat), a little filtered noise, and on "swell"

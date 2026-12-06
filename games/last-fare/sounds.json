@@ -57,7 +57,10 @@
       "type": "sfx",
       "caption_pt": "duas notas graves: o carro preto",
       "caption_en": "two low notes: the black car",
-      "desc": "M3: two low notes, bass and low brass."
+      "desc": "M3: two low notes, bass and low brass. Take: last-fare-music-3 nolora/blackcar_ostinato_47.mp3 (Marco's pick, 2026-12-06); plays its first 12 s, then fades.",
+      "file": "/audio/music/blackcar.mp3",
+      "volume": 0.8,
+      "max": 12
     },
     "headlights": {
       "type": "sfx",
