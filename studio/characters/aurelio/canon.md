@@ -5,6 +5,12 @@ Picked by Marco on 2026-12-06: `ref-face-01.png`, from `outputs/dead-air-chars-2
 - Seed 4063819932 (third image of the batch of 4).
 - The picked image was generated for Lauro, Dead Air's radio star. Change: no microphone.
 
+## Master (2026-12-06)
+- `master-aurelio-01.png`: Marco's pick ("Aurelio canonical"), from last-fare-chars-1, ipa070,
+  aurelio-half #1 (IP-Adapter 0.7 on the face crop). Silver-streaked black hair swept back, curled
+  moustache, blue-green eyes, pale suit, dark red tie. Note: that batch had the reference-name
+  collision, but this is his own face (the Nina reference was the one overwritten).
+
 ## Look
 - In his forties and handsome: slicked-back black hair, a thin curled moustache, pale blue eyes,
   a strong jaw, a smile that has started to slip.
