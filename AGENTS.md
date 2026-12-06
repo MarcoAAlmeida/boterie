@@ -105,8 +105,8 @@ wrong.
 - Create pods from the template's image, not with `templateId`. The template
   adds a host-local volume disk, and every create with it failed with "no
   instances available" on 2026-11-16. The working create body is in
-  `studio/README.md`. Before step 2, ask me whether the RunPod balance covers
-  at least an hour; the MCP can't read the balance.
+  `studio/README.md`. Before step 2, read the balance with the MCP (`get-balance`)
+  and show it in the summary; warn me if it doesn't cover at least an hour.
 - Storage: terminate the pod at the end of each session and re-download the
   models next time. Why:
   - Container disk is erased on stop and not billed while stopped.

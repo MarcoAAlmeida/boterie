@@ -1,0 +1,49 @@
+{
+  "workflow": "studio/workflows/sdxl-lora-ipadapter.api.json",
+  "batches_per_cell": 1,
+  "batch_size": 4,
+  "steps": 30,
+  "sampler": "dpmpp_2m",
+  "scheduler": "karras",
+  "same_seeds": true,
+  "seed_base": 20261206,
+  "prefix": "a tasteful, fully clothed, family-friendly illustration, pulp cover art, 1950s pulp magazine cover painting, gouache and oil paint, visible brushstrokes, realistic proportions, dramatic chiaroscuro lighting, saturated warm colors against deep shadows, film noir, foggy night in an American-style harbor city, ",
+  "negative": "nsfw, nudity, naked, cleavage, large breasts, lingerie, suggestive, gore, blood, anime, manga, cartoon, cel shading, chibi, 3d render, photograph, text, watermark, signature, logo, blurry, deformed, bad hands, border, frame, canvas edge, police, badge, microphone, dress, skirt, bare arms, young girl",
+  "name": "last-fare-chars-3",
+  "width": 832,
+  "height": 1216,
+  "note": "Nina: cap and age in the prompt, IP-Adapter from step 0 at 0.30/0.40/0.50.",
+  "models": {
+    "w030": {
+      "ckpt": "sd_xl_base_1.0.safetensors",
+      "cfg": 7.0,
+      "lora": "Pulp_Cover_Art.safetensors",
+      "lora_strength": 0.8,
+      "ipa_weight": 0.3
+    },
+    "w040": {
+      "ckpt": "sd_xl_base_1.0.safetensors",
+      "cfg": 7.0,
+      "lora": "Pulp_Cover_Art.safetensors",
+      "lora_strength": 0.8,
+      "ipa_weight": 0.4
+    },
+    "w050": {
+      "ckpt": "sd_xl_base_1.0.safetensors",
+      "cfg": 7.0,
+      "lora": "Pulp_Cover_Art.safetensors",
+      "lora_strength": 0.8,
+      "ipa_weight": 0.5
+    }
+  },
+  "concepts": {
+    "nina-half": {
+      "text": "half-length portrait of a 40-year-old woman taxi driver wearing a yellow chauffeur cap with a black visor, middle-aged face with fine lines around the eyes, arched dark eyebrows, a sharp sideways glance, dark brown hair in 1950s waves under the cap, red lipstick, small gold earrings, a fitted yellow uniform jacket with brass buttons, white collar, dark trousers, driving gloves, three-quarter view, standing beside a yellow 1950s taxi at night under a street lamp, fog",
+      "reference": "studio/characters/nina/nina-face-crop.png"
+    },
+    "nina-full": {
+      "text": "full-body portrait of a 40-year-old woman taxi driver wearing a yellow chauffeur cap with a black visor, middle-aged face with fine lines around the eyes, arched dark eyebrows, a sharp sideways glance, dark brown hair in 1950s waves under the cap, red lipstick, small gold earrings, a fitted yellow uniform jacket with brass buttons, white collar, dark trousers, driving gloves, standing next to a yellow 1950s taxi cab with one hand on the door, wet street, night fog",
+      "reference": "studio/characters/nina/nina-face-crop.png"
+    }
+  }
+}

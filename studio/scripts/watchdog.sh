@@ -17,7 +17,16 @@ set -u
 IDLE_MIN=${IDLE_MIN:-20}     # stop after this many minutes idle
 MAX_HOURS=${MAX_HOURS:-3}    # stop after this many hours, busy or not
 EVERY=60                     # seconds between checks
-COMFY=${COMFY:-http://127.0.0.1:8188}
+# ComfyUI images 2.x put a password proxy on 8188 (401 without auth) and run ComfyUI itself
+# on 18188; checking 8188 there made every queue look empty, and the watchdog stopped a busy
+# pod on 2026-12-06. Use 18188 when it answers.
+if [ -z "${COMFY:-}" ]; then
+  if curl -s --max-time 5 -o /dev/null http://127.0.0.1:18188/queue; then
+    COMFY=http://127.0.0.1:18188
+  else
+    COMFY=http://127.0.0.1:8188
+  fi
+fi
 # training or model downloads also count as busy
 TRAIN_PATTERN=${TRAIN_PATTERN:-sdxl_train_network|train_network\.py|accelerate launch|wget |aria2c|hf download|huggingface-cli|fetch-models}
 

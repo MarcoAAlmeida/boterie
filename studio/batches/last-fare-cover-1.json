@@ -1,0 +1,30 @@
+{
+  "batches_per_cell": 1,
+  "batch_size": 4,
+  "steps": 30,
+  "sampler": "dpmpp_2m",
+  "scheduler": "karras",
+  "seed_base": 20261207,
+  "prefix": "a tasteful, fully clothed, family-friendly illustration, pulp cover art, 1950s pulp magazine cover painting, gouache and oil paint, visible brushstrokes, realistic proportions, dramatic chiaroscuro lighting, saturated warm colors against deep shadows, film noir, foggy night in an American-style harbor city, ",
+  "negative": "nsfw, nudity, naked, cleavage, large breasts, lingerie, suggestive, gore, blood, anime, manga, cartoon, cel shading, chibi, 3d render, photograph, text, watermark, signature, logo, blurry, deformed, bad hands, border, frame, canvas edge, police badge, microphone, readable text, dress, skirt, bare arms",
+  "workflow": "studio/workflows/sdxl-lora-ipadapter.api.json",
+  "name": "last-fare-cover-1",
+  "width": 832,
+  "height": 1216,
+  "note": "Revista Tal Qual cover.",
+  "models": {
+    "ipa035": {
+      "ckpt": "sd_xl_base_1.0.safetensors",
+      "cfg": 7.0,
+      "lora": "Pulp_Cover_Art.safetensors",
+      "lora_strength": 0.8,
+      "ipa_weight": 0.35
+    }
+  },
+  "concepts": {
+    "cover": {
+      "text": "a 1950s pulp magazine cover painting, a 40-year-old woman taxi driver wearing a yellow chauffeur cap with a black visor, middle-aged face with fine lines around the eyes, arched dark eyebrows, a sharp sideways glance, dark brown hair in 1950s waves under the cap, red lipstick, small gold earrings, a fitted yellow uniform jacket with brass buttons, white collar, dark trousers, driving gloves at the wheel of a yellow 1950s taxi cab at night, looking back over her shoulder at a man in a fedora clutching a leather suitcase in the back seat, a black sedan's headlights in the fog behind them, empty space at the top for the title",
+      "reference": "studio/characters/nina/nina-face-crop.png"
+    }
+  }
+}

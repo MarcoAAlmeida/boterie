@@ -1,0 +1,57 @@
+{
+  "workflow": "studio/workflows/sdxl-lora-ipadapter.api.json",
+  "batches_per_cell": 1,
+  "batch_size": 4,
+  "steps": 30,
+  "sampler": "dpmpp_2m",
+  "scheduler": "karras",
+  "same_seeds": true,
+  "seed_base": 20261206,
+  "prefix": "a tasteful, fully clothed, family-friendly illustration, pulp cover art, 1950s pulp magazine cover painting, gouache and oil paint, visible brushstrokes, realistic proportions, dramatic chiaroscuro lighting, saturated warm colors against deep shadows, film noir, foggy night in an American-style harbor city, ",
+  "negative": "nsfw, nudity, naked, cleavage, large breasts, lingerie, suggestive, gore, blood, anime, manga, cartoon, cel shading, chibi, 3d render, photograph, text, watermark, signature, logo, blurry, deformed, bad hands, border, frame, canvas edge, police, badge, microphone",
+  "name": "last-fare-chars-1",
+  "width": 832,
+  "height": 1216,
+  "note": "The Last Fare: Nina (as Dalva, ~40) and Aurelio, IP-Adapter Plus on face crops at 3 weights.",
+  "models": {
+    "ipa040": {
+      "ckpt": "sd_xl_base_1.0.safetensors",
+      "cfg": 7.0,
+      "lora": "Pulp_Cover_Art.safetensors",
+      "lora_strength": 0.8,
+      "ipa_weight": 0.4
+    },
+    "ipa055": {
+      "ckpt": "sd_xl_base_1.0.safetensors",
+      "cfg": 7.0,
+      "lora": "Pulp_Cover_Art.safetensors",
+      "lora_strength": 0.8,
+      "ipa_weight": 0.55
+    },
+    "ipa070": {
+      "ckpt": "sd_xl_base_1.0.safetensors",
+      "cfg": 7.0,
+      "lora": "Pulp_Cover_Art.safetensors",
+      "lora_strength": 0.8,
+      "ipa_weight": 0.7
+    }
+  },
+  "concepts": {
+    "nina-half": {
+      "text": "half-length portrait of a woman in her early forties with a face full of character, arched dark eyebrows, a sharp sideways glance, dark brown hair in 1950s waves swept back, fair skin, red lipstick, small gold earrings, working as a taxi driver, wearing a fitted yellow taxi company uniform jacket with brass buttons and a matching yellow peaked cap, white collar, dark trousers, driving gloves, three-quarter view, standing beside a yellow 1950s taxi at night under a street lamp, fog",
+      "reference": "studio/characters/nina/nina-face-crop.png"
+    },
+    "nina-full": {
+      "text": "full-body portrait of a woman in her early forties with a face full of character, arched dark eyebrows, a sharp sideways glance, dark brown hair in 1950s waves swept back, fair skin, red lipstick, small gold earrings, working as a taxi driver, wearing a fitted yellow taxi company uniform jacket with brass buttons and a matching yellow peaked cap, white collar, dark trousers, driving gloves, standing next to a yellow 1950s taxi cab with one hand on the door, wet street, night fog",
+      "reference": "studio/characters/nina/nina-face-crop.png"
+    },
+    "aurelio-half": {
+      "text": "half-length portrait of a handsome man in his forties with slicked-back black hair, a thin curled moustache, pale blue eyes, wearing a grey-green suit, white shirt and dark red tie and a grey fedora, worried and frightened, hugging a brown leather suitcase to his chest, under a street lamp in fog at night",
+      "reference": "studio/characters/aurelio/aurelio-face-crop.png"
+    },
+    "aurelio-full": {
+      "text": "full-body portrait of a handsome man in his forties with slicked-back black hair, a thin curled moustache, pale blue eyes, wearing a grey-green suit, white shirt and dark red tie, a long dark overcoat over the suit and a grey fedora, carrying a brown leather suitcase, walking out of the fog on a wet street at night",
+      "reference": "studio/characters/aurelio/aurelio-face-crop.png"
+    }
+  }
+}
