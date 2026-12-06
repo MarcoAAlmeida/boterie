@@ -1,0 +1,57 @@
+{
+  "batches_per_cell": 1,
+  "batch_size": 4,
+  "steps": 4,
+  "sampler": "euler",
+  "scheduler": "simple",
+  "negative": "",
+  "same_seeds": true,
+  "prefix": "",
+  "models": {
+    "qwen": {
+      "ckpt": "-",
+      "cfg": 1.0
+    }
+  },
+  "name": "last-fare/last-fare-sheet-dalva-1",
+  "workflow": "studio/workflows/qwen-edit-2511.api.json",
+  "note": "Dalva's character sheet: views and expressions from her black-hair masters.",
+  "concepts": {
+    "dal-34-left": {
+      "reference": "studio/characters/nina/master-black-full.png",
+      "text": "Turn this woman to a three-quarter view facing left, full body standing, head to toe, relaxed. Keep her face, age, jet-black hair in 1950s waves, red lips, gold earrings, yellow cap with glossy black visor and brass button, yellow uniform jacket with brass buttons, white collar, dark trousers, black driving gloves, black shoes and the painted 1950s illustration style exactly the same. Plain light grey background, one single person, nothing else in the picture, no text."
+    },
+    "dal-34-right": {
+      "reference": "studio/outputs/last-fare/refs/mirror/dalva-full-mirror.png",
+      "text": "Draw the same woman turned to a three-quarter view facing right, full body standing, head to toe. Keep the jacket's buttons and details correct for this side. Keep her face, age, jet-black hair in 1950s waves, red lips, gold earrings, yellow cap with glossy black visor and brass button, yellow uniform jacket with brass buttons, white collar, dark trousers, black driving gloves, black shoes and the painted 1950s illustration style exactly the same. Plain light grey background, one single person, nothing else in the picture, no text."
+    },
+    "dal-profile": {
+      "reference": "studio/characters/nina/master-black-full.png",
+      "text": "Turn this woman to a true side profile facing left, full body standing, head to toe. We see only one side of her face and the cap's visor in profile. Keep her face, age, jet-black hair in 1950s waves, red lips, gold earrings, yellow cap with glossy black visor and brass button, yellow uniform jacket with brass buttons, white collar, dark trousers, black driving gloves, black shoes and the painted 1950s illustration style exactly the same. Plain light grey background, one single person, nothing else in the picture, no text."
+    },
+    "dal-back": {
+      "reference": "studio/characters/nina/master-black-full.png",
+      "text": "Show this same woman from directly behind, full body standing, head to toe: the back of her yellow cap, her black waved hair, the back of the yellow jacket, gloved hands at her sides. Keep her face, age, jet-black hair in 1950s waves, red lips, gold earrings, yellow cap with glossy black visor and brass button, yellow uniform jacket with brass buttons, white collar, dark trousers, black driving gloves, black shoes and the painted 1950s illustration style exactly the same. Plain light grey background, one single person, nothing else in the picture, no text."
+    },
+    "dal-driving": {
+      "reference": "studio/characters/nina/master-black-full.png",
+      "text": "Show this same woman seated as a driver, seen from her left side, both gloved hands on a large 1950s steering wheel, looking ahead, full figure. Draw only her, the seat and the steering wheel, no car body. Keep her face, age, jet-black hair in 1950s waves, red lips, gold earrings, yellow cap with glossy black visor and brass button, yellow uniform jacket with brass buttons, white collar, dark trousers, black driving gloves, black shoes and the painted 1950s illustration style exactly the same. Plain light grey background, one single person, nothing else in the picture, no text."
+    },
+    "dal-face-wary": {
+      "reference": "studio/characters/nina/master-black-face.png",
+      "text": "Make her expression wary: eyes narrowed slightly, glancing sideways, lips pressed together. Keep her face shape, age, jet-black waved hair, cap, red lips, earrings, jacket, the background and the painted 1950s pulp illustration style exactly the same. Change only the expression."
+    },
+    "dal-face-sly": {
+      "reference": "studio/characters/nina/master-black-face.png",
+      "text": "Make her expression a sly, knowing half-smile: one corner of the mouth raised, eyes amused and sharp. Keep her face shape, age, jet-black waved hair, cap, red lips, earrings, jacket, the background and the painted 1950s pulp illustration style exactly the same. Change only the expression."
+    },
+    "dal-face-startled": {
+      "reference": "studio/characters/nina/master-black-face.png",
+      "text": "Make her expression startled: eyes wide, brows raised, lips parted in a small gasp. Keep her face shape, age, jet-black waved hair, cap, red lips, earrings, jacket, the background and the painted 1950s pulp illustration style exactly the same. Change only the expression."
+    },
+    "dal-face-awe": {
+      "reference": "studio/characters/nina/master-black-face.png",
+      "text": "Light her face from below with a warm golden glow, as if from an open suitcase below the frame, and make her expression awe mixed with fear: eyes wide and fixed downward, lips parted. The rest of the scene darker. Keep her face shape, age, jet-black waved hair, cap, red lips, earrings, jacket, the background and the painted 1950s pulp illustration style exactly the same. Change only the expression."
+    }
+  }
+}

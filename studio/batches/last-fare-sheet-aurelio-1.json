@@ -1,0 +1,53 @@
+{
+  "batches_per_cell": 1,
+  "batch_size": 4,
+  "steps": 4,
+  "sampler": "euler",
+  "scheduler": "simple",
+  "negative": "",
+  "same_seeds": true,
+  "prefix": "",
+  "models": {
+    "qwen": {
+      "ckpt": "-",
+      "cfg": 1.0
+    }
+  },
+  "name": "last-fare/last-fare-sheet-aurelio-1",
+  "workflow": "studio/workflows/qwen-edit-2511.api.json",
+  "note": "Aurelio's character sheet: views and expressions from his masters.",
+  "concepts": {
+    "aur-profile": {
+      "reference": "studio/characters/aurelio/master-full-front.png",
+      "text": "Turn this man to a true side profile facing left, full body standing, head to toe, still hugging the suitcase to his chest. We see only one side of his face. Keep his face, age, silver-streaked black hair, curled moustache, blue-green eyes, grey fedora with dark band, pale grey-green suit, white shirt, dark red tie, brown shoes, the brown leather suitcase and the painted 1950s illustration style exactly the same. Plain light grey background, one single person, nothing else in the picture, no text."
+    },
+    "aur-back": {
+      "reference": "studio/characters/aurelio/master-full-front.png",
+      "text": "Show this same man from directly behind, full body standing, head to toe: we see the back of his fedora, his shoulders and the back of his suit; the suitcase is held in front of him and only its edges show. Keep his face, age, silver-streaked black hair, curled moustache, blue-green eyes, grey fedora with dark band, pale grey-green suit, white shirt, dark red tie, brown shoes, the brown leather suitcase and the painted 1950s illustration style exactly the same. Plain light grey background, one single person, nothing else in the picture, no text."
+    },
+    "aur-other-side": {
+      "reference": "studio/outputs/last-fare/refs/mirror/aurelio-turn-mirror.png",
+      "text": "Draw the same man seen from his other side: full body standing, half-turned, glancing back over his shoulder, the suitcase gripped in his hand. Keep the tie, buttons and details correct for this side. Keep his face, age, silver-streaked black hair, curled moustache, blue-green eyes, grey fedora with dark band, pale grey-green suit, white shirt, dark red tie, brown shoes, the brown leather suitcase and the painted 1950s illustration style exactly the same. Plain light grey background, one single person, nothing else in the picture, no text."
+    },
+    "aur-seated": {
+      "reference": "studio/characters/aurelio/master-full-front.png",
+      "text": "Show this same man sitting down on a simple bench, seen from the front, full figure, the suitcase on his lap hugged tightly with both arms, knees together, frightened. Keep his face, age, silver-streaked black hair, curled moustache, blue-green eyes, grey fedora with dark band, pale grey-green suit, white shirt, dark red tie, brown shoes, the brown leather suitcase and the painted 1950s illustration style exactly the same. Plain light grey background, one single person, nothing else in the picture, no text."
+    },
+    "aur-face-frightened": {
+      "reference": "studio/characters/aurelio/master-aurelio-01.png",
+      "text": "Make his expression frightened: eyes wide, brows raised and drawn together, lips parted. Keep his face shape, hair, curled moustache, eyes, suit, tie, the background and the painted 1950s pulp illustration style exactly the same. Change only the expression."
+    },
+    "aur-face-pleading": {
+      "reference": "studio/characters/aurelio/master-aurelio-01.png",
+      "text": "Make his expression pleading: brows tilted up in the middle, eyes moist and imploring, mouth slightly open as if begging. Keep his face shape, hair, curled moustache, eyes, suit, tie, the background and the painted 1950s pulp illustration style exactly the same. Change only the expression."
+    },
+    "aur-face-guarded": {
+      "reference": "studio/characters/aurelio/master-aurelio-01.png",
+      "text": "Make his expression guarded and suspicious: eyes narrowed, glancing sideways, mouth closed in a tight line. Keep his face shape, hair, curled moustache, eyes, suit, tie, the background and the painted 1950s pulp illustration style exactly the same. Change only the expression."
+    },
+    "aur-face-relieved": {
+      "reference": "studio/characters/aurelio/master-aurelio-01.png",
+      "text": "Make his expression relieved: brows relaxed, eyes half-closed, a tired small smile under the moustache. Keep his face shape, hair, curled moustache, eyes, suit, tie, the background and the painted 1950s pulp illustration style exactly the same. Change only the expression."
+    }
+  }
+}

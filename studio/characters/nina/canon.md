@@ -6,6 +6,8 @@ Picked by Marco on 2026-12-06: `ref-face-01.png`, from `outputs/dead-air/dead-ai
 - Changes asked: age her to about 40; swap the yellow trench coat for Dalva's cab uniform.
 
 ## Master (2026-12-06)
+- Current masters (black hair, Marco's picks): `master-black-face.png` (last-fare-hair-2, hair-face #2) and
+  `master-black-full.png` (last-fare-hair-2, hair-full-front #1). Hair: jet black, 1950s waves (straight bob rejected).
 - `master-dalva-01.png`: Marco's pick ("perfect"). From pick-02-clocktower → Qwen cap edit
   (last-fare-nina-cap-1, clock-cap #2) → Qwen fit pass (last-fare-nina-cap-2, fit-b-2 #4). This is the
   reference for everything that follows: face, age, cap, uniform.
