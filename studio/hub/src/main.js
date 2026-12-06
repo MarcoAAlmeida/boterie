@@ -1,7 +1,8 @@
-// jaime hub, stage 2a: walk around the neighbourhood. Keyboard (arrows / WASD) or tap/click to
+// jaime hub, stage 2b: walk around the neighbourhood. Keyboard (arrows / WASD) or tap/click to
 // move (A* path); doors glow when you're near, the place's name shows, and Enter/Space or a tap
 // on the name opens the place's scene: its host, an ink dialogue, and a choice of starters that
-// opens a fresh composition room on jaime. jah greets first-time visitors on the plaza.
+// opens a fresh composition room on jaime. On the first visit jah asks for your language
+// (English, Português, Español) and says hello on the plaza.
 import '@fontsource/press-start-2p';
 import '@fontsource/pixelify-sans';
 import '@fontsource/inter';
@@ -12,6 +13,7 @@ import { loadMap } from './hub/map.js';
 import { createPlayer } from './hub/player.js';
 import { findPath } from './hub/path.js';
 import { createScene } from './scene/scene.js';
+import { t as tr, setLang, onLang, hasChosenLang } from './i18n/lang.js';
 
 TextureSource.defaultOptions.scaleMode = 'nearest';
 
@@ -35,7 +37,7 @@ const npcs = await Promise.all(map.npcs.map(async (n) => {
 const spots = [
   ...map.doors.map((d) => ({ ...d, kind: 'door' })),
   ...npcs.map((n) => ({ id: n.id, label: n.label, place: n.place, kind: 'npc', npc: n,
-    vars: n.place === 'plaza' ? { met: true } : undefined, x: n.x - 12, y: n.y, w: 24, h: 12 })),
+    x: n.x - 12, y: n.y, w: 24, h: 12 })),
 ];
 
 const world = new Container();
@@ -56,8 +58,17 @@ const fit = () => {
 fit();
 window.addEventListener('resize', fit);
 
+// ---- interface text, in the chosen language
+const touch = matchMedia('(pointer: coarse)').matches;
+const label = (spot) => (spot.kind === 'npc' ? spot.label : tr(`place.${spot.id}`));
+function translate() {
+  document.getElementById('help').textContent = tr(touch ? 'help.touch' : 'help.keys');
+  document.querySelector('.scene-back').textContent = tr('back');
+  activeDoor = null; // the door card refreshes on the next frame
+}
+onLang(translate);
+
 // ---- input
-if (matchMedia('(pointer: coarse)').matches) document.getElementById('help').textContent = 'tap to walk · walk to a glowing door';
 const held = new Set();
 const KEYS = { ArrowUp: 'up', KeyW: 'up', ArrowDown: 'down', KeyS: 'down', ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right' };
 addEventListener('keydown', (e) => {
@@ -115,14 +126,18 @@ const store = (area) => ({
 const session = store(() => sessionStorage), local = store(() => localStorage);
 
 let lastSpot = null;
+let met = local.get('hub.met') === '1'; // has jah said hello already?
 const scene = createScene(document.getElementById('scene'), {
   onOpenStarter(patternId) {
     if (lastSpot) session.set('hub.return', lastSpot.id); // browser Back lands at this door
-    hub.go(`${JAIME}/app/composition/${roomId()}?load=${encodeURIComponent(patternId)}`);
+    const load = patternId === 'none' ? '' : `?load=${encodeURIComponent(patternId)}`;
+    hub.go(`${JAIME}/app/composition/${roomId()}${load}`);
   },
+  onLang: setLang,
+  getVars: (place) => (place === 'plaza' ? { met } : {}),
 });
 
-function enter(spot, vars = spot.vars) {
+function enter(spot) {
   held.clear();
   player.path = null;
   lastSpot = spot;
@@ -131,7 +146,10 @@ function enter(spot, vars = spot.vars) {
     const n = spot.npc, dx = player.x - n.x, dy = player.y - n.y;
     n.character.face(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up'), false);
   }
-  scene.open(spot.place, vars).then(() => { activeDoor = null; });
+  return scene.open(spot.place).then(() => {
+    activeDoor = null;
+    if ((spot.place === 'plaza' || spot.place === 'hello') && !met) { met = true; local.set('hub.met', '1'); }
+  });
 }
 hud.addEventListener('click', () => activeDoor && enter(activeDoor));
 
@@ -139,12 +157,12 @@ hud.addEventListener('click', () => activeDoor && enter(activeDoor));
 const back = spots.find((s) => s.id === session.get('hub.return'));
 session.del('hub.return');
 if (back) player.place(back.x + back.w / 2, back.y + back.h - 3);
-// first visit: jah says hello
+// first visit: jah asks for your language (unless it was chosen before), then says hello
 const jah = spots.find((s) => s.id === 'jah');
-if (jah && !back && !local.get('hub.met')) {
-  local.set('hub.met', '1');
-  setTimeout(() => enter(jah, { met: false }), 500);
+if (jah && !back && !met) {
+  setTimeout(() => enter(hasChosenLang() ? jah : { ...jah, place: 'hello' }), 500);
 }
+translate();
 // a page restored from the back/forward cache comes back with the scene still open
 addEventListener('pageshow', (e) => { if (e.persisted) { scene.close(); held.clear(); } });
 
@@ -160,10 +178,8 @@ app.ticker.add((tk) => {
     activeDoor = d;
     hud.hidden = !d;
     if (d) {
-      hud.querySelector('.label').textContent = d.label;
-      const talk = d.kind === 'npc';
-      hud.querySelector('.hint').textContent = matchMedia('(pointer: coarse)').matches
-        ? (talk ? 'tap here to talk' : 'tap here to enter') : (talk ? 'Enter to talk' : 'Enter to go in');
+      hud.querySelector('.label').textContent = label(d);
+      hud.querySelector('.hint').textContent = tr(`hint.${d.kind === 'npc' ? 'talk' : 'enter'}.${touch ? 'touch' : 'keys'}`);
     }
   }
   // door glow: every door pulses softly, the near one brightly

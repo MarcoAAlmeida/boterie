@@ -1,0 +1,19 @@
+{
+  "help.keys": "arrows / WASD or tap to walk · walk to a glowing door",
+  "help.touch": "tap to walk · walk to a glowing door",
+  "hint.enter.keys": "Enter to go in",
+  "hint.enter.touch": "tap here to enter",
+  "hint.talk.keys": "Enter to talk",
+  "hint.talk.touch": "tap here to talk",
+  "back": "Back",
+  "place.booth": "Info booth",
+  "place.hiphop": "The Hip-Hop Stand",
+  "place.metal": "The Metal Garage",
+  "place.gaming": "The Gaming Shed",
+  "place.eighties": "The 80s Stand",
+  "place.techno": "The Techno Cave",
+  "place.classical": "The Classical Parlour",
+  "place.studio": "jah's Studio",
+  "place.playground": "The Playground",
+  "place.arcade": "The Arcade"
+}

@@ -1,0 +1,19 @@
+{
+  "help.keys": "flechas / WASD o toca para caminar · ve a una puerta que brilla",
+  "help.touch": "toca para caminar · ve a una puerta que brilla",
+  "hint.enter.keys": "Enter para entrar",
+  "hint.enter.touch": "toca aquí para entrar",
+  "hint.talk.keys": "Enter para hablar",
+  "hint.talk.touch": "toca aquí para hablar",
+  "back": "Volver",
+  "place.booth": "Puesto de información",
+  "place.hiphop": "El Puesto de Hip-Hop",
+  "place.metal": "El Garaje del Metal",
+  "place.gaming": "El Cobertizo Gamer",
+  "place.eighties": "El Puesto de los 80",
+  "place.techno": "La Cueva Techno",
+  "place.classical": "El Salón Clásico",
+  "place.studio": "El Estudio de jah",
+  "place.playground": "El Parque",
+  "place.arcade": "Los Arcades"
+}

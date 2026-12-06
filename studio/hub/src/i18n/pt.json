@@ -1,0 +1,19 @@
+{
+  "help.keys": "setas / WASD ou toque para andar · vá até uma porta brilhando",
+  "help.touch": "toque para andar · vá até uma porta brilhando",
+  "hint.enter.keys": "Enter para entrar",
+  "hint.enter.touch": "toque aqui para entrar",
+  "hint.talk.keys": "Enter para conversar",
+  "hint.talk.touch": "toque aqui para conversar",
+  "back": "Voltar",
+  "place.booth": "Balcão de informações",
+  "place.hiphop": "A Barraca do Hip-Hop",
+  "place.metal": "A Garagem do Metal",
+  "place.gaming": "O Galpão dos Games",
+  "place.eighties": "A Barraca dos Anos 80",
+  "place.techno": "A Caverna Techno",
+  "place.classical": "O Salão Clássico",
+  "place.studio": "O Estúdio do jah",
+  "place.playground": "O Parquinho",
+  "place.arcade": "O Fliperama"
+}

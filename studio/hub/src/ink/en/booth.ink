@@ -12,7 +12,7 @@ Welcome to the info booth! What would you like to know? # speaker: jah
 === places ===
 Each place has a host from the band, and each host keeps a crate of starters: songs written in live code.
 Pick one and it opens in a composition room, ready to play.
-Not every place is open yet. We're still moving in!
+The Arcade isn't open yet, and my Hip-Hop Stand is still waiting for its first starters. Everything else is ready!
 -> menu
 
 === rooms ===

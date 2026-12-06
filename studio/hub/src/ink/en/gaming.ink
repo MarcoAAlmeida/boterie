@@ -54,7 +54,7 @@ Old cartridges, old computers. My favourite shelf.
 
 === about ===
 I'm Pix! They/them. I play synths and chiptune in the band.
-I also run the Arcade and the Playground. They open soon.
+I also run the Playground, and the Arcade once it opens. Games and music, my two favourite things.
 -> menu
 
 === bye ===

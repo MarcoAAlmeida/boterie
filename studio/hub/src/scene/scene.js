@@ -4,20 +4,23 @@
 // Ink tags it understands:
 //   # speaker: <cast id>   who talks from this line on
 //   # open: <pattern id>   after this line, open a fresh composition room with that starter
+//                          (`# open: none` opens an empty room)
+//   # lang: <en|pt|es>     switch the hub's language
+//   # goto: <place>        when this story ends, continue with that place's story
 // Controls: Enter / Space / click to continue (or finish the line being typed), 1-9 or
 // click/tap a choice, Esc or Back to leave.
 import { Story } from 'inkjs';
-import { CAST, PLACES } from './places.js';
+import { CAST, PLACES, storyFor } from './places.js';
 
 const CPS = 40; // typewriter characters per second
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 
-export function createScene(root, { onOpenStarter }) {
+export function createScene(root, { onOpenStarter, onLang, getVars }) {
   const $ = (s) => root.querySelector(s);
   const el = { room: $('.scene-room'), backdrop: $('.scene-room img'), name: $('.nameplate'), portrait: $('.portrait img'),
     text: $('.line'), choices: $('.choices'), more: $('.more'), back: $('.scene-back'), dialog: $('.dialog') };
 
-  let story = null, speaker = null, typing = null, waiting = false, pendingOpen = null, done = null;
+  let story = null, speaker = null, typing = null, waiting = false, pendingOpen = null, pendingGoto = null, done = null;
 
   function setSpeaker(id) {
     const who = CAST[id];
@@ -77,10 +80,13 @@ export function createScene(root, { onOpenStarter }) {
       const tags = parseTags(story.currentTags);
       if (tags.speaker) setSpeaker(tags.speaker);
       if (tags.open) pendingOpen = tags.open;
+      if (tags.lang) onLang?.(tags.lang);
+      if (tags.goto) pendingGoto = tags.goto;
       if (line) return type(line);
       if (pendingOpen) return afterLine();
     }
     if (story.currentChoices.length) return showChoices();
+    if (pendingGoto) { const g = pendingGoto; pendingGoto = null; return start(g); }
     close(); // the story ended
   }
 
@@ -112,11 +118,12 @@ export function createScene(root, { onOpenStarter }) {
     else if (waiting) next();
   }
 
-  function open(placeId, vars = {}) {
+  // load a place's story into the open overlay
+  function start(placeId) {
     const place = PLACES[placeId];
-    if (!place) return Promise.resolve();
-    story = new Story(place.story);
-    for (const [k, v] of Object.entries({ ...place.vars, ...vars })) story.variablesState[k] = v;
+    if (!place) return close();
+    story = new Story(storyFor(placeId));
+    for (const [k, v] of Object.entries(getVars?.(placeId) ?? {})) story.variablesState[k] = v;
     speaker = null;
     setSpeaker(place.host);
     el.room.hidden = !place.backdrop;
@@ -127,13 +134,19 @@ export function createScene(root, { onOpenStarter }) {
     el.choices.replaceChildren();
     root.hidden = false;
     next();
-    return new Promise((r) => { done = r; });
+  }
+
+  function open(placeId) {
+    if (!PLACES[placeId]) return Promise.resolve();
+    const p = new Promise((r) => { done = r; });
+    start(placeId);
+    return p;
   }
 
   function close() {
     if (root.hidden) return;
     clearInterval(typing?.timer);
-    typing = null; waiting = false; pendingOpen = null; story = null;
+    typing = null; waiting = false; pendingOpen = null; pendingGoto = null; story = null;
     root.hidden = true;
     const r = done; done = null; r?.();
   }
@@ -149,5 +162,5 @@ export function createScene(root, { onOpenStarter }) {
     if ((e.code === 'Enter' || e.code === 'Space') && el.choices.hidden) { advance(); e.preventDefault(); }
   }, true);
 
-  return { open, close, get isOpen() { return !root.hidden; } };
+  return { open, close, get isOpen() { return !root.hidden; }, get story() { return story; } };
 }

@@ -18,6 +18,7 @@ VAR met = false
 === menu ===
 + [Who's in the band?] -> band
 + [How do I get around?] -> walking
++ [Change language] -> language
 + [See you around!] -> bye
 
 === band ===
@@ -33,6 +34,10 @@ On a computer: arrow keys or WASD to walk, Enter or Space to go through a door.
 On a phone: tap where you want to go. Tap a door and you walk right up to it.
 The info booth next to me explains the rest.
 -> menu
+
+=== language ===
+Sure thing! # goto: hello
+-> END
 
 === bye ===
 Have fun out there!

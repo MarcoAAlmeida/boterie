@@ -24,7 +24,8 @@ NA = ROOT / "studio/assets/ninja-adventure/Ninja Adventure - Asset Pack"
 OUT = ROOT / "studio/hub/public/maps"
 TILES = OUT / "tiles"
 T = 16
-W, H = 36, 26  # map size in tiles
+W, H = 46, 30  # map size in tiles
+ROAD_Y, SOUTH_Y = 13, 25  # first rows of the east-west road and the south road (2 rows each)
 
 # TilesetFloor.png ids (0-based, 22 columns): plain grass + grass variants, dirt 9-patch
 GRASS, GRASS_VAR = 264, [244, 245, 266, 267, 264, 264, 264, 264, 264, 264]
@@ -37,21 +38,32 @@ BUILDINGS = {
     "shop-teal": ("Backgrounds/Tilesets/TilesetHouse.png", (256, 0, 48, 48)),
     "shop-green": ("Backgrounds/Tilesets/TilesetHouse.png", (304, 0, 64, 48)),
     "house-round": ("Backgrounds/Tilesets/TilesetHouse.png", (368, 0, 48, 48)),
+    "house-beige": ("Backgrounds/Tilesets/TilesetHouse.png", (64, 0, 64, 48)),
+    "house-wood": ("Backgrounds/Tilesets/TilesetHouse.png", (416, 0, 48, 48)),
+    "hut-straw": ("Backgrounds/Tilesets/TilesetHouse.png", (48, 112, 48, 48)),
+    "igloo": ("Backgrounds/Tilesets/TilesetHouse.png", (0, 176, 48, 48)),
     "tree-pine": ("Backgrounds/Tilesets/TilesetNature.png", (0, 0, 32, 32)),
     "tree-round": ("Backgrounds/Tilesets/TilesetNature.png", (96, 0, 32, 32)),
 }
 
 # places: building, tile position (top-left), door id, label, place (scene id)
+# (labels are English fallbacks; the hub shows translated names from src/i18n/<lang>.json)
 PLACES = [
-    ("booth", (20, 7), "booth", "Info booth", "booth"),
-    ("house-red", (6, 4), "hiphop", "The Hip-Hop Stand", "hiphop"),
-    ("shop-teal", (16, 3), "gaming", "The Gaming Shed", "gaming"),
-    ("shop-green", (25, 4), "eighties", "The 80s Stand", "eighties"),
-    ("house-orange", (7, 17), "studio", "jah's Studio", "studio"),
-    ("house-round", (25, 17), "arcade", "The Arcade (platformer)", "arcade"),
+    ("booth", (25, 8), "booth", "Info booth", "booth"),
+    # north row (doors face the east-west road)
+    ("house-red", (4, 4), "hiphop", "The Hip-Hop Stand", "hiphop"),
+    ("house-wood", (12, 4), "metal", "The Metal Garage", "metal"),
+    ("shop-teal", (21, 4), "gaming", "The Gaming Shed", "gaming"),
+    ("shop-green", (30, 4), "eighties", "The 80s Stand", "eighties"),
+    ("hut-straw", (38, 4), "techno", "The Techno Cave", "techno"),
+    # south row (doors face the south road)
+    ("house-beige", (4, 21), "classical", "The Classical Parlour", "classical"),
+    ("house-orange", (12, 21), "studio", "jah's Studio", "studio"),
+    ("igloo", (30, 21), "playground", "The Playground", "playground"),
+    ("house-round", (38, 21), "arcade", "The Arcade", "arcade"),
 ]
 # characters standing on the map: id, label, feet position (px), place (scene id)
-NPCS = [("jah", "jah", (23 * T + 8, 10 * T + 14), "plaza")]
+NPCS = [("jah", "jah", (28 * T + 8, 11 * T + 14), "plaza")]
 # the info booth is composed from TilesetHouse parts: a cloth counter with two banners
 BOOTH = [((352, 320, 16, 32), (0, 0)), ((400, 320, 16, 32), (32, 0)), ((256, 256, 48, 32), (0, 16))]
 
@@ -64,18 +76,17 @@ def ground():
             for x in range(x0, x1):
                 dirt[y][x] = True
 
-    rect(12, 10, 24, 15)     # plaza
-    rect(3, 11, 33, 13)      # east-west road
-    rect(17, 6, 19, 23)      # north-south road
-    rect(3, 21, 33, 23)      # south road, in front of the south houses' doors
+    rect(16, 11, 30, 18)                 # plaza
+    rect(3, ROAD_Y, W - 3, ROAD_Y + 2)   # east-west road
+    rect(22, 17, 24, SOUTH_Y)            # north-south road, plaza to the south road
+    rect(3, SOUTH_Y, W - 3, SOUTH_Y + 2)  # south road, in front of the south houses' doors
     for name, (bx, by), *_ in PLACES:  # a short path from each door to the roads
         if name == "booth":
             continue  # stands on the plaza
         bw, bh = BUILDINGS[name][1][2:]
         cx = bx + bw // T // 2
         door_y = by + bh // T
-        y0, y1 = (door_y, 12) if door_y < 12 else (door_y, 22)
-        rect(cx - 1, y0, cx + 1, y1)
+        rect(cx - 1, door_y, cx + 1, ROAD_Y if door_y < ROAD_Y else SOUTH_Y)
     data = []
     for y in range(H):
         for x in range(W):
@@ -88,7 +99,7 @@ def ground():
             n, s, e, w_ = d(x, y - 1), d(x, y + 1), d(x + 1, y), d(x - 1, y)
             key = ("t" if not n else "b" if not s else "") + ("l" if not w_ else "r" if not e else "")
             data.append(DIRT.get(key or "c", DIRT["c"]) + 1)
-    return data
+    return data, dirt
 
 
 def main():
@@ -114,6 +125,7 @@ def main():
     gid_of["booth"] = first_obj + len(obj_tiles) - 1
     SIZES = {**{k: v[1][2:] for k, v in BUILDINGS.items()}, "booth": (48, 48)}
 
+    ground_data, dirt = ground()
     objects, doors, oid = [], [], 1
     for name, (bx, by), door, label, place in PLACES:
         w, h = SIZES[name]
@@ -148,13 +160,33 @@ def main():
                             "name": "", "type": "tree", "visible": True, "rotation": 0,
                             "properties": [{"name": "solid", "type": "bool", "value": True}]})
             oid += 1
-    for (x, y) in [(3, 7), (30, 8), (13, 17), (21, 17), (31, 15), (3, 15), (12, 5), (22, 5)]:
+    # filler trees on free grass: not on paths, buildings, doors or next to them
+    busy = [row[:] for row in dirt]
+    for name, (bx, by), *_ in PLACES:
+        bw, bh = SIZES[name]
+        for y in range(by - 1, by + bh // T + 2):
+            for x in range(bx - 1, bx + bw // T + 1):
+                if 0 <= x < W and 0 <= y < H:
+                    busy[y][x] = True
+    for _, _, (px, py), _ in NPCS:
+        for y in range(py // T - 2, py // T + 2):
+            for x in range(px // T - 2, px // T + 2):
+                busy[y][x] = True
+    fillers = []
+    for y in range(2, H - 4, 2):
+        for x in range(3, W - 4, 2):
+            if (x * 31 + y * 17) % 3 == 0:
+                continue
+            near = [(x + dx, y + dy) for dx in (-1, 0, 1, 2) for dy in (-1, 0, 1, 2)]
+            if not any(busy[yy][xx] for xx, yy in near if 0 <= xx < W and 0 <= yy < H):
+                fillers.append((x, y))
+    for (x, y) in fillers:
         objects.append({"id": oid, "gid": gid_of["tree-round"], "x": x * T, "y": (y + 2) * T, "width": 32,
                         "height": 32, "name": "", "type": "tree", "visible": True, "rotation": 0,
                         "properties": [{"name": "solid", "type": "bool", "value": True}]})
         oid += 1
 
-    spawn = {"id": oid, "name": "spawn", "type": "spawn", "point": True, "x": 18 * T, "y": 13 * T,
+    spawn = {"id": oid, "name": "spawn", "type": "spawn", "point": True, "x": 23 * T, "y": 16 * T,
              "width": 0, "height": 0, "visible": True, "rotation": 0}
     tmj = {
         "type": "map", "version": "1.10", "tiledversion": "1.12.2", "orientation": "orthogonal",
@@ -170,7 +202,7 @@ def main():
         ],
         "layers": [
             {"id": 1, "name": "ground", "type": "tilelayer", "width": W, "height": H, "x": 0, "y": 0,
-             "opacity": 1, "visible": True, "data": ground()},
+             "opacity": 1, "visible": True, "data": ground_data},
             {"id": 2, "name": "objects", "type": "objectgroup", "draworder": "topdown", "opacity": 1,
              "visible": True, "x": 0, "y": 0, "objects": objects},
             {"id": 3, "name": "doors", "type": "objectgroup", "draworder": "topdown", "opacity": 1,

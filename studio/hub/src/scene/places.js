@@ -1,9 +1,16 @@
 // Who's who and what each place opens. Portraits and backdrops are CC0 placeholders
 // (Ninja Adventure) until the band's own art arrives (stage 6).
-import plaza from '../ink/plaza.ink';
-import booth from '../ink/booth.ink';
-import gaming from '../ink/gaming.ink';
-import soon from '../ink/soon.ink';
+import hello from '../ink/hello.ink';
+import { getLang } from '../i18n/lang.js';
+
+// every story, per language: src/ink/<lang>/<place>.ink (English is the fallback)
+const STORIES = {};
+for (const [path, mod] of Object.entries(import.meta.glob('../ink/*/*.ink', { eager: true }))) {
+  const [, lang, name] = /ink\/(\w+)\/([\w-]+)\.ink$/.exec(path);
+  (STORIES[lang] ??= {})[name] = mod.default;
+}
+export const storyFor = (place) =>
+  place === 'hello' ? hello : STORIES[getLang()]?.[place] ?? STORIES.en[place];
 
 export const CAST = {
   jah: { name: 'jah', portrait: 'cast/jah.png' },     // he: vocals, MC
@@ -12,13 +19,18 @@ export const CAST = {
   pix: { name: 'Pix', portrait: 'cast/pix.png' },      // they: synth, chiptune
 };
 
-// place id (the map's door/npc `place` property) -> story, host, backdrop (null = outdoors)
+// place id (the map's door/npc `place` property) -> host and backdrop (null = outdoors)
 export const PLACES = {
-  plaza: { story: plaza, host: 'jah', backdrop: null },
-  booth: { story: booth, host: 'jah', backdrop: null },
-  gaming: { story: gaming, host: 'pix', backdrop: 'scenes/gaming.png' },
-  hiphop: { story: soon, host: 'jah', backdrop: 'scenes/room.png', vars: { place: 'the Hip-Hop Stand' } },
-  eighties: { story: soon, host: 'lira', backdrop: 'scenes/room.png', vars: { place: 'the 80s Stand' } },
-  studio: { story: soon, host: 'jah', backdrop: 'scenes/room.png', vars: { place: 'my studio' } },
-  arcade: { story: soon, host: 'pix', backdrop: 'scenes/room.png', vars: { place: 'the Arcade' } },
+  hello: { host: 'jah', backdrop: null },
+  plaza: { host: 'jah', backdrop: null },
+  booth: { host: 'jah', backdrop: null },
+  hiphop: { host: 'jah', backdrop: 'scenes/hiphop.png' },
+  studio: { host: 'jah', backdrop: 'scenes/studio.png' },
+  metal: { host: 'davvy', backdrop: 'scenes/metal.png' },
+  techno: { host: 'davvy', backdrop: 'scenes/techno.png' },
+  classical: { host: 'lira', backdrop: 'scenes/classical.png' },
+  eighties: { host: 'lira', backdrop: 'scenes/eighties.png' },
+  gaming: { host: 'pix', backdrop: 'scenes/gaming.png' },
+  playground: { host: 'pix', backdrop: 'scenes/playground.png' },
+  arcade: { host: 'pix', backdrop: 'scenes/arcade.png' },
 };
