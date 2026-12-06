@@ -3,7 +3,7 @@
 import { Story } from "inkjs";
 import shotList from "../shots.json";
 import * as compiled from "./generated/index.js";
-import { initAudio, handleTag, stopAll, setMuted, isMuted, typeKey, typeReturn, typeBell } from "./audio.js";
+import { initAudio, handleTag, stopAll, setVolume, getVolume, typeKey, typeReturn, typeBell } from "./audio.js";
 
 const UI = {
   pt: {
@@ -77,10 +77,12 @@ function titleScreen(lang) {
       <p class="episode">${ui.episode}</p>
       <div class="langs"><button>${ui.start}</button></div>
       <div class="captions cover-captions"></div>
+      <label class="volume cover-volume">🔊<input type="range" min="0" max="1" step="0.05" value="${getVolume()}"></label>
     </section>`;
   // The language click is a user gesture, so audio can start here.
   initAudio(lang, app.querySelector(".captions"));
   handleTag("music", "title");
+  app.querySelector(".cover-volume input").oninput = (e) => setVolume(Number(e.target.value));
   app.querySelector("button").onclick = () => play(lang);
 }
 
@@ -92,7 +94,7 @@ function play(lang) {
   lines = 0;
   app.innerHTML = `
     <div class="game">
-      <div class="stage"><div class="captions"></div><button class="mute" title="${ui.sound}">${isMuted() ? "🔇" : "🔊"}</button></div>
+      <div class="stage"><div class="captions"></div><label class="volume" title="${ui.sound}">🔊<input type="range" min="0" max="1" step="0.05" value="${getVolume()}"></label></div>
       <div class="textbox"><div class="text"></div><div class="choices"></div><div class="hint">${ui.tap} ▼</div></div>
     </div>`;
   stage = app.querySelector(".stage");
@@ -100,12 +102,9 @@ function play(lang) {
   choices = app.querySelector(".choices");
   hint = app.querySelector(".hint");
   initAudio(lang, app.querySelector(".stage .captions"));
-  const mute = app.querySelector(".mute");
-  mute.onclick = (e) => {
-    e.stopPropagation();
-    setMuted(!isMuted());
-    mute.textContent = isMuted() ? "🔇" : "🔊";
-  };
+  const vol = app.querySelector(".volume");
+  vol.onclick = (e) => e.stopPropagation();
+  vol.querySelector("input").oninput = (e) => setVolume(Number(e.target.value));
   app.querySelector(".textbox").onclick = () => step();
   step();
 }

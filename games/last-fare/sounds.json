@@ -7,7 +7,7 @@
       "caption_en": "Dalva's theme",
       "desc": "Main theme, title_11 (ACE-Step 1.5 Base, no LoRA, seed 11).",
       "file": "/audio/music/title.mp3",
-      "volume": 0.8
+      "volume": 0.48
     },
     "pulse": {
       "type": "music",
@@ -15,7 +15,7 @@
       "caption_en": "a slow bass pulse, like a heartbeat",
       "desc": "Pier: one slow bass pulse, almost nothing. Take: last-fare-music-2 nolora/pulse_47.mp3 (Marco's pick, 2026-12-06).",
       "file": "/audio/music/pulse.mp3",
-      "volume": 0.7
+      "volume": 0.42
     },
     "tension": {
       "type": "music",
@@ -23,7 +23,7 @@
       "caption_en": "nervous bass, muted trumpet stabs",
       "desc": "Roadblock: walking bass ostinato, muted trumpet stabs, brushes. Take: last-fare-music-2 nolora/tension_29.mp3 (Marco's pick, 2026-12-06).",
       "file": "/audio/music/tension.mp3",
-      "volume": 0.7
+      "volume": 0.42
     },
     "radio": {
       "type": "music",
@@ -31,7 +31,7 @@
       "caption_en": "a bolero playing low on the lobby radio",
       "desc": "Hotel: diegetic 1950s bolero or samba-canção through a small radio. Take: last-fare-music-2 nolora/radio_47.mp3 (Marco's pick, 2026-12-06).",
       "file": "/audio/music/radio.mp3",
-      "volume": 0.5
+      "volume": 0.3
     },
     "dawn": {
       "type": "music",
@@ -39,7 +39,7 @@
       "caption_en": "a lone trumpet at dawn",
       "desc": "Bridge: M1 on a solo trumpet, rubato, very sparse. Take: last-fare-music-2 nolora/dawn_47.mp3 (Marco's pick, 2026-12-06).",
       "file": "/audio/music/dawn.mp3",
-      "volume": 0.7
+      "volume": 0.42
     },
     "end": {
       "type": "music",
@@ -49,7 +49,7 @@
       "file": "/audio/music/title.mp3",
       "start": 44,
       "loop": false,
-      "volume": 0.8
+      "volume": 0.48
     },
     "blackcar": {
       "type": "sfx",
@@ -57,7 +57,7 @@
       "caption_en": "two low notes: the black car",
       "desc": "M3: two low notes, bass and low brass. Take: last-fare-music-3 nolora/blackcar_ostinato_47.mp3 (Marco's pick, 2026-12-06); plays its first 12 s, then fades.",
       "file": "/audio/music/blackcar.mp3",
-      "volume": 0.8,
+      "volume": 0.48,
       "max": 12
     },
     "headlights": {
@@ -80,7 +80,7 @@
       "caption_en": "drizzle on the roof, a buzzing streetlamp",
       "desc": "Taxi rank at 2 a.m.: fog, drizzle, streetlamp hum, distant traffic.",
       "synth": "rain+buzz",
-      "volume": 0.5
+      "volume": 0.3
     },
     "amb-pier": {
       "type": "amb",
@@ -88,7 +88,7 @@
       "caption_en": "lapping water, a distant foghorn",
       "desc": "Pier: water, foghorn, creaking ropes.",
       "synth": "water",
-      "volume": 0.6
+      "volume": 0.36
     },
     "amb-road": {
       "type": "amb",
@@ -96,7 +96,7 @@
       "caption_en": "idling engine, wind",
       "desc": "Roadblock: engine idle, wind.",
       "synth": "engine+wind",
-      "volume": 0.5
+      "volume": 0.3
     },
     "amb-hotel": {
       "type": "amb",
@@ -104,7 +104,7 @@
       "caption_en": "buzzing neon, a dripping gutter",
       "desc": "Hotel doorway.",
       "synth": "buzz+drips",
-      "volume": 0.6
+      "volume": 0.36
     },
     "amb-bridge": {
       "type": "amb",
@@ -112,7 +112,7 @@
       "caption_en": "wind, the river below",
       "desc": "Bridge at dawn: wind, river, a ship far away.",
       "synth": "wind+water",
-      "volume": 0.5
+      "volume": 0.3
     },
     "amb-garage": {
       "type": "amb",
@@ -120,7 +120,7 @@
       "caption_en": "garage silence, a drip",
       "desc": "Garage at 6 a.m.",
       "synth": "drips",
-      "volume": 0.6
+      "volume": 0.36
     },
     "door": {
       "type": "sfx",

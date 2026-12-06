@@ -14,6 +14,8 @@ const url = (f) => import.meta.env.BASE_URL + f.replace(/^\//, "");
 let ctx = null;
 let master = null;
 let muted = false;
+// Overall volume, kept between visits. Default is low: AI music comes out mastered loud.
+let volume = Number(localStorage.getItem("lf-volume") ?? 0.25);
 let lang = "pt";
 let captionBox = null;
 const channels = { music: null, amb: null }; // { id, el, gain }
@@ -29,14 +31,21 @@ export function initAudio(language, box) {
     master.connect(ctx.destination);
   }
   ctx.resume();
-  master.gain.value = muted ? 0 : 1;
+  master.gain.value = muted ? 0 : volume;
 }
 
 export function setMuted(m) {
   muted = m;
-  if (master) master.gain.setTargetAtTime(m ? 0 : 1, ctx.currentTime, 0.1);
+  if (master) master.gain.setTargetAtTime(m ? 0 : volume, ctx.currentTime, 0.1);
 }
 export const isMuted = () => muted;
+export function setVolume(v) {
+  volume = v;
+  localStorage.setItem("lf-volume", String(v));
+  muted = v === 0;
+  if (master) master.gain.setTargetAtTime(v, ctx.currentTime, 0.05);
+}
+export const getVolume = () => volume;
 
 export function stopAll() {
   for (const ch of Object.keys(channels)) fadeOut(ch);
@@ -215,8 +224,8 @@ function burst(freq, q, level, decay, offset = 0) {
 }
 export function typeKey() {
   if (!ctx || muted) return;
-  burst(1800 + Math.random() * 1400, 1.2, 0.35, 0.025);
-  burst(180 + Math.random() * 60, 2, 0.25, 0.04);
+  burst(1800 + Math.random() * 1400, 1.2, 0.18, 0.025);
+  burst(180 + Math.random() * 60, 2, 0.12, 0.04);
 }
 export function typeReturn() {
   if (!ctx || muted) return;
