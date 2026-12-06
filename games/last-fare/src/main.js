@@ -346,13 +346,15 @@ function step() {
   el.measure.innerHTML = "";
   el.hint.hidden = true;
   let shown = 0;
+  let ended = false; // a "# beat" line closes the tap
   if (pending) {
     fits(pending.line);
     render(pending.line, pending.tags);
     shown += pending.line.length;
+    ended = pending.tags.some((t) => t.trim() === "beat");
     pending = null;
   }
-  while (story.canContinue && shown < BEAT) {
+  while (!ended && story.canContinue && shown < BEAT) {
     const line = story.Continue().trim();
     const tags = [...story.currentTags];
     const newShot = tags.some((t) => /^(cutscene|clip)\s*:/.test(t.trim()));
@@ -364,6 +366,7 @@ function step() {
     if (shown === 0) fits(line);
     render(line, tags);
     shown += line.length;
+    if (tags.some((t) => t.trim() === "beat")) break; // the writer ended the beat here (punchline, turn)
   }
   if (typing.length) onTyped = afterBeat;
   else afterBeat();
