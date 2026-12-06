@@ -1,0 +1,64 @@
+{
+  "batches_per_cell": 1,
+  "batch_size": 4,
+  "steps": 4,
+  "sampler": "euler",
+  "scheduler": "simple",
+  "negative": "",
+  "same_seeds": true,
+  "prefix": "",
+  "models": {
+    "nolora": {
+      "ckpt": "-",
+      "cfg": 1.0,
+      "char_lora_strength": 0.0
+    },
+    "lora": {
+      "ckpt": "-",
+      "cfg": 1.0,
+      "char_lora": "dalva-v1.safetensors",
+      "char_lora_strength": 1.0
+    }
+  },
+  "name": "last-fare/last-fare-lora-test-1",
+  "workflow": "studio/workflows/qwen-edit-2511-charlora.api.json",
+  "note": "Dalva LoRA v1 test on the pictures.md faces: same prompts with the LoRA (lora) and without (nolora).",
+  "concepts": {
+    "key-art": {
+      "reference": "studio/outputs/last-fare/refs/lora/face-wide.png",
+      "text": "Show dalvanina in her yellow peaked cap and yellow uniform jacket leaning on her yellow 1950s taxi at night in thick fog, a brown leather suitcase at her feet, a single street lamp; she stands in the right half of the picture, the left 40% of the picture dark and empty fog. 1950s pulp magazine cover painting, gouache and oil, visible brushstrokes, dramatic chiaroscuro, film noir, foggy night, no text. Use the woman in the picture only as the face reference; draw a completely new scene."
+    },
+    "rank": {
+      "reference": "studio/outputs/last-fare/refs/lora/face-land.png",
+      "text": "Show dalvanina seen through the closed driver's window of her parked yellow 1950s taxi at an empty rank at night, sitting at the wheel smoking a cigarette, smoke against the glass, a street lamp blurred in the fog outside. 1950s pulp magazine cover painting, gouache and oil, visible brushstrokes, dramatic chiaroscuro, film noir, foggy night, no text. Use the woman in the picture only as the face reference; draw a completely new scene."
+    },
+    "roadblock": {
+      "reference": "studio/outputs/last-fare/refs/lora/face-land.png",
+      "text": "Show dalvanina at the wheel of her yellow 1950s taxi at a night police roadblock, seen through the open driver's window; a burly police sergeant leans on the window frame and shines a flashlight on her face; she squints into the light. 1950s pulp magazine cover painting, gouache and oil, visible brushstrokes, dramatic chiaroscuro, film noir, foggy night, no text. Use the woman in the picture only as the face reference; draw a completely new scene."
+    },
+    "bridge": {
+      "reference": "studio/outputs/last-fare/refs/lora/face-land.png",
+      "text": "Show dalvanina standing at the railing of a steel bridge at grey dawn holding a brown leather suitcase, her yellow 1950s taxi parked beside her with its engine running, a misty river below, seen from the side at a distance, full figure. 1950s pulp magazine cover painting, gouache and oil, visible brushstrokes, dramatic chiaroscuro, film noir, foggy night, no text. Use the woman in the picture only as the face reference; draw a completely new scene."
+    },
+    "throw": {
+      "reference": "studio/outputs/last-fare/refs/lora/face-port.png",
+      "text": "Show dalvanina at the railing of a steel bridge at grey dawn, both arms raised above her head holding a brown leather suitcase over the river, arms trembling, unable to let go, seen from below. 1950s pulp magazine cover painting, gouache and oil, visible brushstrokes, dramatic chiaroscuro, film noir, foggy night, no text. Use the woman in the picture only as the face reference; draw a completely new scene."
+    },
+    "glow": {
+      "reference": "studio/outputs/last-fare/refs/lora/face-land.png",
+      "text": "Show dalvanina sitting in the back seat of a dark taxi inside a dim garage, an open suitcase on her lap, looking down into it, her face lit from below by a warm golden glow from inside the suitcase; the contents are not visible, only light. 1950s pulp magazine cover painting, gouache and oil, visible brushstrokes, dramatic chiaroscuro, film noir, foggy night, no text. Use the woman in the picture only as the face reference; draw a completely new scene."
+    },
+    "getaway": {
+      "reference": "studio/outputs/last-fare/refs/lora/face-land.png",
+      "text": "Seen from the back seat of a 1950s taxi past the shoulder of dalvanina at the wheel, her yellow cap from behind: the city at dawn through thinning fog ahead, and in the rear-view mirror two small headlight halos falling behind. 1950s pulp magazine cover painting, gouache and oil, visible brushstrokes, dramatic chiaroscuro, film noir, foggy night, no text. Use the woman in the picture only as the face reference; draw a completely new scene."
+    },
+    "garage-in": {
+      "reference": "studio/outputs/last-fare/refs/lora/face-land.png",
+      "text": "Show dalvanina sitting in the back seat of a taxi in a dark garage, a brown leather suitcase on her lap, prying at its latch with a screwdriver, lit by a single bulb. 1950s pulp magazine cover painting, gouache and oil, visible brushstrokes, dramatic chiaroscuro, film noir, foggy night, no text. Use the woman in the picture only as the face reference; draw a completely new scene."
+    },
+    "garage-door": {
+      "reference": "studio/outputs/last-fare/refs/lora/face-land.png",
+      "text": "A dark taxi company garage at night, seen from inside: a faint warm light leaking from a parked yellow 1950s taxi, dalvanina small inside it; under the closed roll-up door at the back, the glow of two headlights waiting outside. 1950s pulp magazine cover painting, gouache and oil, visible brushstrokes, dramatic chiaroscuro, film noir, foggy night, no text. Use the woman in the picture only as the face reference; draw a completely new scene."
+    }
+  }
+}
