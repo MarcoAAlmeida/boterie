@@ -1,0 +1,45 @@
+{
+  "batches_per_cell": 1,
+  "batch_size": 4,
+  "steps": 4,
+  "sampler": "euler",
+  "scheduler": "simple",
+  "negative": "",
+  "same_seeds": true,
+  "prefix": "",
+  "models": {
+    "qwen": {
+      "ckpt": "-",
+      "cfg": 1.0
+    }
+  },
+  "name": "last-fare-qwen-b-1",
+  "workflow": "studio/workflows/qwen-edit-2511.api.json",
+  "note": "Dalva's hair to straight black; test B: scenes composed by Qwen with the painted style in the prompt.",
+  "concepts": {
+    "hair-face": {
+      "reference": "studio/characters/nina/master-dalva-01.png",
+      "text": "Change only her hair: make it straight, sleek and jet black, chin to shoulder length, no waves, curls, brown or blonde tones, tucked neatly under the cap. Keep her face, age, expression, red lips, earrings, cap, clothes, pose, background and the painting style exactly the same. Change nothing else."
+    },
+    "hair-full-front": {
+      "reference": "studio/characters/nina/master-full-front.png",
+      "text": "Change only her hair: make it straight, sleek and jet black, chin to shoulder length, no waves, curls, brown or blonde tones, tucked neatly under the cap. Keep her face, age, expression, red lips, earrings, cap, clothes, pose, background and the painting style exactly the same. Change nothing else."
+    },
+    "hair-full-hip": {
+      "reference": "studio/characters/nina/master-full-hip.png",
+      "text": "Change only her hair: make it straight, sleek and jet black, chin to shoulder length, no waves, curls, brown or blonde tones, tucked neatly under the cap. Keep her face, age, expression, red lips, earrings, cap, clothes, pose, background and the painting style exactly the same. Change nothing else."
+    },
+    "scene-rank": {
+      "reference": "studio/outputs/refs/land/dalva-front-land.png",
+      "text": "Place this woman, a 1950s taxi driver, in a wide night scene: she leans against the front fender of her yellow 1950s taxi cab at an empty taxi rank, thick fog, a single street lamp, wet cobblestones reflecting the light. Seen from a distance, full figure, the cab and street filling the frame. Her hair is straight, sleek and jet black, chin to shoulder length, with no brown or blonde tones. Keep her face, age, red lips, gold earrings, yellow cap with black visor, yellow uniform jacket with brass buttons, dark trousers and black driving gloves exactly as in the reference. Render the whole picture as a 1950s pulp magazine cover painting: gouache and oil paint with visible brushstrokes, dramatic chiaroscuro lighting, saturated warm colours against deep shadows, film noir mood. No text, no letters, no signs with writing."
+    },
+    "scene-bridge": {
+      "reference": "studio/outputs/refs/land/dalva-front-land.png",
+      "text": "Place this woman in a wide scene at grey dawn: she stands at the railing in the middle of a long steel bridge, holding a brown leather suitcase, looking down at a misty river; cold blue light with a thin warm glow on the horizon. Seen from a distance, full figure, the bridge receding into fog. Her hair is straight, sleek and jet black, chin to shoulder length, with no brown or blonde tones. Keep her face, age, red lips, gold earrings, yellow cap with black visor, yellow uniform jacket with brass buttons, dark trousers and black driving gloves exactly as in the reference. Render the whole picture as a 1950s pulp magazine cover painting: gouache and oil paint with visible brushstrokes, dramatic chiaroscuro lighting, saturated warm colours against deep shadows, film noir mood. No text, no letters, no signs with writing."
+    },
+    "scene-pier": {
+      "reference": "studio/outputs/refs/land/aurelio-front-land.png",
+      "text": "Place this man in a wide night scene on a foggy harbour pier among warehouses: he stands at the window of a black 1950s sedan with its headlights on, talking to two men in fedoras inside whose faces are hidden in shadow, only their cigarette tips glowing. Seen from a distance. Keep his face, curled moustache, grey fedora, pale grey-green suit, dark red tie and the brown leather suitcase exactly as in the reference. Render the whole picture as a 1950s pulp magazine cover painting: gouache and oil paint with visible brushstrokes, dramatic chiaroscuro lighting, saturated warm colours against deep shadows, film noir mood. No text, no letters, no signs with writing."
+    }
+  }
+}
