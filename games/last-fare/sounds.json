@@ -19,25 +19,33 @@
       "type": "music",
       "caption_pt": "um baixo lento, como um coração",
       "caption_en": "a slow bass pulse, like a heartbeat",
-      "desc": "Pier: one slow bass pulse, almost nothing."
+      "desc": "Pier: one slow bass pulse, almost nothing. Take: last-fare-music-2 nolora/pulse_47.mp3 (Marco's pick, 2026-12-06).",
+      "file": "/audio/music/pulse.mp3",
+      "volume": 0.7
     },
     "tension": {
       "type": "music",
       "caption_pt": "baixo nervoso, trompete abafado",
       "caption_en": "nervous bass, muted trumpet stabs",
-      "desc": "Roadblock: walking bass ostinato, muted trumpet stabs, brushes."
+      "desc": "Roadblock: walking bass ostinato, muted trumpet stabs, brushes. Take: last-fare-music-2 nolora/tension_29.mp3 (Marco's pick, 2026-12-06).",
+      "file": "/audio/music/tension.mp3",
+      "volume": 0.7
     },
     "radio": {
       "type": "music",
       "caption_pt": "um bolero baixinho no rádio do saguão",
       "caption_en": "a bolero playing low on the lobby radio",
-      "desc": "Hotel: diegetic 1950s bolero or samba-canção through a small radio."
+      "desc": "Hotel: diegetic 1950s bolero or samba-canção through a small radio. Take: last-fare-music-2 nolora/radio_47.mp3 (Marco's pick, 2026-12-06).",
+      "file": "/audio/music/radio.mp3",
+      "volume": 0.5
     },
     "dawn": {
       "type": "music",
       "caption_pt": "trompete sozinho, ao amanhecer",
       "caption_en": "a lone trumpet at dawn",
-      "desc": "Bridge: M1 on a solo trumpet, rubato, very sparse."
+      "desc": "Bridge: M1 on a solo trumpet, rubato, very sparse. Take: last-fare-music-2 nolora/dawn_47.mp3 (Marco's pick, 2026-12-06).",
+      "file": "/audio/music/dawn.mp3",
+      "volume": 0.7
     },
     "end": {
       "type": "music",
