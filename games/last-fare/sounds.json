@@ -80,7 +80,8 @@
       "caption_en": "the city far off, a buzzing streetlamp",
       "desc": "Taxi rank at 2 a.m.: fog, drizzle, streetlamp hum, distant traffic.",
       "synth": "night+buzz",
-      "volume": 0.3
+      "volume": 0.3,
+      "off": true
     },
     "amb-pier": {
       "type": "amb",
@@ -88,7 +89,8 @@
       "caption_en": "lapping water, a distant foghorn",
       "desc": "Pier: water, foghorn, creaking ropes.",
       "synth": "water",
-      "volume": 0.36
+      "volume": 0.36,
+      "off": true
     },
     "amb-road": {
       "type": "amb",
@@ -96,7 +98,8 @@
       "caption_en": "idling engine, wind",
       "desc": "Roadblock: engine idle, wind.",
       "synth": "engine+wind",
-      "volume": 0.3
+      "volume": 0.3,
+      "off": true
     },
     "amb-hotel": {
       "type": "amb",
@@ -104,7 +107,8 @@
       "caption_en": "buzzing neon",
       "desc": "Hotel doorway.",
       "synth": "night+buzz",
-      "volume": 0.36
+      "volume": 0.36,
+      "off": true
     },
     "amb-bridge": {
       "type": "amb",
@@ -112,7 +116,8 @@
       "caption_en": "wind, the river below",
       "desc": "Bridge at dawn: wind, river, a ship far away.",
       "synth": "wind+water",
-      "volume": 0.3
+      "volume": 0.3,
+      "off": true
     },
     "amb-garage": {
       "type": "amb",
@@ -120,7 +125,8 @@
       "caption_en": "garage silence",
       "desc": "Garage at 6 a.m.",
       "synth": "night",
-      "volume": 0.2
+      "volume": 0.2,
+      "off": true
     },
     "door": {
       "type": "sfx",

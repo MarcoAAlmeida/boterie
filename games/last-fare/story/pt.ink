@@ -177,28 +177,20 @@ Então vieram os faróis, devagar, de dentro da névoa.
 
 === garagem ===
 # amb: amb-garage # sfx: garagedoor
-Garagem da companhia, seis da manhã. Fechei o portão por dentro.
-Sentei no banco de trás, onde ele tinha sentado, com a mala no colo.
+Garagem da companhia, seis da manhã. Portão fechado, a mala no colo.
 # sfx: screwdriver # hum: on
-O fecho resistiu menos do que eu esperava. Uma chave de fenda e um pouco de raiva.
+Uma chave de fenda no fecho.
 # cutscene: glow # sfx: latch # hum: swell
 Abri.
 A luz subiu da mala e me pegou no rosto, quente feito um sol pequeno.
 Não vou dizer o que vi. Ainda não.
-{ heat >= 2:
-    Moura tinha a minha placa. Mais cedo ou mais tarde, ia bater naquele portão.
-}
-{ seen_by_car:
-    E o carro preto já conhecia o meu táxi de cor.
-}
-{ heat < 2 and not seen_by_car:
-    Ninguém tinha me visto. Era nisso que eu queria acreditar.
-}
-{ knows_name:
-    Aurélio. Eu sabia o nome dele. Para uma motorista de táxi, isso já era saber demais.
-}
-{ felt_hum:
-    A mala tinha me avisado, lá no cais. Eu é que não quis ouvir.
+{
+- heat >= 2:
+    Moura tinha a minha placa.
+- seen_by_car:
+    O carro preto conhecia o meu táxi.
+- else:
+    Ninguém tinha me visto. Eu queria acreditar nisso.
 }
 Uma repórter sem jornal, com a maior história da cidade no colo.
 # hum: off

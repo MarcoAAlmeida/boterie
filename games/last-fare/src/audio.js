@@ -89,6 +89,7 @@ function playLoop(ch, id) {
   if (id === "none") return;
   const cue = soundList.cues[id];
   if (!cue) return console.warn("unknown sound", id);
+  if (cue.off) return; // parked for now, no sound and no caption
   if (cue.synth) {
     channels[ch] = { id, ...startSynth(cue.synth, cue.volume ?? 0.5) };
     return;
