@@ -1,0 +1,86 @@
+{
+  "batches_per_cell": 1,
+  "batch_size": 4,
+  "steps": 4,
+  "sampler": "euler",
+  "scheduler": "simple",
+  "negative": "",
+  "same_seeds": true,
+  "prefix": "",
+  "workflow": "studio/workflows/qwen-edit-2511-charlora.api.json",
+  "name": "last-fare/last-fare-redo-other-1",
+  "note": "Every picture without Dalva's face.",
+  "models": {
+    "nolora": {
+      "ckpt": "-",
+      "cfg": 1.0,
+      "char_lora_strength": 0.0
+    }
+  },
+  "concepts": {
+    "arrival": {
+      "reference": "studio/outputs/last-fare/refs/redo/aur.png",
+      "text": "Show the man in the picture coming out of thick night fog on an empty street toward the viewer, a brown leather suitcase clutched to his chest with both arms, glancing back over his shoulder, a yellow 1950s taxi's headlights lighting the fog. Draw a completely new scene; use the picture only for who the person is and the painting style. 1950s pulp magazine cover painting, gouache and oil, visible brushstrokes, dramatic chiaroscuro, film noir, fog, no text, fully clothed, tasteful."
+    },
+    "banknote": {
+      "reference": "studio/storyboard/last-fare/cab-back.png",
+      "text": "Close-up of the dashboard of the 1950s taxi in this picture at night: a man's gloved hand dropping a large folded banknote on the dashboard next to the taximeter. No faces. Draw a new picture of this place; keep the painting style. 1950s pulp magazine cover painting, gouache and oil, visible brushstrokes, dramatic chiaroscuro, film noir, fog, no text, fully clothed, tasteful."
+    },
+    "pier": {
+      "reference": "studio/storyboard/last-fare/pier.png",
+      "text": "Repaint this scene: the pier at night, warehouses, thick fog, a single lamp, the yellow taxi parked by the warehouses. No people. Keep the painting style. 1950s pulp magazine cover painting, gouache and oil, visible brushstrokes, dramatic chiaroscuro, film noir, fog, no text, fully clothed, tasteful."
+    },
+    "pier-leave": {
+      "reference": "studio/storyboard/last-fare/cab-back.png",
+      "text": "Inside the 1950s taxi in this picture, at night on a foggy pier: the brown leather suitcase alone on the empty back seat, the rear door open, and outside a man's back in a grey-green suit vanishing into the fog. Nobody else. Draw a new picture of this place; keep the painting style. 1950s pulp magazine cover painting, gouache and oil, visible brushstrokes, dramatic chiaroscuro, film noir, fog, no text, fully clothed, tasteful."
+    },
+    "cab-front": {
+      "reference": "studio/storyboard/last-fare/cab-front.png",
+      "text": "Repaint this scene: the rear-view mirror of a 1950s taxi at night, and in it the brown leather suitcase alone on the back seat, still as a cat. No faces. Keep the painting style. 1950s pulp magazine cover painting, gouache and oil, visible brushstrokes, dramatic chiaroscuro, film noir, fog, no text, fully clothed, tasteful."
+    },
+    "pier-men": {
+      "reference": "studio/storyboard/last-fare/pier.png",
+      "text": "A night pier in fog seen from cover behind stacked crates: a long black 1950s sedan parked by a warehouse, two men in hats and long coats beside it, only their silhouettes and two glowing cigarette embers. Draw a new picture of this place; keep the painting style. 1950s pulp magazine cover painting, gouache and oil, visible brushstrokes, dramatic chiaroscuro, film noir, fog, no text, fully clothed, tasteful."
+    },
+    "pier-touch": {
+      "reference": "studio/storyboard/last-fare/cab-back.png",
+      "text": "Extreme close-up in a dark 1950s taxi: a woman's hand in a leather driving glove resting on a brown leather suitcase, a faint warm golden glow leaking from its seam under her fingers. Draw a new picture of this place; keep the painting style. 1950s pulp magazine cover painting, gouache and oil, visible brushstrokes, dramatic chiaroscuro, film noir, fog, no text, fully clothed, tasteful."
+    },
+    "moura": {
+      "reference": "studio/storyboard/last-fare/roadblock.png",
+      "text": "Close-up of the burly moustached police sergeant from this picture, leaning in at a taxi window at night, holding a flashlight, studying the driver with sudden recognition, eyebrows raised. Draw a new picture of this place; keep the painting style. 1950s pulp magazine cover painting, gouache and oil, visible brushstrokes, dramatic chiaroscuro, film noir, fog, no text, fully clothed, tasteful."
+    },
+    "notebook": {
+      "reference": "studio/storyboard/last-fare/roadblock.png",
+      "text": "Close-up of the police sergeant's thick hands from this picture writing a taxi's licence plate number in a small notebook with a pencil, his flashlight tucked under his arm, the yellow taxi's rear and plate blurred behind. No legible text. Draw a new picture of this place; keep the painting style. 1950s pulp magazine cover painting, gouache and oil, visible brushstrokes, dramatic chiaroscuro, film noir, fog, no text, fully clothed, tasteful."
+    },
+    "hotel": {
+      "reference": "studio/storyboard/last-fare/hotel.png",
+      "text": "Repaint this scene: a cheap hotel at night in fog, a vertical neon sign with two dead letters, the yellow taxi at the kerb. No people. Keep the painting style. 1950s pulp magazine cover painting, gouache and oil, visible brushstrokes, dramatic chiaroscuro, film noir, fog, no text, fully clothed, tasteful."
+    },
+    "hotel-car": {
+      "reference": "studio/storyboard/last-fare/hotel.png",
+      "text": "The street outside this hotel at night in fog, seen through a taxi windscreen: across the street a long black 1950s sedan parked with its lights off, two dim shapes of men in hats inside. Draw a new picture of this place; keep the painting style. 1950s pulp magazine cover painting, gouache and oil, visible brushstrokes, dramatic chiaroscuro, film noir, fog, no text, fully clothed, tasteful."
+    },
+    "lobby": {
+      "reference": "studio/storyboard/last-fare/hotel.png",
+      "text": "Inside this cheap hotel's lobby at night: empty, a desk with nobody behind it, a black telephone receiver swinging on its cord below the desk, a dim lamp. No people. Draw a new picture of this place; keep the painting style. 1950s pulp magazine cover painting, gouache and oil, visible brushstrokes, dramatic chiaroscuro, film noir, fog, no text, fully clothed, tasteful."
+    },
+    "reveal-police": {
+      "reference": "studio/storyboard/last-fare/bridge.png",
+      "text": "A long steel bridge at grey dawn in fog, seen from one end: far away at the other end, a 1950s police car with a light on its roof, its two headlights small halos, just readable in the fog. No people. Draw a new picture of this place; keep the painting style. 1950s pulp magazine cover painting, gouache and oil, visible brushstrokes, dramatic chiaroscuro, film noir, fog, no text, fully clothed, tasteful."
+    },
+    "reveal-blackcar": {
+      "reference": "studio/storyboard/last-fare/bridge.png",
+      "text": "A long steel bridge at grey dawn in fog, seen from one end: far away at the other end, a long black 1950s sedan, its two headlights small halos, just readable in the fog. No people. Draw a new picture of this place; keep the painting style. 1950s pulp magazine cover painting, gouache and oil, visible brushstrokes, dramatic chiaroscuro, film noir, fog, no text, fully clothed, tasteful."
+    },
+    "reveal-milk": {
+      "reference": "studio/storyboard/last-fare/bridge.png",
+      "text": "A long steel bridge at grey dawn in fog, seen from one end: far away at the other end, a boxy 1950s milk delivery truck, its two headlights small halos, just readable in the fog. No people. Draw a new picture of this place; keep the painting style. 1950s pulp magazine cover painting, gouache and oil, visible brushstrokes, dramatic chiaroscuro, film noir, fog, no text, fully clothed, tasteful."
+    },
+    "garage-out": {
+      "reference": "studio/storyboard/last-fare/glow.png",
+      "text": "Outside a taxi company garage at 6 a.m., grey dawn light and fog: a brick building with a large roll-up door half open, a yellow 1950s taxi pulling in, its tail lights red. No faces. Draw a new picture of this place; keep the painting style. 1950s pulp magazine cover painting, gouache and oil, visible brushstrokes, dramatic chiaroscuro, film noir, fog, no text, fully clothed, tasteful."
+    }
+  }
+}
