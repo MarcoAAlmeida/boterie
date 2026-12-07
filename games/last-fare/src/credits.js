@@ -14,6 +14,7 @@ const bg = document.getElementById("bg");
 const roll = document.getElementById("roll");
 const start = document.getElementById("start");
 const plain = new URLSearchParams(location.search).has("video");
+bg.volume = 0.5; // the jazz is mastered hot: half volume (Marco, 2026-12-06)
 fit(stage);
 if (plain) stage.classList.add("plain");
 
