@@ -1,0 +1,32 @@
+{
+  "batches_per_cell": 1,
+  "batch_size": 4,
+  "steps": 4,
+  "sampler": "euler",
+  "scheduler": "simple",
+  "negative": "",
+  "same_seeds": true,
+  "prefix": "",
+  "workflow": "studio/workflows/qwen-edit-2511-charlora.api.json",
+  "name": "last-fare/last-fare-headlights-1",
+  "note": "Last frame of the headlights clip; the first frame will be an edit of the pick with the halos removed.",
+  "models": {
+    "lora": {
+      "ckpt": "-",
+      "cfg": 1.0,
+      "char_lora": "dalva-v1.safetensors",
+      "char_lora_strength": 1.0
+    },
+    "nolora": {
+      "ckpt": "-",
+      "cfg": 1.0,
+      "char_lora_strength": 0.0
+    }
+  },
+  "concepts": {
+    "headlights-last": {
+      "reference": "studio/outputs/last-fare/refs/redo/dback.png",
+      "text": "Seen from low down, behind and to the side of dalvanina, who stands at the railing of a long steel bridge at grey dawn in thick fog, her back to the viewer, her yellow cap and black hair, holding a brown leather suitcase, looking along the bridge into the fog; her yellow 1950s taxi parked beside her with its red tail lights glowing and exhaust rising; the bridge vanishes into the fog ahead, and far away at the other end of the bridge two small car headlight halos glow faintly in the fog. The car itself is not visible, only the two halos. Her face is not visible. Draw a completely new scene; use the picture only for who the person is and the painting style. 1950s pulp magazine cover painting, gouache and oil, visible brushstrokes, dramatic chiaroscuro, film noir, fog, no text, fully clothed, tasteful."
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "batches_per_cell": 1,
+  "batch_size": 4,
+  "steps": 4,
+  "sampler": "euler",
+  "scheduler": "simple",
+  "negative": "",
+  "same_seeds": true,
+  "prefix": "",
+  "workflow": "studio/workflows/qwen-edit-2511-charlora.api.json",
+  "name": "last-fare/last-fare-redo-dalva-2",
+  "note": "glow with her emotions; headlights-first = the B1.4 last frame with the halos removed.",
+  "models": {
+    "lora": {
+      "ckpt": "-",
+      "cfg": 1.0,
+      "char_lora": "dalva-v1.safetensors",
+      "char_lora_strength": 1.0
+    },
+    "nolora": {
+      "ckpt": "-",
+      "cfg": 1.0,
+      "char_lora_strength": 0.0
+    }
+  },
+  "concepts": {
+    "glow": {
+      "reference": "studio/outputs/last-fare/refs/redo/dclose34.png",
+      "text": "Show dalvanina sitting in the back seat of a taxi in a dark garage, an open suitcase on her lap, head bent, looking down into it, frightened and fascinated at once: brows drawn together, lips parted, holding her breath, leaning back a little as if it might burn her, her face lit from below by a warm golden glow coming from inside the suitcase; the contents are not visible, only light. She is busy and does not look at the viewer. Draw a completely new scene; use the picture only for who the person is and the painting style. 1950s pulp magazine cover painting, gouache and oil, visible brushstrokes, dramatic chiaroscuro, film noir, fog, no text, fully clothed, tasteful."
+    },
+    "headlights-first": {
+      "reference": "studio/outputs/last-fare/last-fare-headlights-1/lora/headlights-last/headlights-last_00004_.png",
+      "text": "Remove the two headlight halos and the small cars at the far end of the bridge, leaving only thick empty fog there. Keep everything else exactly the same: the woman, the taxi, the bridge, the composition, the painting style."
+    }
+  }
+}
