@@ -83,7 +83,7 @@ Object.defineProperty(window, "__taps", { get: () => ({ taps, lines }) });
 function splash() {
   stage.innerHTML = `
     <section class="cover">
-      <div class="cover-art" style="background-image:url('${url("art/cover.jpg")}')"></div>
+      <div class="cover-art" style="background-image:url('${url("art/key-art.jpg")}')"></div>
       <div class="cover-text">
         <p class="kicker">Revista Tal Qual</p>
         <h1>A Última Corrida</h1>
@@ -103,7 +103,7 @@ function splash() {
 function menu() {
   stage.innerHTML = `
     <section class="cover">
-      <div class="cover-art" style="background-image:url('${url("art/cover.jpg")}')"></div>
+      <div class="cover-art" style="background-image:url('${url("art/key-art.jpg")}')"></div>
       <div class="cover-text">
         <p class="kicker">${ui.presents}</p>
         <h1>${ui.title}</h1>
@@ -231,8 +231,6 @@ function play() {
 
 function showShot(id, isClip, instant = false) {
   const s = shotList.shots[id];
-  // no art yet: keep the current picture (placeholders only with ?prompts, for planning)
-  if (!s?.image && !s?.video && !SHOW_PROMPTS && el.pic.childElementCount) return;
   shotId = id;
   const layer = document.createElement("div");
   layer.className = "shot" + (instant ? " in" : "");

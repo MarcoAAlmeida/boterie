@@ -40,9 +40,10 @@ button:disabled { opacity: 0.45; cursor: default; box-shadow: none; }
 /* ---- cover, splash and menu ---- */
 .cover { position: absolute; inset: 0; cursor: pointer;
   background: radial-gradient(circle at 30% 45%, #3a2d1a 0%, var(--ink) 70%); }
-.cover-art { position: absolute; right: 0; top: 0; bottom: 0; width: 600px; background-size: cover;
-  background-position: center top; mask-image: linear-gradient(to right, transparent, #000 30%);
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 30%); }
+/* the key art fills the screen; its left side is dark on purpose, for the title and buttons */
+.cover-art { position: absolute; inset: 0; background-size: cover; background-position: right center; }
+.cover-art::after { content: ""; position: absolute; inset: 0;
+  background: linear-gradient(to right, rgba(0, 0, 0, 0.55), transparent 55%); }
 .cover-text { position: absolute; left: 90px; top: 0; bottom: 0; right: 560px; display: flex;
   flex-direction: column; justify-content: center; }
 .kicker { letter-spacing: 0.3em; text-transform: uppercase; color: var(--yellow); margin: 0; font-size: 28px; }
