@@ -126,6 +126,8 @@ function menu() {
   for (const [code, t] of Object.entries(UI)) {
     add(compiled[code] ? `${ui.start} · ${t.name}` : `${t.name} (${t.soon})`, () => setLang(code) || play(), !compiled[code]);
   }
+  // the credits page goes full screen on its own start tap
+  add(ui.credits, () => (location.href = "credits.html"));
   wireVolume(stage.querySelector(".volume"));
 }
 
