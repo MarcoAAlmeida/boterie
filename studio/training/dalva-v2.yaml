@@ -1,6 +1,6 @@
 # Dalva LoRA v2 for Qwen-Image-Edit-2511, ostris/ai-toolkit (runs on the pod).
 # Same settings as dalva-v1.yaml (which worked on an RTX 6000 Ada at ~7 s/step), except:
-# the dataset (make-dataset-dalva-v2.py: 34 targets, half story scenes, gaze in every caption),
+# the dataset (make-dataset-dalva-v2.py: 29 pictures, no mirrors, 20 story or driving scenes, gaze in every caption),
 # 1500 steps with a checkpoint every 250 to pick from, and sample prompts that say nothing
 # about gaze, to see whether she still defaults to the camera. Paths are the pod's.
 job: extension
