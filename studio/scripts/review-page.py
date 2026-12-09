@@ -6,6 +6,8 @@ unique code like B3.2 (batch B, row 3, variation 2). Click an image to pick it (
 unpick); the bar at the top lists the picks with a Copy button, to paste back into chat.
 The small "full" link opens the full-size image. Image paths are relative, so keep <out.html>
 under studio/outputs/.
+--thumbs (anywhere in the arguments): a dense thumbnail gallery, folders in a single row, with a
+pick counter; for choosing many images at once (e.g. a LoRA dataset).
 """
 import html
 import json
@@ -18,9 +20,12 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 def main():
-    out = Path(sys.argv[1]).resolve()
+    args = [a for a in sys.argv[1:] if a != "--thumbs"]
+    thumbs = "--thumbs" in sys.argv
+    h = 170 if thumbs else 300
+    out = Path(args[0]).resolve()
     parts = []
-    for bi, bf in enumerate(sys.argv[2:]):
+    for bi, bf in enumerate(args[1:]):
         letter = chr(ord("A") + bi)
         if Path(bf).is_dir():
             # A folder of picks (e.g. studio/storyboard/last-fare): one image per row, in the
@@ -30,6 +35,15 @@ def main():
             names = re.findall(r'src="([^"]+\.png)"', idx.read_text(encoding="utf8")) if idx.exists() else []
             files = [d / n for n in names] or sorted(d.glob("*.png"))
             parts.append(f"<h2>{letter}: {html.escape(d.name)}</h2>")
+            if thumbs:
+                cells = ""
+                for i, p in enumerate(files, 1):
+                    rel = html.escape(os.path.relpath(p, out.parent).replace(os.sep, "/"))
+                    code = f"{letter}{i}"
+                    cells += (f"<figure data-code='{code}' data-label='{html.escape(p.stem)}'><img loading=lazy src='{rel}' title='{html.escape(p.stem)}'>"
+                              f"<span>{code}</span><a class=full href='{rel}' target=_blank>full</a></figure>")
+                parts.append(f"<section><div class=row>{cells}</div></section>")
+                continue
             for row, p in enumerate(files, 1):
                 rel = html.escape(os.path.relpath(p, out.parent).replace(os.sep, "/"))
                 code = f"{letter}{row}"
@@ -60,7 +74,7 @@ body{{font-family:system-ui,sans-serif;background:#1b1916;color:#eee;margin:1.5r
 h2{{color:#f2b705;margin-top:2rem}} .note{{opacity:.7}} h3{{margin:.8rem 0 .3rem;font-weight:600}}
 .row{{display:flex;gap:.6rem;flex-wrap:wrap}}
 figure{{position:relative;margin:0;cursor:pointer}}
-figure img{{height:300px;border:4px solid #333;background:#ddd;display:block}}
+figure img{{height:{h}px;border:4px solid #333;background:#ddd;display:block}}
 figure:hover img{{border-color:#777}}
 figure.on img{{border-color:#f2b705;box-shadow:0 0 12px #f2b705}}
 figure span{{position:absolute;left:8px;top:8px;background:#000c;padding:2px 8px;font-weight:700;user-select:all}}
@@ -70,7 +84,7 @@ figure.on span{{background:#f2b705;color:#000}}
 #picks{{flex:1;font-family:monospace;min-height:1.2em}}
 #bar button{{font:inherit;padding:.3rem .9rem;background:#f2b705;border:0;cursor:pointer;font-weight:700}}
 </style>
-<div id=bar><b>Picks:</b><span id=picks>(click images to pick)</span>
+<div id=bar><b>Picks (<span id=n>0</span>):</b><span id=picks>(click images to pick)</span>
 <button id=copy>Copy</button><button id=clear>Clear</button></div>
 <h1>{html.escape(out.stem)}</h1>
 {''.join(parts)}
@@ -81,6 +95,7 @@ const figs = [...document.querySelectorAll("figure")];
 const text = () => figs.filter(f => sel.has(f.dataset.code)).map(f => f.dataset.code + " (" + f.dataset.label + ")").join(", ");
 function render() {{
   figs.forEach(f => f.classList.toggle("on", sel.has(f.dataset.code)));
+  document.getElementById("n").textContent = sel.size;
   document.getElementById("picks").textContent = text() || "(click images to pick)";
   localStorage.setItem(KEY, JSON.stringify([...sel]));
 }}
