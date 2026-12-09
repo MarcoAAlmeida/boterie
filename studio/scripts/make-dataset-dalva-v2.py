@@ -9,7 +9,9 @@ Changes from v1 (make-dataset-dalva.py):
 - no mirrored copies (Marco, 2026-12-09): a mirror moves the steering wheel, flips text and
   her asymmetric features;
 - 5 sitting/driving pictures added from lora-v2-sitting.html; light-cab vetoed.
-Captions still never describe her looks (face, hair, uniform): the trigger has to carry those.
+Captions name her outfit ("in her yellow cab uniform and peaked cap") so the trigger carries only
+her face and hair, and prompts can dress her differently (newsroom flashback, newspaper photos).
+They never describe her face or hair.
 The control image is the same face crop for every target, as in v1.
 """
 import shutil
@@ -87,7 +89,7 @@ def main():
         n += 1
         name = f"{n:03d}"
         Image.open(src).convert("RGB").save(OUT / "targets" / f"{name}.png")
-        (OUT / "targets" / f"{name}.txt").write_text(f"Show dalvanina, {cap}.", encoding="utf8")
+        (OUT / "targets" / f"{name}.txt").write_text(f"Show dalvanina in her yellow cab uniform and peaked cap, {cap}.", encoding="utf8")
         shutil.copy(FACE, OUT / "control" / f"{name}.png")
     print(f"{n} targets from {len(PICKS)} pictures in {OUT}")
 
