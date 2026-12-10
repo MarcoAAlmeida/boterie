@@ -1,0 +1,55 @@
+{
+ "batches_per_cell": 1,
+ "batch_size": 4,
+ "steps": 4,
+ "sampler": "euler",
+ "scheduler": "simple",
+ "negative": "",
+ "same_seeds": true,
+ "prefix": "",
+ "models": {
+  "v2-1500": {
+   "ckpt": "-",
+   "cfg": 1.0,
+   "char_lora": "dalva-v2.safetensors",
+   "char_lora_strength": 1.0
+  }
+ },
+ "name": "last-fare/last-fare-cab-test-1",
+ "workflow": "studio/workflows/qwen-edit-2511-charlora.api.json",
+ "note": "Cab geometry by prompting only, LoRA v2: a baseline, b left-hand-drive camera description, c + a real model name and window size, d exterior three-quarter, e from the back seat, f through the windshield, g mirror close-up, h tight framing.",
+ "concepts": {
+  "a-baseline": {
+   "reference": "studio/outputs/last-fare/refs/redo/d34.png",
+   "text": "Show dalvanina in her yellow cab uniform and peaked cap, sitting at the wheel of her parked yellow 1950s taxi at a rank at night, seen through the side window, looking ahead out of the windshield, not at the viewer. 1950s pulp magazine cover painting, gouache and oil, visible brushstrokes, dramatic chiaroscuro, film noir, foggy night, no text. Use the woman in the picture only as the face reference; draw a completely new scene."
+  },
+  "b-lhd": {
+   "reference": "studio/outputs/last-fare/refs/redo/d34.png",
+   "text": "Show dalvanina in her yellow cab uniform and peaked cap, sitting at the wheel of her parked yellow 1950s taxi at night. The camera is outside the car, beside the driver's door. Left-hand drive: she sits on the left side of the car, so we see her left profile; the steering wheel is in front of her, the open driver's window frames only her head and shoulders. She looks ahead out of the windshield, not at the viewer. 1950s pulp magazine cover painting, gouache and oil, visible brushstrokes, dramatic chiaroscuro, film noir, foggy night, no text. Use the woman in the picture only as the face reference; draw a completely new scene."
+  },
+  "c-lhd-real": {
+   "reference": "studio/outputs/last-fare/refs/redo/d34.png",
+   "text": "Show dalvanina in her yellow cab uniform and peaked cap, sitting at the wheel of her parked yellow 1953 Chevrolet sedan taxi at night. The camera is outside the car, beside the driver's door. Left-hand drive: she sits on the left side of the car, so we see her left profile; the steering wheel is in front of her. The driver's door window is a small rounded rectangle, framing only her head and shoulders; the door panel, chrome handle and side mirror are below it. She looks ahead, not at the viewer. 1950s pulp magazine cover painting, gouache and oil, visible brushstrokes, dramatic chiaroscuro, film noir, foggy night, no text. Use the woman in the picture only as the face reference; draw a completely new scene."
+  },
+  "d-exterior": {
+   "reference": "studio/outputs/last-fare/refs/redo/d34.png",
+   "text": "Show dalvanina in her yellow cab uniform and peaked cap, sitting at the wheel of her parked yellow 1953 Chevrolet sedan taxi at night, the whole car seen from outside in a three-quarter front view from the left, a taxi sign on the roof, she is visible through the driver's window, looking ahead down the street, not at the viewer. 1950s pulp magazine cover painting, gouache and oil, visible brushstrokes, dramatic chiaroscuro, film noir, foggy night, no text. Use the woman in the picture only as the face reference; draw a completely new scene."
+  },
+  "e-backseat": {
+   "reference": "studio/outputs/last-fare/refs/redo/d34.png",
+   "text": "Show dalvanina in her yellow cab uniform and peaked cap, driving her yellow 1953 Chevrolet sedan taxi at night, seen from the middle of the back seat: the back of her head and shoulders on the left, the steering wheel in front of her, the windshield ahead showing the foggy street, the rear-view mirror at the top centre reflecting her eyes looking at the road. 1950s pulp magazine cover painting, gouache and oil, visible brushstrokes, dramatic chiaroscuro, film noir, foggy night, no text. Use the woman in the picture only as the face reference; draw a completely new scene."
+  },
+  "f-windshield": {
+   "reference": "studio/outputs/last-fare/refs/redo/d34.png",
+   "text": "Show dalvanina in her yellow cab uniform and peaked cap, driving her yellow 1953 Chevrolet sedan taxi at night, seen from outside through the windshield, from the front; she sits on the left behind the steering wheel, the empty passenger seat on the right, wipers at the bottom of the glass, looking ahead at the road, not at the viewer. 1950s pulp magazine cover painting, gouache and oil, visible brushstrokes, dramatic chiaroscuro, film noir, foggy night, no text. Use the woman in the picture only as the face reference; draw a completely new scene."
+  },
+  "g-mirror": {
+   "reference": "studio/outputs/last-fare/refs/redo/d34.png",
+   "text": "Close-up of the rear-view mirror inside a 1950s taxi at night: in the small mirror we see only the eyes and eyebrows of dalvanina under her yellow peaked cap, looking at the road behind; the dark windshield and foggy street lights around the mirror. 1950s pulp magazine cover painting, gouache and oil, visible brushstrokes, dramatic chiaroscuro, film noir, foggy night, no text. Use the woman in the picture only as the face reference; draw a completely new scene."
+  },
+  "h-tight": {
+   "reference": "studio/outputs/last-fare/refs/redo/d34.png",
+   "text": "Show dalvanina in her yellow cab uniform and peaked cap, head and shoulders, at the wheel of her taxi at night, the car only suggested by a dark window frame edge and the top of the steering wheel, her face lit by a passing street lamp, looking ahead, not at the viewer. 1950s pulp magazine cover painting, gouache and oil, visible brushstrokes, dramatic chiaroscuro, film noir, foggy night, no text. Use the woman in the picture only as the face reference; draw a completely new scene."
+  }
+ }
+}

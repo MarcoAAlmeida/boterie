@@ -1,0 +1,82 @@
+{
+ "batches_per_cell": 1,
+ "batch_size": 2,
+ "steps": 4,
+ "sampler": "euler",
+ "scheduler": "simple",
+ "negative": "",
+ "same_seeds": true,
+ "prefix": "",
+ "models": {
+  "nolora": {
+   "ckpt": "-",
+   "cfg": 1.0,
+   "char_lora_strength": 0.0
+  },
+  "v2-1250": {
+   "ckpt": "-",
+   "cfg": 1.0,
+   "char_lora": "dalva-v2_000001250.safetensors",
+   "char_lora_strength": 1.0
+  },
+  "v2-1500": {
+   "ckpt": "-",
+   "cfg": 1.0,
+   "char_lora": "dalva-v2.safetensors",
+   "char_lora_strength": 1.0
+  }
+ },
+ "name": "last-fare/last-fare-lora-test-3",
+ "workflow": "studio/workflows/qwen-edit-2511-charlora.api.json",
+ "note": "Dalva LoRA v2, broader prompting: hair styles and outfits, every prompt states her gaze. gaze-ref-front vs gaze-ref-34: same prompt, front-facing vs three-quarter face reference.",
+ "concepts": {
+  "reporter": {
+   "reference": "studio/outputs/last-fare/refs/redo/d34.png",
+   "text": "Show dalvanina with her black curly hair uncovered, no hat, in a dark grey 1950s skirt suit and white blouse, sitting at a cluttered desk in a busy newsroom, typing, looking down at the typewriter keys, not at the viewer. 1950s pulp magazine cover painting, gouache and oil, visible brushstrokes, dramatic chiaroscuro, film noir, no text. Use the woman in the picture only as the face reference; draw a completely new scene."
+  },
+  "trench-rain": {
+   "reference": "studio/outputs/last-fare/refs/redo/d34.png",
+   "text": "Show dalvanina with her black curly hair uncovered and wet from the rain, no hat, in a belted beige trench coat, walking along a wet city street at night, neon reflections, looking ahead down the street, not at the viewer, full body. 1950s pulp magazine cover painting, gouache and oil, visible brushstrokes, dramatic chiaroscuro, film noir, no text. Use the woman in the picture only as the face reference; draw a completely new scene."
+  },
+  "home-loose": {
+   "reference": "studio/outputs/last-fare/refs/redo/d34.png",
+   "text": "Show dalvanina with her black hair loose to her shoulders, no hat, in a plain cardigan over a blouse, sitting at a small table in a shabby rented room at night, reading a letter under a desk lamp, her eyes on the letter. 1950s pulp magazine cover painting, gouache and oil, visible brushstrokes, dramatic chiaroscuro, film noir, no text. Use the woman in the picture only as the face reference; draw a completely new scene."
+  },
+  "newspaper": {
+   "reference": "studio/outputs/last-fare/refs/redo/d34.png",
+   "text": "Show the front page of a 1950s Brazilian newspaper lying on a table, with a large black-and-white halftone photo of dalvanina, her black curly hair uncovered, in a dark skirt suit, leaving a courthouse and raising a hand to hide her face from photographers, under a big headline. 1950s pulp magazine cover painting, gouache and oil, visible brushstrokes, dramatic chiaroscuro, film noir. Use the woman in the picture only as the face reference; draw a completely new scene."
+  },
+  "bun-evening": {
+   "reference": "studio/outputs/last-fare/refs/redo/d34.png",
+   "text": "Show dalvanina with her hair pinned up in a neat bun, in a dark long-sleeved 1950s evening dress, sitting at a hotel bar counter, holding a glass, looking at a man in a hat beside her, not at the viewer. 1950s pulp magazine cover painting, gouache and oil, visible brushstrokes, dramatic chiaroscuro, film noir, no text. Use the woman in the picture only as the face reference; draw a completely new scene."
+  },
+  "headscarf": {
+   "reference": "studio/outputs/last-fare/refs/redo/d34.png",
+   "text": "Show dalvanina with her hair tied under a silk headscarf, in a raincoat, sitting by the window of a tram at night, looking out of the window at the street, not at the viewer. 1950s pulp magazine cover painting, gouache and oil, visible brushstrokes, dramatic chiaroscuro, film noir, no text. Use the woman in the picture only as the face reference; draw a completely new scene."
+  },
+  "prison": {
+   "reference": "studio/outputs/last-fare/refs/redo/d34.png",
+   "text": "Show dalvanina with her black curly hair uncovered and messy, in a plain grey prison dress, sitting on the bunk of a bare police cell, elbows on her knees, staring at the floor, not at the viewer. 1950s pulp magazine cover painting, gouache and oil, visible brushstrokes, dramatic chiaroscuro, film noir, no text. Use the woman in the picture only as the face reference; draw a completely new scene."
+  },
+  "bob-phone": {
+   "reference": "studio/outputs/last-fare/refs/redo/d34.png",
+   "text": "Show dalvanina with a short black bob haircut, in a white blouse and dark trousers, standing in a phone booth at night, talking on the phone, looking away to the side, not at the viewer. 1950s pulp magazine cover painting, gouache and oil, visible brushstrokes, dramatic chiaroscuro, film noir, no text. Use the woman in the picture only as the face reference; draw a completely new scene."
+  },
+  "overalls": {
+   "reference": "studio/outputs/last-fare/refs/redo/d34.png",
+   "text": "Show dalvanina with her hair tied back under a scarf, in dark mechanic's overalls, leaning under the open hood of her yellow 1950s taxi in a garage, looking at the engine, a wrench in her hand. 1950s pulp magazine cover painting, gouache and oil, visible brushstrokes, dramatic chiaroscuro, film noir, no text. Use the woman in the picture only as the face reference; draw a completely new scene."
+  },
+  "gaze-ref-front": {
+   "reference": "studio/outputs/last-fare/refs/lora/face-land.png",
+   "text": "Show dalvanina in her yellow cab uniform and peaked cap, sitting at the wheel of her parked yellow 1950s taxi at a rank at night, looking out of the windshield at the street, not at the viewer, fog and a street lamp outside. 1950s pulp magazine cover painting, gouache and oil, visible brushstrokes, dramatic chiaroscuro, film noir, no text. Use the woman in the picture only as the face reference; draw a completely new scene."
+  },
+  "gaze-ref-34": {
+   "reference": "studio/outputs/last-fare/refs/redo/d34.png",
+   "text": "Show dalvanina in her yellow cab uniform and peaked cap, sitting at the wheel of her parked yellow 1950s taxi at a rank at night, looking out of the windshield at the street, not at the viewer, fog and a street lamp outside. 1950s pulp magazine cover painting, gouache and oil, visible brushstrokes, dramatic chiaroscuro, film noir, no text. Use the woman in the picture only as the face reference; draw a completely new scene."
+  },
+  "lock-gaze": {
+   "reference": "studio/outputs/last-fare/refs/redo/d34.png",
+   "text": "Show dalvanina in her yellow cab uniform and peaked cap, sitting in the back seat of a taxi in a dark garage, prying the lock of a brown suitcase with a screwdriver, her eyes on the lock, not at the viewer, lit by a bare bulb. 1950s pulp magazine cover painting, gouache and oil, visible brushstrokes, dramatic chiaroscuro, film noir, no text. Use the woman in the picture only as the face reference; draw a completely new scene."
+  }
+ }
+}
