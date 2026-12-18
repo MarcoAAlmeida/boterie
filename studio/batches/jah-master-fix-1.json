@@ -1,0 +1,26 @@
+{
+  "workflow": "studio/workflows/qwen-edit-2511.api.json",
+  "batches_per_cell": 1,
+  "batch_size": 4,
+  "steps": 4,
+  "sampler": "euler",
+  "scheduler": "simple",
+  "negative": "",
+  "same_seeds": true,
+  "prefix": "",
+  "models": {
+    "qwen": {
+      "ckpt": "-",
+      "cfg": 1.0
+    }
+  },
+  "name": "jah/jah-master-fix-1",
+  "seed_base": 20261218,
+  "note": "Eye fix on master A3.3 (jah-master-1 eyes-dot #3): one highlight per eye, nothing else changed.",
+  "concepts": {
+    "eye-fix": {
+      "reference": "studio/characters/jah/master/master-v1-raw.png",
+      "text": "Change only his eyes: make both eyes simple black dot eyes of exactly the same size and shape, each with exactly one small white highlight at the upper left, matching each other. Keep everything else exactly the same: face, mane, ears, outfit, pose, colors, lines and the white background."
+    }
+  }
+}

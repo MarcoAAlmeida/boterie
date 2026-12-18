@@ -1,0 +1,68 @@
+{
+ "title": "@jah: outfits",
+ "rows": [
+  [
+   [
+    "neutral",
+    "studio/characters/jah/master/master-v1.png"
+   ],
+   [
+    "corporate",
+    "studio/characters/jah/picks/outfit-corporate.png"
+   ],
+   [
+    "corporate, bun",
+    "studio/characters/jah/picks/outfit-corporate-bun.png"
+   ],
+   [
+    "beachwear",
+    "studio/characters/jah/picks/outfit-beachwear.png"
+   ],
+   [
+    "fatigues",
+    "studio/characters/jah/picks/outfit-fatigues.png"
+   ]
+  ],
+  [
+   [
+    "guard, standing",
+    "studio/characters/jah/picks/fatigues-defend-standing.png"
+   ],
+   [
+    "guard, crouching",
+    "studio/characters/jah/picks/fatigues-defend-crouch.png"
+   ],
+   [
+    "punch",
+    "studio/characters/jah/picks/fatigues-punch.png"
+   ],
+   [
+    "hurt",
+    "studio/characters/jah/picks/fatigues-hurt.png"
+   ]
+  ],
+  [
+   [
+    "aim",
+    "studio/characters/jah/picks/fatigues-aim-blowpipe.png"
+   ],
+   [
+    "blow",
+    "studio/characters/jah/picks/fatigues-blow-blowpipe.png"
+   ],
+   [
+    "roundhouse kick",
+    "studio/characters/jah/picks/fatigues-roundhouse-kick.png"
+   ],
+   [
+    "dazed",
+    "studio/characters/jah/picks/fatigues-dazed.png"
+   ],
+   [
+    "knocked out",
+    "studio/characters/jah/picks/fatigues-knocked-out.png"
+   ]
+  ]
+ ],
+ "out": "studio/characters/jah/keep/sheet-outfits.png"
+}

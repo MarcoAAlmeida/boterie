@@ -1,0 +1,24 @@
+{
+  "character": {
+    "mane": "#d6313b",
+    "fur": "#feb168",
+    "snout": "#fff4c5",
+    "nose": "#5b2d30",
+    "eyes": "#030000",
+    "ears outer": "#4ed8af",
+    "ears inner": "#3fbf98",
+    "outline": "#030000"
+  },
+  "neutral outfit": {
+    "denim jacket": "#80adc7",
+    "t-shirt": "#ffffff",
+    "jeans": "#344762",
+    "sneakers": "#d63139"
+  },
+  "other outfits": {
+    "fatigues": "#6e7443",
+    "combat boots": "#181819",
+    "suit jacket": "#5c5c5b",
+    "suit trousers": "#7a7b7b"
+  }
+}

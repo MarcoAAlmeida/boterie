@@ -1,0 +1,34 @@
+{
+  "name": "jah/jah-master-1",
+  "note": "Clean chibi master for jah from crop 01 of the 2026-11-22 sheet (enlarged 4x): fixed eyes, locked 2-head proportions, neutral outfit. Three eye styles x 4 seeds; Marco picks the master and the eye style.",
+  "workflow": "studio/workflows/qwen-edit-2511.api.json",
+  "batches_per_cell": 1,
+  "batch_size": 4,
+  "steps": 4,
+  "sampler": "euler",
+  "scheduler": "simple",
+  "negative": "",
+  "same_seeds": true,
+  "seed_base": 20261218,
+  "prefix": "",
+  "models": {
+    "qwen": {
+      "ckpt": "-",
+      "cfg": 1.0
+    }
+  },
+  "concepts": {
+    "eyes-round": {
+      "reference": "studio/characters/jah/ref/crop01-x4.png",
+      "text": "Redraw this character as a clean, sharp chibi character illustration on a plain white background: full body, standing, facing the viewer. Keep his design exactly: an upright anthro lion boy with super-deformed chibi proportions, about two heads tall (big head and mane, small body, short legs); a huge fluffy spiky crimson red mane that frames the face and ends in a pointed bib on the chest; light orange fur, cream snout, small dark nose, mint green inner ears; a lion tail with a crimson tuft; light blue denim jacket with rolled sleeves, white t-shirt, dark navy jeans, red sneakers with white soles; hands in his pockets; a friendly closed-mouth smile. Flat colors, thin clean dark outlines, light cel shading. Eyes: big round solid dark brown cartoon eyes with one small white highlight in each eye. Both eyes the same size and shape, level, symmetric, both looking straight at the viewer. No text, no color swatches, no other characters."
+    },
+    "eyes-oval": {
+      "reference": "studio/characters/jah/ref/crop01-x4.png",
+      "text": "Redraw this character as a clean, sharp chibi character illustration on a plain white background: full body, standing, facing the viewer. Keep his design exactly: an upright anthro lion boy with super-deformed chibi proportions, about two heads tall (big head and mane, small body, short legs); a huge fluffy spiky crimson red mane that frames the face and ends in a pointed bib on the chest; light orange fur, cream snout, small dark nose, mint green inner ears; a lion tail with a crimson tuft; light blue denim jacket with rolled sleeves, white t-shirt, dark navy jeans, red sneakers with white soles; hands in his pockets; a friendly closed-mouth smile. Flat colors, thin clean dark outlines, light cel shading. Eyes: small oval eyes with warm brown irises, a dark pupil and one small white highlight, a thin dark upper lash line. Both eyes the same size and shape, level, symmetric, both looking straight at the viewer. No text, no color swatches, no other characters."
+    },
+    "eyes-dot": {
+      "reference": "studio/characters/jah/ref/crop01-x4.png",
+      "text": "Redraw this character as a clean, sharp chibi character illustration on a plain white background: full body, standing, facing the viewer. Keep his design exactly: an upright anthro lion boy with super-deformed chibi proportions, about two heads tall (big head and mane, small body, short legs); a huge fluffy spiky crimson red mane that frames the face and ends in a pointed bib on the chest; light orange fur, cream snout, small dark nose, mint green inner ears; a lion tail with a crimson tuft; light blue denim jacket with rolled sleeves, white t-shirt, dark navy jeans, red sneakers with white soles; hands in his pockets; a friendly closed-mouth smile. Flat colors, thin clean dark outlines, light cel shading. Eyes: simple small black oval dot eyes, cartoon style, no iris, one tiny white highlight. Both eyes the same size and shape, level, symmetric, both looking straight at the viewer. No text, no color swatches, no other characters."
+    }
+  }
+}

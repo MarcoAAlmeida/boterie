@@ -1,0 +1,86 @@
+{
+ "title": "@jah: key poses, neutral outfit",
+ "rows": [
+  [
+   [
+    "idle",
+    "studio/characters/jah/picks/pose-idle.png"
+   ],
+   [
+    "run",
+    "studio/characters/jah/picks/pose-run.png"
+   ],
+   [
+    "dash",
+    "studio/characters/jah/picks/pose-dash.png"
+   ],
+   [
+    "jump take-off",
+    "studio/characters/jah/picks/pose-jump-takeoff.png"
+   ],
+   [
+    "in the air",
+    "studio/characters/jah/picks/pose-jump-air.png"
+   ]
+  ],
+  [
+   [
+    "landing",
+    "studio/characters/jah/picks/pose-landing.png"
+   ],
+   [
+    "crouch",
+    "studio/characters/jah/picks/pose-crouch.png"
+   ],
+   [
+    "ultra-low crouch",
+    "studio/characters/jah/picks/pose-ultra-low-crouch.png"
+   ],
+   [
+    "wall slide",
+    "studio/characters/jah/picks/pose-wall-slide.png"
+   ]
+  ],
+  [
+   [
+    "guard, standing",
+    "studio/characters/jah/picks/pose-defend-standing.png"
+   ],
+   [
+    "guard, crouching",
+    "studio/characters/jah/picks/pose-defend-crouch.png"
+   ],
+   [
+    "punch",
+    "studio/characters/jah/picks/pose-punch.png"
+   ],
+   [
+    "roundhouse kick",
+    "studio/characters/jah/picks/pose-roundhouse-kick.png"
+   ]
+  ],
+  [
+   [
+    "aim (eyes fixed)",
+    "studio/characters/jah/picks/pose-aim-blowpipe.png"
+   ],
+   [
+    "blow",
+    "studio/characters/jah/picks/pose-blow-blowpipe.png"
+   ],
+   [
+    "hurt",
+    "studio/characters/jah/picks/pose-hurt.png"
+   ],
+   [
+    "dazed",
+    "studio/characters/jah/picks/pose-dazed.png"
+   ],
+   [
+    "knocked out",
+    "studio/characters/jah/picks/pose-knocked-out.png"
+   ]
+  ]
+ ],
+ "out": "studio/characters/jah/keep/sheet-poses.png"
+}

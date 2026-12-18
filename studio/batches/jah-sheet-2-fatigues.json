@@ -1,0 +1,57 @@
+{
+  "workflow": "studio/workflows/qwen-edit-2511-2img.api.json",
+  "batches_per_cell": 1,
+  "batch_size": 4,
+  "steps": 4,
+  "sampler": "euler",
+  "scheduler": "simple",
+  "negative": "",
+  "same_seeds": false,
+  "prefix": "",
+  "models": {
+    "qwen": {
+      "ckpt": "-",
+      "cfg": 1.0
+    }
+  },
+  "name": "jah/jah-sheet-2-fatigues",
+  "seed_base": 20261221,
+  "note": "Picked poses re-dressed in the picked fatigues (image 2), pose kept; fighting poses with eyes on the opponent.",
+  "concepts": {
+    "fatigues-aim-blowpipe": {
+      "reference": "studio/characters/jah/picks/pose-aim-blowpipe.png",
+      "reference2": "studio/characters/jah/picks/outfit-fatigues.png",
+      "text": "Dress the character from image 1 in the outfit from image 2: olive green field jacket with pockets, cargo trousers and black combat boots. Keep his pose, face, expression, mane, ears, tail, colors and chibi proportions from image 1 exactly the same. He looks to the right at his opponent, eyes on the opponent, not at the viewer. Plain white background, full body, no text, no other characters, no weapons other than what he already holds."
+    },
+    "fatigues-blow-blowpipe": {
+      "reference": "studio/characters/jah/picks/pose-blow-blowpipe.png",
+      "reference2": "studio/characters/jah/picks/outfit-fatigues.png",
+      "text": "Dress the character from image 1 in the outfit from image 2: olive green field jacket with pockets, cargo trousers and black combat boots. Keep his pose, face, expression, mane, ears, tail, colors and chibi proportions from image 1 exactly the same. He looks to the right at his opponent, eyes on the opponent, not at the viewer. Plain white background, full body, no text, no other characters, no weapons other than what he already holds."
+    },
+    "fatigues-punch": {
+      "reference": "studio/characters/jah/picks/pose-punch.png",
+      "reference2": "studio/characters/jah/picks/outfit-fatigues.png",
+      "text": "Dress the character from image 1 in the outfit from image 2: olive green field jacket with pockets, cargo trousers and black combat boots. Keep his pose, face, expression, mane, ears, tail, colors and chibi proportions from image 1 exactly the same. He looks to the right at his opponent, eyes on the opponent, not at the viewer. Plain white background, full body, no text, no other characters, no weapons other than what he already holds."
+    },
+    "fatigues-roundhouse-kick": {
+      "reference": "studio/characters/jah/picks/pose-roundhouse-kick.png",
+      "reference2": "studio/characters/jah/picks/outfit-fatigues.png",
+      "text": "Dress the character from image 1 in the outfit from image 2: olive green field jacket with pockets, cargo trousers and black combat boots. Keep his pose, face, expression, mane, ears, tail, colors and chibi proportions from image 1 exactly the same. He looks to the right at his opponent, eyes on the opponent, not at the viewer. Plain white background, full body, no text, no other characters, no weapons other than what he already holds."
+    },
+    "fatigues-hurt": {
+      "reference": "studio/characters/jah/picks/pose-hurt.png",
+      "reference2": "studio/characters/jah/picks/outfit-fatigues.png",
+      "text": "Dress the character from image 1 in the outfit from image 2: olive green field jacket with pockets, cargo trousers and black combat boots. Keep his pose, face, expression, mane, ears, tail, colors and chibi proportions from image 1 exactly the same. Plain white background, full body, no text, no other characters, no weapons other than what he already holds."
+    },
+    "fatigues-dazed": {
+      "reference": "studio/characters/jah/picks/pose-dazed.png",
+      "reference2": "studio/characters/jah/picks/outfit-fatigues.png",
+      "text": "Dress the character from image 1 in the outfit from image 2: olive green field jacket with pockets, cargo trousers and black combat boots. Keep his pose, face, expression, mane, ears, tail, colors and chibi proportions from image 1 exactly the same. Plain white background, full body, no text, no other characters, no weapons other than what he already holds."
+    },
+    "fatigues-knocked-out": {
+      "reference": "studio/characters/jah/picks/pose-knocked-out.png",
+      "reference2": "studio/characters/jah/picks/outfit-fatigues.png",
+      "text": "Dress the character from image 1 in the outfit from image 2: olive green field jacket with pockets, cargo trousers and black combat boots. Keep his pose, face, expression, mane, ears, tail, colors and chibi proportions from image 1 exactly the same. Plain white background, full body, no text, no other characters, no weapons other than what he already holds."
+    }
+  }
+}

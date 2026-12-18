@@ -1,0 +1,42 @@
+{
+  "batches_per_cell": 1,
+  "batch_size": 4,
+  "steps": 4,
+  "sampler": "euler",
+  "scheduler": "simple",
+  "negative": "",
+  "prefix": "",
+  "models": {
+    "qwen": {
+      "ckpt": "-",
+      "cfg": 1.0
+    }
+  },
+  "name": "jah/jah-sheet-3-fatigues",
+  "workflow": "studio/workflows/qwen-edit-2511.api.json",
+  "same_seeds": false,
+  "seed_base": 20261223,
+  "note": "Fatigues as clothes-only edits from the neutral picks (one change per edit). aim-blowpipe uses the eye-fixed pick.",
+  "concepts": {
+    "fatigues-aim-blowpipe": {
+      "reference": "studio/characters/jah/picks/pose-aim-blowpipe-fixed.png",
+      "text": "Change only his clothes to olive green military-style fatigues: a field jacket with pockets, cargo trousers and black combat boots, no insignia. Keep his pose, hands, any prop he holds, face, eyes, expression, mane, ears, tail, colors, chibi proportions and the white background exactly the same. He looks to the right."
+    },
+    "fatigues-blow-blowpipe": {
+      "reference": "studio/characters/jah/picks/pose-blow-blowpipe.png",
+      "text": "Change only his clothes to olive green military-style fatigues: a field jacket with pockets, cargo trousers and black combat boots, no insignia. Keep his pose, hands, any prop he holds, face, eyes, expression, mane, ears, tail, colors, chibi proportions and the white background exactly the same. He looks to the right."
+    },
+    "fatigues-roundhouse-kick": {
+      "reference": "studio/characters/jah/picks/pose-roundhouse-kick.png",
+      "text": "Change only his clothes to olive green military-style fatigues: a field jacket with pockets, cargo trousers and black combat boots, no insignia. Keep his pose, hands, any prop he holds, face, eyes, expression, mane, ears, tail, colors, chibi proportions and the white background exactly the same. He looks to the right."
+    },
+    "fatigues-dazed": {
+      "reference": "studio/characters/jah/picks/pose-dazed.png",
+      "text": "Change only his clothes to olive green military-style fatigues: a field jacket with pockets, cargo trousers and black combat boots, no insignia. Keep his pose, hands, any prop he holds, face, eyes, expression, mane, ears, tail, colors, chibi proportions and the white background exactly the same."
+    },
+    "fatigues-knocked-out": {
+      "reference": "studio/characters/jah/picks/pose-knocked-out.png",
+      "text": "Change only his clothes to olive green military-style fatigues: a field jacket with pockets, cargo trousers and black combat boots, no insignia. Keep his pose, hands, any prop he holds, face, eyes, expression, mane, ears, tail, colors, chibi proportions and the white background exactly the same."
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "workflow": "studio/workflows/qwen-edit-2511.api.json",
+  "batches_per_cell": 1,
+  "batch_size": 4,
+  "steps": 4,
+  "sampler": "euler",
+  "scheduler": "simple",
+  "negative": "",
+  "same_seeds": false,
+  "prefix": "",
+  "models": {
+    "qwen": {
+      "ckpt": "-",
+      "cfg": 1.0
+    }
+  },
+  "name": "jah/jah-sheet-2",
+  "seed_base": 20261220,
+  "note": "Sheet round 2, single-image edits: two defend poses (neutral and fatigues), landing, ultra-low crouch, gaze fixes on the picked punch and kick, corporate with the mane in a bun.",
+  "concepts": {
+    "pose-defend-standing": {
+      "reference": "studio/characters/jah/master/master-v1.png",
+      "text": "Draw the character from image 1 in a new pose, full body: standing guard in side view facing right: both forearms raised vertically in front of his face like a boxer's high guard, fists at eye level, elbows tucked in, chin down behind his arms, eyes peeking between his fists, feet apart and braced. He looks to the right at his opponent, eyes on the opponent, not at the viewer. Keep him exactly the same character: a chibi anthro lion boy about two heads tall (big head and mane, small body, short legs), a huge spiky crimson red mane, light orange fur, cream snout, small dark brown nose, simple black dot eyes with one small white highlight each, red eyebrows, mint green inner ears, a lion tail with a crimson tuft, light blue denim jacket, white t-shirt, dark navy jeans with rolled cuffs, red sneakers with white soles. Same flat colors, thin clean dark outlines and chibi proportions. Plain white background, no text, no other characters."
+    },
+    "fatigues-defend-standing": {
+      "reference": "studio/characters/jah/picks/outfit-fatigues.png",
+      "text": "Draw the character from image 1 in a new pose, full body, keeping his outfit: standing guard in side view facing right: both forearms raised vertically in front of his face like a boxer's high guard, fists at eye level, elbows tucked in, chin down behind his arms, eyes peeking between his fists, feet apart and braced. He looks to the right at his opponent, eyes on the opponent, not at the viewer. Keep him exactly the same character: a chibi anthro lion boy about two heads tall (big head and mane, small body, short legs), a huge spiky crimson red mane, light orange fur, cream snout, small dark brown nose, simple black dot eyes with one small white highlight each, red eyebrows, mint green inner ears, a lion tail with a crimson tuft, olive green military-style fatigues: field jacket with pockets, cargo trousers and black combat boots, no weapons, no insignia. Same flat colors, thin clean dark outlines and chibi proportions. Plain white background, no text, no other characters."
+    },
+    "pose-defend-crouch": {
+      "reference": "studio/characters/jah/master/master-v1.png",
+      "text": "Draw the character from image 1 in a new pose, full body: crouching low behind a raised guard in side view facing right: knees bent deep, body tucked, both forearms raised and crossed in front of his face to block a hit, eyes peeking over his arms, braced for impact. He looks to the right at his opponent, eyes on the opponent, not at the viewer. Keep him exactly the same character: a chibi anthro lion boy about two heads tall (big head and mane, small body, short legs), a huge spiky crimson red mane, light orange fur, cream snout, small dark brown nose, simple black dot eyes with one small white highlight each, red eyebrows, mint green inner ears, a lion tail with a crimson tuft, light blue denim jacket, white t-shirt, dark navy jeans with rolled cuffs, red sneakers with white soles. Same flat colors, thin clean dark outlines and chibi proportions. Plain white background, no text, no other characters."
+    },
+    "fatigues-defend-crouch": {
+      "reference": "studio/characters/jah/picks/outfit-fatigues.png",
+      "text": "Draw the character from image 1 in a new pose, full body, keeping his outfit: crouching low behind a raised guard in side view facing right: knees bent deep, body tucked, both forearms raised and crossed in front of his face to block a hit, eyes peeking over his arms, braced for impact. He looks to the right at his opponent, eyes on the opponent, not at the viewer. Keep him exactly the same character: a chibi anthro lion boy about two heads tall (big head and mane, small body, short legs), a huge spiky crimson red mane, light orange fur, cream snout, small dark brown nose, simple black dot eyes with one small white highlight each, red eyebrows, mint green inner ears, a lion tail with a crimson tuft, olive green military-style fatigues: field jacket with pockets, cargo trousers and black combat boots, no weapons, no insignia. Same flat colors, thin clean dark outlines and chibi proportions. Plain white background, no text, no other characters."
+    },
+    "pose-landing": {
+      "reference": "studio/characters/jah/master/master-v1.png",
+      "text": "Draw the character from image 1 in a new pose, full body: just landed from a jump in side view facing right, knees bent deeply to absorb the impact, both feet on the ground, arms out to the sides for balance, mane and tail still bouncing up. Keep him exactly the same character: a chibi anthro lion boy about two heads tall (big head and mane, small body, short legs), a huge spiky crimson red mane, light orange fur, cream snout, small dark brown nose, simple black dot eyes with one small white highlight each, red eyebrows, mint green inner ears, a lion tail with a crimson tuft, light blue denim jacket, white t-shirt, dark navy jeans with rolled cuffs, red sneakers with white soles. Same flat colors, thin clean dark outlines and chibi proportions. Plain white background, no text, no other characters."
+    },
+    "pose-ultra-low-crouch": {
+      "reference": "studio/characters/jah/master/master-v1.png",
+      "text": "Draw the character from image 1 in a new pose, full body: an ultra-low crouch in side view facing right, flattened almost to the ground as if ducking under something, knees fully bent, chest close to his knees, hands on the ground in front of him, head low and looking forward. Keep him exactly the same character: a chibi anthro lion boy about two heads tall (big head and mane, small body, short legs), a huge spiky crimson red mane, light orange fur, cream snout, small dark brown nose, simple black dot eyes with one small white highlight each, red eyebrows, mint green inner ears, a lion tail with a crimson tuft, light blue denim jacket, white t-shirt, dark navy jeans with rolled cuffs, red sneakers with white soles. Same flat colors, thin clean dark outlines and chibi proportions. Plain white background, no text, no other characters."
+    },
+    "gaze-punch": {
+      "reference": "studio/characters/jah/picks/pose-punch.png",
+      "text": "Change only where he looks: turn his head and eyes to the right toward his opponent, in profile, not looking at the viewer. Keep his pose, body, outfit, colors, lines and the white background exactly the same."
+    },
+    "gaze-roundhouse-kick": {
+      "reference": "studio/characters/jah/picks/pose-roundhouse-kick.png",
+      "text": "Change only where he looks: turn his head and eyes to the right toward his opponent, in profile, not looking at the viewer. Keep his pose, body, outfit, colors, lines and the white background exactly the same."
+    },
+    "outfit-corporate-bun": {
+      "reference": "studio/characters/jah/picks/outfit-corporate.png",
+      "text": "Change only his mane: tie his huge crimson red mane up into a neat bun on top of his head, the hair pulled back from his face, a few short tufts at the sides. Keep his face, eyes, ears, the suit, shirt, tie, shoes, pose, colors, lines and the white background exactly the same."
+    }
+  }
+}

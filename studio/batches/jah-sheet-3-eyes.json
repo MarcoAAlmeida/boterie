@@ -1,0 +1,32 @@
+{
+  "batches_per_cell": 1,
+  "batch_size": 4,
+  "steps": 4,
+  "sampler": "euler",
+  "scheduler": "simple",
+  "negative": "",
+  "prefix": "",
+  "models": {
+    "qwen": {
+      "ckpt": "-",
+      "cfg": 1.0
+    }
+  },
+  "name": "jah/jah-sheet-3-eyes",
+  "workflow": "studio/workflows/qwen-edit-2511-2img.api.json",
+  "same_seeds": true,
+  "seed_base": 20261222,
+  "note": "Eye normalization: picks marked off-model in the eye audit, image 2 = the master's face crop (head only, so it cannot take over the pose).",
+  "concepts": {
+    "eyes-pose-aim-blowpipe": {
+      "reference": "studio/characters/jah/picks/pose-aim-blowpipe.png",
+      "reference2": "studio/characters/jah/master/master-v1-face.png",
+      "text": "Change only his eyes and eyebrows in image 1 to match the character in image 2: simple solid black dot eyes with one small white highlight each, no white around the pupil, and the same red eyebrows. Keep where he is looking. Keep everything else in image 1 exactly the same: pose, hands, props, outfit, mane, colors, lines and the white background."
+    },
+    "eyes-fatigues-defend-standing": {
+      "reference": "studio/characters/jah/picks/fatigues-defend-standing.png",
+      "reference2": "studio/characters/jah/master/master-v1-face.png",
+      "text": "Change only his eyes and eyebrows in image 1 to match the character in image 2: simple solid black dot eyes with one small white highlight each, no white around the pupil, and the same red eyebrows. Keep where he is looking. Keep everything else in image 1 exactly the same: pose, hands, props, outfit, mane, colors, lines and the white background."
+    }
+  }
+}

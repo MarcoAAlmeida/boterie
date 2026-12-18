@@ -1,0 +1,22 @@
+{
+ "title": "@jah: identity",
+ "rows": [
+  [
+   [
+    "master",
+    "studio/characters/jah/master/master-v1.png"
+   ],
+   [
+    "turnaround",
+    "studio/characters/jah/picks/turnaround.png"
+   ]
+  ],
+  [
+   [
+    "expressions",
+    "studio/characters/jah/picks/expressions.png"
+   ]
+  ]
+ ],
+ "out": "studio/characters/jah/keep/sheet-identity.png"
+}

@@ -1,0 +1,30 @@
+{
+  "workflow": "studio/workflows/qwen-edit-2511.api.json",
+  "batches_per_cell": 1,
+  "batch_size": 4,
+  "steps": 4,
+  "sampler": "euler",
+  "scheduler": "simple",
+  "negative": "",
+  "prefix": "",
+  "models": {
+    "qwen": {
+      "ckpt": "-",
+      "cfg": 1.0
+    }
+  },
+  "name": "jah/jah-mascot-1",
+  "same_seeds": false,
+  "seed_base": 20261224,
+  "note": "Mascot poses from master-v1: one thumbs-up, two thumbs-up.",
+  "concepts": {
+    "thumbs-up": {
+      "reference": "studio/characters/jah/master/master-v1.png",
+      "text": "Draw the character from image 1 in a new pose, full body, facing the viewer: giving a big thumbs-up with his right hand raised at chest height, his left hand on his hip, a big friendly smile, looking at the viewer. Keep him exactly the same character: a chibi anthro lion boy about two heads tall (big head and mane, small body, short legs), a huge spiky crimson red mane, light orange fur, cream snout, small dark brown nose, simple black dot eyes with one small white highlight each, red eyebrows, mint green inner ears, a lion tail with a crimson tuft, light blue denim jacket, white t-shirt, dark navy jeans with rolled cuffs, red sneakers with white soles. Same flat colors, thin clean dark outlines and chibi proportions. Plain white background, no text, no other characters."
+    },
+    "two-thumbs-up": {
+      "reference": "studio/characters/jah/master/master-v1.png",
+      "text": "Draw the character from image 1 in a new pose, full body, facing the viewer: both hands raised giving two big thumbs-up, a big happy open smile, looking at the viewer. Keep him exactly the same character: a chibi anthro lion boy about two heads tall (big head and mane, small body, short legs), a huge spiky crimson red mane, light orange fur, cream snout, small dark brown nose, simple black dot eyes with one small white highlight each, red eyebrows, mint green inner ears, a lion tail with a crimson tuft, light blue denim jacket, white t-shirt, dark navy jeans with rolled cuffs, red sneakers with white soles. Same flat colors, thin clean dark outlines and chibi proportions. Plain white background, no text, no other characters."
+    }
+  }
+}
