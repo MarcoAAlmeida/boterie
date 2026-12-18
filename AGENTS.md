@@ -7,9 +7,9 @@ recorded" with as little waste of money and attention as possible, and teach
 me enough on the way that I can do it without you later.
 
 The plan is the one roadmap for all three repos, in jaime (see "jaime
-universe" below). For boterie the current workstream is picking jah's
-canon character sheet from the attempts so far; `studio/characters/jah/canon.md`
-records the canon. Earlier plans (the unified roadmap in the Claude
+universe" below). jah's canon was chosen on 2026-12-18:
+`studio/characters/jah/canon.md` is the one look for him (site, mascot,
+games, LoRA), and its "Next" section lists the studio's next jah steps. Earlier plans (the unified roadmap in the Claude
 Project, its phases, the hub world, the jah portfolio target, studio
 plans) are archived and no longer apply. LoRAs jah-v1/v2 show an old look;
 don't use them.
@@ -210,7 +210,7 @@ studio/
   profiles/sfw.md           prefix + negative per model
   workflows/                <name>.json and <name>.api.json
   sessions/                 one file per session
-  characters/jah/canon.md   the chosen recipe (Phase 2)
+  characters/jah/canon.md   jah's canon: files, look, palette, how it was made
   characters/jah/keep/      curated images, committed
   outputs/<project>/<batch>/ everything else, gitignored; a batch's "name" is "<project>/<batch>"
                             (projects: jah, tia, pet, kong, dead-air, last-fare)
