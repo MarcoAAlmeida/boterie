@@ -35,9 +35,12 @@ AGENTS.md files; change it in all three at once.
 - **Same docs layout** in every repo: `docs/index.md`, `01-overview/`,
   `02-architecture/`, `03-knowledge/` (lessons, research, references),
   `04-roadmap/` (the roadmap in jaime; a pointer elsewhere), `99-archive/`.
-- **Ignore every archive folder** (`docs/99-archive/`,
-  `openspec/changes/archive/`): frozen history, not current scope. Do not
-  read, search, cite or act on it, and do not edit it, unless asked.
+- **Tasks** live on the Trello board "jaime.stream" (private), one card
+  per workstream or task, labelled by repo. The roadmap keeps goals and
+  decisions.
+- **Ignore every archive folder** (`docs/99-archive/`): frozen history,
+  not current scope. Do not read, search, cite or act on it, and do not
+  edit it, unless asked.
 - **`refers_to/`** holds the other two repos, plus any outside code this
   repo reads (jaime: Strudel, Hydra, airton), as git submodules with
   `update = none`, so a plain clone, `git submodule update`, CI and deploys
