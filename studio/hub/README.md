@@ -1,7 +1,7 @@
 # jaime hub (prototype)
 
-The top-down hub world for jaime.stream (vision: studio/notes/hub-world-vision.md, research:
-studio/notes/hub-research/). PixiJS v8 + Vite, pnpm.
+The top-down hub world for jaime.stream (vision, archived: docs/99-archive/studio-plans/hub-world-vision.md; research:
+docs/03-knowledge/hub-research/). PixiJS v8 + Vite, pnpm.
 
     pnpm install
     pnpm dev --port 5174 --strictPort   # http://localhost:5174/kit.html

@@ -1,6 +1,6 @@
 # jah platformer
 
-A small side-scroller in PixiJS v8. Target: studio/notes/animation-pipeline.md.
+A small side-scroller in PixiJS v8. Target: docs/03-knowledge/animation-pipeline.md.
 
 ## Run
 

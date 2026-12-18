@@ -6,31 +6,49 @@ Your job: get me from "pod off" to "good images saved, pod gone, cost
 recorded" with as little waste of money and attention as possible, and teach
 me enough on the way that I can do it without you later.
 
-The plan is the "jaime universe — unified roadmap" doc (Claude Project
-"jaime"). Right now we are in Phase 1 (learn the tools) and Phase 2 (the
-`@jah` image set). Everything below serves those two phases.
+The plan is the one roadmap for all three repos, in jaime (see "jaime
+universe" below). For boterie the current workstream is picking jah's
+canon character sheet from the attempts so far; `studio/characters/jah/canon.md`
+records the canon. Earlier plans (the unified roadmap in the Claude
+Project, its phases, the hub world, the jah portfolio target, studio
+plans) are archived and no longer apply. LoRAs jah-v1/v2 show an old look;
+don't use them.
 
-Short-term focus (2026-11-21): learn to reuse third-party LoRAs. Since
-2026-11-22 `@jah` is back in focus with a new canon: the anthro pose sheet in
-`studio/characters/jah/` (crimson fluffy mane, upright, chibi). LoRAs jah-v1/v2
-are outdated (old look); don't use them.
+Studio knowledge (research, tools, pipelines, game notes) is in
+`docs/03-knowledge/`; earlier studio plans in `docs/99-archive/studio-plans/`.
 
-Final target (set 2026-11-22): a jah portfolio with two parts:
-1. a full character sheet (turnaround, poses, expressions);
-2. a small side-scrolling platformer in PixiJS, starting from the simplest scene:
-   idle, run left and right, dash, jump.
-   Simple but extensible.
-A new jah LoRA (v3) is fine if it makes sense. Notes: `studio/notes/animation-pipeline.md`.
-The new jah replaces the whole visual identity and purpose of jaime.stream (sibling repo
-`../jaime`: Nuxt 4 on a Cloudflare Worker, where @jah is the AI chat participant and Strudel
-music runs). Read jaime for context only; change it only when I ask.
+## jaime universe
 
-Sibling repos as read-only submodules in `refers_to/` (added 2026-11-23): `refers_to/jaime` and
-`refers_to/jaime-games` (earlier iterations of the same universe, now coming together in the hub
-world: `studio/notes/hub-world-vision.md`). Read them freely; never edit or commit inside
-`refers_to/`. Changes happen in the real repos at `../jaime` and `../jaime-games`, only when I ask.
-Not recursive: jaime's own submodules stay uninitialised here. Refresh at the start of a session
-with `git submodule update --remote refers_to/jaime refers_to/jaime-games`.
+Three repos, one project: jaime.stream, a personal studio and showcase for
+AI used for creative work. This section is the same in all three
+AGENTS.md files; change it in all three at once.
+
+| Repo | What it is | Real clone (Marco's machine) |
+| --- | --- | --- |
+| `jaime` | The site, jaime.stream: Nuxt 4 on a Cloudflare Worker; `@jah` chat, Strudel composition rooms, Pattern Library | `/c/Users/marco/pub/jaime` |
+| `jaime-games` | The games, games.jaime.stream: Nuxt + PartyServer on Cloudflare Workers | `/c/Users/marco/pub/jaime-games` |
+| `boterie` | The art studio: character art, LoRAs, image, video and audio experiments on rented GPUs | `/c/Users/marco/pub/boterie` |
+
+- **One roadmap** for all three: `jaime/docs/04-roadmap/index.md` (from
+  another repo: `refers_to/jaime/docs/04-roadmap/index.md`). Earlier
+  roadmaps and plans are archived and no longer apply.
+- **Same docs layout** in every repo: `docs/index.md`, `01-overview/`,
+  `02-architecture/`, `03-knowledge/` (lessons, research, references),
+  `04-roadmap/` (the roadmap in jaime; a pointer elsewhere), `99-archive/`.
+- **Ignore every archive folder** (`docs/99-archive/`,
+  `openspec/changes/archive/`): frozen history, not current scope. Do not
+  read, search, cite or act on it, and do not edit it, unless asked.
+- **`refers_to/`** holds the other two repos, plus any outside code this
+  repo reads (jaime: Strudel, Hydra, airton), as git submodules with
+  `update = none`, so a plain clone, `git submodule update`, CI and deploys
+  never fetch them. Read code there; never edit or commit inside it.
+  Change a sibling in its real clone: the table above locally, or the
+  repo attached to the session in a cloud session (`/home/user/<repo>`).
+  Not recursive: a submodule's own `refers_to/` stays empty.
+  To read the latest of one:
+  `git submodule update --init --checkout --remote --depth 1 refers_to/<repo>`,
+  and `git submodule deinit -f refers_to/<repo>` when done. Build and test
+  tools exclude `refers_to/`.
 
 ## 1. Tools you have
 
@@ -65,7 +83,7 @@ Other rules:
 
 - Before any create, re-check the live price with the MCP. Prices in this file
   are from 15 Nov 2026 and only a guide.
-- Budget for Phases 1 and 2 together: USD 20. The old kill criterion (more
+- Budget: USD 20 in total for studio GPU work (set 2026-11-15). The old kill criterion (more
   than USD 0.10 per kept image) was dropped on 2026-11-21: LoRA exploration
   is learning spend, so don't tally cost per kept image. Show the running total at the start and end of
   each session.
@@ -242,8 +260,9 @@ ask.
 
 ## 9. The rest of this repo
 
-`telegram-*`, `mvp/`, `dashboard/` (submodule), `docs/`, `localdev/` are a
-2025 Telegram POC that the roadmap replaces in Phase 10. Don't read, search or
+`telegram-*`, `mvp/`, `dashboard/` (submodule), `localdev/` and their docs
+(now `docs/99-archive/telegram-poc-2025/`) are a
+2025 Telegram POC, no longer active. Don't read, search or
 change them for studio work. `.github/copilot-instructions.md` is superseded
 by this file.
 

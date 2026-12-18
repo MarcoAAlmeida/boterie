@@ -4,6 +4,8 @@
 [submodule "refers_to/jaime"]
 	path = refers_to/jaime
 	url = https://github.com/MarcoAAlmeida/jaime.git
+	update = none
 [submodule "refers_to/jaime-games"]
 	path = refers_to/jaime-games
 	url = https://github.com/MarcoAAlmeida/jaime-games.git
+	update = none
