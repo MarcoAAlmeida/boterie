@@ -1,0 +1,86 @@
+{
+ "title": "@jah: key poses, jeans (jah-q1 LoRA)",
+ "rows": [
+  [
+   [
+    "idle",
+    "studio/characters/jah/lora-picks/jeans-idle.png"
+   ],
+   [
+    "run",
+    "studio/characters/jah/lora-picks/jeans-run.png"
+   ],
+   [
+    "dash",
+    "studio/characters/jah/lora-picks/jeans-dash.png"
+   ],
+   [
+    "jump take-off",
+    "studio/characters/jah/lora-picks/jeans-jump-takeoff.png"
+   ],
+   [
+    "in the air",
+    "studio/characters/jah/lora-picks/jeans-jump-air.png"
+   ]
+  ],
+  [
+   [
+    "landing",
+    "studio/characters/jah/lora-picks/jeans-landing.png"
+   ],
+   [
+    "crouch",
+    "studio/characters/jah/lora-picks/jeans-crouch.png"
+   ],
+   [
+    "ultra-low crouch",
+    "studio/characters/jah/lora-picks/jeans-ultra-low-crouch.png"
+   ],
+   [
+    "wall slide",
+    "studio/characters/jah/lora-picks/jeans-wall-slide.png"
+   ]
+  ],
+  [
+   [
+    "guard, standing",
+    "studio/characters/jah/lora-picks/jeans-defend-standing.png"
+   ],
+   [
+    "guard, crouching",
+    "studio/characters/jah/lora-picks/jeans-defend-crouch.png"
+   ],
+   [
+    "punch",
+    "studio/characters/jah/lora-picks/jeans-punch.png"
+   ],
+   [
+    "roundhouse kick",
+    "studio/characters/jah/lora-picks/jeans-roundhouse-kick.png"
+   ]
+  ],
+  [
+   [
+    "aim (eyes fixed)",
+    "studio/characters/jah/lora-picks/jeans-aim-blowpipe.png"
+   ],
+   [
+    "blow",
+    "studio/characters/jah/lora-picks/jeans-blow-blowpipe.png"
+   ],
+   [
+    "hurt",
+    "studio/characters/jah/lora-picks/jeans-hurt.png"
+   ],
+   [
+    "dazed",
+    "studio/characters/jah/lora-picks/jeans-dazed.png"
+   ],
+   [
+    "knocked out",
+    "studio/characters/jah/lora-picks/jeans-knocked-out.png"
+   ]
+  ]
+ ],
+ "out": "studio/characters/jah/keep/sheet-poses-jeans.png"
+}

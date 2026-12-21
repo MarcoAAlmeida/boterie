@@ -1,0 +1,86 @@
+{
+ "title": "@jah: key poses, karate gi (jah-q1 LoRA)",
+ "rows": [
+  [
+   [
+    "idle",
+    "studio/characters/jah/lora-picks/gi-idle.png"
+   ],
+   [
+    "run",
+    "studio/characters/jah/lora-picks/gi-run.png"
+   ],
+   [
+    "dash",
+    "studio/characters/jah/lora-picks/gi-dash.png"
+   ],
+   [
+    "jump take-off",
+    "studio/characters/jah/lora-picks/gi-jump-takeoff.png"
+   ],
+   [
+    "in the air",
+    "studio/characters/jah/lora-picks/gi-jump-air.png"
+   ]
+  ],
+  [
+   [
+    "landing",
+    "studio/characters/jah/lora-picks/gi-landing.png"
+   ],
+   [
+    "crouch",
+    "studio/characters/jah/lora-picks/gi-crouch.png"
+   ],
+   [
+    "ultra-low crouch",
+    "studio/characters/jah/lora-picks/gi-ultra-low-crouch.png"
+   ],
+   [
+    "wall slide",
+    "studio/characters/jah/lora-picks/gi-wall-slide.png"
+   ]
+  ],
+  [
+   [
+    "guard, standing",
+    "studio/characters/jah/lora-picks/gi-defend-standing.png"
+   ],
+   [
+    "guard, crouching",
+    "studio/characters/jah/lora-picks/gi-defend-crouch.png"
+   ],
+   [
+    "punch",
+    "studio/characters/jah/lora-picks/gi-punch.png"
+   ],
+   [
+    "roundhouse kick",
+    "studio/characters/jah/lora-picks/gi-roundhouse-kick.png"
+   ]
+  ],
+  [
+   [
+    "roar (super)",
+    "studio/characters/jah/lora-picks/gi-roar.png"
+   ],
+   [
+    "mane blaze (super)",
+    "studio/characters/jah/lora-picks/gi-blaze.png"
+   ],
+   [
+    "hurt",
+    "studio/characters/jah/lora-picks/gi-hurt.png"
+   ],
+   [
+    "dazed",
+    "studio/characters/jah/lora-picks/gi-dazed.png"
+   ],
+   [
+    "knocked out",
+    "studio/characters/jah/lora-picks/gi-knocked-out.png"
+   ]
+  ]
+ ],
+ "out": "studio/characters/jah/keep/sheet-poses-gi.png"
+}
