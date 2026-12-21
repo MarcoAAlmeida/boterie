@@ -1,0 +1,82 @@
+{
+  "batches_per_cell": 1,
+  "batch_size": 4,
+  "sampler": "euler",
+  "scheduler": "simple",
+  "negative": "",
+  "prefix": "",
+  "same_seeds": false,
+  "seed_base": 20261227,
+  "workflow": "studio/workflows/qwen-edit-2511.api.json",
+  "name": "jah/jah-compare-editor",
+  "steps": 4,
+  "note": "Chapter 4: the editor side of the comparison: Qwen-Image-Edit 2511 + Lightning 4-step, given jah's master picture, as the dataset was made. Same scenes and seeds as jah-compare-lora.",
+  "models": {
+    "qwen": {
+      "ckpt": "-",
+      "cfg": 1.0
+    }
+  },
+  "concepts": {
+    "turn-side": {
+      "reference": "studio/characters/jah/master/master-v1.png",
+      "text": "Draw this same lion character in his light blue denim jacket, white t-shirt, dark navy jeans and red sneakers, standing, full body, side view facing right, looking ahead to the right, calm, plain white background. Keep his mane, ears, dot eyes, colors, outline and chibi proportions exactly the same."
+    },
+    "turn-back34": {
+      "reference": "studio/characters/jah/master/master-v1.png",
+      "text": "Draw this same lion character in his light blue denim jacket, white t-shirt, dark navy jeans and red sneakers, standing, full body, three-quarter back view turned to the right, looking to the right, calm, plain white background. Keep his mane, ears, dot eyes, colors, outline and chibi proportions exactly the same."
+    },
+    "turn-back": {
+      "reference": "studio/characters/jah/master/master-v1.png",
+      "text": "Draw this same lion character in his light blue denim jacket, white t-shirt, dark navy jeans and red sneakers, standing, full body, seen from behind, his face not visible, plain white background. Keep his mane, ears, dot eyes, colors, outline and chibi proportions exactly the same."
+    },
+    "face-laugh": {
+      "reference": "studio/characters/jah/master/master-v1.png",
+      "text": "Draw this same lion character in his light blue denim jacket, white t-shirt, dark navy jeans and red sneakers, standing, full body, front view, laughing out loud, eyes squeezed shut, mouth wide open, plain white background. Keep his mane, ears, dot eyes, colors, outline and chibi proportions exactly the same."
+    },
+    "face-sulky": {
+      "reference": "studio/characters/jah/master/master-v1.png",
+      "text": "Draw this same lion character in his light blue denim jacket, white t-shirt, dark navy jeans and red sneakers, standing, full body, front view, looking away to the side, not at the viewer, sulky, pouting, plain white background. Keep his mane, ears, dot eyes, colors, outline and chibi proportions exactly the same."
+    },
+    "pose-run": {
+      "reference": "studio/characters/jah/master/master-v1.png",
+      "text": "Draw this same lion character in his light blue denim jacket, white t-shirt, dark navy jeans and red sneakers, running, full body, side view facing right, looking ahead to the right, determined, plain white background. Keep his mane, ears, dot eyes, colors, outline and chibi proportions exactly the same."
+    },
+    "pose-roundhouse-kick": {
+      "reference": "studio/characters/jah/master/master-v1.png",
+      "text": "Draw this same lion character in his light blue denim jacket, white t-shirt, dark navy jeans and red sneakers, a high roundhouse kick to the right, full body, three-quarter view facing right, looking at his target to the right, not at the viewer, determined, plain white background. Keep his mane, ears, dot eyes, colors, outline and chibi proportions exactly the same."
+    },
+    "pose-wall-slide": {
+      "reference": "studio/characters/jah/master/master-v1.png",
+      "text": "Draw this same lion character in his light blue denim jacket, white t-shirt, dark navy jeans and red sneakers, sliding down a blue wall on the left, one paw and one foot against the wall, full body, looking to the right, calm, plain white background with a blue wall at the left edge. Keep his mane, ears, dot eyes, colors, outline and chibi proportions exactly the same."
+    },
+    "gi-roar": {
+      "reference": "studio/characters/jah/master/master-v1.png",
+      "text": "Draw this same lion character in a plain white karate gi with a black belt, barefoot, roaring with his mouth wide open, leaning forward, full body, side view facing right, looking ahead to the right, fierce, plain white background. Keep his mane, ears, dot eyes, colors, outline and chibi proportions exactly the same."
+    },
+    "ill-computer": {
+      "reference": "studio/characters/jah/master/master-v1.png",
+      "text": "Draw this same lion character in a white short-sleeved shirt with pens in the pocket, khaki trousers, brown loafers, round glasses and an ID badge on a lanyard, sitting at a desk typing on a computer, a mug beside the keyboard, side view facing left, looking at the screen, not at the viewer, focused, flat office background. Keep his mane, ears, dot eyes, colors, outline and chibi proportions exactly the same."
+    },
+    "ill-presentation": {
+      "reference": "studio/characters/jah/master/master-v1.png",
+      "text": "Draw this same lion character in a dark grey suit, white shirt and tie, giving a presentation in a meeting room, pointing at a bar chart on a large screen with one paw, the other paw open, looking at the viewer, confident smile, flat office background. Keep his mane, ears, dot eyes, colors, outline and chibi proportions exactly the same."
+    },
+    "ill-sunbathing": {
+      "reference": "studio/characters/jah/master/master-v1.png",
+      "text": "Draw this same lion character in a flowered beach shirt, khaki shorts and flip-flops and dark sunglasses, lying on his back on a striped beach towel on the sand, sunbathing, a drink with a little umbrella beside him, face turned up to the sun, relaxed smile, sea and sky behind. Keep his mane, ears, dot eyes, colors, outline and chibi proportions exactly the same."
+    },
+    "new-bicycle": {
+      "reference": "studio/characters/jah/master/master-v1.png",
+      "text": "Draw this same lion character in his light blue denim jacket, white t-shirt, dark navy jeans and red sneakers, riding a red bicycle along a park path, three-quarter view facing right, looking ahead along the path, not at the viewer, happy, flat park background. Keep his mane, ears, dot eyes, colors, outline and chibi proportions exactly the same."
+    },
+    "new-rain": {
+      "reference": "studio/characters/jah/master/master-v1.png",
+      "text": "Draw this same lion character in his light blue denim jacket, white t-shirt, dark navy jeans and red sneakers and a red raincoat over them, holding an umbrella in the rain, looking up at the rain, not at the viewer, smiling, flat street background. Keep his mane, ears, dot eyes, colors, outline and chibi proportions exactly the same."
+    },
+    "new-cooking": {
+      "reference": "studio/characters/jah/master/master-v1.png",
+      "text": "Draw this same lion character in his light blue denim jacket, white t-shirt, dark navy jeans and red sneakers under a white chef's apron, flipping pancakes in a pan in a kitchen, looking at the pan, not at the viewer, happy, flat kitchen background. Keep his mane, ears, dot eyes, colors, outline and chibi proportions exactly the same."
+    }
+  }
+}
