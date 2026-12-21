@@ -1,0 +1,42 @@
+{
+ "title": "@jah: turnaround, jeans (jah-q1 LoRA)",
+ "rows": [
+  [
+   [
+    "front",
+    "studio/characters/jah/lora-picks/turn-jeans-front.png"
+   ],
+   [
+    "front 3/4, facing right",
+    "studio/characters/jah/lora-picks/turn-jeans-front34.png"
+   ],
+   [
+    "side, facing right",
+    "studio/characters/jah/lora-picks/turn-jeans-side.png"
+   ],
+   [
+    "back 3/4, facing right",
+    "studio/characters/jah/lora-picks/turn-jeans-back34.png"
+   ]
+  ],
+  [
+   [
+    "back",
+    "studio/characters/jah/lora-picks/turn-jeans-back.png"
+   ],
+   [
+    "back 3/4, facing left",
+    "studio/characters/jah/lora-picks/turn-jeans-back34-W.png"
+   ],
+   [
+    "side, facing left",
+    "studio/characters/jah/lora-picks/turn-jeans-side-W.png"
+   ],
+   [
+    "front 3/4, facing left",
+    "studio/characters/jah/lora-picks/turn-jeans-front34-W.png"
+   ]
+  ]
+ ],
+ "out": "studio/characters/jah/keep/sheet-turn-jeans.png"
+}

@@ -1,0 +1,32 @@
+{
+ "title": "@jah: the six outfits (jah-q1 LoRA)",
+ "rows": [
+  [
+   [
+    "jeans",
+    "studio/characters/jah/lora-picks/turn-jeans-front.png"
+   ],
+   [
+    "karate gi",
+    "studio/characters/jah/lora-picks/turn-gi-front.png"
+   ],
+   [
+    "beachwear",
+    "studio/characters/jah/lora-picks/turn-beach-front.png"
+   ],
+   [
+    "suit",
+    "studio/characters/jah/lora-picks/turn-suit-front.png"
+   ],
+   [
+    "corporate nerd",
+    "studio/characters/jah/lora-picks/turn-nerd-front.png"
+   ],
+   [
+    "fatigues",
+    "studio/characters/jah/lora-picks/turn-fatigues-front.png"
+   ]
+  ]
+ ],
+ "out": "studio/characters/jah/keep/sheet-outfits-lora.png"
+}

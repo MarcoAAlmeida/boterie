@@ -1,0 +1,42 @@
+{
+ "title": "@jah: turnaround, suit (jah-q1 LoRA)",
+ "rows": [
+  [
+   [
+    "front",
+    "studio/characters/jah/lora-picks/turn-suit-front.png"
+   ],
+   [
+    "front 3/4, facing right",
+    "studio/characters/jah/lora-picks/turn-suit-front34.png"
+   ],
+   [
+    "side, facing right",
+    "studio/characters/jah/lora-picks/turn-suit-side.png"
+   ],
+   [
+    "back 3/4, facing right",
+    "studio/characters/jah/lora-picks/turn-suit-back34.png"
+   ]
+  ],
+  [
+   [
+    "back",
+    "studio/characters/jah/lora-picks/turn-suit-back.png"
+   ],
+   [
+    "back 3/4, facing left",
+    "studio/characters/jah/lora-picks/turn-suit-back34-W.png"
+   ],
+   [
+    "side, facing left",
+    "studio/characters/jah/lora-picks/turn-suit-side-W.png"
+   ],
+   [
+    "front 3/4, facing left",
+    "studio/characters/jah/lora-picks/turn-suit-front34-W.png"
+   ]
+  ]
+ ],
+ "out": "studio/characters/jah/keep/sheet-turn-suit.png"
+}

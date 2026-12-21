@@ -1,0 +1,42 @@
+{
+ "title": "@jah: turnaround, fatigues (jah-q1 LoRA)",
+ "rows": [
+  [
+   [
+    "front",
+    "studio/characters/jah/lora-picks/turn-fatigues-front.png"
+   ],
+   [
+    "front 3/4, facing right",
+    "studio/characters/jah/lora-picks/turn-fatigues-front34.png"
+   ],
+   [
+    "side, facing right",
+    "studio/characters/jah/lora-picks/turn-fatigues-side.png"
+   ],
+   [
+    "back 3/4, facing right",
+    "studio/characters/jah/lora-picks/turn-fatigues-back34.png"
+   ]
+  ],
+  [
+   [
+    "back",
+    "studio/characters/jah/lora-picks/turn-fatigues-back.png"
+   ],
+   [
+    "back 3/4, facing left",
+    "studio/characters/jah/lora-picks/turn-fatigues-back34-W.png"
+   ],
+   [
+    "side, facing left",
+    "studio/characters/jah/lora-picks/turn-fatigues-side-W.png"
+   ],
+   [
+    "front 3/4, facing left",
+    "studio/characters/jah/lora-picks/turn-fatigues-front34-W.png"
+   ]
+  ]
+ ],
+ "out": "studio/characters/jah/keep/sheet-turn-fatigues.png"
+}

@@ -1,0 +1,50 @@
+{
+ "title": "@jah: expressions, jeans (jah-q1 LoRA)",
+ "rows": [
+  [
+   [
+    "calm smile",
+    "studio/characters/jah/lora-picks/face-calm-smile.png"
+   ],
+   [
+    "big smile",
+    "studio/characters/jah/lora-picks/face-big-smile.png"
+   ],
+   [
+    "laugh",
+    "studio/characters/jah/lora-picks/face-laugh.png"
+   ],
+   [
+    "surprised",
+    "studio/characters/jah/lora-picks/face-surprised.png"
+   ],
+   [
+    "puzzled",
+    "studio/characters/jah/lora-picks/face-puzzled.png"
+   ]
+  ],
+  [
+   [
+    "determined",
+    "studio/characters/jah/lora-picks/face-determined.png"
+   ],
+   [
+    "sulky",
+    "studio/characters/jah/lora-picks/face-sulky.png"
+   ],
+   [
+    "sleepy",
+    "studio/characters/jah/lora-picks/face-sleepy.png"
+   ],
+   [
+    "dizzy",
+    "studio/characters/jah/lora-picks/face-dizzy.png"
+   ],
+   [
+    "shouting",
+    "studio/characters/jah/lora-picks/face-shouting.png"
+   ]
+  ]
+ ],
+ "out": "studio/characters/jah/keep/sheet-faces.png"
+}

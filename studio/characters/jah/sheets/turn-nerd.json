@@ -1,0 +1,42 @@
+{
+ "title": "@jah: turnaround, corporate nerd (jah-q1 LoRA)",
+ "rows": [
+  [
+   [
+    "front",
+    "studio/characters/jah/lora-picks/turn-nerd-front.png"
+   ],
+   [
+    "front 3/4, facing right",
+    "studio/characters/jah/lora-picks/turn-nerd-front34.png"
+   ],
+   [
+    "side, facing right",
+    "studio/characters/jah/lora-picks/turn-nerd-side.png"
+   ],
+   [
+    "back 3/4, facing right",
+    "studio/characters/jah/lora-picks/turn-nerd-back34.png"
+   ]
+  ],
+  [
+   [
+    "back (to redo)",
+    "studio/characters/jah/lora-picks/missing.png"
+   ],
+   [
+    "back 3/4, facing left",
+    "studio/characters/jah/lora-picks/turn-nerd-back34-W.png"
+   ],
+   [
+    "side, facing left",
+    "studio/characters/jah/lora-picks/turn-nerd-side-W.png"
+   ],
+   [
+    "front 3/4, facing left",
+    "studio/characters/jah/lora-picks/turn-nerd-front34-W.png"
+   ]
+  ]
+ ],
+ "out": "studio/characters/jah/keep/sheet-turn-nerd.png"
+}
