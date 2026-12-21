@@ -201,19 +201,37 @@ wind-up. Key poses: K1 wind-up, K2 hit (arm or leg fully out), K3 back to stance
 When the other fighter throws jah, IKEMEN shows jah in his own hit and fall poses (KFM's 820 is
 drawn with the thrown character's sprites), so no extra action is needed for that.
 
-### Specials and supers (to design with Marco)
+### Specials and supers
 
-KFM's are kung fu; jah's are his own. Proposals, each with light, strong and fast versions that
-share frames:
+KFM's are kung fu; jah's are his own. The first two come from Marco's pictures (2026-12-20); the
+rest are proposals. Each special has light, strong and fast versions that share frames. Big
+effects (beam, flames, waves, seeds) are separate effect sprites drawn over jah, so his own
+frames stay clean and the effect can loop or stretch on its own.
 
-| Id | Use | Idea | Key poses |
-|---|---|---|---|
-| `sp-roar` | F | the roar: a shout that sends a sound wave across the floor (the projectile) | K1 inhale, mane puffed, K2 roar, mouth wide, mane blown back, K3 stance |
-| `sp-pounce` | F | the pounce: a leap forward, paws first | K1 crouch, K2 flying forward, K3 land |
-| `sp-mane-spin` | F | spinning attack, mane as a whirl: a real spin with stepping feet, not a doll | K1 step out, K2–K4 quarter turns with the feet stepping, K5 stance |
-| `sp-uppercut` | F | rising paw uppercut, jumps with it | K1 crouch, K2 rising, paw up, K3 land |
-| `sp-seed` | F P | the blowpipe: fires a seed (the seed is its own sprite) | K1 aim, K2 blow | 
-| `super-1`, `super-2` | F | two supers, to design | |
+| Id | Use | What it is | Key poses | Effect |
+|---|---|---|---|---|
+| `super-roar` | F | **The roar beam.** Feet planted wide, he leans in and roars a huge cone of energy across the whole screen: crimson at the edges, yellow, a white-hot core, sparks flying off it | K1 inhale: chest up, head back, mane puffed; K2 lean in, jaw wide open, the beam starts; K3 hold the roar (the beam at full length), mane blown back by it; K4 close the mouth, back to stance | `fx-roar-beam` |
+| `super-blaze` | F P | **The mane blaze.** Powering up: wide stance, fists clenched at his sides, his mane flares into a column of flame (red outside, yellow, white core), eyes still solid dots. In the fighter it charges the super meter; in the platformer it can be a power-up | K1 stance, K2 crouch a little, fists down, K3 straighten, chest out, the flame rises (hold while charging), K4 the flame dies down, stance | `fx-mane-flame` |
+| `sp-roar` | F | the small roar: a short shout that sends a sound wave along the floor (the everyday projectile; `super-roar` is its big brother) | K1 inhale, K2 roar, mouth wide, K3 stance | `fx-sound-wave` |
+| `sp-pounce` | F | a leap forward, paws first | K1 crouch, K2 flying forward, K3 land | |
+| `sp-mane-spin` | F | spinning attack, the mane a whirl: a real spin with stepping feet, not a doll | K1 step out, K2–K4 quarter turns with the feet stepping, K5 stance | |
+| `sp-uppercut` | F | rising paw uppercut, jumping with it | K1 crouch, K2 rising, paw up, K3 land | |
+| `sp-seed` | F P | the blowpipe fires a seed | K1 aim, K2 blow | `fx-seed` |
+
+### Effects
+
+Drawn on their own, on a flat background, keyed and palette-mapped like jah's frames.
+
+| Id | Kind | What |
+|---|---|---|
+| `fx-roar-beam` | start, loop, end | the beam: a cone from his mouth widening across the screen; crimson `#d6313b`, yellow, white core, sparks; the loop is the beam flickering at full length |
+| `fx-mane-flame` | start, loop, end | the flame column around his head and mane, from the shoulders up, a white core over his head |
+| `fx-sound-wave` | loop | rings travelling along the floor |
+| `fx-seed` | loop | the seed in flight, spinning |
+| `fx-hit` | once | the spark where a hit lands (light, strong) |
+| `fx-guard` | once | the flash on a blocked hit |
+| `fx-dust` | once | dust puff for landings, falls and skids |
+| `fx-stars` | loop | the stars circling his head when dizzy or out cold |
 
 ### Around the match
 
@@ -255,9 +273,9 @@ share frames:
 ## Counts
 
 - Outfits 6 (and `suit-bun`), sheets 4 kinds, illustrations 5 new plus 4 mascots.
-- Animations: 123 ids. 92 are for the fighter (every standard KFM action, jah's specials
-  instead of KFM's, and IKEMEN's guard break and dizzy fall) and 40 for the platformer, the
-  site and the shooter; 9 of them (run, crouch, jumps, the blowpipe) are used by both.
+- Animations: 123 ids, plus 8 effects. 92 are for the fighter (every standard KFM action, jah's specials
+  instead of KFM's, and IKEMEN's guard break and dizzy fall) and 41 for the platformer, the
+  site and the shooter; 10 of them (run, crouch, jumps, the blowpipe, the mane blaze) are used by both.
 - Distinct things to draw are far fewer than ids: the hit strengths, the guard ends and the
   recoveries reuse other frames (the "same as" column).
 
