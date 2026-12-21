@@ -45,8 +45,7 @@ config:
         arch: qwen_image
         quantize: true
         qtype: qfloat8
-        quantize_te: true
-        qtype_te: qfloat8
+        quantize_te: false   # quanto fp8 TE fails to move to GPU at ai-toolkit 8aec173 ("Couldn't swap QLinear.weight"); bf16 fits in 48 GB
         low_vram: false
       sample:
         sampler: flowmatch
