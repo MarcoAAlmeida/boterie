@@ -17,6 +17,7 @@ mascot, the games and the jah LoRA.
 | 128 px pixel check | `keep/pixel-128.png` (palette `pixel-palette.json`) |
 | Every single image on the sheets | `picks/` (also the LoRA dataset) |
 | Sheet layouts | `sheets/*.json`, built with `studio/scripts/compose-sheet.py` |
+| The jah LoRA: jah-q1 at step 3000, trigger `jahlion`, on Qwen-Image-2512 (chosen by Marco 2026-12-21) | `studio/outputs/jah/lora-jah-q1/out/jah-q1.safetensors` (295 MB, gitignored; workflow `studio/workflows/qwen-image-2512-lora.api.json`) |
 
 ## Why this look
 
@@ -110,5 +111,7 @@ Known drift: on the eye-fixed images (`picks/pose-aim-blowpipe.png` and
 
 - What to make of this look (outfits, sheets, illustrations, every animation with its key
   poses): [animations.md](animations.md).
-- The jah LoRA (dalva-v2 recipe) trained on `picks/`.
+- The jah LoRA: done, jah-q1 step 3000 (session 2026-12-21 #1). In front and three-quarter poses
+  he tends to look at the viewer even when told not to; accepted (Marco, 2026-12-21): steer with
+  prompts, or pick the images that look away.
 - Pixel sprites at 128 px with `pixelize.py`, then animation from first and last frames.
