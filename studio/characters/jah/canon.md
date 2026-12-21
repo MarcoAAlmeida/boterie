@@ -103,5 +103,7 @@ Known drift: on the eye-fixed images (`picks/pose-aim-blowpipe.png` and
 
 ## Next
 
+- What to make of this look (outfits, sheets, illustrations, every animation with its key
+  poses): [animations.md](animations.md).
 - The jah LoRA (dalva-v2 recipe) trained on `picks/`.
 - Pixel sprites at 128 px with `pixelize.py`, then animation from first and last frames.
