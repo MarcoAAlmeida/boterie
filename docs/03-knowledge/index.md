@@ -12,5 +12,5 @@ we plan. Moved from `studio/notes/` on 2026-12-18.
   asset licences (2026-11-23)
 - [`storyboard-kong-1.md`](./storyboard-kong-1.md): a private learning
   test of first-and-last-frame video clips
-- [`tiny-atelier.md`](./tiny-atelier.md): notes on the Tiny Atelier game
-  (`studio/tiny-atelier/`)
+- [`tiny-atelier.md`](./tiny-atelier.md): notes on the Tiny Atelier games
+  (now in jaime-games, `games/atelier/` and `games/atelier-room/`)

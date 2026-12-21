@@ -1,10 +1,12 @@
-"""frames/<anim>/*.png + anim.json -> game/public/atlas/<char>.png + <char>.json
+"""frames/<anim>/*.png + anim.json -> <out>/<char>.png + <char>.json
 
 The JSON is the PixiJS spritesheet format (the same as TexturePacker's PixiJS export):
 "frames", "animations" (name -> frame list) and "meta". Our own settings (fps, loop, next,
 motion) go under the extra key "boterie"; PixiJS ignores it, the game reads it from sheet.data.
 
-Usage: python studio/scripts/pack-atlas.py [character]   (default: jah)
+Usage: python studio/scripts/pack-atlas.py [character] [out]
+  character: default jah
+  out: default ../jaime-games/games/jah-platformer/public/atlas (jaime-games cloned beside boterie)
 """
 import json
 import math
@@ -15,7 +17,7 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[1]
 char = sys.argv[1] if len(sys.argv) > 1 else "jah"
 ANIM = ROOT / "characters" / char / "anim"
-OUT = ROOT / "game" / "public" / "atlas"
+OUT = Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT.parents[1] / "jaime-games" / "games" / "jah-platformer" / "public" / "atlas"
 cfg = json.loads((ANIM / "anim.json").read_text(encoding="utf-8"))
 CW, CH = cfg["cell"]
 ax, ay = cfg.get("anchor", [0.5, 1])

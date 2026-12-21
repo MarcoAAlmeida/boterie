@@ -1,7 +1,7 @@
 """Collects the chosen clip takes into the mini room's frame folders (runs locally, no GPU).
 
 Usage:
-  python studio/scripts/room_frames.py <out_dir>        e.g. studio/atelier-room/public/tia
+  python studio/scripts/room_frames.py <out_dir>        e.g. ../jaime-games/games/atelier-room/public/tia
 
 The loose frames go to studio/outputs/tia/room-frames/<anim>/ (for review); <out_dir> gets packed
 spritesheets atlas-N.png + atlas-N.json (PixiJS format, 2048 px pages) and anims.json, so a phone

@@ -25,15 +25,17 @@ pincushion trampoline are the platforms. Simple, but cute.
 
 ## Status
 
-- Room 1 (the runner) lives in studio/tiny-atelier and is live at https://jaime.stream/atelier/
-  (built dist copied to ../jaime/public/atelier, committed and pushed; Cloudflare deploys it).
+- Room 1 (the runner) lives in jaime-games (games/atelier) and is live at
+  https://games.jaime.stream/atelier/ (moved 2026-12-20; until then studio/tiny-atelier, copied
+  into jaime/public/atelier).
 - Controls there: she runs right on her own; tap to jump, hold for a higher jump.
 - Free assets checked (licences still to verify per page): unholymoly "Platformer with a mellow
   theme" (CC0), OpenGameArt 200+ Tiny Buttons (CC0). No sewing-prop packs exist, so props are ours.
 
 ## The mini room: Tia's Atelier Room (built 2026-12-04)
 
-A second game, not a replacement: studio/atelier-room, live at https://jaime.stream/atelier-room/.
+A second game, not a replacement: jaime-games games/atelier-room (until 2026-12-20
+studio/atelier-room), live at https://games.jaime.stream/atelier-room/.
 - One screen, free movement E and W: tap a spot = walk, double tap or hold = run, tap above her
   head = jump (hold for higher). Keyboard: arrows/A-D, Shift, Space.
 - Changing direction plays a turn, picked at random: frontal (face to camera) or back (face away).

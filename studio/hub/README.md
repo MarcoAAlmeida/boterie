@@ -1,5 +1,8 @@
 # jaime hub (prototype)
 
+> Retired: published at jaime.stream/hub/ until 2026-12-21, no longer published anywhere.
+> Kept here as history, as it was. The games that went on are in the jaime-games repo.
+
 The top-down hub world for jaime.stream (vision, archived: docs/99-archive/studio-plans/hub-world-vision.md; research:
 docs/03-knowledge/hub-research/). PixiJS v8 + Vite, pnpm.
 
