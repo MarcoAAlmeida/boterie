@@ -5,7 +5,7 @@ This worker consumes messages from the `boterie-scene` Cloudflare Queue and send
 ## Features
 
 - Listens to the `boterie-scene` queue.
-- Uses a hardcoded `BOTS_CONFIG` for two bots ("narrator" and "actor") for the MVP.
+- Two bots ("narrator" and "actor"), their tokens read from Worker secrets.
 - Sends messages to a hardcoded Telegram group using the Grammy API.
 - Logs all key actions and errors for observability.
 
@@ -35,7 +35,7 @@ This worker consumes messages from the `boterie-scene` Cloudflare Queue and send
 
 ## Configuration
 
-- **BOTS_CONFIG**: Hardcoded in `src/index.ts` for MVP. Replace tokens and group ID with your actual values.
+- **Bot tokens**: Worker secrets, never in the code: `npx wrangler secret put NARRATOR_BOT_TOKEN` and `npx wrangler secret put ACTOR_BOT_TOKEN`.
 - **Queue Binding**: Ensure `boterie-scene` is bound in `wrangler.toml`.
 
 ## Observability

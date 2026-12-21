@@ -3,16 +3,12 @@ import { Bot } from 'grammy';
 import { MessageBatch } from './message_batch';
 
 
-// Hardcoded config for MVP experiment
+// The bots' tokens are Worker secrets, never in the code:
+//   npx wrangler secret put NARRATOR_BOT_TOKEN
+//   npx wrangler secret put ACTOR_BOT_TOKEN
 const BOTS_CONFIG = {
-  narrator: {
-    token: '7574421810:AAG8J6kTBqNNt4V4TkqkQYCXceRqGnXkUkU', 
-    description: 'Narrator bot',
-  },
-  actor: {
-    token: '8432669426:AAHY7yOuwuPyjEOFq0SwIepat2BZ8pWvv6M',
-    description: 'Actor bot',
-  },
+  narrator: { secret: 'NARRATOR_BOT_TOKEN', description: 'Narrator bot' },
+  actor: { secret: 'ACTOR_BOT_TOKEN', description: 'Actor bot' },
 } as const;
 
 type BotId = keyof typeof BOTS_CONFIG;
@@ -25,7 +21,8 @@ interface QueueMessage {
 }
 
 interface TelegramMessageConsumerEnv {
-  // In future, BOTS_CONFIG can be injected as secret
+  NARRATOR_BOT_TOKEN?: string;
+  ACTOR_BOT_TOKEN?: string;
 }
 
 export default {
@@ -40,7 +37,9 @@ export default {
         continue;
       }
       try {
-        const bot = new Bot(botConfig.token);
+        const token = env[botConfig.secret];
+        if (!token) throw new Error(`secret ${botConfig.secret} is not set`);
+        const bot = new Bot(token);
         console.log(`[queue] Sending message as ${bot_id} to group ${group_id}: ${message}`);
         await bot.api.sendMessage(group_id, message);
         console.log(`[queue] Message sent successfully by ${bot_id}`);
