@@ -1,0 +1,70 @@
+{
+  "workflow": "studio/workflows/qwen-edit-2511.api.json",
+  "name": "jah/jah-back34-1",
+  "batches_per_cell": 1,
+  "batch_size": 4,
+  "steps": 4,
+  "sampler": "euler",
+  "scheduler": "simple",
+  "negative": "",
+  "prefix": "",
+  "same_seeds": false,
+  "seed_base": 20261228,
+  "note": "Real three-quarter back views for the six turnarounds: Qwen-Image-Edit 2511 + Lightning, starting from each outfit's back-view pick (the LoRA and the editor from the master only gave profiles). Two wordings, a and b.",
+  "models": {
+    "qwen": {
+      "ckpt": "-",
+      "cfg": 1.0
+    }
+  },
+  "concepts": {
+    "back34-jeans-a": {
+      "reference": "studio/characters/jah/lora-picks/turn-jeans-back.png",
+      "text": "Turn him about 45 degrees to his right, so we see him from behind and a little from his right side: his back, the back of his mane, his right ear, his right arm and a sliver of his right cheek. His face stays turned away from the viewer; no eyes or mouth visible. Keep his outfit, colors, mane, ears, tail, chibi proportions, bold outline and the plain white background exactly the same."
+    },
+    "back34-jeans-b": {
+      "reference": "studio/characters/jah/lora-picks/turn-jeans-back.png",
+      "text": "Show this same character in a three-quarter back view: the viewer stands behind him and a little to his right. We mostly see his back and the back of his mane, with his right shoulder and right side turned slightly towards us. His face points away from the viewer, so no eyes are visible. Keep his outfit, colors, mane, ears, tail, chibi proportions, bold outline and the plain white background exactly the same."
+    },
+    "back34-gi-a": {
+      "reference": "studio/characters/jah/lora-picks/turn-gi-back.png",
+      "text": "Turn him about 45 degrees to his right, so we see him from behind and a little from his right side: his back, the back of his mane, his right ear, his right arm and a sliver of his right cheek. His face stays turned away from the viewer; no eyes or mouth visible. Keep his outfit, colors, mane, ears, tail, chibi proportions, bold outline and the plain white background exactly the same."
+    },
+    "back34-gi-b": {
+      "reference": "studio/characters/jah/lora-picks/turn-gi-back.png",
+      "text": "Show this same character in a three-quarter back view: the viewer stands behind him and a little to his right. We mostly see his back and the back of his mane, with his right shoulder and right side turned slightly towards us. His face points away from the viewer, so no eyes are visible. Keep his outfit, colors, mane, ears, tail, chibi proportions, bold outline and the plain white background exactly the same."
+    },
+    "back34-beach-a": {
+      "reference": "studio/characters/jah/lora-picks/turn-beach-back.png",
+      "text": "Turn him about 45 degrees to his right, so we see him from behind and a little from his right side: his back, the back of his mane, his right ear, his right arm and a sliver of his right cheek. His face stays turned away from the viewer; no eyes or mouth visible. Keep his outfit, colors, mane, ears, tail, chibi proportions, bold outline and the plain white background exactly the same."
+    },
+    "back34-beach-b": {
+      "reference": "studio/characters/jah/lora-picks/turn-beach-back.png",
+      "text": "Show this same character in a three-quarter back view: the viewer stands behind him and a little to his right. We mostly see his back and the back of his mane, with his right shoulder and right side turned slightly towards us. His face points away from the viewer, so no eyes are visible. Keep his outfit, colors, mane, ears, tail, chibi proportions, bold outline and the plain white background exactly the same."
+    },
+    "back34-suit-a": {
+      "reference": "studio/characters/jah/lora-picks/turn-suit-back.png",
+      "text": "Turn him about 45 degrees to his right, so we see him from behind and a little from his right side: his back, the back of his mane, his right ear, his right arm and a sliver of his right cheek. His face stays turned away from the viewer; no eyes or mouth visible. Keep his outfit, colors, mane, ears, tail, chibi proportions, bold outline and the plain white background exactly the same."
+    },
+    "back34-suit-b": {
+      "reference": "studio/characters/jah/lora-picks/turn-suit-back.png",
+      "text": "Show this same character in a three-quarter back view: the viewer stands behind him and a little to his right. We mostly see his back and the back of his mane, with his right shoulder and right side turned slightly towards us. His face points away from the viewer, so no eyes are visible. Keep his outfit, colors, mane, ears, tail, chibi proportions, bold outline and the plain white background exactly the same."
+    },
+    "back34-nerd-a": {
+      "reference": "studio/characters/jah/lora-picks/turn-nerd-back.png",
+      "text": "Turn him about 45 degrees to his right, so we see him from behind and a little from his right side: his back, the back of his mane, his right ear, his right arm and a sliver of his right cheek. His face stays turned away from the viewer; no eyes or mouth visible. Keep his outfit, colors, mane, ears, tail, chibi proportions, bold outline and the plain white background exactly the same."
+    },
+    "back34-nerd-b": {
+      "reference": "studio/characters/jah/lora-picks/turn-nerd-back.png",
+      "text": "Show this same character in a three-quarter back view: the viewer stands behind him and a little to his right. We mostly see his back and the back of his mane, with his right shoulder and right side turned slightly towards us. His face points away from the viewer, so no eyes are visible. Keep his outfit, colors, mane, ears, tail, chibi proportions, bold outline and the plain white background exactly the same."
+    },
+    "back34-fatigues-a": {
+      "reference": "studio/characters/jah/lora-picks/turn-fatigues-back.png",
+      "text": "Turn him about 45 degrees to his right, so we see him from behind and a little from his right side: his back, the back of his mane, his right ear, his right arm and a sliver of his right cheek. His face stays turned away from the viewer; no eyes or mouth visible. Keep his outfit, colors, mane, ears, tail, chibi proportions, bold outline and the plain white background exactly the same."
+    },
+    "back34-fatigues-b": {
+      "reference": "studio/characters/jah/lora-picks/turn-fatigues-back.png",
+      "text": "Show this same character in a three-quarter back view: the viewer stands behind him and a little to his right. We mostly see his back and the back of his mane, with his right shoulder and right side turned slightly towards us. His face points away from the viewer, so no eyes are visible. Keep his outfit, colors, mane, ears, tail, chibi proportions, bold outline and the plain white background exactly the same."
+    }
+  }
+}
