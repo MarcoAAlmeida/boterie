@@ -14,7 +14,7 @@ pull() {
   done
 }
 while true; do
-  running=$(timeout 30 ssh $O -p "$P" "root@$H" 'pgrep -f "python run.py" >/dev/null && echo yes || echo no; grep -o "[0-9]*/[0-9]* \[" /workspace/train.log | tail -1' < /dev/null 2>/dev/null)
+  running=$(timeout 30 ssh $O -p "$P" "root@$H" 'pgrep -f "[p]ython run.py" >/dev/null && echo yes || echo no; grep -o "[0-9]*/[0-9]* \[" /workspace/train.log | tail -1' < /dev/null 2>/dev/null)
   echo "$(date -u +%H:%M) $(echo $running)"
   pull
   case "$running" in no*) sleep 20; pull; echo "TRAINING ENDED"; ls "$DEST"; exit 0;; "") echo "pod unreachable";; esac
