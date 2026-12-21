@@ -1,0 +1,47 @@
+{
+  "workflow": "studio/workflows/qwen-image-2512-lora.api.json",
+  "name": "jah/jah-q1-test-1",
+  "note": "Tests jah-q1 checkpoints 1000/2000/3000 on the same seeds: novel scenes, gaze directions, outfits, one prompt with no gaze given (no-gaze-guitar).",
+  "batches_per_cell": 1,
+  "batch_size": 2,
+  "width": 768,
+  "height": 1024,
+  "steps": 25,
+  "sampler": "euler",
+  "scheduler": "simple",
+  "negative": "",
+  "prefix": "",
+  "same_seeds": true,
+  "seed_base": 20261224,
+  "models": {
+    "s1000": {
+      "ckpt": "-",
+      "cfg": 4.0,
+      "char_lora": "jah-q1_000001000.safetensors",
+      "char_lora_strength": 1.0
+    },
+    "s2000": {
+      "ckpt": "-",
+      "cfg": 4.0,
+      "char_lora": "jah-q1_000002000.safetensors",
+      "char_lora_strength": 1.0
+    },
+    "s3000": {
+      "ckpt": "-",
+      "cfg": 4.0,
+      "char_lora": "jah-q1.safetensors",
+      "char_lora_strength": 1.0
+    }
+  },
+  "concepts": {
+    "stand-plain": "jahlion standing, full body, front view, plain white background.",
+    "no-gaze-guitar": "jahlion playing an acoustic guitar on a small stage, full body.",
+    "walk-left": "jahlion walking to the left, mid-stride, full body, side view facing left, looking ahead to the left, not at the viewer, plain white background.",
+    "gi-kick": "jahlion in a plain white karate gi with a black belt, barefoot, a high kick to the right, full body, looking at his target to the right, not at the viewer, plain white background.",
+    "reading-tree": "jahlion sitting under a tree reading a book, looking down at the book, not at the viewer, calm smile, flat park background.",
+    "cooking": "jahlion in a white chef's apron flipping pancakes in a pan in a kitchen, looking at the pan, not at the viewer, happy, flat kitchen background.",
+    "nerd-laptop": "jahlion in a white short-sleeved shirt with pens in the pocket, round glasses and an ID badge, typing on a laptop in a cafe, side view facing left, looking at the screen, not at the viewer, focused.",
+    "back-sunset": "jahlion seen from behind, sitting on a beach looking at the sunset over the sea, his face not visible.",
+    "laugh": "jahlion in his light blue denim jacket, laughing out loud, eyes squeezed shut, mouth wide open, from the waist up, plain white background."
+  }
+}

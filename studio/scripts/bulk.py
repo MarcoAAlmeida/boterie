@@ -100,7 +100,7 @@ def fill(wf_template, cfg, job, ref_name=None, ref2_name=None):
         elif ct == "TextEncodeQwenImageEditPlus":
             # Qwen-Image-Edit: positive carries the instruction; the negative stays empty (cfg 1)
             inp["prompt"] = job["positive"] if title == "Positive" else m.get("negative", cfg.get("negative", ""))
-        elif ct == "EmptyLatentImage":
+        elif ct in ("EmptyLatentImage", "EmptySD3LatentImage"):  # SD3 kind: 16-channel latents (Qwen-Image)
             inp.update(width=cfg["width"], height=cfg["height"], batch_size=cfg["batch_size"])
         elif ct == "KSampler":
             inp.update(seed=job["seed"], steps=cfg["steps"], cfg=m["cfg"],

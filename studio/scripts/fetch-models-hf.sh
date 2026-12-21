@@ -18,6 +18,12 @@ Comfy-Org/Qwen-Image_ComfyUI|split_files/vae/qwen_image_vae.safetensors|vae
 lightx2v/Qwen-Image-Edit-2511-Lightning|Qwen-Image-Edit-2511-Lightning-4steps-V1.0-bf16.safetensors|loras
 Laxhar/noobai-XL-1.0|NoobAI-XL-v1.0.safetensors|checkpoints
 " ;;
+  # Qwen-Image-2512 text-to-image (Apache-2.0), fp8, for testing LoRAs trained on it (jah-q1). About 30 GB.
+  qwen-image) LIST="
+Comfy-Org/Qwen-Image_ComfyUI|split_files/diffusion_models/qwen_image_2512_fp8_e4m3fn.safetensors|diffusion_models
+Comfy-Org/Qwen-Image_ComfyUI|split_files/text_encoders/qwen_2.5_vl_7b_fp8_scaled.safetensors|text_encoders
+Comfy-Org/Qwen-Image_ComfyUI|split_files/vae/qwen_image_vae.safetensors|vae
+" ;;
   # Wan 2.2 image-to-video 14B (Apache-2.0): high- and low-noise experts, lightx2v 4-step LoRAs,
   # umt5 text encoder, Wan 2.1 VAE (the 14B models use it). About 38 GB.
   wan22-i2v) LIST="
