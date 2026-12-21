@@ -1,0 +1,94 @@
+{
+  "workflow": "studio/workflows/qwen-edit-2511.api.json",
+  "batches_per_cell": 1,
+  "batch_size": 4,
+  "steps": 4,
+  "sampler": "euler",
+  "scheduler": "simple",
+  "negative": "",
+  "same_seeds": false,
+  "prefix": "",
+  "models": {
+    "qwen": {
+      "ckpt": "-",
+      "cfg": 1.0
+    }
+  },
+  "name": "jah/jah-dataset-2",
+  "seed_base": 20261222,
+  "note": "LoRA chapter 2, round 2: the gi and nerd outfits in side, back and key poses (stance, walk, roar, blaze, real-turn step), the turn step in jeans again with the arms closer, and the scenes ill-computer, ill-keyboard (nerd) and ill-sunbathing (beach glasses). Every prompt says where he looks, so the LoRA doesn't learn to always look at the viewer.",
+  "concepts": {
+    "gi-view-side": {
+      "reference": "studio/characters/jah/picks/outfit-gi.png",
+      "text": "Draw the character from image 1, keeping his gi, in a new pose, full body: standing relaxed in side profile facing right, arms at his sides, the whole body seen exactly from the side, only one eye visible, looking straight ahead to the right. Keep him exactly the same character: a chibi anthro lion boy about two heads tall (big head and mane, small body, short legs), a huge spiky crimson red mane, light orange fur, cream snout, small dark brown nose, simple black dot eyes with one small white highlight each, red eyebrows, mint green inner ears, a lion tail with a crimson tuft, a plain white karate gi with long sleeves and a black belt, barefoot. Same flat colors, bold clean dark outlines and chibi proportions. Plain white background, no text, no other characters."
+    },
+    "gi-view-back": {
+      "reference": "studio/characters/jah/picks/outfit-gi.png",
+      "text": "Draw the character from image 1, keeping his gi, in a new pose, full body: standing relaxed seen from directly behind: we see the back of his mane, his back and his tail; his face is not visible. Keep him exactly the same character: a chibi anthro lion boy about two heads tall (big head and mane, small body, short legs), a huge spiky crimson red mane, light orange fur, cream snout, small dark brown nose, simple black dot eyes with one small white highlight each, red eyebrows, mint green inner ears, a lion tail with a crimson tuft, a plain white karate gi with long sleeves and a black belt, barefoot. Same flat colors, bold clean dark outlines and chibi proportions. Plain white background, no text, no other characters."
+    },
+    "gi-pose-stance": {
+      "reference": "studio/characters/jah/picks/outfit-gi.png",
+      "text": "Draw the character from image 1, keeping his gi, in a new pose, full body: a fighting stance in side view facing right: side on, knees bent, both fists raised in front of his chest, chin down, looking ahead to the right at an imaginary target, not at the viewer. Keep him exactly the same character: a chibi anthro lion boy about two heads tall (big head and mane, small body, short legs), a huge spiky crimson red mane, light orange fur, cream snout, small dark brown nose, simple black dot eyes with one small white highlight each, red eyebrows, mint green inner ears, a lion tail with a crimson tuft, a plain white karate gi with long sleeves and a black belt, barefoot. Same flat colors, bold clean dark outlines and chibi proportions. Plain white background, no text, no other characters."
+    },
+    "gi-pose-walk": {
+      "reference": "studio/characters/jah/picks/outfit-gi.png",
+      "text": "Draw the character from image 1, keeping his gi, in a new pose, full body: walking in side view facing right, mid-stride: front heel down, back foot on its toes, arms swinging opposite to the legs, looking ahead to the right. Keep him exactly the same character: a chibi anthro lion boy about two heads tall (big head and mane, small body, short legs), a huge spiky crimson red mane, light orange fur, cream snout, small dark brown nose, simple black dot eyes with one small white highlight each, red eyebrows, mint green inner ears, a lion tail with a crimson tuft, a plain white karate gi with long sleeves and a black belt, barefoot. Same flat colors, bold clean dark outlines and chibi proportions. Plain white background, no text, no other characters."
+    },
+    "gi-pose-roar": {
+      "reference": "studio/characters/jah/picks/outfit-gi.png",
+      "text": "Draw the character from image 1, keeping his gi, in a new pose, full body: roaring in side view facing right: feet planted wide, leaning forward, his mouth wide open in a big roar, his mane blown back, fists clenched behind him, looking ahead to the right. Keep him exactly the same character: a chibi anthro lion boy about two heads tall (big head and mane, small body, short legs), a huge spiky crimson red mane, light orange fur, cream snout, small dark brown nose, simple black dot eyes with one small white highlight each, red eyebrows, mint green inner ears, a lion tail with a crimson tuft, a plain white karate gi with long sleeves and a black belt, barefoot. Same flat colors, bold clean dark outlines and chibi proportions. Plain white background, no text, no other characters."
+    },
+    "gi-pose-blaze": {
+      "reference": "studio/characters/jah/picks/outfit-gi.png",
+      "text": "Draw the character from image 1, keeping his gi, in a new pose, full body: powering up in a three-quarter view facing right: a wide stance with knees slightly bent, both fists clenched at his sides, chest out, his spiky mane flaring upward, a determined expression, eyes looking ahead and up to the right, not at the viewer. Keep him exactly the same character: a chibi anthro lion boy about two heads tall (big head and mane, small body, short legs), a huge spiky crimson red mane, light orange fur, cream snout, small dark brown nose, simple black dot eyes with one small white highlight each, red eyebrows, mint green inner ears, a lion tail with a crimson tuft, a plain white karate gi with long sleeves and a black belt, barefoot. Same flat colors, bold clean dark outlines and chibi proportions. Plain white background, no text, no other characters."
+    },
+    "gi-pose-turn-step": {
+      "reference": "studio/characters/jah/picks/outfit-gi.png",
+      "text": "Draw the character from image 1, keeping his gi, in a new pose, full body: halfway through turning around: his body faces the viewer, one foot has stepped out to the side so his legs are apart, his weight on that planted foot, arms held a little away from his sides for balance with elbows bent and paws at hip height (not stretched wide), his head and eyes already turned toward the left, looking left, not at the viewer. Keep him exactly the same character: a chibi anthro lion boy about two heads tall (big head and mane, small body, short legs), a huge spiky crimson red mane, light orange fur, cream snout, small dark brown nose, simple black dot eyes with one small white highlight each, red eyebrows, mint green inner ears, a lion tail with a crimson tuft, a plain white karate gi with long sleeves and a black belt, barefoot. Same flat colors, bold clean dark outlines and chibi proportions. Plain white background, no text, no other characters."
+    },
+    "nerd-view-side": {
+      "reference": "studio/characters/jah/picks/outfit-nerd.png",
+      "text": "Draw the character from image 1, keeping his shirt, trousers, glasses and badge, in a new pose, full body: standing relaxed in side profile facing right, arms at his sides, the whole body seen exactly from the side, only one eye visible, looking straight ahead to the right. Keep him exactly the same character: a chibi anthro lion boy about two heads tall (big head and mane, small body, short legs), a huge spiky crimson red mane, light orange fur, cream snout, small dark brown nose, simple black dot eyes with one small white highlight each, red eyebrows, mint green inner ears, a lion tail with a crimson tuft, a short-sleeved white button-up shirt with a pocket full of pens, khaki trousers, brown loafers, round glasses (his dot eyes visible through them) and an ID badge on a lanyard. Same flat colors, bold clean dark outlines and chibi proportions. Plain white background, no text, no other characters."
+    },
+    "nerd-view-back": {
+      "reference": "studio/characters/jah/picks/outfit-nerd.png",
+      "text": "Draw the character from image 1, keeping his shirt, trousers, glasses and badge, in a new pose, full body: standing relaxed seen from directly behind: we see the back of his mane, his back and his tail; his face is not visible. Keep him exactly the same character: a chibi anthro lion boy about two heads tall (big head and mane, small body, short legs), a huge spiky crimson red mane, light orange fur, cream snout, small dark brown nose, simple black dot eyes with one small white highlight each, red eyebrows, mint green inner ears, a lion tail with a crimson tuft, a short-sleeved white button-up shirt with a pocket full of pens, khaki trousers, brown loafers, round glasses (his dot eyes visible through them) and an ID badge on a lanyard. Same flat colors, bold clean dark outlines and chibi proportions. Plain white background, no text, no other characters."
+    },
+    "nerd-pose-stance": {
+      "reference": "studio/characters/jah/picks/outfit-nerd.png",
+      "text": "Draw the character from image 1, keeping his shirt, trousers, glasses and badge, in a new pose, full body: a fighting stance in side view facing right: side on, knees bent, both fists raised in front of his chest, chin down, looking ahead to the right at an imaginary target, not at the viewer. Keep him exactly the same character: a chibi anthro lion boy about two heads tall (big head and mane, small body, short legs), a huge spiky crimson red mane, light orange fur, cream snout, small dark brown nose, simple black dot eyes with one small white highlight each, red eyebrows, mint green inner ears, a lion tail with a crimson tuft, a short-sleeved white button-up shirt with a pocket full of pens, khaki trousers, brown loafers, round glasses (his dot eyes visible through them) and an ID badge on a lanyard. Same flat colors, bold clean dark outlines and chibi proportions. Plain white background, no text, no other characters."
+    },
+    "nerd-pose-walk": {
+      "reference": "studio/characters/jah/picks/outfit-nerd.png",
+      "text": "Draw the character from image 1, keeping his shirt, trousers, glasses and badge, in a new pose, full body: walking in side view facing right, mid-stride: front heel down, back foot on its toes, arms swinging opposite to the legs, looking ahead to the right. Keep him exactly the same character: a chibi anthro lion boy about two heads tall (big head and mane, small body, short legs), a huge spiky crimson red mane, light orange fur, cream snout, small dark brown nose, simple black dot eyes with one small white highlight each, red eyebrows, mint green inner ears, a lion tail with a crimson tuft, a short-sleeved white button-up shirt with a pocket full of pens, khaki trousers, brown loafers, round glasses (his dot eyes visible through them) and an ID badge on a lanyard. Same flat colors, bold clean dark outlines and chibi proportions. Plain white background, no text, no other characters."
+    },
+    "nerd-pose-roar": {
+      "reference": "studio/characters/jah/picks/outfit-nerd.png",
+      "text": "Draw the character from image 1, keeping his shirt, trousers, glasses and badge, in a new pose, full body: roaring in side view facing right: feet planted wide, leaning forward, his mouth wide open in a big roar, his mane blown back, fists clenched behind him, looking ahead to the right. Keep him exactly the same character: a chibi anthro lion boy about two heads tall (big head and mane, small body, short legs), a huge spiky crimson red mane, light orange fur, cream snout, small dark brown nose, simple black dot eyes with one small white highlight each, red eyebrows, mint green inner ears, a lion tail with a crimson tuft, a short-sleeved white button-up shirt with a pocket full of pens, khaki trousers, brown loafers, round glasses (his dot eyes visible through them) and an ID badge on a lanyard. Same flat colors, bold clean dark outlines and chibi proportions. Plain white background, no text, no other characters."
+    },
+    "nerd-pose-blaze": {
+      "reference": "studio/characters/jah/picks/outfit-nerd.png",
+      "text": "Draw the character from image 1, keeping his shirt, trousers, glasses and badge, in a new pose, full body: powering up in a three-quarter view facing right: a wide stance with knees slightly bent, both fists clenched at his sides, chest out, his spiky mane flaring upward, a determined expression, eyes looking ahead and up to the right, not at the viewer. Keep him exactly the same character: a chibi anthro lion boy about two heads tall (big head and mane, small body, short legs), a huge spiky crimson red mane, light orange fur, cream snout, small dark brown nose, simple black dot eyes with one small white highlight each, red eyebrows, mint green inner ears, a lion tail with a crimson tuft, a short-sleeved white button-up shirt with a pocket full of pens, khaki trousers, brown loafers, round glasses (his dot eyes visible through them) and an ID badge on a lanyard. Same flat colors, bold clean dark outlines and chibi proportions. Plain white background, no text, no other characters."
+    },
+    "nerd-pose-turn-step": {
+      "reference": "studio/characters/jah/picks/outfit-nerd.png",
+      "text": "Draw the character from image 1, keeping his shirt, trousers, glasses and badge, in a new pose, full body: halfway through turning around: his body faces the viewer, one foot has stepped out to the side so his legs are apart, his weight on that planted foot, arms held a little away from his sides for balance with elbows bent and paws at hip height (not stretched wide), his head and eyes already turned toward the left, looking left, not at the viewer. Keep him exactly the same character: a chibi anthro lion boy about two heads tall (big head and mane, small body, short legs), a huge spiky crimson red mane, light orange fur, cream snout, small dark brown nose, simple black dot eyes with one small white highlight each, red eyebrows, mint green inner ears, a lion tail with a crimson tuft, a short-sleeved white button-up shirt with a pocket full of pens, khaki trousers, brown loafers, round glasses (his dot eyes visible through them) and an ID badge on a lanyard. Same flat colors, bold clean dark outlines and chibi proportions. Plain white background, no text, no other characters."
+    },
+    "pose-turn-step": {
+      "reference": "studio/characters/jah/master/master-v1.png",
+      "text": "Draw the character from image 1 in a new pose, full body: halfway through turning around: his body faces the viewer, one foot has stepped out to the side so his legs are apart, his weight on that planted foot, arms held a little away from his sides for balance with elbows bent and paws at hip height (not stretched wide), his head and eyes already turned toward the left, looking left, not at the viewer. Keep him exactly the same character: a chibi anthro lion boy about two heads tall (big head and mane, small body, short legs), a huge spiky crimson red mane, light orange fur, cream snout, small dark brown nose, simple black dot eyes with one small white highlight each, red eyebrows, mint green inner ears, a lion tail with a crimson tuft, light blue denim jacket, white t-shirt, dark navy jeans with rolled cuffs, red sneakers with white soles. Same flat colors, bold clean dark outlines and chibi proportions. Plain white background, no text, no other characters."
+    },
+    "ill-computer": {
+      "reference": "studio/characters/jah/picks/outfit-nerd.png",
+      "text": "Draw the character from image 1, keeping his shirt, glasses and badge, in a new scene: seen in three-quarter view from the side, he sits at a desk working on a computer, the monitor lit with simple colored shapes, a mug beside the keyboard, looking at the screen, not at the viewer. Keep him exactly the same character: a chibi anthro lion boy about two heads tall (big head and mane, small body, short legs), a huge spiky crimson red mane, light orange fur, cream snout, small dark brown nose, simple black dot eyes with one small white highlight each, red eyebrows, mint green inner ears, a lion tail with a crimson tuft, a short-sleeved white button-up shirt with a pocket full of pens, khaki trousers, brown loafers, round glasses (his dot eyes visible through them) and an ID badge on a lanyard. Same flat colors, bold clean dark outlines and chibi proportions. Flat simple background shapes, no text or letters anywhere, no other characters."
+    },
+    "ill-keyboard": {
+      "reference": "studio/characters/jah/picks/outfit-nerd.png",
+      "text": "Draw the character from image 1, keeping his shirt and glasses, in a new scene, a closer view from the waist up: he types on a computer keyboard on a desk, both paws on the keys, looking down at the keys with a focused smile, not at the viewer. Keep him exactly the same character: a chibi anthro lion boy about two heads tall (big head and mane, small body, short legs), a huge spiky crimson red mane, light orange fur, cream snout, small dark brown nose, simple black dot eyes with one small white highlight each, red eyebrows, mint green inner ears, a lion tail with a crimson tuft, a short-sleeved white button-up shirt with a pocket full of pens, khaki trousers, brown loafers, round glasses (his dot eyes visible through them) and an ID badge on a lanyard. Same flat colors, bold clean dark outlines and chibi proportions. Flat simple background shapes, no text or letters anywhere, no other characters."
+    },
+    "ill-sunbathing": {
+      "reference": "studio/characters/jah/picks/outfit-beach-glasses.png",
+      "text": "Draw the character from image 1, keeping his beach outfit and dark sunglasses, in a new scene: he lies on his back on a striped beach towel on the sand, sunbathing, paws behind his head, face turned up to the sun, a drink with a little umbrella beside him, sea and sky behind. Keep him exactly the same character: a chibi anthro lion boy about two heads tall (big head and mane, small body, short legs), a huge spiky crimson red mane, light orange fur, cream snout, small dark brown nose, simple black dot eyes with one small white highlight each, red eyebrows, mint green inner ears, a lion tail with a crimson tuft, the same beach outfit and dark sunglasses. Same flat colors, bold clean dark outlines and chibi proportions. Flat simple background shapes, no text or letters anywhere, no other characters."
+    }
+  }
+}

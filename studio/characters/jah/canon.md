@@ -43,6 +43,11 @@ The eyes are always solid black dots with a single white highlight, as on the ma
 and aiming poses he looks toward the target, not at the viewer. If an image drifts, fix only the
 eyes with a two-image edit, using `master/master-v1-face.png` as image 2.
 
+The LoRA must not learn to always look at the camera. In dataset prompts, say where he looks:
+ahead in the direction he moves, at what he holds or works on, or away. Only front-facing
+standing poses may meet the viewer. Captions name the gaze too ("looking right", "looking at
+the screen", "looking at the viewer").
+
 ## Outfits
 
 | Outfit | What he wears |
