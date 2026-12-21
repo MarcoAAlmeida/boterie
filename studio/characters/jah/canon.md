@@ -113,5 +113,8 @@ Known drift: on the eye-fixed images (`picks/pose-aim-blowpipe.png` and
   poses): [animations.md](animations.md).
 - The jah LoRA: done, jah-q1 step 3000 (session 2026-12-21 #1). In front and three-quarter poses
   he tends to look at the viewer even when told not to; accepted (Marco, 2026-12-21): steer with
-  prompts, or pick the images that look away.
+  prompts, or pick the images that look away. No more LoRA training for jah (Marco, 2026-12-21,
+  after the chapter 4 comparison): jah-q1 is the one we use.
+- Sheets from the LoRA (2026-12-21): `keep/sheet-turn-<outfit>.png` (six), `sheet-faces.png`,
+  `sheet-outfits-lora.png`, `sheet-poses-jeans.png`, `sheet-poses-gi.png`; picks in `lora-picks/`.
 - Pixel sprites at 128 px with `pixelize.py`, then animation from first and last frames.
