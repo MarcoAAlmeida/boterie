@@ -1,0 +1,67 @@
+# jah-q1: the first jah LoRA on Qwen-Image-2512 (text-to-image), ostris/ai-toolkit (runs on the pod).
+# A drawing LoRA, not an edit LoRA: no control image, so no fixed front-facing face pulls the gaze
+# to the camera (dalva-v2's problem). Settings from dalva-v2.yaml, which gave a clear likeness:
+# rank 16, lr 1e-4, adamw8bit, 512/768 buckets, fp8 base. Dataset: make-dataset-jah-q1.py
+# (66 pictures + mirrors = 132; 136 + 8 with the four expressions), gaze and outfit in every caption.
+# 3000 steps (about 22 passes over each image), a checkpoint every 500 to pick from.
+# Samples say nothing about gaze or outfit: they show what the trigger alone has learned.
+job: extension
+config:
+  name: jah-q1
+  process:
+    - type: diffusion_trainer
+      training_folder: /workspace/lora-out
+      device: cuda:0
+      trigger_word: jahlion
+      network:
+        type: lora
+        linear: 16
+        linear_alpha: 16
+      save:
+        dtype: float16
+        save_every: 500
+        max_step_saves_to_keep: 6
+      datasets:
+        - folder_path: /workspace/lora-jah-q1/targets
+          caption_ext: txt
+          caption_dropout_rate: 0.05
+          cache_latents_to_disk: true
+          resolution: [512, 768]
+      train:
+        batch_size: 1
+        cache_text_embeddings: true
+        steps: 3000
+        gradient_accumulation: 1
+        timestep_type: weighted
+        train_unet: true
+        train_text_encoder: false
+        gradient_checkpointing: true
+        noise_scheduler: flowmatch
+        optimizer: adamw8bit
+        lr: 1e-4
+        dtype: bf16
+      model:
+        name_or_path: /workspace/qwen-image-2512   # local copy of Qwen/Qwen-Image-2512 (hf download)
+        arch: qwen_image
+        quantize: true
+        qtype: qfloat8
+        quantize_te: true
+        qtype_te: qfloat8
+        low_vram: false
+      sample:
+        sampler: flowmatch
+        sample_every: 1000
+        width: 768
+        height: 768
+        samples:
+          - prompt: "jahlion standing, full body, plain white background."
+          - prompt: "jahlion riding a bicycle in a park."
+          - prompt: "jahlion in a red raincoat holding an umbrella in the rain."
+        neg: ""
+        seed: 42
+        walk_seed: true
+        guidance_scale: 4
+        sample_steps: 30
+meta:
+  name: jah-q1
+  version: "1.0"

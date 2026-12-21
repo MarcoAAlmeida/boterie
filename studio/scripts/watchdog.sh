@@ -28,7 +28,7 @@ if [ -z "${COMFY:-}" ]; then
   fi
 fi
 # training or model downloads also count as busy
-TRAIN_PATTERN=${TRAIN_PATTERN:-sdxl_train_network|train_network\.py|accelerate launch|wget |aria2c|hf download|huggingface-cli|fetch-models}
+TRAIN_PATTERN=${TRAIN_PATTERN:-sdxl_train_network|train_network\.py|accelerate launch|python run\.py|setup-aitoolkit|pip install|wget |aria2c|hf download|huggingface-cli|fetch-models}
 
 # SSH shells may not inherit the container env: fall back to PID 1's environment.
 envof() { tr '\0' '\n' < /proc/1/environ 2>/dev/null | sed -n "s/^$1=//p" | head -n1; }

@@ -1,0 +1,38 @@
+{
+  "workflow": "studio/workflows/qwen-edit-2511.api.json",
+  "batches_per_cell": 1,
+  "batch_size": 4,
+  "steps": 4,
+  "sampler": "euler",
+  "scheduler": "simple",
+  "negative": "",
+  "same_seeds": false,
+  "prefix": "",
+  "models": {
+    "qwen": {
+      "ckpt": "-",
+      "cfg": 1.0
+    }
+  },
+  "name": "jah/jah-faces-1",
+  "seed_base": 20261223,
+  "note": "Expressions missing from the LoRA dataset (laugh, surprised, sulky, sleepy), single-change edits from the master in jeans; the expressions sheet stays out of training.",
+  "concepts": {
+    "face-laugh": {
+      "reference": "studio/characters/jah/master/master-v1.png",
+      "text": "Change only his expression: he laughs out loud, eyes squeezed shut in happy curves, mouth wide open, head tilted back a little. Keep his pose, hands, outfit, mane, ears, tail, colors, chibi proportions and the white background exactly the same. His eyes stay simple black dots with one small white highlight each unless they are closed."
+    },
+    "face-surprised": {
+      "reference": "studio/characters/jah/master/master-v1.png",
+      "text": "Change only his expression: surprised, eyebrows raised high, small round open mouth, his eyes still small black dots, a little wider apart, looking at the viewer. Keep his pose, hands, outfit, mane, ears, tail, colors, chibi proportions and the white background exactly the same. His eyes stay simple black dots with one small white highlight each unless they are closed."
+    },
+    "face-sulky": {
+      "reference": "studio/characters/jah/master/master-v1.png",
+      "text": "Change only his expression: sulky, pouting, cheeks puffed, eyebrows down, eyes looking away to the side, not at the viewer. Keep his pose, hands, outfit, mane, ears, tail, colors, chibi proportions and the white background exactly the same. His eyes stay simple black dots with one small white highlight each unless they are closed."
+    },
+    "face-sleepy": {
+      "reference": "studio/characters/jah/master/master-v1.png",
+      "text": "Change only his expression: sleepy, eyes half closed as two small curved lines, a big yawn with one paw over his mouth, head drooping a little. Keep his pose, hands, outfit, mane, ears, tail, colors, chibi proportions and the white background exactly the same. His eyes stay simple black dots with one small white highlight each unless they are closed."
+    }
+  }
+}
