@@ -26,6 +26,8 @@ be traced back to its line here.
   or dead. No blood, no weapons beyond the blowpipe that fires seeds.
 - **Eye rule** from the canon: solid black dot eyes with one white highlight; in fighting and
   aiming poses he looks at the target, not at the viewer.
+- **One style everywhere.** Flat colours and a bold black outline, as in the canon: sheets,
+  illustrations and sprites alike. Sprites are the same drawing shrunk to 128 px, not pixel art.
 - **Few frames.** As for Tia: hold a frame instead of drawing near-copies, reuse frames between
   animations (the "same as" column), play some animations back and forth.
 
@@ -34,14 +36,14 @@ be traced back to its line here.
 | Id | Outfit | What he wears | Status | Sprites |
 |---|---|---|---|---|
 | `jeans` | Relaxed jeans (default) | light denim jacket, white t-shirt, dark blue jeans with rolled cuffs, red sneakers with white soles | in canon ("Neutral"), picks exist | full platformer set |
-| `gi` | Karate gi | gi in jah's colours, barefoot. Proposal: mint gi `#4ed8af` (his ears), crimson belt `#d6313b` (his mane), black trim; sleeves on. Not Ken's red sleeveless gi | new; colours to confirm | full fighter set |
-| `beach` | Beachwear | Hawaiian shirt (light blue, red hibiscus), khaki shorts, flip-flops, dark glasses | in canon, add the glasses | later |
-| `suit` | Corporate | charcoal suit, white shirt, black tie, black shoes; variant `suit-bun` with the mane tied in a bun | in canon, picks exist | later |
-| `nerd` | Corporate nerd | short-sleeved button shirt with a pocket full of pens and a pocket calculator, khakis, round glasses, a badge on a lanyard. No logo, no real company's name | new | later |
-| `fatigues` | Fatigues | olive field jacket with pockets, cargo trousers, black combat boots, no insignia | in canon, fight picks exist | later (platform shooter) |
+| `gi` | Karate gi | plain white gi with sleeves, black belt, barefoot. Simple: no trim, no patches | new | full fighter set |
+| `beach` | Beachwear | Hawaiian shirt (light blue, red hibiscus), khaki shorts, flip-flops, dark glasses | in canon, add the glasses | none |
+| `suit` | Corporate | charcoal suit, white shirt, black tie, black shoes; variant `suit-bun` with the mane tied in a bun | in canon, picks exist | none |
+| `nerd` | Corporate nerd | short-sleeved button shirt with a pocket full of pens and a pocket calculator, khakis, round glasses, a badge on a lanyard. No logo, no real company's name | new | none |
+| `fatigues` | Fatigues | olive field jacket with pockets, cargo trousers, black combat boots, no insignia | in canon, fight picks exist | none |
 
-"Later" outfits get sheets and illustrations through the LoRA at once; their sprite sets come
-after the two full sets, whole or for a few moves.
+Only `jeans` and `gi` get sprite sets (Marco, 2026-12-20). The other outfits get sheets and
+illustrations through the LoRA.
 
 ## Character sheets
 
@@ -203,8 +205,7 @@ drawn with the thrown character's sprites), so no extra action is needed for tha
 
 ### Specials and supers
 
-KFM's are kung fu; jah's are his own. The first two come from Marco's pictures (2026-12-20); the
-rest are proposals. Each special has light, strong and fast versions that share frames. Big
+KFM's are kung fu; jah's are his own, and only these two, from Marco's pictures (2026-12-20). Big
 effects (beam, flames, waves, seeds) are separate effect sprites drawn over jah, so his own
 frames stay clean and the effect can loop or stretch on its own.
 
@@ -212,11 +213,6 @@ frames stay clean and the effect can loop or stretch on its own.
 |---|---|---|---|---|
 | `super-roar` | F | **The roar beam.** Feet planted wide, he leans in and roars a huge cone of energy across the whole screen: crimson at the edges, yellow, a white-hot core, sparks flying off it | K1 inhale: chest up, head back, mane puffed; K2 lean in, jaw wide open, the beam starts; K3 hold the roar (the beam at full length), mane blown back by it; K4 close the mouth, back to stance | `fx-roar-beam` |
 | `super-blaze` | F P | **The mane blaze.** Powering up: wide stance, fists clenched at his sides, his mane flares into a column of flame (red outside, yellow, white core), eyes still solid dots. In the fighter it charges the super meter; in the platformer it can be a power-up | K1 stance, K2 crouch a little, fists down, K3 straighten, chest out, the flame rises (hold while charging), K4 the flame dies down, stance | `fx-mane-flame` |
-| `sp-roar` | F | the small roar: a short shout that sends a sound wave along the floor (the everyday projectile; `super-roar` is its big brother) | K1 inhale, K2 roar, mouth wide, K3 stance | `fx-sound-wave` |
-| `sp-pounce` | F | a leap forward, paws first | K1 crouch, K2 flying forward, K3 land | |
-| `sp-mane-spin` | F | spinning attack, the mane a whirl: a real spin with stepping feet, not a doll | K1 step out, K2–K4 quarter turns with the feet stepping, K5 stance | |
-| `sp-uppercut` | F | rising paw uppercut, jumping with it | K1 crouch, K2 rising, paw up, K3 land | |
-| `sp-seed` | F P | the blowpipe fires a seed | K1 aim, K2 blow | `fx-seed` |
 
 ### Effects
 
@@ -226,7 +222,6 @@ Drawn on their own, on a flat background, keyed and palette-mapped like jah's fr
 |---|---|---|
 | `fx-roar-beam` | start, loop, end | the beam: a cone from his mouth widening across the screen; crimson `#d6313b`, yellow, white core, sparks; the loop is the beam flickering at full length |
 | `fx-mane-flame` | start, loop, end | the flame column around his head and mane, from the shoulders up, a white core over his head |
-| `fx-sound-wave` | loop | rings travelling along the floor |
 | `fx-seed` | loop | the seed in flight, spinning |
 | `fx-hit` | once | the spark where a hit lands (light, strong) |
 | `fx-guard` | once | the flash on a blocked hit |
@@ -262,20 +257,20 @@ Drawn on their own, on a flat background, keyed and palette-mapped like jah's fr
 | `twirl` | S P | once | outfit-change spin: a real spin with stepping feet and arms out, K1–K4 quarter turns |
 | `head-scratch` | S | loop | K1 scratching his mane, puzzled, K2 head tilted |
 
-### Platform shooter (fatigues)
+### Blowpipe (platformer)
 
 | Id | Use | Kind | Key poses | Have |
 |---|---|---|---|---|
-| `aim` | P | hold | K1 aim the blowpipe | `fatigues-aim-blowpipe` |
-| `shoot` | P | once | K1 aim, K2 blow | `fatigues-blow-blowpipe` |
+| `aim` | P | hold | K1 aim the blowpipe | `pose-aim-blowpipe` |
+| `shoot` | P | once | K1 aim, K2 blow | `pose-blow-blowpipe` |
 | `shoot-run` | P | loop | `run` with the blowpipe held | |
 
 ## Counts
 
 - Outfits 6 (and `suit-bun`), sheets 4 kinds, illustrations 5 new plus 4 mascots.
-- Animations: 123 ids, plus 8 effects. 92 are for the fighter (every standard KFM action, jah's specials
-  instead of KFM's, and IKEMEN's guard break and dizzy fall) and 41 for the platformer, the
-  site and the shooter; 10 of them (run, crouch, jumps, the blowpipe, the mane blaze) are used by both.
+- Animations: 118 ids, plus 7 effects. 87 are for the fighter (every standard KFM action, jah's
+  two supers instead of KFM's specials, and IKEMEN's guard break and dizzy fall) and 40 for the
+  platformer and the site; 9 of them (run, crouch, jumps, the mane blaze) are used by both.
 - Distinct things to draw are far fewer than ids: the hit strengths, the guard ends and the
   recoveries reuse other frames (the "same as" column).
 
@@ -283,11 +278,15 @@ Drawn on their own, on a flat background, keyed and palette-mapped like jah's fr
 
 1. **Chapter 2, the dataset.** The picks plus what is missing: side and back views, a few scenes
    (the illustrations above), the new outfits. Captions keep jah apart from outfit, pose and
-   setting. Decide a drawing LoRA (Qwen-Image) or an editor LoRA (Qwen-Image-Edit 2511), or both.
-2. **Chapter 3, training** on a rented GPU (ask Marco before renting).
+   setting. A drawing LoRA (Qwen-Image) first, named `jah-canon-1`, trigger word `jahlion`.
+2. **Chapter 3, training** on a rented GPU.
 3. **Chapter 4, does it hold?** Sheets, illustrations and key poses, against the plain editor.
 4. **Sheets and illustrations** from the LoRA.
 5. **Chapter 5, sprites.** Key poses from the LoRA, Wan between neighbouring keys, cut out,
-   128 px, fixed palette. `jeans` platformer set first, then the `gi` fighter set.
+   128 px, fixed palette, flat with the bold outline. `jeans` platformer set first, then the
+   `gi` fighter set.
+6. **Where the sprites go.** Our own platformer first, our own fighting game later, and an
+   IKEMEN GO character (IKEMEN also runs on the web) as a side quest. The sprites are made either
+   way, numbered as above so the IKEMEN pack is an export, not a redo.
 
 The stand-in frames in `anim/` (the first platformer test scene) will be replaced by these.
