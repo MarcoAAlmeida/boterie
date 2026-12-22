@@ -20,8 +20,33 @@ Each character gets five expressions: **neutral, talking (mouth open), pleased,
 alarmed, grim**. Neutral and talking alternate as a simple mouth flap while a
 line is shown.
 
-The game takes 512×512 WebP files, from the game's media bucket:
-`attrition/<side>/<role>/<expression>.webp`, side `qasr` or `dunes`.
+## Where the files go
+
+Each theater has its own two nations, so paths start with the theater.
+
+| Stage | Where |
+| --- | --- |
+| Raw generations | `studio/outputs/attrition/<batch>/` (gitignored, as for every project) |
+| Picked masters and expressions, full size | `studio/characters/attrition/desert/<side>/<role>/` (committed, like jah's `keep/`) |
+| What the game gets: 512×512 WebP, transparent | `studio/characters/attrition/media/portraits/desert/<side>/<role>/<expression>.webp` (committed) |
+
+`<side>` is `qasr` or `dunes`; `<role>` is `fire-control`, `intel`, `drill`,
+`quartermaster`, `barracks` or `commander`; `<expression>` is `neutral`,
+`talking`, `pleased`, `alarmed` or `grim`.
+
+The `media/` folder mirrors what jaime-games serves. That repo keeps large
+files out of git, in the R2 bucket `jaime-games-media`, served at
+`/media/<game>/<version>/<path>` (its `AGENTS.md`, "Media in the bucket").
+Delivering is one command in Marco's jaime-games clone, logged in to
+Cloudflare, after adding `"media": "1"` to `games/attrition/game.json`:
+
+    node scripts/media.ts attrition /c/Users/marco/pub/boterie/studio/characters/attrition/media
+
+It uploads every file to `attrition/1/...` and writes
+`games/attrition/media.json`; commit that and `game.json`. The game then loads
+`import.meta.env.MEDIA + 'portraits/desert/qasr/intel/talking.webp'`. A
+version never changes once uploaded: a new batch of portraits raises
+`media` to `"2"` and uploads again.
 
 ## Rules for this cast
 
@@ -76,8 +101,8 @@ change per edit (`studio/characters/jah/canon.md`, "How it was made").
    together.
 5. **Canon.** One `canon.md` per side here (`qasr/`, `dunes/`), as for jah:
    the master, the look of each character, palette, what worked and failed.
-6. **Deliver.** Upload the WebPs to the game's media bucket and tell the
-   jaime-games session the paths. Until then the game uses placeholders.
+6. **Deliver.** Export the WebPs into `media/` and run the upload command
+   above. Until then the game uses placeholders at the same paths.
 
 No LoRA at first: masters and edits are enough for portraits. A style LoRA
 becomes worth it only if the story needs full bodies or many scenes.
