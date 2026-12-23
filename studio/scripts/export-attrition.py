@@ -19,7 +19,7 @@ spec = importlib.util.spec_from_file_location("cutout", ROOT / "studio/scripts/c
 cut = importlib.util.module_from_spec(spec); spec.loader.exec_module(cut)
 
 # Background pockets enclosed by the figure, at 1024x1024 (found by listing enclosed near-white regions).
-HOLES = {"qasr/fire-control": [(600, 390)], "dunes/intel": [(615, 798)]}
+HOLES = {"qasr/fire-control": [(600, 390)], "dunes/intel": [(615, 798)], "qasr/barracks": [(624, 894)]}
 EXPR = ["neutral", "talking", "pleased", "alarmed", "grim"]
 dirs = [SRC / a for a in sys.argv[1:]] or sorted(d for d in SRC.glob("*/*") if (d / "master.png").exists())
 for d in dirs:

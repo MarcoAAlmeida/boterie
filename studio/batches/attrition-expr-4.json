@@ -1,0 +1,122 @@
+{
+  "workflow": "studio/workflows/qwen-edit-2511.api.json",
+  "name": "attrition/attrition-expr-4",
+  "batches_per_cell": 1,
+  "batch_size": 4,
+  "steps": 4,
+  "sampler": "euler",
+  "scheduler": "simple",
+  "negative": "",
+  "prefix": "",
+  "same_seeds": false,
+  "seed_base": 20261230,
+  "note": "Expressions for the other six characters, from their picked masters.",
+  "models": {
+    "qwen": {
+      "ckpt": "-",
+      "cfg": 1.0
+    }
+  },
+  "concepts": {
+    "qasr-quartermaster-talking": {
+      "reference": "studio/characters/attrition/desert/qasr/quartermaster/master.png",
+      "text": "Open his mouth as if he is in the middle of saying a word, a natural speaking mouth shape; the rest of his face stays exactly as it is. Keep the face, hair, head-wear, uniform, insignia, props, cartoon style, bold black outline, colours, lighting, framing and plain background exactly the same."
+    },
+    "qasr-quartermaster-pleased": {
+      "reference": "studio/characters/attrition/desert/qasr/quartermaster/master.png",
+      "text": "Change only his expression to pleased: a warm, satisfied smile and relaxed brows. Keep the face, hair, head-wear, uniform, insignia, props, cartoon style, bold black outline, colours, lighting, framing and plain background exactly the same."
+    },
+    "qasr-quartermaster-alarmed": {
+      "reference": "studio/characters/attrition/desert/qasr/quartermaster/master.png",
+      "text": "Change only his expression to alarmed: eyes wide open, brows raised high, mouth open in shock. Keep the face, hair, head-wear, uniform, insignia, props, cartoon style, bold black outline, colours, lighting, framing and plain background exactly the same."
+    },
+    "qasr-quartermaster-grim": {
+      "reference": "studio/characters/attrition/desert/qasr/quartermaster/master.png",
+      "text": "Change only his expression to grim: a hard frown, lowered brows and a tight, downturned mouth. Keep the face, hair, head-wear, uniform, insignia, props, cartoon style, bold black outline, colours, lighting, framing and plain background exactly the same."
+    },
+    "dunes-quartermaster-talking": {
+      "reference": "studio/characters/attrition/desert/dunes/quartermaster/master.png",
+      "text": "Open her mouth as if she is in the middle of saying a word, a natural speaking mouth shape; the rest of her face stays exactly as it is. Keep the face, hair, head-wear, uniform, insignia, props, cartoon style, bold black outline, colours, lighting, framing and plain background exactly the same."
+    },
+    "dunes-quartermaster-pleased": {
+      "reference": "studio/characters/attrition/desert/dunes/quartermaster/master.png",
+      "text": "Change only her expression to pleased: a warm, satisfied smile and relaxed brows. Keep the face, hair, head-wear, uniform, insignia, props, cartoon style, bold black outline, colours, lighting, framing and plain background exactly the same."
+    },
+    "dunes-quartermaster-alarmed": {
+      "reference": "studio/characters/attrition/desert/dunes/quartermaster/master.png",
+      "text": "Change only her expression to alarmed: eyes wide open, brows raised high, mouth open in shock. Keep the face, hair, head-wear, uniform, insignia, props, cartoon style, bold black outline, colours, lighting, framing and plain background exactly the same."
+    },
+    "dunes-quartermaster-grim": {
+      "reference": "studio/characters/attrition/desert/dunes/quartermaster/master.png",
+      "text": "Change only her expression to grim: a hard frown, lowered brows and a tight, downturned mouth. Keep the face, hair, head-wear, uniform, insignia, props, cartoon style, bold black outline, colours, lighting, framing and plain background exactly the same."
+    },
+    "qasr-barracks-talking": {
+      "reference": "studio/characters/attrition/desert/qasr/barracks/master.png",
+      "text": "Open his mouth as if he is in the middle of saying a word, a natural speaking mouth shape; the rest of his face stays exactly as it is. Keep the face, hair, head-wear, uniform, insignia, props, cartoon style, bold black outline, colours, lighting, framing and plain background exactly the same."
+    },
+    "qasr-barracks-pleased": {
+      "reference": "studio/characters/attrition/desert/qasr/barracks/master.png",
+      "text": "Change only his expression to pleased: a warm, satisfied smile and relaxed brows. Keep the face, hair, head-wear, uniform, insignia, props, cartoon style, bold black outline, colours, lighting, framing and plain background exactly the same."
+    },
+    "qasr-barracks-alarmed": {
+      "reference": "studio/characters/attrition/desert/qasr/barracks/master.png",
+      "text": "Change only his expression to alarmed: eyes wide open, brows raised high, mouth open in shock. Keep the face, hair, head-wear, uniform, insignia, props, cartoon style, bold black outline, colours, lighting, framing and plain background exactly the same."
+    },
+    "qasr-barracks-grim": {
+      "reference": "studio/characters/attrition/desert/qasr/barracks/master.png",
+      "text": "Change only his expression to grim: a hard frown, lowered brows and a tight, downturned mouth. Keep the face, hair, head-wear, uniform, insignia, props, cartoon style, bold black outline, colours, lighting, framing and plain background exactly the same."
+    },
+    "dunes-barracks-talking": {
+      "reference": "studio/characters/attrition/desert/dunes/barracks/master.png",
+      "text": "Open his mouth as if he is in the middle of saying a word, a natural speaking mouth shape; the rest of his face stays exactly as it is. Keep the face, hair, head-wear, uniform, insignia, props, cartoon style, bold black outline, colours, lighting, framing and plain background exactly the same."
+    },
+    "dunes-barracks-pleased": {
+      "reference": "studio/characters/attrition/desert/dunes/barracks/master.png",
+      "text": "Change only his expression to pleased: a warm, satisfied smile and relaxed brows. Keep the face, hair, head-wear, uniform, insignia, props, cartoon style, bold black outline, colours, lighting, framing and plain background exactly the same."
+    },
+    "dunes-barracks-alarmed": {
+      "reference": "studio/characters/attrition/desert/dunes/barracks/master.png",
+      "text": "Change only his expression to alarmed: eyes wide open, brows raised high, mouth open in shock. Keep the face, hair, head-wear, uniform, insignia, props, cartoon style, bold black outline, colours, lighting, framing and plain background exactly the same."
+    },
+    "dunes-barracks-grim": {
+      "reference": "studio/characters/attrition/desert/dunes/barracks/master.png",
+      "text": "Change only his expression to grim: a hard frown, lowered brows and a tight, downturned mouth. Keep the face, hair, head-wear, uniform, insignia, props, cartoon style, bold black outline, colours, lighting, framing and plain background exactly the same."
+    },
+    "qasr-commander-talking": {
+      "reference": "studio/characters/attrition/desert/qasr/commander/master.png",
+      "text": "Open his mouth as if he is in the middle of saying a word, a natural speaking mouth shape; the rest of his face stays exactly as it is. Keep the face, hair, head-wear, uniform, insignia, props, cartoon style, bold black outline, colours, lighting, framing and plain background exactly the same."
+    },
+    "qasr-commander-pleased": {
+      "reference": "studio/characters/attrition/desert/qasr/commander/master.png",
+      "text": "Change only his expression to pleased: a warm, satisfied smile and relaxed brows. Keep the face, hair, head-wear, uniform, insignia, props, cartoon style, bold black outline, colours, lighting, framing and plain background exactly the same."
+    },
+    "qasr-commander-alarmed": {
+      "reference": "studio/characters/attrition/desert/qasr/commander/master.png",
+      "text": "Change only his expression to alarmed: eyes wide open, brows raised high, mouth open in shock. Keep the face, hair, head-wear, uniform, insignia, props, cartoon style, bold black outline, colours, lighting, framing and plain background exactly the same."
+    },
+    "qasr-commander-grim": {
+      "reference": "studio/characters/attrition/desert/qasr/commander/master.png",
+      "text": "Change only his expression to grim: a hard frown, lowered brows and a tight, downturned mouth. Keep the face, hair, head-wear, uniform, insignia, props, cartoon style, bold black outline, colours, lighting, framing and plain background exactly the same."
+    },
+    "dunes-commander-talking": {
+      "reference": "studio/characters/attrition/desert/dunes/commander/master.png",
+      "text": "Open his mouth as if he is in the middle of saying a word, a natural speaking mouth shape; the rest of his face stays exactly as it is. Keep the face, hair, head-wear, uniform, insignia, props, cartoon style, bold black outline, colours, lighting, framing and plain background exactly the same."
+    },
+    "dunes-commander-pleased": {
+      "reference": "studio/characters/attrition/desert/dunes/commander/master.png",
+      "text": "Change only his expression to pleased: a warm, satisfied smile and relaxed brows. Keep the face, hair, head-wear, uniform, insignia, props, cartoon style, bold black outline, colours, lighting, framing and plain background exactly the same."
+    },
+    "dunes-commander-alarmed": {
+      "reference": "studio/characters/attrition/desert/dunes/commander/master.png",
+      "text": "Change only his expression to alarmed: eyes wide open, brows raised high, mouth open in shock. Keep the face, hair, head-wear, uniform, insignia, props, cartoon style, bold black outline, colours, lighting, framing and plain background exactly the same."
+    },
+    "dunes-commander-grim": {
+      "reference": "studio/characters/attrition/desert/dunes/commander/master.png",
+      "text": "Change only his expression to grim: a hard frown, lowered brows and a tight, downturned mouth. Keep the face, hair, head-wear, uniform, insignia, props, cartoon style, bold black outline, colours, lighting, framing and plain background exactly the same."
+    },
+    "dunes-commander-neutral": {
+      "reference": "studio/characters/attrition/desert/dunes/commander/master.png",
+      "text": "Close his mouth, lips together, and lower his fist out of the picture: a calm, composed resting face. Keep everything else exactly the same: his wild black hair, huge black moustache, big round cartoon nose and eyes, olive tunic, rust-red scarf, armband, cartoon style, bold black outline, colours, framing and plain background."
+    }
+  }
+}

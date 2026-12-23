@@ -1,5 +1,5 @@
 {
-  "title": "Emirate of Qasr: priority-1 cast",
+  "title": "Emirate of Qasr: the cast",
   "out": "studio/characters/attrition/sheet-qasr.png",
   "rows": [
     [
@@ -66,6 +66,72 @@
       [
         "Sgt. Maj. Karim: grim",
         "studio/characters/attrition/media/portraits/desert/qasr/drill/grim.webp"
+      ]
+    ],
+    [
+      [
+        "Mr. Adel: neutral",
+        "studio/characters/attrition/media/portraits/desert/qasr/quartermaster/neutral.webp"
+      ],
+      [
+        "Mr. Adel: talking",
+        "studio/characters/attrition/media/portraits/desert/qasr/quartermaster/talking.webp"
+      ],
+      [
+        "Mr. Adel: pleased",
+        "studio/characters/attrition/media/portraits/desert/qasr/quartermaster/pleased.webp"
+      ],
+      [
+        "Mr. Adel: alarmed",
+        "studio/characters/attrition/media/portraits/desert/qasr/quartermaster/alarmed.webp"
+      ],
+      [
+        "Mr. Adel: grim",
+        "studio/characters/attrition/media/portraits/desert/qasr/quartermaster/grim.webp"
+      ]
+    ],
+    [
+      [
+        "Sgt. Tariq: neutral",
+        "studio/characters/attrition/media/portraits/desert/qasr/barracks/neutral.webp"
+      ],
+      [
+        "Sgt. Tariq: talking",
+        "studio/characters/attrition/media/portraits/desert/qasr/barracks/talking.webp"
+      ],
+      [
+        "Sgt. Tariq: pleased",
+        "studio/characters/attrition/media/portraits/desert/qasr/barracks/pleased.webp"
+      ],
+      [
+        "Sgt. Tariq: alarmed",
+        "studio/characters/attrition/media/portraits/desert/qasr/barracks/alarmed.webp"
+      ],
+      [
+        "Sgt. Tariq: grim",
+        "studio/characters/attrition/media/portraits/desert/qasr/barracks/grim.webp"
+      ]
+    ],
+    [
+      [
+        "Prince-General Mansour: neutral",
+        "studio/characters/attrition/media/portraits/desert/qasr/commander/neutral.webp"
+      ],
+      [
+        "Prince-General Mansour: talking",
+        "studio/characters/attrition/media/portraits/desert/qasr/commander/talking.webp"
+      ],
+      [
+        "Prince-General Mansour: pleased",
+        "studio/characters/attrition/media/portraits/desert/qasr/commander/pleased.webp"
+      ],
+      [
+        "Prince-General Mansour: alarmed",
+        "studio/characters/attrition/media/portraits/desert/qasr/commander/alarmed.webp"
+      ],
+      [
+        "Prince-General Mansour: grim",
+        "studio/characters/attrition/media/portraits/desert/qasr/commander/grim.webp"
       ]
     ]
   ]

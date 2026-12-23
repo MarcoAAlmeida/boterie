@@ -1,0 +1,33 @@
+{
+  "workflow": "studio/workflows/qwen-image-2512-lora.api.json",
+  "batches_per_cell": 1,
+  "batch_size": 4,
+  "width": 1024,
+  "height": 1024,
+  "steps": 25,
+  "sampler": "euler",
+  "scheduler": "simple",
+  "negative": "nsfw, nudity, gore, blood, injury, weapon pointed at the viewer, photo, photorealistic, 3d render, text, letters, speech bubble, watermark, signature, logo, flag, balaclava, face mask, covered face, veil, turban, religious clothing, prayer beads, pencil, pen, object behind the ear, weapon, headscarf, hijab, ribbon bars, medal ribbons",
+  "prefix": "A tasteful, fully clothed, family-friendly illustration. ",
+  "same_seeds": true,
+  "models": {
+    "A2-spanish": {
+      "ckpt": "-",
+      "cfg": 4.0,
+      "char_lora": "QComic-01_000008000.safetensors",
+      "char_lora_strength": 1.0,
+      "style": "A humorous Spanish comic illustration. "
+    }
+  },
+  "name": "attrition/attrition-masters-2",
+  "seed_base": 20261228,
+  "note": "Attrition masters for the other six characters (quartermasters, barracks sergeants, commanders), A2 only, 4 images each.",
+  "concepts": {
+    "qasr-quartermaster": "A cartoon caricature of Mr. Adel, quartermaster of an invented, wealthy desert nation: a thin, fussy Middle Eastern man in his fifties, small round spectacles, a neat side parting, pursed lips, eyebrows raised at the cost of everything, a tiny calculator clipped to his breast pocket. Crisp pale-sand camouflage uniform, a teal beret, one small plain gold diamond-shaped badge. Head and shoulders, centred, plain very light background.",
+    "dunes-quartermaster": "A cartoon caricature of Auntie Noor, quartermaster of an invented, poor desert nation: a sturdy Middle Eastern woman in her sixties, grey hair in a messy bun, a sly, knowing grin, a smudge of grease on her cheek, sleeves rolled up, a big wrench tucked into her breast pocket. Worn, patched olive drab uniform, a rust-red scarf knotted at the neck, a plain off-white armband. Head and shoulders, centred, plain very light background.",
+    "qasr-barracks": "A cartoon caricature of Sergeant Tariq, barracks sergeant of an invented, wealthy desert nation: a tired Middle Eastern man in his thirties, heavy bags under his eyes, stubble, slumped shoulders, a weary sigh. Crisp pale-sand camouflage uniform, a teal beret, one small plain gold diamond-shaped badge. Head and shoulders, centred, plain very light background.",
+    "dunes-barracks": "A cartoon caricature of Sergeant Bilal, barracks sergeant of an invented, poor desert nation: a huge, broad Middle Eastern man in his forties with a thick black moustache and a booming proud grin, a megaphone hanging on a strap across his chest. Worn, patched olive drab uniform, a rust-red scarf knotted at the neck, a plain off-white armband, bare-headed. Head and shoulders, centred, plain very light background.",
+    "qasr-commander": "A cartoon caricature of Prince-General Mansour, commander of an invented, wealthy desert nation: a pompous Middle Eastern man in his sixties, a thin waxed moustache, mirrored sunglasses, chin held high, an immaculate pale-sand dress uniform covered in rows of plain gold star and disc medals, gold braid on the shoulders, a teal peaked cap with gold braid. Head and shoulders, centred, plain very light background.",
+    "dunes-commander": "A cartoon caricature of Chairman Zayd, leader of an invented, poor desert nation: a fiery Middle Eastern man in his fifties with wild black hair and a huge black moustache, shouting passionately, one fist raised, an olive drab tunic buttoned to the neck, a rust-red scarf, a plain off-white armband. Head and shoulders, centred, plain very light background."
+  }
+}

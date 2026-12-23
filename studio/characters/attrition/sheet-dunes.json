@@ -1,5 +1,5 @@
 {
-  "title": "Republic of the Dunes: priority-1 cast",
+  "title": "Republic of the Dunes: the cast",
   "out": "studio/characters/attrition/sheet-dunes.png",
   "rows": [
     [
@@ -66,6 +66,72 @@
       [
         "Sgt. Hamza: grim",
         "studio/characters/attrition/media/portraits/desert/dunes/drill/grim.webp"
+      ]
+    ],
+    [
+      [
+        "Auntie Noor: neutral",
+        "studio/characters/attrition/media/portraits/desert/dunes/quartermaster/neutral.webp"
+      ],
+      [
+        "Auntie Noor: talking",
+        "studio/characters/attrition/media/portraits/desert/dunes/quartermaster/talking.webp"
+      ],
+      [
+        "Auntie Noor: pleased",
+        "studio/characters/attrition/media/portraits/desert/dunes/quartermaster/pleased.webp"
+      ],
+      [
+        "Auntie Noor: alarmed",
+        "studio/characters/attrition/media/portraits/desert/dunes/quartermaster/alarmed.webp"
+      ],
+      [
+        "Auntie Noor: grim",
+        "studio/characters/attrition/media/portraits/desert/dunes/quartermaster/grim.webp"
+      ]
+    ],
+    [
+      [
+        "Sgt. Bilal: neutral",
+        "studio/characters/attrition/media/portraits/desert/dunes/barracks/neutral.webp"
+      ],
+      [
+        "Sgt. Bilal: talking",
+        "studio/characters/attrition/media/portraits/desert/dunes/barracks/talking.webp"
+      ],
+      [
+        "Sgt. Bilal: pleased",
+        "studio/characters/attrition/media/portraits/desert/dunes/barracks/pleased.webp"
+      ],
+      [
+        "Sgt. Bilal: alarmed",
+        "studio/characters/attrition/media/portraits/desert/dunes/barracks/alarmed.webp"
+      ],
+      [
+        "Sgt. Bilal: grim",
+        "studio/characters/attrition/media/portraits/desert/dunes/barracks/grim.webp"
+      ]
+    ],
+    [
+      [
+        "Chairman Zayd: neutral",
+        "studio/characters/attrition/media/portraits/desert/dunes/commander/neutral.webp"
+      ],
+      [
+        "Chairman Zayd: talking",
+        "studio/characters/attrition/media/portraits/desert/dunes/commander/talking.webp"
+      ],
+      [
+        "Chairman Zayd: pleased",
+        "studio/characters/attrition/media/portraits/desert/dunes/commander/pleased.webp"
+      ],
+      [
+        "Chairman Zayd: alarmed",
+        "studio/characters/attrition/media/portraits/desert/dunes/commander/alarmed.webp"
+      ],
+      [
+        "Chairman Zayd: grim",
+        "studio/characters/attrition/media/portraits/desert/dunes/commander/grim.webp"
       ]
     ]
   ]

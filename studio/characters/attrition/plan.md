@@ -103,7 +103,7 @@ rejected as too generic and not cartoonish enough.
   style block (`studio/batches/attrition-scenes-1.json`). Picked tests are in
   `desert/scenes/`.
 
-### Masters picked (priority 1)
+### Masters picked (all twelve, 2026-12-23)
 
 All from `attrition-masters-1`, A2, image #4 of each character, saved as
 `desert/<side>/<role>/master.png`:
@@ -114,7 +114,13 @@ All from `attrition-masters-1`, A2, image #4 of each character, saved as
 | Dunes | fire-control | Old Rashid | none |
 | Qasr | intel | Maj. Leila | none |
 | Dunes | intel | Comrade Samira | none |
-| Qasr | drill | Sgt. Maj. Karim | camouflage drifted to a darker woodland pattern: edit it back to pale sand |
+| Qasr | drill | Sgt. Maj. Karim | the camouflage fix changed his face (rejected); his neutral was edited from his talking pick (expr-3, moustache came out fuller) |
+| Qasr | quartermaster | Mr. Adel | none |
+| Dunes | quartermaster | Auntie Noor | none |
+| Qasr | barracks | Sgt. Tariq | `master-alt.png` kept too |
+| Dunes | barracks | Sgt. Bilal | none |
+| Qasr | commander | Prince-General Mansour | none |
+| Dunes | commander | Chairman Zayd | master is mid-shout: his neutral is a calm edit (expr-4) |
 | Dunes | drill | Sgt. Hamza | none |
 
 Backgrounds vary between white and cream; `cutout.py` removes both.
@@ -154,6 +160,9 @@ master each plus edits: the LoRA fixes the style, not the faces.
 - `studio/batches/attrition-masters-1.json`: step 2, priority 1 (A2 and B1).
 - `studio/batches/attrition-scenes-1.json`: cutscene test.
 - `studio/batches/attrition-expr-1.json`: step 3, priority 1.
+- `studio/batches/attrition-masters-2.json`: step 2, the other six (A2 only).
+- `studio/batches/attrition-expr-2.json`, `attrition-expr-3.json`: Karim's neutral (first try rejected, second used).
+- `studio/batches/attrition-expr-4.json`: step 3, the other six, plus Zayd's neutral.
 
 Run them with `studio/scripts/bulk.py`, as usual.
 

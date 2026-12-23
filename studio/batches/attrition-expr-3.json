@@ -1,0 +1,26 @@
+{
+  "workflow": "studio/workflows/qwen-edit-2511.api.json",
+  "name": "attrition/attrition-expr-3",
+  "batches_per_cell": 1,
+  "batch_size": 4,
+  "steps": 4,
+  "sampler": "euler",
+  "scheduler": "simple",
+  "negative": "",
+  "prefix": "",
+  "same_seeds": false,
+  "seed_base": 20261229,
+  "note": "Karim's neutral, second try: no 'stern', his features named so the editor keeps them.",
+  "models": {
+    "qwen": {
+      "ckpt": "-",
+      "cfg": 1.0
+    }
+  },
+  "concepts": {
+    "qasr-drill-neutral": {
+      "reference": "studio/characters/attrition/desert/qasr/drill/talking.png",
+      "text": "Close his mouth, lips together, a calm resting face. Keep everything else exactly the same: his big round cartoon nose, bristly moustache, big round cartoon eyes, eyebrows, face shape, teal beret, gold badge, whistle, pale sand camouflage uniform, cartoon style, bold black outline, colours, framing and plain background."
+    }
+  }
+}
