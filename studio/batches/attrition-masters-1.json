@@ -1,0 +1,40 @@
+{
+  "workflow": "studio/workflows/qwen-image-2512-lora.api.json",
+  "batches_per_cell": 1,
+  "batch_size": 4,
+  "width": 1024,
+  "height": 1024,
+  "steps": 25,
+  "sampler": "euler",
+  "scheduler": "simple",
+  "negative": "nsfw, nudity, gore, blood, injury, weapon pointed at the viewer, photo, photorealistic, 3d render, text, letters, speech bubble, watermark, signature, logo, flag, balaclava, face mask, covered face, veil, turban, religious clothing, prayer beads, pencil, pen, object behind the ear, weapon, headscarf, hijab",
+  "prefix": "A tasteful, fully clothed, family-friendly illustration. ",
+  "same_seeds": true,
+  "models": {
+    "A2-spanish": {
+      "ckpt": "-",
+      "cfg": 4.0,
+      "char_lora": "QComic-01_000008000.safetensors",
+      "char_lora_strength": 1.0,
+      "style": "A humorous Spanish comic illustration. "
+    },
+    "B1-amcartoon": {
+      "ckpt": "-",
+      "cfg": 4.0,
+      "char_lora": "fantasy_american_cartoon_qwen.safetensors",
+      "char_lora_strength": 1.0,
+      "style": "image screencap in American Fantasy Cartoon style. "
+    }
+  },
+  "name": "attrition/attrition-masters-1",
+  "seed_base": 20261224,
+  "note": "Attrition step 2, priority-1 masters: the six characters, A2 (Spanish Comic) vs B1 (American Cartoon), 4 images each, same seeds per character.",
+  "concepts": {
+    "qasr-fire-control": "A cartoon caricature of Lieutenant Yusuf, fire-control officer of an invented, wealthy desert nation: a young Middle Eastern man in his twenties, clean-shaven, neat short hair, a precise, slightly nervous look, eyes on a tablet he holds up near his chest. Crisp pale-sand camouflage uniform, a teal beret, one small plain gold diamond-shaped badge, a slim headset around his neck. Head and shoulders, centred, plain very light background.",
+    "dunes-fire-control": "A cartoon caricature of Old Rashid, veteran gunner of an invented, poor desert nation: a Middle Eastern man in his sixties with a big grey moustache, a weathered face and bushy brows, squinting knowingly. Worn, patched olive drab uniform, a rust-red scarf knotted at the neck, a plain off-white armband, a battered field cap. Head and shoulders, centred, plain very light background.",
+    "qasr-intel": "A cartoon caricature of Major Leila, intelligence officer of an invented, wealthy desert nation: a Middle Eastern woman in her forties, dark hair in a tight bun, one eyebrow raised, dry and sardonic. Crisp pale-sand camouflage uniform, a teal beret, one small plain gold diamond-shaped badge, sunglasses tucked in her breast pocket. Head and shoulders, centred, plain very light background.",
+    "dunes-intel": "A cartoon caricature of Comrade Samira, intelligence officer of an invented, poor desert nation: a young Middle Eastern woman in her twenties, short dark hair, bright eager eyes, a zealous beaming smile, a small notebook in her breast pocket. Worn, patched olive drab uniform, a rust-red scarf knotted at the neck, a plain off-white armband. Head and shoulders, centred, plain very light background.",
+    "qasr-drill": "A cartoon caricature of Sergeant Major Karim, drill instructor of an invented, wealthy desert nation: a stiff Middle Eastern man in his fifties with a square jaw and a trimmed moustache, endlessly disappointed, a silver whistle on a cord around his neck. Crisp pale-sand camouflage uniform, a teal beret, one small plain gold diamond-shaped badge. Head and shoulders, centred, plain very light background.",
+    "dunes-drill": "A cartoon caricature of Sergeant Hamza, drill instructor of an invented, poor desert nation: a burly Middle Eastern man in his thirties with a thick black beard and a huge cheerful grin, a small folding spade strapped across his back. Worn, patched olive drab uniform, a rust-red scarf knotted at the neck, a plain off-white armband, bare-headed. Head and shoulders, centred, plain very light background."
+  }
+}

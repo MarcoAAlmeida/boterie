@@ -1,0 +1,36 @@
+{
+  "workflow": "studio/workflows/qwen-image-2512-lora.api.json",
+  "batches_per_cell": 1,
+  "batch_size": 2,
+  "width": 1344,
+  "height": 768,
+  "steps": 25,
+  "sampler": "euler",
+  "scheduler": "simple",
+  "negative": "nsfw, nudity, gore, blood, injury, weapon pointed at the viewer, photo, photorealistic, 3d render, text, letters, speech bubble, watermark, signature, logo, flag, balaclava, face mask, covered face, veil, turban, religious clothing, prayer beads, pencil, pen, object behind the ear, weapon, headscarf, hijab, corpses, dead bodies",
+  "prefix": "A tasteful, fully clothed, family-friendly illustration. ",
+  "same_seeds": true,
+  "models": {
+    "A2-spanish": {
+      "ckpt": "-",
+      "cfg": 4.0,
+      "char_lora": "QComic-01_000008000.safetensors",
+      "char_lora_strength": 1.0,
+      "style": "A humorous Spanish comic illustration. "
+    },
+    "B1-amcartoon": {
+      "ckpt": "-",
+      "cfg": 4.0,
+      "char_lora": "fantasy_american_cartoon_qwen.safetensors",
+      "char_lora_strength": 1.0,
+      "style": "image screencap in American Fantasy Cartoon style. "
+    }
+  },
+  "name": "attrition/attrition-scenes-1",
+  "seed_base": 20261225,
+  "note": "Cutscene test: wide scenes in A2 and B1, no characters from the cast, 2 images each.",
+  "concepts": {
+    "burned-front": "A wide cartoon cutscene illustration of a burned-out front line in an invented desert war, the morning after a battle: a long line of sandbag trenches, smashed wooden emplacements, a wrecked fuel depot still smoking, black columns of smoke rising into a hazy orange sky, empty shell craters in the sand, an overturned supply truck. No people. No flags, no text.",
+    "barracks-dawn": "A wide cartoon cutscene illustration of a shabby field barracks of an invented desert army at dawn: canvas tents and a corrugated-iron hut, patched olive tarps, a rust-red banner with no symbol, a line of tired cartoon volunteers queuing at a table, dunes behind. No flags, no text."
+  }
+}
