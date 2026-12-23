@@ -98,6 +98,13 @@ Each needs Marco's yes before it is added here.
 - vectorxl: icon-like flat vector; author suggests strength 0.65-0.9. SHA256 B0024AB16D212BB1F08CCBC3B25CBE781E3AEF8B00F91526778CA1B1A2C61480.
 - comicrealism: inked comic-book look for Qwen-Image. SHA256 9E3FEA225A524C76E04AC85687B23799CFF6509281098D3BEE73661AC65825BC.
 - tintinqwen: ligne claire trained on Hergé's albums; for a private style test, not for published art without deciding that first. SHA256 4303AD937732DDC7A171DAC5CE1452FA50AD55195EBC46DAFD080CB7B3D4EC55.
+- spanishcomic (A2) is Attrition's chosen style (2026-12-22). Backup copy, in case the author removes it
+  from Civitai: private R2 bucket `boterie-studio`, object
+  `loras/attrition/a2-spanish-comic-QComic-01_000008000.safetensors`, SHA256
+  C4E1CE8D8450BDC7C96CFCBEAE0C5FA14727082391250FB531DEBE1173E72344 (matches Civitai; checked after a
+  round trip). Local copy: `studio/outputs/attrition/lora/` (gitignored). To get it back, from the jaime
+  clone: `pnpm exec wrangler r2 object get boterie-studio/loras/attrition/a2-spanish-comic-QComic-01_000008000.safetensors --file QComic-01_000008000.safetensors --remote`,
+  then check the SHA256.
 - Both model pages carry some mature sample images (Civitai nsfwLevel 7 and 15); the LoRAs are
   style-only. Our SFW prefix and negative stay on every prompt.
 

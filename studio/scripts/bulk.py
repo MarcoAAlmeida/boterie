@@ -50,13 +50,14 @@ def http_json(url, body=None):
 
 def upload_image(base, path):
     """POST a local image to ComfyUI's /upload/image; returns the stored name.
-    The name includes the parent folder: two references with the same file name
-    (nina/ref.png, aurelio/ref.png) would otherwise overwrite each other on the pod."""
+    The name includes the two parent folders: two references with the same file name
+    (nina/ref.png, aurelio/ref.png; qasr/drill/master.png, dunes/drill/master.png) would
+    otherwise overwrite each other on the pod, and jobs would edit the wrong image."""
     boundary = uuid.uuid4().hex
     data = Path(path).read_bytes()
     crlf = "\r\n"
     head = (f"--{boundary}{crlf}Content-Disposition: form-data; name=\"overwrite\"{crlf}{crlf}true{crlf}"
-            f"--{boundary}{crlf}Content-Disposition: form-data; name=\"image\"; filename=\"{Path(path).parent.name}-{Path(path).name}\"{crlf}"
+            f"--{boundary}{crlf}Content-Disposition: form-data; name=\"image\"; filename=\"{Path(path).parent.parent.name}-{Path(path).parent.name}-{Path(path).name}\"{crlf}"
             f"Content-Type: image/png{crlf}{crlf}")
     body = head.encode() + data + f"{crlf}--{boundary}--{crlf}".encode()
     req = urllib.request.Request(f"{base}/upload/image", data=body,

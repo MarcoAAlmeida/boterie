@@ -1,0 +1,122 @@
+{
+  "workflow": "studio/workflows/qwen-edit-2511.api.json",
+  "name": "attrition/attrition-expr-1",
+  "batches_per_cell": 1,
+  "batch_size": 4,
+  "steps": 4,
+  "sampler": "euler",
+  "scheduler": "simple",
+  "negative": "",
+  "prefix": "",
+  "same_seeds": false,
+  "seed_base": 20261226,
+  "note": "Attrition step 3, priority 1: four expressions per master (talking, pleased, alarmed, grim) with Qwen-Image-Edit 2511 + Lightning, one change per edit; Karim's camouflage fix, and his expressions also ask for pale sand camouflage.",
+  "models": {
+    "qwen": {
+      "ckpt": "-",
+      "cfg": 1.0
+    }
+  },
+  "concepts": {
+    "qasr-drill-fix": {
+      "reference": "studio/characters/attrition/desert/qasr/drill/master.png",
+      "text": "Change only the camouflage pattern of his uniform to pale sand camouflage: light beige and tan blotches on a pale sand base. Keep his face, expression, teal beret, gold badge, whistle, cartoon style, bold black outline, framing and plain background exactly the same."
+    },
+    "qasr-fire-control-talking": {
+      "reference": "studio/characters/attrition/desert/qasr/fire-control/master.png",
+      "text": "Open his mouth as if he is in the middle of saying a word, a natural speaking mouth shape; the rest of his face stays exactly as it is. Keep the face, hair, head-wear, uniform, insignia, props, cartoon style, bold black outline, colours, lighting, framing and plain background exactly the same."
+    },
+    "qasr-fire-control-pleased": {
+      "reference": "studio/characters/attrition/desert/qasr/fire-control/master.png",
+      "text": "Change only his expression to pleased: a warm, satisfied smile and relaxed brows. Keep the face, hair, head-wear, uniform, insignia, props, cartoon style, bold black outline, colours, lighting, framing and plain background exactly the same."
+    },
+    "qasr-fire-control-alarmed": {
+      "reference": "studio/characters/attrition/desert/qasr/fire-control/master.png",
+      "text": "Change only his expression to alarmed: eyes wide open, brows raised high, mouth open in shock. Keep the face, hair, head-wear, uniform, insignia, props, cartoon style, bold black outline, colours, lighting, framing and plain background exactly the same."
+    },
+    "qasr-fire-control-grim": {
+      "reference": "studio/characters/attrition/desert/qasr/fire-control/master.png",
+      "text": "Change only his expression to grim: a hard frown, lowered brows and a tight, downturned mouth. Keep the face, hair, head-wear, uniform, insignia, props, cartoon style, bold black outline, colours, lighting, framing and plain background exactly the same."
+    },
+    "dunes-fire-control-talking": {
+      "reference": "studio/characters/attrition/desert/dunes/fire-control/master.png",
+      "text": "Open his mouth as if he is in the middle of saying a word, a natural speaking mouth shape; the rest of his face stays exactly as it is. Keep the face, hair, head-wear, uniform, insignia, props, cartoon style, bold black outline, colours, lighting, framing and plain background exactly the same."
+    },
+    "dunes-fire-control-pleased": {
+      "reference": "studio/characters/attrition/desert/dunes/fire-control/master.png",
+      "text": "Change only his expression to pleased: a warm, satisfied smile and relaxed brows. Keep the face, hair, head-wear, uniform, insignia, props, cartoon style, bold black outline, colours, lighting, framing and plain background exactly the same."
+    },
+    "dunes-fire-control-alarmed": {
+      "reference": "studio/characters/attrition/desert/dunes/fire-control/master.png",
+      "text": "Change only his expression to alarmed: eyes wide open, brows raised high, mouth open in shock. Keep the face, hair, head-wear, uniform, insignia, props, cartoon style, bold black outline, colours, lighting, framing and plain background exactly the same."
+    },
+    "dunes-fire-control-grim": {
+      "reference": "studio/characters/attrition/desert/dunes/fire-control/master.png",
+      "text": "Change only his expression to grim: a hard frown, lowered brows and a tight, downturned mouth. Keep the face, hair, head-wear, uniform, insignia, props, cartoon style, bold black outline, colours, lighting, framing and plain background exactly the same."
+    },
+    "qasr-intel-talking": {
+      "reference": "studio/characters/attrition/desert/qasr/intel/master.png",
+      "text": "Open her mouth as if she is in the middle of saying a word, a natural speaking mouth shape; the rest of her face stays exactly as it is. Keep the face, hair, head-wear, uniform, insignia, props, cartoon style, bold black outline, colours, lighting, framing and plain background exactly the same."
+    },
+    "qasr-intel-pleased": {
+      "reference": "studio/characters/attrition/desert/qasr/intel/master.png",
+      "text": "Change only her expression to pleased: a warm, satisfied smile and relaxed brows. Keep the face, hair, head-wear, uniform, insignia, props, cartoon style, bold black outline, colours, lighting, framing and plain background exactly the same."
+    },
+    "qasr-intel-alarmed": {
+      "reference": "studio/characters/attrition/desert/qasr/intel/master.png",
+      "text": "Change only her expression to alarmed: eyes wide open, brows raised high, mouth open in shock. Keep the face, hair, head-wear, uniform, insignia, props, cartoon style, bold black outline, colours, lighting, framing and plain background exactly the same."
+    },
+    "qasr-intel-grim": {
+      "reference": "studio/characters/attrition/desert/qasr/intel/master.png",
+      "text": "Change only her expression to grim: a hard frown, lowered brows and a tight, downturned mouth. Keep the face, hair, head-wear, uniform, insignia, props, cartoon style, bold black outline, colours, lighting, framing and plain background exactly the same."
+    },
+    "dunes-intel-talking": {
+      "reference": "studio/characters/attrition/desert/dunes/intel/master.png",
+      "text": "Open her mouth as if she is in the middle of saying a word, a natural speaking mouth shape; the rest of her face stays exactly as it is. Keep the face, hair, head-wear, uniform, insignia, props, cartoon style, bold black outline, colours, lighting, framing and plain background exactly the same."
+    },
+    "dunes-intel-pleased": {
+      "reference": "studio/characters/attrition/desert/dunes/intel/master.png",
+      "text": "Change only her expression to pleased: a warm, satisfied smile and relaxed brows. Keep the face, hair, head-wear, uniform, insignia, props, cartoon style, bold black outline, colours, lighting, framing and plain background exactly the same."
+    },
+    "dunes-intel-alarmed": {
+      "reference": "studio/characters/attrition/desert/dunes/intel/master.png",
+      "text": "Change only her expression to alarmed: eyes wide open, brows raised high, mouth open in shock. Keep the face, hair, head-wear, uniform, insignia, props, cartoon style, bold black outline, colours, lighting, framing and plain background exactly the same."
+    },
+    "dunes-intel-grim": {
+      "reference": "studio/characters/attrition/desert/dunes/intel/master.png",
+      "text": "Change only her expression to grim: a hard frown, lowered brows and a tight, downturned mouth. Keep the face, hair, head-wear, uniform, insignia, props, cartoon style, bold black outline, colours, lighting, framing and plain background exactly the same."
+    },
+    "qasr-drill-talking": {
+      "reference": "studio/characters/attrition/desert/qasr/drill/master.png",
+      "text": "Open his mouth as if he is in the middle of saying a word, a natural speaking mouth shape; the rest of his face stays exactly as it is. Keep the face, hair, head-wear, uniform, insignia, props, cartoon style, bold black outline, colours, lighting, framing and plain background exactly the same. Also change the camouflage pattern of his uniform to pale sand camouflage (light beige and tan blotches), like the rest of his army."
+    },
+    "qasr-drill-pleased": {
+      "reference": "studio/characters/attrition/desert/qasr/drill/master.png",
+      "text": "Change only his expression to pleased: a warm, satisfied smile and relaxed brows. Keep the face, hair, head-wear, uniform, insignia, props, cartoon style, bold black outline, colours, lighting, framing and plain background exactly the same. Also change the camouflage pattern of his uniform to pale sand camouflage (light beige and tan blotches), like the rest of his army."
+    },
+    "qasr-drill-alarmed": {
+      "reference": "studio/characters/attrition/desert/qasr/drill/master.png",
+      "text": "Change only his expression to alarmed: eyes wide open, brows raised high, mouth open in shock. Keep the face, hair, head-wear, uniform, insignia, props, cartoon style, bold black outline, colours, lighting, framing and plain background exactly the same. Also change the camouflage pattern of his uniform to pale sand camouflage (light beige and tan blotches), like the rest of his army."
+    },
+    "qasr-drill-grim": {
+      "reference": "studio/characters/attrition/desert/qasr/drill/master.png",
+      "text": "Change only his expression to grim: a hard frown, lowered brows and a tight, downturned mouth. Keep the face, hair, head-wear, uniform, insignia, props, cartoon style, bold black outline, colours, lighting, framing and plain background exactly the same. Also change the camouflage pattern of his uniform to pale sand camouflage (light beige and tan blotches), like the rest of his army."
+    },
+    "dunes-drill-talking": {
+      "reference": "studio/characters/attrition/desert/dunes/drill/master.png",
+      "text": "Open his mouth as if he is in the middle of saying a word, a natural speaking mouth shape; the rest of his face stays exactly as it is. Keep the face, hair, head-wear, uniform, insignia, props, cartoon style, bold black outline, colours, lighting, framing and plain background exactly the same."
+    },
+    "dunes-drill-pleased": {
+      "reference": "studio/characters/attrition/desert/dunes/drill/master.png",
+      "text": "Change only his expression to pleased: a warm, satisfied smile and relaxed brows. Keep the face, hair, head-wear, uniform, insignia, props, cartoon style, bold black outline, colours, lighting, framing and plain background exactly the same."
+    },
+    "dunes-drill-alarmed": {
+      "reference": "studio/characters/attrition/desert/dunes/drill/master.png",
+      "text": "Change only his expression to alarmed: eyes wide open, brows raised high, mouth open in shock. Keep the face, hair, head-wear, uniform, insignia, props, cartoon style, bold black outline, colours, lighting, framing and plain background exactly the same."
+    },
+    "dunes-drill-grim": {
+      "reference": "studio/characters/attrition/desert/dunes/drill/master.png",
+      "text": "Change only his expression to grim: a hard frown, lowered brows and a tight, downturned mouth. Keep the face, hair, head-wear, uniform, insignia, props, cartoon style, bold black outline, colours, lighting, framing and plain background exactly the same."
+    }
+  }
+}
