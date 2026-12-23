@@ -62,3 +62,21 @@ Negative:
 ```
 nsfw, nudity, naked, cleavage, large breasts, lingerie, suggestive, gore, blood, anime, manga, cartoon, cel shading, chibi, 3d render, photograph, text, watermark, signature, logo, blurry, deformed, bad hands
 ```
+
+## Qwen-Image 2512 (text to image)
+
+Source: none; Qwen-Image has no rating tags, so as for SDXL base the safety
+lives in the wording and the negative (CFG 4 reads the negative). Added
+2026-12-22 for Attrition; earlier jah batches left both empty.
+
+Positive prefix:
+
+```
+A tasteful, fully clothed, family-friendly illustration.
+```
+
+Negative:
+
+```
+nsfw, nudity, gore, blood, injury, weapon pointed at the viewer, photo, photorealistic, 3d render, text, letters, watermark, signature, logo
+```

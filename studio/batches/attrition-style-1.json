@@ -1,0 +1,42 @@
+{
+  "workflow": "studio/workflows/qwen-image-2512.api.json",
+  "batches_per_cell": 1,
+  "batch_size": 4,
+  "width": 1024,
+  "height": 1024,
+  "steps": 25,
+  "sampler": "euler",
+  "scheduler": "simple",
+  "negative": "nsfw, nudity, gore, blood, injury, weapon pointed at the viewer, photo, photorealistic, 3d render, text, letters, watermark, signature, logo, flag, balaclava, face mask, covered face, veil, turban, religious clothing, prayer beads",
+  "prefix": "A tasteful, fully clothed, family-friendly illustration. ",
+  "same_seeds": true,
+  "models": {
+    "thin-flat": {
+      "ckpt": "-",
+      "cfg": 4.0,
+      "style": "Flat vector character avatar with thin dark outlines and flat solid colour fills, no shading, simple shapes. Big readable face with small expressive eyes and clear brows. Head and shoulders, centred, plain very light grey background, nothing else in the picture. "
+    },
+    "thin-2tone": {
+      "ckpt": "-",
+      "cfg": 4.0,
+      "style": "Flat vector character avatar with thin dark outlines and soft two-tone shading (one shadow tone per colour), simple shapes. Big readable face with small expressive eyes and clear brows. Head and shoulders, centred, plain very light grey background, nothing else in the picture. "
+    },
+    "bold-flat": {
+      "ckpt": "-",
+      "cfg": 4.0,
+      "style": "Cartoon character avatar with bold thick black outlines and flat solid colour fills, minimal shading, simple shapes. Big readable face with small expressive eyes and clear brows. Head and shoulders, centred, plain very light grey background, nothing else in the picture. "
+    },
+    "no-outline": {
+      "ckpt": "-",
+      "cfg": 4.0,
+      "style": "Flat vector character avatar with no outlines at all, shapes defined only by colour, soft smooth shading, simple geometric shapes. Big readable face with small expressive eyes and clear brows. Head and shoulders, centred, plain very light grey background, nothing else in the picture. "
+    }
+  },
+  "name": "attrition/attrition-style-1",
+  "seed_base": 20261222,
+  "note": "Attrition step 1: one generic soldier per side in four style variants; same seeds across styles, so a column differs only by style. Qwen-Image 2512, no LoRA.",
+  "concepts": {
+    "qasr": "Portrait of a soldier of an invented, wealthy desert nation: a Middle Eastern man in his thirties, clean-shaven, face fully visible, slight three-quarter turn towards the viewer, calm and confident. Crisp pale-sand camouflage uniform with a neat collar, a teal beret, one small plain gold diamond-shaped badge on the chest, a slim black headset around his neck. Colours: pale sand, teal, gold.",
+    "dunes": "Portrait of a soldier of an invented, poor desert nation: a Middle Eastern man in his thirties with short dark hair and a short moustache, bare-headed, face fully visible, slight three-quarter turn towards the viewer, cheerful and sincere. Worn olive drab uniform with a visible patch on the shoulder, a rust-red scarf knotted at the neck, a plain off-white armband, a pencil behind his ear. Colours: olive, rust red, off-white."
+  }
+}
