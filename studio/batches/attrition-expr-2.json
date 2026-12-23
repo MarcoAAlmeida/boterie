@@ -1,0 +1,26 @@
+{
+  "workflow": "studio/workflows/qwen-edit-2511.api.json",
+  "name": "attrition/attrition-expr-2",
+  "batches_per_cell": 1,
+  "batch_size": 4,
+  "steps": 4,
+  "sampler": "euler",
+  "scheduler": "simple",
+  "negative": "",
+  "prefix": "",
+  "same_seeds": false,
+  "seed_base": 20261227,
+  "note": "Karim's neutral, edited from his picked talking image (pale sand camouflage), so neutral and talking match for the mouth flap.",
+  "models": {
+    "qwen": {
+      "ckpt": "-",
+      "cfg": 1.0
+    }
+  },
+  "concepts": {
+    "qasr-drill-neutral": {
+      "reference": "studio/characters/attrition/desert/qasr/drill/talking.png",
+      "text": "Close his mouth into a calm, neutral resting expression: lips together, relaxed brows, a slightly stern look. Keep the face, hair, teal beret, gold badge, whistle, pale sand camouflage uniform, cartoon style, bold black outline, colours, lighting, framing and plain background exactly the same."
+    }
+  }
+}

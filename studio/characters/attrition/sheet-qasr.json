@@ -1,0 +1,72 @@
+{
+  "title": "Emirate of Qasr: priority-1 cast",
+  "out": "studio/characters/attrition/sheet-qasr.png",
+  "rows": [
+    [
+      [
+        "Lt. Yusuf: neutral",
+        "studio/characters/attrition/media/portraits/desert/qasr/fire-control/neutral.webp"
+      ],
+      [
+        "Lt. Yusuf: talking",
+        "studio/characters/attrition/media/portraits/desert/qasr/fire-control/talking.webp"
+      ],
+      [
+        "Lt. Yusuf: pleased",
+        "studio/characters/attrition/media/portraits/desert/qasr/fire-control/pleased.webp"
+      ],
+      [
+        "Lt. Yusuf: alarmed",
+        "studio/characters/attrition/media/portraits/desert/qasr/fire-control/alarmed.webp"
+      ],
+      [
+        "Lt. Yusuf: grim",
+        "studio/characters/attrition/media/portraits/desert/qasr/fire-control/grim.webp"
+      ]
+    ],
+    [
+      [
+        "Maj. Leila: neutral",
+        "studio/characters/attrition/media/portraits/desert/qasr/intel/neutral.webp"
+      ],
+      [
+        "Maj. Leila: talking",
+        "studio/characters/attrition/media/portraits/desert/qasr/intel/talking.webp"
+      ],
+      [
+        "Maj. Leila: pleased",
+        "studio/characters/attrition/media/portraits/desert/qasr/intel/pleased.webp"
+      ],
+      [
+        "Maj. Leila: alarmed",
+        "studio/characters/attrition/media/portraits/desert/qasr/intel/alarmed.webp"
+      ],
+      [
+        "Maj. Leila: grim",
+        "studio/characters/attrition/media/portraits/desert/qasr/intel/grim.webp"
+      ]
+    ],
+    [
+      [
+        "Sgt. Maj. Karim: neutral",
+        "studio/characters/attrition/media/portraits/desert/qasr/drill/neutral.webp"
+      ],
+      [
+        "Sgt. Maj. Karim: talking",
+        "studio/characters/attrition/media/portraits/desert/qasr/drill/talking.webp"
+      ],
+      [
+        "Sgt. Maj. Karim: pleased",
+        "studio/characters/attrition/media/portraits/desert/qasr/drill/pleased.webp"
+      ],
+      [
+        "Sgt. Maj. Karim: alarmed",
+        "studio/characters/attrition/media/portraits/desert/qasr/drill/alarmed.webp"
+      ],
+      [
+        "Sgt. Maj. Karim: grim",
+        "studio/characters/attrition/media/portraits/desert/qasr/drill/grim.webp"
+      ]
+    ]
+  ]
+}

@@ -34,7 +34,10 @@ def main():
         for label, path in row:
             p = ROOT / path
             if p.exists():
-                im = Image.open(p).convert("RGB")
+                im = Image.open(p).convert("RGBA")
+                # transparent cut-outs go on the sheet colour, not black
+                bg = Image.new("RGBA", im.size, "#efe9dc")
+                im = Image.alpha_composite(bg, im).convert("RGB")
                 im = im.resize((round(im.width * H / im.height), H), Image.LANCZOS)
             else:
                 im = Image.new("RGB", (round(H * 2 / 3), H), "#cfcac0")

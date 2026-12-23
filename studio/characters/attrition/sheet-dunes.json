@@ -1,0 +1,72 @@
+{
+  "title": "Republic of the Dunes: priority-1 cast",
+  "out": "studio/characters/attrition/sheet-dunes.png",
+  "rows": [
+    [
+      [
+        "Old Rashid: neutral",
+        "studio/characters/attrition/media/portraits/desert/dunes/fire-control/neutral.webp"
+      ],
+      [
+        "Old Rashid: talking",
+        "studio/characters/attrition/media/portraits/desert/dunes/fire-control/talking.webp"
+      ],
+      [
+        "Old Rashid: pleased",
+        "studio/characters/attrition/media/portraits/desert/dunes/fire-control/pleased.webp"
+      ],
+      [
+        "Old Rashid: alarmed",
+        "studio/characters/attrition/media/portraits/desert/dunes/fire-control/alarmed.webp"
+      ],
+      [
+        "Old Rashid: grim",
+        "studio/characters/attrition/media/portraits/desert/dunes/fire-control/grim.webp"
+      ]
+    ],
+    [
+      [
+        "Comrade Samira: neutral",
+        "studio/characters/attrition/media/portraits/desert/dunes/intel/neutral.webp"
+      ],
+      [
+        "Comrade Samira: talking",
+        "studio/characters/attrition/media/portraits/desert/dunes/intel/talking.webp"
+      ],
+      [
+        "Comrade Samira: pleased",
+        "studio/characters/attrition/media/portraits/desert/dunes/intel/pleased.webp"
+      ],
+      [
+        "Comrade Samira: alarmed",
+        "studio/characters/attrition/media/portraits/desert/dunes/intel/alarmed.webp"
+      ],
+      [
+        "Comrade Samira: grim",
+        "studio/characters/attrition/media/portraits/desert/dunes/intel/grim.webp"
+      ]
+    ],
+    [
+      [
+        "Sgt. Hamza: neutral",
+        "studio/characters/attrition/media/portraits/desert/dunes/drill/neutral.webp"
+      ],
+      [
+        "Sgt. Hamza: talking",
+        "studio/characters/attrition/media/portraits/desert/dunes/drill/talking.webp"
+      ],
+      [
+        "Sgt. Hamza: pleased",
+        "studio/characters/attrition/media/portraits/desert/dunes/drill/pleased.webp"
+      ],
+      [
+        "Sgt. Hamza: alarmed",
+        "studio/characters/attrition/media/portraits/desert/dunes/drill/alarmed.webp"
+      ],
+      [
+        "Sgt. Hamza: grim",
+        "studio/characters/attrition/media/portraits/desert/dunes/drill/grim.webp"
+      ]
+    ]
+  ]
+}

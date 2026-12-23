@@ -12,7 +12,11 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFilter
 
 
-def cutout(im, thresh=40):
+def cutout(im, thresh=40, crop=True, holes=()):
+    """crop=False keeps the full frame, so a set of expressions stays aligned (mouth flap).
+    holes: (x, y) points near background pockets enclosed by the figure (a headset cord loop,
+    the gap between an arm and the body). The near-white region nearest each point, within
+    40 px, is keyed out too. Eye whites and white kit elsewhere are left alone."""
     key = (255, 0, 255)
     filled = im.copy()
     w, h = im.size
@@ -29,10 +33,27 @@ def cutout(im, thresh=40):
         for x in range(w):
             if px[x, y] == key:
                 ap[x, y] = 0
+    if holes:
+        m = Image.new("L", im.size, 0)
+        mp, ip = m.load(), im.load()
+        for y in range(h):
+            for x in range(w):
+                if ap[x, y] and min(ip[x, y]) >= 235:
+                    mp[x, y] = 255
+        for hx, hy in holes:
+            near = [(abs(x - hx) + abs(y - hy), x, y)
+                    for y in range(max(0, hy - 40), min(h, hy + 41), 2)
+                    for x in range(max(0, hx - 40), min(w, hx + 41), 2) if mp[x, y] == 255]
+            if near:
+                ImageDraw.floodfill(m, min(near)[1:], 128)
+        for y in range(h):
+            for x in range(w):
+                if mp[x, y] == 128:
+                    ap[x, y] = 0
     a = a.filter(ImageFilter.MedianFilter(3))
     rgba = im.convert("RGBA")
     rgba.putalpha(a)
-    return rgba.crop(a.getbbox())
+    return rgba.crop(a.getbbox()) if crop else rgba
 
 
 def main():
