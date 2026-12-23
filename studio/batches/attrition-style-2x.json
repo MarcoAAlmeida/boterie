@@ -1,0 +1,29 @@
+{
+  "workflow": "studio/workflows/sdxl-lora.api.json",
+  "batches_per_cell": 2,
+  "batch_size": 4,
+  "width": 1024,
+  "height": 1024,
+  "steps": 30,
+  "sampler": "euler_ancestral",
+  "scheduler": "normal",
+  "negative": "nsfw, nudity, naked, cleavage, suggestive, gore, blood, 3d render, photograph, realistic, text, watermark, signature, logo, blurry, deformed, bad hands, flag, balaclava, face mask, covered face, veil, turban, religious clothing, prayer beads, pencil, pen, object behind the ear, weapon",
+  "prefix": "a tasteful, fully clothed, family-friendly illustration, ",
+  "same_seeds": true,
+  "models": {
+    "vectorxl": {
+      "ckpt": "sd_xl_base_1.0.safetensors",
+      "cfg": 7.0,
+      "lora": "Vector_illustration_XL.safetensors",
+      "lora_strength": 0.8,
+      "style": "color icon, flat vector cartoon illustration, "
+    }
+  },
+  "name": "attrition/attrition-style-2x",
+  "seed_base": 20261223,
+  "note": "Attrition style test 2, SDXL base + D3 (Vector illustration) at 0.8. Same characters as 2q.",
+  "concepts": {
+    "qasr": "A cartoon caricature of a soldier of an invented, wealthy desert nation: a Middle Eastern man in his thirties, clean-shaven, with an exaggerated, characterful face (a big nose, expressive brows), smug and confident. Crisp pale-sand camouflage uniform, a teal beret, one small plain gold diamond-shaped badge, a slim headset around his neck. Head and shoulders, centred, plain very light background.",
+    "dunes": "A cartoon caricature of a soldier of an invented, poor desert nation: a Middle Eastern man in his fifties with a big grey moustache and a big nose, bare-headed, a broad cheerful grin. Worn olive drab uniform, a rust-red scarf knotted at the neck, a plain off-white armband, binoculars hanging on his chest. Head and shoulders, centred, plain very light background."
+  }
+}

@@ -23,6 +23,18 @@ MODELS=(
   "lora:rpgchara|rpgchara_v1.safetensors|https://civitai.com/api/download/models/1579416?type=Model&format=SafeTensor|228466106|CIVITAI_TOKEN"
   "lora:pulpcover|Pulp_Cover_Art.safetensors|https://civitai.com/api/download/models/277353?type=Model&format=SafeTensor|228625340|CIVITAI_TOKEN"
   "lora:arcanapress|Arcana_Press_V2.safetensors|https://civitai.com/api/download/models/3088909?type=Model&format=SafeTensor|456500740|CIVITAI_TOKEN"
+  "lora:vectorxl|Vector_illustration_XL.safetensors|https://civitai.com/api/download/models/1219697?type=Model&format=SafeTensor|228455860|CIVITAI_TOKEN"
+  "lora:comicrealism|ComicRealism01a_CE_QWEN_AIT3k.safetensors|https://civitai.com/api/download/models/2236787?type=Model&format=SafeTensor|295146208|CIVITAI_TOKEN"
+  "lora:tintinqwen|tintin_style_qwen_v2.safetensors|https://civitai.com/api/download/models/2596531?type=Model&format=SafeTensor|295147584|CIVITAI_TOKEN"
+  "lora:tuniquesqwen|tuniques_bleues_qwen2512_v1.safetensors|https://civitai.com/api/download/models/2682434?type=Model&format=SafeTensor|295147584|CIVITAI_TOKEN"
+  "lora:spanishcomic|QComic-01_000008000.safetensors|https://civitai.com/api/download/models/2626614?type=Model&format=SafeTensor|295146168|CIVITAI_TOKEN"
+  "lora:italiancartoon|QItalian.safetensors|https://civitai.com/api/download/models/2635076?type=Model&format=SafeTensor|295146168|CIVITAI_TOKEN"
+  "lora:amcartoon|fantasy_american_cartoon_qwen.safetensors|https://civitai.com/api/download/models/2202339?type=Model&format=SafeTensor|295146232|CIVITAI_TOKEN"
+  "lora:psionix|psionix_qwen2512.safetensors|https://civitai.com/api/download/models/2834496?type=Model&format=SafeTensor|295146168|CIVITAI_TOKEN"
+  "lora:amvector|ila-9-11100.safetensors|https://civitai.com/api/download/models/2134606?type=Model&format=SafeTensor|377616752|CIVITAI_TOKEN"
+  "lora:toonforge|qwen_image_2512_toonforge_fixed.safetensors|https://civitai.com/api/download/models/2614061?type=Model&format=SafeTensor|71492240|CIVITAI_TOKEN"
+  "lora:graphicportrait|Graphic_Portrait.safetensors|https://civitai.com/api/download/models/191091?type=Model&format=SafeTensor|340776924|CIVITAI_TOKEN"
+  "lora:vectorcartoon|vector_cartoon_illustration_xl.safetensors|https://civitai.com/api/download/models/313440?type=Model&format=SafeTensor|456501252|CIVITAI_TOKEN"
 )
 
 find_comfy() {
@@ -56,6 +68,8 @@ fetch() {
     echo "[$key] already present, skipping"; return
   fi
   local token="${!tokvar:-}"
+  # Pod env vars (RunPod secrets) are set on PID 1 but not in SSH sessions: read them from there.
+  [[ -z "$token" && -r /proc/1/environ ]] && token="$(tr '\0' '\n' < /proc/1/environ | sed -n "s/^${tokvar}=//p")"
   if [[ "$tokvar" == "CIVITAI_TOKEN" && -z "$token" ]]; then
     echo "[$key] CIVITAI_TOKEN not set; skipping" >&2; return 1
   fi

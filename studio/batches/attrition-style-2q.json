@@ -1,0 +1,36 @@
+{
+  "workflow": "studio/workflows/qwen-image-2512-lora.api.json",
+  "batches_per_cell": 2,
+  "batch_size": 4,
+  "width": 1024,
+  "height": 1024,
+  "steps": 25,
+  "sampler": "euler",
+  "scheduler": "simple",
+  "negative": "nsfw, nudity, gore, blood, injury, weapon pointed at the viewer, photo, photorealistic, 3d render, text, letters, speech bubble, watermark, signature, logo, flag, balaclava, face mask, covered face, veil, turban, religious clothing, prayer beads, pencil, pen, object behind the ear, weapon",
+  "prefix": "A tasteful, fully clothed, family-friendly illustration. ",
+  "same_seeds": true,
+  "models": {
+    "comicrealism": {
+      "ckpt": "-",
+      "cfg": 4.0,
+      "char_lora": "ComicRealism01a_CE_QWEN_AIT3k.safetensors",
+      "char_lora_strength": 1.0,
+      "style": "Comic book illustration with inked lines and flat comic colouring, cartoonish exaggerated proportions. "
+    },
+    "tintin": {
+      "ckpt": "-",
+      "cfg": 4.0,
+      "char_lora": "tintin_style_qwen_v2.safetensors",
+      "char_lora_strength": 1.0,
+      "style": "comic style, a ligne claire comic illustration with clean even outlines, flat colours and a simple cartoon face. "
+    }
+  },
+  "name": "attrition/attrition-style-2q",
+  "seed_base": 20261223,
+  "note": "Attrition style test 2, Qwen LoRAs B2 (Comic Book Realism) and A3 (Tintin v2). No pencil; more caricature; the Dunes soldier is an older veteran.",
+  "concepts": {
+    "qasr": "A cartoon caricature of a soldier of an invented, wealthy desert nation: a Middle Eastern man in his thirties, clean-shaven, with an exaggerated, characterful face (a big nose, expressive brows), smug and confident. Crisp pale-sand camouflage uniform, a teal beret, one small plain gold diamond-shaped badge, a slim headset around his neck. Head and shoulders, centred, plain very light background.",
+    "dunes": "A cartoon caricature of a soldier of an invented, poor desert nation: a Middle Eastern man in his fifties with a big grey moustache and a big nose, bare-headed, a broad cheerful grin. Worn olive drab uniform, a rust-red scarf knotted at the neck, a plain off-white armband, binoculars hanging on his chest. Head and shoulders, centred, plain very light background."
+  }
+}

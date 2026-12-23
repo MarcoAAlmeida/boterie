@@ -75,6 +75,18 @@ Each needs Marco's yes before it is added here.
 | lora:rpgchara | rpgchara_v1.safetensors | model 1397312, version 1579416 "Illustrious v0.1" | Illustrious | 228466106 | `rpgchara, transparent background, multiple views, chibi, reference sheet,` | rent only, no selling images; learning use. Approved 2026-11-21 |
 | lora:pulpcover | Pulp_Cover_Art.safetensors | model 245862, version 277353 "Pulp Cover Art" | SDXL 1.0 | 228625340 | `pulp cover art` | images, rent, sell all allowed. Approved 2026-12-05 (Dead Air) |
 | lora:arcanapress | Arcana_Press_V2.safetensors | model 2701936, version 3088909 "Illustrious V.2" | Illustrious | 456500740 | `arcanapress` | images allowed, rent on Civitai only. Approved 2026-12-05 (Dead Air) |
+| lora:vectorxl | Vector_illustration_XL.safetensors | model 60132, version 1219697 "SDXL" | SDXL 1.0 | 228455860 | `color icon` | images, rent allowed. Approved 2026-12-22 (Attrition style test) |
+| lora:comicrealism | ComicRealism01a_CE_QWEN_AIT3k.safetensors | model 1812625, version 2236787 "V01a - Qwen" | Qwen-Image | 295146208 | none | images, rent on Civitai. Approved 2026-12-22 (Attrition style test) |
+| lora:tintinqwen | tintin_style_qwen_v2.safetensors | model 984632, version 2596531 "Qwen v2.0" | Qwen-Image | 295147584 | `comic style` | images, rent allowed. Approved 2026-12-22 (Attrition style test); imitates Hergé, test only |
+| lora:tuniquesqwen | tuniques_bleues_qwen2512_v1.safetensors | model 930835, version 2682434 "Qwen2512 v1" | Qwen-Image | 295147584 | `comic style image` | Approved 2026-12-22 (Attrition style test); imitates Lambil (Les Tuniques Bleues), test only |
+| lora:spanishcomic | QComic-01_000008000.safetensors | model 2335029, version 2626614 "v1.0" | Qwen-Image | 295146168 | none | Approved 2026-12-22 (Attrition style test) |
+| lora:italiancartoon | QItalian.safetensors | model 2342658, version 2635076 "v1.0" | Qwen-Image | 295146168 | none ("In the cartoon style.") | Approved 2026-12-22 (Attrition style test); imitates one Italian TV cartoon, test only |
+| lora:amcartoon | fantasy_american_cartoon_qwen.safetensors | model 1679852, version 2202339 "Qwen" | Qwen-Image | 295146232 | `image screencap in American Fantasy Cartoon style` | Approved 2026-12-22 (Attrition style test); trained on synthetic images only |
+| lora:psionix | psionix_qwen2512.safetensors | model 2521955, version 2834496 "v1.0 Qwen 2512" | Qwen-Image | 295146168 | none | Approved 2026-12-22 (Attrition style test) |
+| lora:amvector | ila-9-11100.safetensors | model 207068, version 2134606 "v1.0 Qwen_image" | Qwen-Image | 377616752 | none | Approved 2026-12-22 (Attrition style test) |
+| lora:toonforge | qwen_image_2512_toonforge_fixed.safetensors | model 2323722, version 2614061 "v1.0" | Qwen-Image | 71492240 | `american style cartoon` | Approved 2026-12-22 (Attrition style test) |
+| lora:graphicportrait | Graphic_Portrait.safetensors | model 170039, version 191091 "SDXL v1.0" | SDXL 1.0 | 340776924 | `pop art, drawing` | Approved 2026-12-22 (Attrition style test) |
+| lora:vectorcartoon | vector_cartoon_illustration_xl.safetensors | model 278230, version 313440 "v1.0" | SDXL 1.0 | 456501252 | `Vector Cartoon Illustration` | Approved 2026-12-22 (Attrition style test) |
 
 - rpgchara: RPG Maker sprite sheets (3x4 grid: directions x 3 walk frames).
   Creator recommends 768x1280. SHA256 4AED8BF2CA7819DC1DABA5B072F52B72FEA35AFBE131D4C0E199D7D5254B3FEF.
@@ -83,6 +95,9 @@ Each needs Marco's yes before it is added here.
   SHA256 C78DD2F6134B159E1239F8B4C3D5414EE01778F086F3D001314F68DD863A902A.
 - arcanapress: vintage pulp horror / mid-century print style. Other versions exist for Anima and
   Krea 2; we use the Illustrious one. SHA256 8466CE670039FC5A28FA84478EAF7BA30F1F8E2B15BDB19008EF2A92F8A70A56.
+- vectorxl: icon-like flat vector; author suggests strength 0.65-0.9. SHA256 B0024AB16D212BB1F08CCBC3B25CBE781E3AEF8B00F91526778CA1B1A2C61480.
+- comicrealism: inked comic-book look for Qwen-Image. SHA256 9E3FEA225A524C76E04AC85687B23799CFF6509281098D3BEE73661AC65825BC.
+- tintinqwen: ligne claire trained on Hergé's albums; for a private style test, not for published art without deciding that first. SHA256 4303AD937732DDC7A171DAC5CE1452FA50AD55195EBC46DAFD080CB7B3D4EC55.
 - Both model pages carry some mature sample images (Civitai nsfwLevel 7 and 15); the LoRAs are
   style-only. Our SFW prefix and negative stay on every prompt.
 
