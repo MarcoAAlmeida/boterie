@@ -65,31 +65,71 @@ version never changes once uploaded: a new batch of portraits raises
 - SFW, from `studio/profiles/sfw.md`, as always. No weapons pointed at the
   viewer, no blood.
 
-## The look (to confirm in step 1)
+## The look (chosen 2026-12-22)
 
-- Flat vector illustration, simple shapes, soft two-tone shading, a thin dark
-  outline, big readable faces with small expressive eyes and brows.
-- Head and shoulders, centred, a plain light background (cuts out cleanly
-  with `cutout.py`).
-- **Emirate of Qasr:** pale sand camouflage, teal beret or cap, small gold
-  insignia; a tablet, headset or sunglasses where it suits.
-- **Republic of the Dunes:** worn olive drab, a rust-red neck scarf or
-  armband, patched kit; pencils, binoculars, a megaphone where it suits.
+Marco picked **A2, the Spanish Comic LoRA**, after two style tests (see
+`studio/sessions/2026-12-22-1.md`): a broad, rubbery humour-comic caricature
+with big noses, goofy eyes and a bold black outline. It suits "both casts
+equally human and equally absurd". The flat-vector styles without a LoRA were
+rejected as too generic and not cartoonish enough.
 
-Whether the outline is thin and dark, or black and bold like jah's, is decided
-in step 1 by comparing both.
+- **Model:** Qwen-Image 2512 fp8, text to image, workflow
+  `studio/workflows/qwen-image-2512-lora.api.json`, 1024×1024, 25 steps,
+  euler/simple, CFG 4.
+- **LoRA:** `QComic-01_000008000.safetensors` (Civitai model 2335029, version
+  2626614, `lora:spanishcomic` in `studio/models.md`), strength 1.0. The
+  Civitai licence allows using and selling the images; it copies no named
+  artist.
+- **Style block** (after the SFW prefix, before the character):
+
+      A humorous Spanish comic illustration.
+
+- **Character wording:** "A cartoon caricature of <name>, <role> of an
+  invented, <wealthy|poor> desert nation: <age, face, expression>. <side kit>.
+  Head and shoulders, centred, plain very light background."
+- **Side kit:**
+  - Emirate of Qasr: "Crisp pale-sand camouflage uniform, a teal beret, one
+    small plain gold diamond-shaped badge".
+  - Republic of the Dunes: "Worn, patched olive drab uniform, a rust-red scarf
+    knotted at the neck, a plain off-white armband".
+- **Negative:** the Qwen-Image SFW block from `studio/profiles/sfw.md`, plus
+  "speech bubble, flag, balaclava, face mask, covered face, veil, turban,
+  religious clothing, prayer beads, pencil, pen, object behind the ear,
+  weapon, headscarf, hijab". No pencils at all: the model sticks them into
+  heads or puts one behind each ear.
+- **Props:** keep them worn (cap, whistle, spade, pocket items), not held,
+  except where they define the character (Yusuf's tablet).
+- **Cutscenes** work in the same look: wide 1344×768 with the same LoRA and
+  style block (`studio/batches/attrition-scenes-1.json`). Picked tests are in
+  `desert/scenes/`.
+
+### Masters picked (priority 1)
+
+All from `attrition-masters-1`, A2, image #4 of each character, saved as
+`desert/<side>/<role>/master.png`:
+
+| Side | Role | Character | Fix before expressions |
+| --- | --- | --- | --- |
+| Qasr | fire-control | Lt. Yusuf | none |
+| Dunes | fire-control | Old Rashid | none |
+| Qasr | intel | Maj. Leila | none |
+| Dunes | intel | Comrade Samira | none |
+| Qasr | drill | Sgt. Maj. Karim | camouflage drifted to a darker woodland pattern: edit it back to pale sand |
+| Dunes | drill | Sgt. Hamza | none |
+
+Backgrounds vary between white and cream; `cutout.py` removes both.
 
 ## Steps
 
 The same method that made jah: one master per character, then one small
 change per edit (`studio/characters/jah/canon.md`, "How it was made").
 
-1. **Style test** (one short session). Qwen-Image 2512, text to image, no
+1. **Style test** (done 2026-12-22: no LoRA rejected, then twelve Civitai LoRAs; A2 chosen). Qwen-Image 2512, text to image, no
    LoRA. A generic soldier of each side, in three or four style variants
    (outline thin or bold, shading flat or two-tone). Contact sheet; Marco
    picks the style. Its prompt text becomes the style block appended to
    every later prompt.
-2. **Masters.** Per character, about eight images from the role's
+2. **Masters** (priority 1 done 2026-12-22, four images per character). Per character, about eight images from the role's
    description in the concept plus the style block. Marco picks one;
    eyes, insignia or kit drift are fixed with single edits
    (Qwen-Image-Edit 2511, `qwen-edit-2511.api.json`). Priority 1 first.
@@ -104,22 +144,24 @@ change per edit (`studio/characters/jah/canon.md`, "How it was made").
 6. **Deliver.** Export the WebPs into `media/` and run the upload command
    above. Until then the game uses placeholders at the same paths.
 
-No LoRA at first: masters and edits are enough for portraits. A style LoRA
-becomes worth it only if the story needs full bodies or many scenes.
+The plan started without a LoRA; the test showed Qwen-Image alone too generic,
+so a Civitai style LoRA (A2) carries the look. Characters still come from one
+master each plus edits: the LoRA fixes the style, not the faces.
 
 ## Batches
 
-- `studio/batches/attrition-style-1.json`: step 1.
-- `studio/batches/attrition-masters-1.json`: step 2, priority 1.
+- `studio/batches/attrition-style-1.json`, `attrition-style-2q/2r/2s/2x.json`: step 1.
+- `studio/batches/attrition-masters-1.json`: step 2, priority 1 (A2 and B1).
+- `studio/batches/attrition-scenes-1.json`: cutscene test.
 - `studio/batches/attrition-expr-1.json`: step 3, priority 1.
 
 Run them with `studio/scripts/bulk.py`, as usual.
 
 ## Cost
 
-The Lightning 4-step workflows take seconds per image. Step 1 plus
-priority 1 (about 50 masters, 24 expressions, the fixes) fits in one A40 session of about
-2 hours, about USD 1.20. Priorities 2 and 3 add about another hour. The studio
-balance was about USD 14 on 2026-12-21. The money rules in `AGENTS.md` apply
+Text to image with a LoRA runs 25 steps: about 40 s per 1024² image on an
+A40, about 25 s on an L40S. The editor (Lightning, 4 steps) takes seconds per
+image. The three pods of 2026-12-22 (style tests, masters, cutscenes) cost
+about USD 1.37 by the balance. The money rules in `AGENTS.md` apply
 unchanged: summary and Marco's yes before any pod, watchdog armed, harvest,
 terminate.
