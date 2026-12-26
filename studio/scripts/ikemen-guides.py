@@ -8,12 +8,13 @@ the jacket or the trousers by its distance from the head, measured through the d
 Writes studio/outputs/last-fare/ikemen-guides-2/ and studio/batches/last-fare-ikemen-poses-4*.json.
 """
 import json
+import re
 import sys
 from collections import deque
 from pathlib import Path
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parents[2]
 KING = ROOT / "studio/outputs/last-fare/ikemen-king"
@@ -41,9 +42,39 @@ def near(px, *cols, d=30):
     return any(max(abs(int(a) - b) for a, b in zip(px, c)) <= d for c in cols)
 
 
-def recolour(im):
+# Frames where a leg passes close to her head or the jacket has no visible end, so the usual rule paints a leg as
+# jacket (or the trousers down to the thighs). The legs are outlined by hand, in pixels of King's sprite.
+LEGS = {
+    "3110-3": [[(10, 0), (28, 0), (46, 18), (65, 45), (65, 119), (45, 119), (42, 48), (42, 38), (36, 27), (28, 15), (10, 10)]],
+    "3110-4": [[(4, 0), (16, 0), (40, 20), (61, 42), (74, 112), (58, 112), (42, 55), (42, 40), (38, 32), (32, 24), (20, 18), (4, 14)]],
+    "3110-5": [[(0, 0), (14, 0), (34, 20), (58, 28), (60, 40), (86, 80), (86, 95), (76, 95), (45, 52), (39, 46), (39, 33), (32, 30),
+                (22, 20), (0, 13)]],
+    "3110-7": [[(0, 8), (95, 0), (95, 19), (78, 37), (69, 35), (68, 24), (56, 24), (55, 30), (40, 32), (30, 31), (0, 28)]],
+    "3110-8": [[(36, 0), (58, 0), (62, 28), (52, 42), (44, 47), (36, 56), (16, 89), (0, 89), (0, 68), (28, 45), (32, 34), (48, 27),
+                (48, 18), (36, 12)]],
+    "240-3": [[(16, 37), (30, 31), (93, 16), (93, 45), (40, 48), (30, 80), (10, 103), (0, 103), (0, 80), (18, 60)]],
+    "240-4": [[(15, 39), (93, 28), (93, 50), (40, 52), (40, 80), (14, 105), (0, 105), (0, 85), (20, 70), (20, 50), (15, 48)]],
+    "1231-11": [[(0, 15), (20, 15), (20, 32), (0, 32)], [(40, 37), (52, 34), (60, 27), (64, 28), (64, 97), (36, 97), (36, 60), (41, 47)]],
+    "1201-9": [[(24, 38), (30, 32), (89, 8), (89, 28), (42, 46), (38, 108), (20, 108)]],
+    "1201-10": [[(21, 37), (28, 30), (31, 25), (75, 2), (75, 20), (38, 42), (36, 102), (18, 102)]],
+    "458-3": [[(66, 15), (146, 15), (146, 58), (66, 58)]],
+    "458-4": [[(53, 10), (132, 10), (132, 54), (53, 54)]],
+    "458-5": [[(45, 10), (122, 10), (122, 51), (45, 51)]],
+    "458-6": [[(44, 5), (58, 5), (60, 14), (109, 14), (109, 42), (30, 42), (32, 38), (42, 30)]],
+}
+
+
+def recolour(im, name=""):
     a = np.array(im.convert("RGBA"))
     h, w = a.shape[:2]
+    legs = LEGS.get(name)
+    if re.fullmatch("190-[0-4]", name):  # the entrance: her belt is 70 px above the ground in all of them
+        legs = [[(12, h - 69), (w, h - 71), (w, h), (0, h), (0, h - 22), (12, h - 24)]]
+    if legs:
+        shape = Image.new("1", (w, h))
+        for poly in legs:
+            ImageDraw.Draw(shape).polygon(poly, fill=1)
+        legs = np.array(shape)
     kind = np.full((h, w), " ", dtype="<U1")
     for y, x in zip(*np.nonzero(a[..., 3])):
         p = tuple(int(v) for v in a[y, x, :3])
@@ -117,7 +148,9 @@ def recolour(im):
     for y, x in zip(*np.nonzero(a[..., 3])):
         k, p = kind[y, x], a[y, x, :3].astype(int)
         v = lum(p)
-        if k == "h":
+        if legs is not None and legs[y, x] and k in ("wosbh" if name.startswith("3110") else "wos"):
+            c = (18, 18, 22)  # her shoes
+        elif k == "h":
             c = (20 + 60 * v, 20 + 60 * v, 30 + 70 * v)
         elif k == "b":
             c = (235, 196, 18)  # no belt on her jacket: one flat yellow
@@ -126,7 +159,12 @@ def recolour(im):
         elif k == "w" or (k == "o" and dh((y, x)) > far * 0.55):
             c = (18, 18, 22)
         elif k == "r":
-            jacket = free[y, x] <= top
+            jacket = free[y, x] <= top if legs is None else not legs[y, x]
+            if name in ("190-5", "190-6", "190-7") and x > w * 0.55 and y < h * 0.3:
+                jacket = True  # her cap, held out
+            elif legs is not None and jacket and free[y, x] > top * 1.05:
+                out[y, x, :3] = [int(30 + 40 * v)] * 3  # a glove
+                continue
             c = tuple(np.array((255, 214, 20)) * min(1, 0.35 + 2.6 * v)) if jacket else tuple(np.array((60, 78, 150)) * min(1, 0.3 + 2.6 * v))
         elif k == "s" and dh((y, x)) > 9:
             c = (30 + 40 * v, 30 + 40 * v, 36 + 40 * v)  # hands: black gloves
@@ -155,7 +193,13 @@ FACING = {5: "-B--", 6: "---F", 14: "--B-", 15: "F-FF", 16: "FF-B", 17: "B-FF", 
           26: "F-B-", 27: "BF--", 28: "----", 29: "-F--", 30: "F---", 31: "----", 32: "----", 33: "-FFF", 36: "FF-B",
           37: "B-FF", 38: "F---", 39: "---F", 42: "F--F", 43: "--FF", 44: "F---", 45: "----", 50: "F-BF", 51: "F-BF",
           52: "-BFF", 55: "-B--", 56: "-B-F", 61: "----", 62: "-BFF", 63: "--B-", 64: "-FF-", 65: "BF--", 72: "F---",
-          73: "----"}
+          73: "----",
+          # the second set
+          81: "-BFF", 83: "F-BB", 84: "B---", 85: "FBBF", 86: "-BBB", 87: "FF--", 89: "FF-B", 90: "F-BB", 91: "FF--", 92: "F---",
+          93: "FFF-", 94: "--FF", 95: "-FFF", 96: "FF--", 97: "----", 99: "BBBB", 100: "BBBB", 101: "B-FF", 102: "----",
+          103: "----", 104: "----", 105: "BBBB", 108: "FF--", 109: "-BFF", 113: "FBBB", 114: "B-FF", 115: "FFBB", 116: "FBFF",
+          119: "-F--", 120: "-FFF", 121: "FF-F", 122: "B-FF", 123: "-B--", 124: "---F", 125: "FF--", 127: "BBBB",
+          128: "BBFF", 132: "----", 133: "F---", 134: "----"}
 CELLS = ("top left", "top right", "bottom left", "bottom right")
 
 
@@ -195,7 +239,7 @@ def full_set():
             turn = bool(sum(upside_down(i) for i in raw) >= 2)
             sheet = Image.new("RGB", (1024, 1024), BG)
             for i, im in enumerate(raw):
-                c = cell(recolour(im), FULL, 512)
+                c = cell(recolour(im, cells[i]), FULL, 512)
                 sheet.paste(c.rotate(180) if turn else c, (i % 2 * 512, i // 2 * 512))
             name = f"{len(sheets) + 1:02}-{move.lower().replace(' ', '-')}-{n // 4 + 1}"
             sheet.save(out / f"{name}.png")
@@ -230,7 +274,82 @@ def full_set():
     print(len(sheets), "sheets,", sum(len(s["new"]) for s in sheets), "drawings, turned:", [s["sheet"] for s in sheets if s["turned"]])
 
 
+def second_set():
+    """The frames the first set left out or Marco rejected: missing.json, four to a sheet, numbered from 74."""
+    todo = json.loads((ROOT / "studio/characters/nina/ikemen/missing.json").read_text())
+    frames = todo["draw"] + [f for v in todo["rejected"].values() for f in v]
+    # the entrance is now: cap in her hand, puts it on, stance (no throw)
+    special = [["190-6", "190-5", "190-4", "190-3"], ["190-3", "190-2", "190-1", "190-0"], ["3110-6", "3110-7", "3110-6", "3110-7"],
+               ["3110-2", "3110-3", "3110-4", "3110-5"], ["3110-8", "3110-9", "3110-10", "3110-11"]]
+    used = {f for s in special for f in s} | {"190-7", "190-8", "190-9"}
+    rest = [f for f in frames if f not in used]
+    smear = [f for f in rest if f in SMEAR]
+    rest = [f for f in rest if f not in SMEAR]
+    groups = {}
+    for f in rest:
+        groups.setdefault(f.split("-")[0], []).append(f)
+    fours, tail = [], []
+    for fs in groups.values():
+        n = len(fs) // 4 * 4
+        fours += [fs[i:i + 4] for i in range(0, n, 4)]
+        tail += fs[n:]
+    fours += [tail[i:i + 4] for i in range(0, len(tail), 4)] + [smear[i:i + 4] for i in range(0, len(smear), 4)] + special
+    out, sheets, done = ROOT / "studio/outputs/last-fare/ikemen-set-2", [], set()
+    out.mkdir(parents=True, exist_ok=True)
+    for n, four in enumerate(fours, 74):
+        cells = (four * 4)[:4]
+        raw = [Image.open(KING / f"{f}.png") for f in cells]
+        turn = bool(sum(upside_down(i) for i in raw) >= 2) or cells[0] == "3110-6"
+        sheet = Image.new("RGB", (1024, 1024), BG)
+        for i, im in enumerate(raw):
+            c = cell(recolour(im, cells[i]), min(FULL, 500 / im.width), 512)
+            sheet.paste(c.rotate(180) if turn else c, (i % 2 * 512, i // 2 * 512))
+        new = [f for f in dict.fromkeys(four) if f not in done]
+        done |= set(new)
+        name = f"{n:03}-{'-'.join(dict.fromkeys(f.split('-')[0] for f in four))}"
+        sheet.save(out / f"{name}.png")
+        sheets.append({"sheet": name, "cells": cells, "new": new, "turned": turn, "smear": [f in SMEAR for f in cells]})
+    (out / "sheets.json").write_text("[\n" + ",\n".join(json.dumps(s) for s in sheets) + "\n]\n", encoding="utf-8")
+    look = ("jet-black 1950s wavy hair, a fitted yellow uniform jacket ending at the hips, no belt, long dark navy trousers, black driving "
+            "gloves, black low-heeled shoes")
+    cap = "a yellow flat-topped peaked cap with a black visor, "
+    concepts = {}
+    for n, s in enumerate(sheets, 74):
+        words = facing(n)
+        if n in LEGS_UP:
+            words += (" One or both legs are raised high: everything navy blue in the drawing is a trouser leg with a black shoe at its end, "
+                      "everything yellow is her jacket.")
+        where = [c for c, f in zip(CELLS, s["smear"]) if f]
+        if where:
+            words += (f" In the {' and '.join(where)} frames the kick is so fast that the kicking leg is a motion smear: below the knee the navy "
+                      "trouser leg thins to a sharp streak, then comes the black shoe, exactly as in the drawing. Leave the streak thin.")
+        on = " The cap is on her head in every frame."
+        if s["cells"][0] == "190-6":
+            on = (" She has one cap, a yellow flat-topped peaked cap with a black visor. In the two top frames she holds it out in her hand and "
+                  "her hair is uncovered. In the two bottom frames she is lifting it to her head to put it on.")
+        elif s["cells"][0] == "190-3":
+            on = (" In the top left frame she is putting on her yellow peaked cap with a black visor. In the other three frames it is on her head and her "
+                  "hand holds the visor. Her face shows below it, with eyes, nose and red lips.")
+        concepts[s["sheet"]] = {"reference": f"studio/outputs/last-fare/ikemen-set-2/{s['sheet']}.png", "text": (
+            f"This is an animation sheet: four frames of one fighter in one move. Redraw the fighter as dalvanina in all four frames, wearing "
+            f"{cap if on.startswith(' The cap') else ''}{look}. Keep every frame in its place, with exactly the same pose, limbs, size and "
+            f"direction.{words} Where the face is in profile or hidden, it stays so.{on} Smooth clean lines, no pixels. 1950s pulp poster "
+            "illustration, a few flat tones, dark outline. Plain light grey background, no shadow.")}
+    batch = json.loads((ROOT / "studio/batches/last-fare-ikemen-set-1.json").read_text(encoding="utf-8"))
+    batch.update(name="last-fare/last-fare-ikemen-set-2", concepts=concepts,
+                 note="Dalva's fighter, second set: the 237 frames the first one left out or Marco rejected, on 61 sheets.")
+    (ROOT / "studio/batches/last-fare-ikemen-set-2.json").write_text(json.dumps(batch, indent=1) + "\n", encoding="utf-8")
+    print(len(sheets), "sheets,", len(done), "drawings, turned:", [s["sheet"] for s in sheets if s["turned"]])
+
+
+LEGS_UP = {85, 97, 102, 103, 104, 119, 132, 133, 134}
+# Fast kicks where King's leg thins to a streak
+SMEAR = {"1201-2", "1201-3", "1201-5", "1201-6", "1201-8", "1231-0", "1231-2", "1231-3", "1231-5", "1231-6", "1231-8"}
+
+
 def main():
+    if "--second" in sys.argv:
+        return second_set()
     if "--all" in sys.argv:
         return full_set()
     OUT.mkdir(parents=True, exist_ok=True)
