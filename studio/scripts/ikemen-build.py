@@ -157,6 +157,67 @@ def palette(cells):
     return np.array(out[:31])
 
 
+# Frames of King's that Dalva already has a drawing for: frame -> (drawing, half turn?, the point both share, as a
+# part of King's width and height). The falls are the same picture in King too; the back flip borrows from Trap Shot's.
+REUSE = {f: (d, turn, (0, 0)) for d, turn, fs in [
+    ((5030, 20), False, [(5030, 30), (5031, 20), (5031, 30), (5032, 20), (5032, 30)]),
+    ((5030, 40), False, [(5031, 40), (5032, 40)]),
+    ((5030, 50), False, [(5031, 50), (5032, 50), (5060, 10), (5061, 10), (5062, 10)]),
+    ((5040, 10), False, [(5041, 10), (5042, 10)]),
+    ((5030, 20), True, [(5070, 20), (5071, 20), (5072, 20)])] for f in fs}
+REUSE |= {(715, 0): ((1200, 2), False, (0.5, 0.5)), (715, 1): ((1200, 3), False, (0, 1))}
+# in no state of hers: her stance, so that King can't turn up there either
+REUSE |= {f: ((0, 0), False, None) for f in [(5888, 0), (9020, 0), (9020, 1)]}
+
+
+def reuse(sprites, done, scale):
+    for f, (d, turn, at) in REUSE.items():
+        (kf, af), (kd, ad), (im, axis), k = sprites[f], sprites[d], done[d], scale[d]
+        if at:
+            # King's ground point of the new frame, seen in the picture the drawing was made from
+            p = [af[i] + (kd.size[i] - kf.size[i]) * at[i] for i in (0, 1)]
+            if turn:
+                p = [kd.size[i] - p[i] for i in (0, 1)]
+            axis = [axis[i] + (p[i] - ad[i]) * k for i in (0, 1)]
+            if turn:
+                im, axis = im.rotate(180), [im.size[i] - axis[i] for i in (0, 1)]
+        yield f, (im, (round(axis[0]), round(axis[1]))), k
+
+
+def portraits(sprites):
+    """The portrait Marco picked: select screen, life bar, and the gold flash behind a super finish."""
+    p = Image.open(sorted((LF / "last-fare-ikemen-art-1/v2/portrait").glob("*_.png"))[7]).convert("RGB")
+    out = {}
+    for key, box in {(9000, 0): (410, 60, 670, 320), (9000, 1): (290, 0, 790, 600), (9000, 2): (210, 0, 850, 590)}.items():
+        out[key] = (p.crop(box).resize(sprites[key][0].size, Image.LANCZOS).convert("RGBA"), sprites[key][1])
+    im, axis = sprites[8525, 0]
+    a = np.array(p.crop((210, 0, 820, 541)).resize(im.size, Image.LANCZOS)).astype(float)
+    v = (a @ [0.45, 0.45, 0.1]) / 255
+    v[a[..., 2] > a[..., 0] + 12] = 0  # the blue wall; the flash is added to the screen, so black is nothing
+    v = np.array(Image.fromarray((v * 255).astype("uint8")).filter(ImageFilter.GaussianBlur(1))) / 255
+    v = (v * 1.25).clip(0, 1)
+    edge = np.minimum(1, np.arange(im.height)[::-1] / 60)[:, None]
+    v = v * edge
+    gold = np.dstack([(v * 2.2).clip(0, 1), (v * 1.7 - 0.35).clip(0, 1), (v * 2.4 - 1.5).clip(0, 1)])
+    out[8525, 0] = (Image.fromarray(np.dstack([gold * 255, np.full(v.shape, 255)]).astype("uint8")), axis)
+    return out
+
+
+def left_of_king(sprites, king):
+    """Frames that still show King's own body: untouched, and with both her crimson and her skin or hair."""
+    left = []
+    for k, (im, _) in sprites.items():
+        if im is not king[k][0] or 1000 <= k[0] < 1010 or k[0] == 3115 or 8000 <= k[0] < 8900 and k[0] != 8525:
+            continue
+        a = np.array(im.convert("RGBA")).astype(int)
+        r, g, b, v = a[..., 0], a[..., 1], a[..., 2], a[..., 3] > 0
+        red = v & (r > g * 2.2) & (b >= g) & (g < 60) & (r > 70)
+        skin = v & (r > 200) & (g > 120) & (g < 225) & (b > 40) & (b < 180) & (r > b + 40)
+        if red.sum() > 25 and skin.sum() > 15 or k[0] in (8525, 9000):
+            left.append(k)
+    return left
+
+
 def recoloured(job):
     return guides().recolour(*job)
 
@@ -263,6 +324,11 @@ def main():
             done[a] = (im, (axis[0] + round((ka[0] - kb[0]) * k), axis[1] + round((ka[1] - kb[1]) * k)))
             scale[a] = k
             drawn.add(a)
+    for f, new, k in list(reuse(sprites, done, scale)):
+        done[f], scale[f] = new, k
+        drawn.add(f)
+    original = dict(sprites)
+    done.update(portraits(sprites))
     sprites.update(done)
     (OUT / "sprites.json").write_text(json.dumps({"sprites": info}, indent=1), encoding="utf-8")
 
@@ -275,6 +341,9 @@ def main():
         for key, im in zip(todo, pool.map(recoloured, [(sprites[k][0], "{}-{}".format(*k)) for k in todo], chunksize=16)):
             sprites[key] = (im, sprites[key][1])
 
+    left = left_of_king(sprites, original)
+    if left:
+        sys.exit(f"King still shows in {left}; nothing written")
     if not dalva.exists():
         shutil.copytree(king, dalva)
         (dalva / "King.def").rename(dalva / "Dalva.def")
