@@ -1,0 +1,103 @@
+{
+ "name": "last-fare/last-fare-ikemen-poses-1",
+ "workflow": "studio/workflows/qwen-edit-2511-2img-charlora.api.json",
+ "note": "Can Dalva be redrawn in King's hardest poses? king = frame as is, turned = upside-down frame rotated 180, grey = no colour.",
+ "batches_per_cell": 1,
+ "batch_size": 4,
+ "steps": 4,
+ "sampler": "euler",
+ "scheduler": "simple",
+ "negative": "",
+ "same_seeds": true,
+ "prefix": "",
+ "models": {
+  "v2-1500": {
+   "ckpt": "-",
+   "cfg": 1.0,
+   "char_lora": "dalva-v2.safetensors",
+   "char_lora_strength": 1.0
+  }
+ },
+ "concepts": {
+  "stance-king": {
+   "reference": "studio/outputs/last-fare/ikemen-guides/stance-king.png",
+   "reference2": "studio/outputs/last-fare/ikemen-guides/dalva.png",
+   "text": "Replace the figure in image 1 with dalvanina, the woman in image 2: standing in a fighting stance, both fists up, front knee bent, exactly the pose of the figure in image 1, same size, same place and same direction, full body in frame. She wears a yellow flat-topped peaked cap with a glossy black visor, firmly on her head, jet-black hair in 1950s waves, red lips, gold drop earrings, a fitted yellow uniform jacket, buttoned, with brass buttons and a white collar, long dark navy trousers, black driving gloves, black low-heeled shoes. Nothing of the original figure's clothes or hair remains. Plain light grey background, no shadow, nothing else in the picture. 1950s pulp magazine illustration, bold poster shading with a few flat tones, dark outline, dramatic light, no text."
+  },
+  "kick-king": {
+   "reference": "studio/outputs/last-fare/ikemen-guides/kick-king.png",
+   "reference2": "studio/outputs/last-fare/ikemen-guides/dalva.png",
+   "text": "Replace the figure in image 1 with dalvanina, the woman in image 2: standing on one leg, the other leg kicking high above her head, exactly the pose of the figure in image 1, same size, same place and same direction, full body in frame. She wears a yellow flat-topped peaked cap with a glossy black visor, firmly on her head, jet-black hair in 1950s waves, red lips, gold drop earrings, a fitted yellow uniform jacket, buttoned, with brass buttons and a white collar, long dark navy trousers, black driving gloves, black low-heeled shoes. Nothing of the original figure's clothes or hair remains. Plain light grey background, no shadow, nothing else in the picture. 1950s pulp magazine illustration, bold poster shading with a few flat tones, dark outline, dramatic light, no text."
+  },
+  "crouch-king": {
+   "reference": "studio/outputs/last-fare/ikemen-guides/crouch-king.png",
+   "reference2": "studio/outputs/last-fare/ikemen-guides/dalva.png",
+   "text": "Replace the figure in image 1 with dalvanina, the woman in image 2: crouching low with one knee on the ground, both fists up, exactly the pose of the figure in image 1, same size, same place and same direction, full body in frame. She wears a yellow flat-topped peaked cap with a glossy black visor, firmly on her head, jet-black hair in 1950s waves, red lips, gold drop earrings, a fitted yellow uniform jacket, buttoned, with brass buttons and a white collar, long dark navy trousers, black driving gloves, black low-heeled shoes. Nothing of the original figure's clothes or hair remains. Plain light grey background, no shadow, nothing else in the picture. 1950s pulp magazine illustration, bold poster shading with a few flat tones, dark outline, dramatic light, no text."
+  },
+  "tornado-king": {
+   "reference": "studio/outputs/last-fare/ikemen-guides/tornado-king.png",
+   "reference2": "studio/outputs/last-fare/ikemen-guides/dalva.png",
+   "text": "Replace the figure in image 1 with dalvanina, the woman in image 2: in the air in a spinning kick, seen from behind, one leg tucked and the other bent back, exactly the pose of the figure in image 1, same size, same place and same direction, full body in frame. She wears a yellow flat-topped peaked cap with a glossy black visor, firmly on her head, jet-black hair in 1950s waves, red lips, gold drop earrings, a fitted yellow uniform jacket, buttoned, with brass buttons and a white collar, long dark navy trousers, black driving gloves, black low-heeled shoes. Nothing of the original figure's clothes or hair remains. Plain light grey background, no shadow, nothing else in the picture. 1950s pulp magazine illustration, bold poster shading with a few flat tones, dark outline, dramatic light, no text."
+  },
+  "tornado-grey": {
+   "reference": "studio/outputs/last-fare/ikemen-guides/tornado-grey.png",
+   "reference2": "studio/outputs/last-fare/ikemen-guides/dalva.png",
+   "text": "Replace the figure in image 1 with dalvanina, the woman in image 2: in the air in a spinning kick, seen from behind, one leg tucked and the other bent back, exactly the pose of the figure in image 1, same size, same place and same direction, full body in frame. She wears a yellow flat-topped peaked cap with a glossy black visor, firmly on her head, jet-black hair in 1950s waves, red lips, gold drop earrings, a fitted yellow uniform jacket, buttoned, with brass buttons and a white collar, long dark navy trousers, black driving gloves, black low-heeled shoes. Nothing of the original figure's clothes or hair remains. Plain light grey background, no shadow, nothing else in the picture. 1950s pulp magazine illustration, bold poster shading with a few flat tones, dark outline, dramatic light, no text."
+  },
+  "lying-king": {
+   "reference": "studio/outputs/last-fare/ikemen-guides/lying-king.png",
+   "reference2": "studio/outputs/last-fare/ikemen-guides/dalva.png",
+   "text": "Replace the figure in image 1 with dalvanina, the woman in image 2: falling on her back, almost flat, head on the left, knees slightly bent, exactly the pose of the figure in image 1, same size, same place and same direction, full body in frame. She wears a yellow flat-topped peaked cap with a glossy black visor, firmly on her head, jet-black hair in 1950s waves, red lips, gold drop earrings, a fitted yellow uniform jacket, buttoned, with brass buttons and a white collar, long dark navy trousers, black driving gloves, black low-heeled shoes. Nothing of the original figure's clothes or hair remains. Plain light grey background, no shadow, nothing else in the picture. 1950s pulp magazine illustration, bold poster shading with a few flat tones, dark outline, dramatic light, no text."
+  },
+  "handstand-king": {
+   "reference": "studio/outputs/last-fare/ikemen-guides/handstand-king.png",
+   "reference2": "studio/outputs/last-fare/ikemen-guides/dalva.png",
+   "text": "Replace the figure in image 1 with dalvanina, the woman in image 2: upside down in a handstand, legs together pointing up, hands on the ground, seen from behind, exactly the pose of the figure in image 1, same size, same place and same direction, full body in frame. She wears a yellow flat-topped peaked cap with a glossy black visor, firmly on her head, jet-black hair in 1950s waves, red lips, gold drop earrings, a fitted yellow uniform jacket, buttoned, with brass buttons and a white collar, long dark navy trousers, black driving gloves, black low-heeled shoes. Nothing of the original figure's clothes or hair remains. Plain light grey background, no shadow, nothing else in the picture. 1950s pulp magazine illustration, bold poster shading with a few flat tones, dark outline, dramatic light, no text."
+  },
+  "handstand-turned": {
+   "reference": "studio/outputs/last-fare/ikemen-guides/handstand-turned.png",
+   "reference2": "studio/outputs/last-fare/ikemen-guides/dalva.png",
+   "text": "Replace the figure in image 1 with dalvanina, the woman in image 2: exactly the pose of the figure in image 1, same size, same place and same direction, full body in frame. She wears a yellow flat-topped peaked cap with a glossy black visor, firmly on her head, jet-black hair in 1950s waves, red lips, gold drop earrings, a fitted yellow uniform jacket, buttoned, with brass buttons and a white collar, long dark navy trousers, black driving gloves, black low-heeled shoes. Nothing of the original figure's clothes or hair remains. Plain light grey background, no shadow, nothing else in the picture. 1950s pulp magazine illustration, bold poster shading with a few flat tones, dark outline, dramatic light, no text."
+  },
+  "handstand-grey": {
+   "reference": "studio/outputs/last-fare/ikemen-guides/handstand-grey.png",
+   "reference2": "studio/outputs/last-fare/ikemen-guides/dalva.png",
+   "text": "Replace the figure in image 1 with dalvanina, the woman in image 2: upside down in a handstand, legs together pointing up, hands on the ground, seen from behind, exactly the pose of the figure in image 1, same size, same place and same direction, full body in frame. She wears a yellow flat-topped peaked cap with a glossy black visor, firmly on her head, jet-black hair in 1950s waves, red lips, gold drop earrings, a fitted yellow uniform jacket, buttoned, with brass buttons and a white collar, long dark navy trousers, black driving gloves, black low-heeled shoes. Nothing of the original figure's clothes or hair remains. Plain light grey background, no shadow, nothing else in the picture. 1950s pulp magazine illustration, bold poster shading with a few flat tones, dark outline, dramatic light, no text."
+  },
+  "headfall-king": {
+   "reference": "studio/outputs/last-fare/ikemen-guides/headfall-king.png",
+   "reference2": "studio/outputs/last-fare/ikemen-guides/dalva.png",
+   "text": "Replace the figure in image 1 with dalvanina, the woman in image 2: falling head first, body vertical and upside down, legs pointing up, arms at her sides, exactly the pose of the figure in image 1, same size, same place and same direction, full body in frame. She wears a yellow flat-topped peaked cap with a glossy black visor, firmly on her head, jet-black hair in 1950s waves, red lips, gold drop earrings, a fitted yellow uniform jacket, buttoned, with brass buttons and a white collar, long dark navy trousers, black driving gloves, black low-heeled shoes. Nothing of the original figure's clothes or hair remains. Plain light grey background, no shadow, nothing else in the picture. 1950s pulp magazine illustration, bold poster shading with a few flat tones, dark outline, dramatic light, no text."
+  },
+  "headfall-turned": {
+   "reference": "studio/outputs/last-fare/ikemen-guides/headfall-turned.png",
+   "reference2": "studio/outputs/last-fare/ikemen-guides/dalva.png",
+   "text": "Replace the figure in image 1 with dalvanina, the woman in image 2: exactly the pose of the figure in image 1, same size, same place and same direction, full body in frame. She wears a yellow flat-topped peaked cap with a glossy black visor, firmly on her head, jet-black hair in 1950s waves, red lips, gold drop earrings, a fitted yellow uniform jacket, buttoned, with brass buttons and a white collar, long dark navy trousers, black driving gloves, black low-heeled shoes. Nothing of the original figure's clothes or hair remains. Plain light grey background, no shadow, nothing else in the picture. 1950s pulp magazine illustration, bold poster shading with a few flat tones, dark outline, dramatic light, no text."
+  },
+  "flip-king": {
+   "reference": "studio/outputs/last-fare/ikemen-guides/flip-king.png",
+   "reference2": "studio/outputs/last-fare/ikemen-guides/dalva.png",
+   "text": "Replace the figure in image 1 with dalvanina, the woman in image 2: upside down in the middle of a somersault, legs up, arms folded near her head, exactly the pose of the figure in image 1, same size, same place and same direction, full body in frame. She wears a yellow flat-topped peaked cap with a glossy black visor, firmly on her head, jet-black hair in 1950s waves, red lips, gold drop earrings, a fitted yellow uniform jacket, buttoned, with brass buttons and a white collar, long dark navy trousers, black driving gloves, black low-heeled shoes. Nothing of the original figure's clothes or hair remains. Plain light grey background, no shadow, nothing else in the picture. 1950s pulp magazine illustration, bold poster shading with a few flat tones, dark outline, dramatic light, no text."
+  },
+  "flip-turned": {
+   "reference": "studio/outputs/last-fare/ikemen-guides/flip-turned.png",
+   "reference2": "studio/outputs/last-fare/ikemen-guides/dalva.png",
+   "text": "Replace the figure in image 1 with dalvanina, the woman in image 2: exactly the pose of the figure in image 1, same size, same place and same direction, full body in frame. She wears a yellow flat-topped peaked cap with a glossy black visor, firmly on her head, jet-black hair in 1950s waves, red lips, gold drop earrings, a fitted yellow uniform jacket, buttoned, with brass buttons and a white collar, long dark navy trousers, black driving gloves, black low-heeled shoes. Nothing of the original figure's clothes or hair remains. Plain light grey background, no shadow, nothing else in the picture. 1950s pulp magazine illustration, bold poster shading with a few flat tones, dark outline, dramatic light, no text."
+  },
+  "flash-king": {
+   "reference": "studio/outputs/last-fare/ikemen-guides/flash-king.png",
+   "reference2": "studio/outputs/last-fare/ikemen-guides/dalva.png",
+   "text": "Replace the figure in image 1 with dalvanina, the woman in image 2: upside down in a cartwheel kick, legs spread wide in the air, one hand near the ground, exactly the pose of the figure in image 1, same size, same place and same direction, full body in frame. She wears a yellow flat-topped peaked cap with a glossy black visor, firmly on her head, jet-black hair in 1950s waves, red lips, gold drop earrings, a fitted yellow uniform jacket, buttoned, with brass buttons and a white collar, long dark navy trousers, black driving gloves, black low-heeled shoes. Nothing of the original figure's clothes or hair remains. Plain light grey background, no shadow, nothing else in the picture. 1950s pulp magazine illustration, bold poster shading with a few flat tones, dark outline, dramatic light, no text."
+  },
+  "flash-turned": {
+   "reference": "studio/outputs/last-fare/ikemen-guides/flash-turned.png",
+   "reference2": "studio/outputs/last-fare/ikemen-guides/dalva.png",
+   "text": "Replace the figure in image 1 with dalvanina, the woman in image 2: exactly the pose of the figure in image 1, same size, same place and same direction, full body in frame. She wears a yellow flat-topped peaked cap with a glossy black visor, firmly on her head, jet-black hair in 1950s waves, red lips, gold drop earrings, a fitted yellow uniform jacket, buttoned, with brass buttons and a white collar, long dark navy trousers, black driving gloves, black low-heeled shoes. Nothing of the original figure's clothes or hair remains. Plain light grey background, no shadow, nothing else in the picture. 1950s pulp magazine illustration, bold poster shading with a few flat tones, dark outline, dramatic light, no text."
+  },
+  "flash-grey": {
+   "reference": "studio/outputs/last-fare/ikemen-guides/flash-grey.png",
+   "reference2": "studio/outputs/last-fare/ikemen-guides/dalva.png",
+   "text": "Replace the figure in image 1 with dalvanina, the woman in image 2: upside down in a cartwheel kick, legs spread wide in the air, one hand near the ground, exactly the pose of the figure in image 1, same size, same place and same direction, full body in frame. She wears a yellow flat-topped peaked cap with a glossy black visor, firmly on her head, jet-black hair in 1950s waves, red lips, gold drop earrings, a fitted yellow uniform jacket, buttoned, with brass buttons and a white collar, long dark navy trousers, black driving gloves, black low-heeled shoes. Nothing of the original figure's clothes or hair remains. Plain light grey background, no shadow, nothing else in the picture. 1950s pulp magazine illustration, bold poster shading with a few flat tones, dark outline, dramatic light, no text."
+  }
+ }
+}
