@@ -1,0 +1,180 @@
+From 191f6d55925c4076747f6ce02f15975401e32551 Mon Sep 17 00:00:00 2001
+From: MarcoAAlmeida <marcoalmeida.dev.br@gmail.com>
+Date: Sat, 26 Dec 2026 20:49:27 -0300
+Subject: [PATCH] Made the browser build faster: STREAM_DRAW for sprite
+ corners, music decoded as it plays, faster 256-colour pictures, pacing by
+ screen refresh
+
+Also: touch controls only on touch screens, and the page named Pulp Fight.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+---
+ engine/src/gl_js.go         |  1 +
+ engine/src/image.go         | 18 +++++++++++++++++-
+ engine/src/render_webgl2.go |  4 +++-
+ engine/src/sound.go         | 17 ++++++++++++++++-
+ engine/src/system.go        | 13 ++++++++++++-
+ web/index.html              |  2 +-
+ web/touch.js                |  4 +---
+ 7 files changed, 51 insertions(+), 8 deletions(-)
+
+diff --git a/engine/src/gl_js.go b/engine/src/gl_js.go
+index 5c21fab9..6c073c1e 100644
+--- a/engine/src/gl_js.go
++++ b/engine/src/gl_js.go
+@@ -95,6 +95,7 @@ const (
+ 	gl_ARRAY_BUFFER                = 0x8892
+ 	gl_ELEMENT_ARRAY_BUFFER        = 0x8893
+ 	gl_STATIC_DRAW                 = 0x88E4
++	gl_STREAM_DRAW                 = 0x88E0
+ 	gl_DYNAMIC_DRAW                = 0x88E8
+ 	gl_FRAMEBUFFER                 = 0x8D40
+ 	gl_READ_FRAMEBUFFER            = 0x8CA8
+diff --git a/engine/src/image.go b/engine/src/image.go
+index b428b58e..b8575e1b 100644
+--- a/engine/src/image.go
++++ b/engine/src/image.go
+@@ -1240,7 +1240,23 @@ func (s *Sprite) readV2(f io.ReadSeeker, offset int64, datasize uint32) error {
+ 			rect = img.Bounds()
+ 			rgba, ok = img.(*image.RGBA)
+ 
+-			if !ok {
++			if pi, isPal := img.(*image.Paletted); isPal {
++				// Much faster than draw.Draw, which converts pixel by pixel
++				// through the color interfaces.
++				var lut [256][4]uint8
++				for i, c := range pi.Palette {
++					r, g, b, a := c.RGBA()
++					lut[i] = [4]uint8{uint8(r >> 8), uint8(g >> 8), uint8(b >> 8), uint8(a >> 8)}
++				}
++				rgba = image.NewRGBA(rect)
++				for y := 0; y < rect.Dy(); y++ {
++					row := pi.Pix[y*pi.Stride : y*pi.Stride+rect.Dx()]
++					out := rgba.Pix[y*rgba.Stride : y*rgba.Stride+4*rect.Dx()]
++					for x, i := range row {
++						copy(out[4*x:4*x+4], lut[i][:])
++					}
++				}
++			} else if !ok {
+ 				rgba = image.NewRGBA(rect)
+ 				draw.Draw(rgba, rect, img, rect.Min, draw.Src)
+ 			}
+diff --git a/engine/src/render_webgl2.go b/engine/src/render_webgl2.go
+index d15cea84..941b74db 100644
+--- a/engine/src/render_webgl2.go
++++ b/engine/src/render_webgl2.go
+@@ -1652,7 +1652,9 @@ func (r *Renderer_WebGL2) SetModelTexture(name string, tex Texture) {
+ func (r *Renderer_WebGL2) SetVertexData(values ...float32) {
+ 	data := f32.Bytes(binary.LittleEndian, values...)
+ 	glBindBuffer(gl_ARRAY_BUFFER, r.vertexBuffer)
+-	glBufferData(gl_ARRAY_BUFFER, data, gl_STATIC_DRAW)
++	// Rewritten for every sprite. As STATIC_DRAW, Chrome on Windows waits for
++	// the GPU at each rewrite: 25 fps instead of 60 in a fight.
++	glBufferData(gl_ARRAY_BUFFER, data, gl_STREAM_DRAW)
+ }
+ 
+ func (r *Renderer_WebGL2) SetModelVertexData(bufferIndex uint32, values []byte) {
+diff --git a/engine/src/sound.go b/engine/src/sound.go
+index 48a702c8..6fb4f4f0 100644
+--- a/engine/src/sound.go
++++ b/engine/src/sound.go
+@@ -8,6 +8,7 @@ import (
+ 	"io"
+ 	"math"
+ 	"os"
++	"runtime"
+ 	"sync"
+ 
+ 	"github.com/gopxl/beep/v2"
+@@ -331,6 +332,11 @@ func (bgm *Bgm) Stop() {
+ 	bgm.pauseVolumeApplied = false
+ }
+ 
++// memFile is a file already read into memory.
++type memFile struct{ *bytes.Reader }
++
++func (memFile) Close() error { return nil }
++
+ func (bgm *Bgm) Open(filename string, loop, bgmVolume, bgmLoopStart, bgmLoopEnd, startPosition int, freqmul float32, loopcount int) {
+ 	// Right away, cancel any running goroutines.
+ 	bgm.mu.Lock()
+@@ -364,6 +370,14 @@ func (bgm *Bgm) Open(filename string, loop, bgmVolume, bgmLoopStart, bgmLoopEnd,
+ 		LogMessage("Failed to open BGM: %v", err)
+ 		return
+ 	}
++	// Read the song once: the decoders ask for a few bytes at a time, and in
++	// the browser each request is a slow call out of WebAssembly.
++	if data, rerr := io.ReadAll(f); rerr == nil {
++		f.Close()
++		f = memFile{bytes.NewReader(data)}
++	} else {
++		f.Seek(0, io.SeekStart)
++	}
+ 	var format beep.Format
+ 	if HasExtension(bgm.filename, ".ogg") {
+ 		bgm.streamer, format, err = vorbis.Decode(f)
+@@ -438,7 +452,8 @@ func (bgm *Bgm) Open(filename string, loop, bgmVolume, bgmLoopStart, bgmLoopEnd,
+ 	speaker.Play(bgm.ctrl)
+ 
+ 	// Handle the RAM swap in the background (only for looped BGM and only if the user enabled it)
+-	if lc != 0 && sys.cfg.Sound.BGMRAMBuffer && bgm.format != "xmp" {
++	// Never in the browser: there is one thread, so this would freeze the game for seconds.
++	if lc != 0 && runtime.GOOS != "js" && sys.cfg.Sound.BGMRAMBuffer && bgm.format != "xmp" {
+ 		// go func(ctx context.Context) {
+ 		// Changing this to SafeGo should be safe because ctx has already been captured above
+ 		SafeGo(func() {
+diff --git a/engine/src/system.go b/engine/src/system.go
+index faf65762..434c769f 100644
+--- a/engine/src/system.go
++++ b/engine/src/system.go
+@@ -822,7 +822,18 @@ func (s *System) await(fps int) bool {
+ 
+ 	switch {
+ 	case diff >= 0 && diff < waitDuration+2*time.Millisecond:
+-		time.Sleep(diff)
++		if runtime.GOOS == "js" {
++			// Wait by screen refreshes, never by timer: a timer ends in the
++			// middle of a refresh, the work then runs past the next one, and
++			// a 60 Hz screen shows 30 frames. 5 ms of slack still paces
++			// 90, 120 and 144 Hz screens.
++			for due := now.Add(diff); time.Until(due) > 5*time.Millisecond; {
++				s.window.SwapBuffers()
++			}
++			now = time.Now()
++		} else {
++			time.Sleep(diff)
++		}
+ 		fallthrough
+ 	case now.Sub(s.redrawWait.lastDraw) > 250*time.Millisecond:
+ 		fallthrough
+diff --git a/web/index.html b/web/index.html
+index f7bc2b7c..6326f33d 100644
+--- a/web/index.html
++++ b/web/index.html
+@@ -3,7 +3,7 @@
+ <head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+-<title>Ikemen GO</title>
++<title>Pulp Fight</title>
+ <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2016%2016'%3E%3Crect%20width='16'%20height='16'%20rx='3'%20fill='%23000'/%3E%3Cpath%20d='M4%203h3v10H4zM9%203h3v10H9z'%20fill='%23e33'/%3E%3C/svg%3E">
+ <!-- Installable / fullscreen on mobile: manifest for Android home-screen +
+      fullscreen; apple-* tags for iPhone (which lacks element fullscreen) so
+diff --git a/web/touch.js b/web/touch.js
+index 12ef7dab..1a8801b0 100644
+--- a/web/touch.js
++++ b/web/touch.js
+@@ -50,9 +50,7 @@
+ 
+ 	const HIDDEN_LS_KEY = "ikemen.touch.hidden";
+ 	const isTouchDevice = () =>
+-		(window.matchMedia && window.matchMedia("(pointer: coarse)").matches) ||
+-		"ontouchstart" in window ||
+-		(navigator.maxTouchPoints || 0) > 0;
++		!!window.matchMedia && window.matchMedia("(pointer: coarse)").matches; // not on laptops that also have a touch screen
+ 
+ 	// ---- synthetic key dispatch (refcounted so overlapping sources never
+ 	// emit unbalanced keydown/keyup pairs) --------------------------------
+-- 
+2.53.0.windows.2
+
