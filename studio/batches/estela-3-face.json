@@ -1,0 +1,33 @@
+{
+ "name": "last-fare/estela-3-face",
+ "workflow": "studio/workflows/qwen-edit-2511.api.json",
+ "batches_per_cell": 1,
+ "steps": 4,
+ "sampler": "euler",
+ "scheduler": "simple",
+ "negative": "",
+ "same_seeds": true,
+ "prefix": "",
+ "models": {
+  "qwen": {
+   "ckpt": "-",
+   "cfg": 1.0
+  }
+ },
+ "batch_size": 4,
+ "concepts": {
+  "fifty": {
+   "reference": "studio/characters/estela/face-b.png",
+   "text": "Repaint this woman as a distinguished lady of fifty: crow's feet, deep smile lines, hooded eyelids, hollow cheeks, a sharp jaw, a lined neck, thinner lips. Keep her sly sideways look, red lips, star-shaped diamond earrings, the cigarette, the background and the loose 1950s gouache painting style with visible brushstrokes. No smooth skin, no photo-realism, no signature."
+  },
+  "fifty-five": {
+   "reference": "studio/characters/estela/face-b.png",
+   "text": "Repaint this woman as a distinguished lady of fifty-five: a thin, gaunt, severe face, sharp cheekbones over hollow cheeks, clear crow's feet, deep smile lines, bags under hooded eyes, loose skin and lines on the neck, thinner lips. Keep her sly sideways look, red lips, star-shaped diamond earrings, the cigarette, the background and the loose 1950s gouache painting style with visible brushstrokes. No smooth skin, no photo-realism, no signature."
+  },
+  "fifty-five-hair": {
+   "reference": "studio/characters/estela/face-b.png",
+   "text": "Repaint this woman as a distinguished lady of fifty-five: a thin, gaunt, severe face, sharp cheekbones over hollow cheeks, clear crow's feet, deep smile lines, bags under hooded eyes, loose skin and lines on the neck, thinner lips. Change her hair to a shorter, neatly set matron's hairstyle, ash blonde with silver at the temples. Keep her sly sideways look, red lips, star-shaped diamond earrings, the cigarette, the background and the loose 1950s gouache painting style with visible brushstrokes. No smooth skin, no photo-realism, no signature."
+  }
+ },
+ "note": "The approved portrait pushed much further: bone structure, skin and hair, not just lines."
+}

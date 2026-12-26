@@ -10,6 +10,7 @@ Started 2026-12-26. No master image yet: the four picks below show slightly diff
 - Sexy, but never overtly: cut, posture and gaze do it, not bare skin.
 - Star-shaped diamond earrings with every outfit (approved 2026-12-26): the clue to the column, in plain sight. (The brooch tried in
   run 1 came out in none of the picks; the evening pick has a star earring.)
+- Slim but clearly older: thin, sharp and severe. Silver temples, shorter set hair (Marco, 2026-12-26).
 - Dresses by preference. Several outfits, one of them riding gear with riding boots, for fighting.
 
 ## Picks (Marco, 2026-12-26, run 1)
@@ -30,6 +31,8 @@ Started 2026-12-26. No master image yet: the four picks below show slightly diff
 | Evening | strapless petrol-blue and black velvet gown |
 
 ## Prompt rules
-- Age her once, on the portrait. After that leave age out of every edit: repeating it made Dalva look 55.
+- Run 2 was rejected (Marco, 2026-12-26): too young, too fit, "not exactly a lady, this is a girl", no older than 30.
+- Ageing only her face, mildly, fails. The models make women young: ask for 55 to get 45, and describe the whole
+  body, hair and posture, never a pin-up pose.
 - Batches: `studio/batches/estela-1-krea.json`, `estela-1-sdxl.json`.
-- Next: `estela-2-face.json` (age the portrait), then `estela-2-outfits.json` (that face on every outfit).
+- Next: `estela-3-sdxl.json`, `estela-3-face.json`, `estela-3-body.json`.

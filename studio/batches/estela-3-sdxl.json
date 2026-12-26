@@ -1,0 +1,35 @@
+{
+ "workflow": "studio/workflows/sdxl-lora.api.json",
+ "batches_per_cell": 1,
+ "width": 832,
+ "height": 1216,
+ "same_seeds": true,
+ "steps": 30,
+ "sampler": "dpmpp_2m",
+ "scheduler": "karras",
+ "prefix": "a tasteful, fully clothed, family-friendly illustration, pulp cover art, 1950s pulp magazine cover painting, gouache and oil paint, visible brushstrokes, realistic proportions, ",
+ "name": "last-fare/estela-3-sdxl",
+ "seed_base": 20261227,
+ "batch_size": 4,
+ "note": "Estela redrawn from nothing as a mature lady, not an aged girl. Two LoRA strengths: the LoRA itself pulls towards young pin-ups.",
+ "negative": "nsfw, nudity, naked, cleavage, large breasts, lingerie, suggestive, gore, blood, anime, manga, cartoon, cel shading, chibi, 3d render, photograph, text, watermark, signature, logo, blurry, deformed, bad hands, border, frame, canvas edge, young woman, girl, teenager, twenties, smooth skin, round cheeks, hourglass figure, curvy, fashion model, pin-up, bare shoulders, yellow clothes",
+ "models": {
+  "lora-080": {
+   "ckpt": "sd_xl_base_1.0.safetensors",
+   "cfg": 7.0,
+   "lora": "Pulp_Cover_Art.safetensors",
+   "lora_strength": 0.8
+  },
+  "lora-055": {
+   "ckpt": "sd_xl_base_1.0.safetensors",
+   "cfg": 7.0,
+   "lora": "Pulp_Cover_Art.safetensors",
+   "lora_strength": 0.55
+  }
+ },
+ "concepts": {
+  "portrait": "head and shoulders portrait of a stately, distinguished blonde lady of fifty-five, mature face with crow's feet, deep smile lines, hollow cheeks, sharp cheekbones, thin lips, a lined neck and hooded eyes, ash-blonde hair with silver at the temples in a short set 1950s matron hairstyle, dark red lipstick, star-shaped diamond earrings, a thin, bony, angular older figure with narrow shoulders and a flat chest, severe and elegant, a cool, bitter half-smile, sideways glance, a petrol-blue tailored suit jacket, holding a cigarette, a newspaper office at night",
+  "day-full": "full body, head to toe, shoes visible, a stately, distinguished blonde lady of fifty-five, mature face with crow's feet, deep smile lines, hollow cheeks, sharp cheekbones, thin lips, a lined neck and hooded eyes, ash-blonde hair with silver at the temples in a short set 1950s matron hairstyle, dark red lipstick, star-shaped diamond earrings, a thin, bony, angular older figure with narrow shoulders and a flat chest, severe and elegant, standing upright with her handbag on her arm, a petrol-blue long-sleeved wool dress with a high collar and black belt, mid-calf, black heels, plain grey background",
+  "typewriter": "a stately, distinguished blonde lady of fifty-five, mature face with crow's feet, deep smile lines, hollow cheeks, sharp cheekbones, thin lips, a lined neck and hooded eyes, ash-blonde hair with silver at the temples in a short set 1950s matron hairstyle, dark red lipstick, star-shaped diamond earrings, a thin, bony, angular older figure with narrow shoulders and a flat chest, severe and elegant, sitting behind a desk at a typewriter, a cigarette in her hand, a petrol-blue tailored suit, reading glasses on a chain, looking up with a cold stare, a newspaper office at night"
+ }
+}

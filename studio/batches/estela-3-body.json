@@ -1,0 +1,33 @@
+{
+ "name": "last-fare/estela-3-body",
+ "workflow": "studio/workflows/qwen-edit-2511.api.json",
+ "batches_per_cell": 1,
+ "steps": 4,
+ "sampler": "euler",
+ "scheduler": "simple",
+ "negative": "",
+ "same_seeds": true,
+ "prefix": "",
+ "models": {
+  "qwen": {
+   "ckpt": "-",
+   "cfg": 1.0
+  }
+ },
+ "batch_size": 4,
+ "concepts": {
+  "day": {
+   "reference": "studio/outputs/last-fare/estela-2-outfits/qwen/day-b/day-b_00001_.png",
+   "text": "Repaint this woman in the same petrol-blue dress with the black belt, but without the slit. Give her the body and face of a distinguished lady of fifty-five: a thin, bony, angular older figure with a straight waist, flat chest and thin legs, no hourglass curves; a gaunt face with hollow cheeks, deep smile lines, crow's feet, hooded eyes and a lined neck, ash-blonde hair with silver at the temples in a short set hairstyle. Upright, severe, dignified posture, not a model pose. Full body, both feet inside the picture. Keep the star-shaped diamond earrings, the plain grey background and the loose 1950s gouache painting style with visible brushstrokes. No photo-realism, no signature."
+  },
+  "riding-breeches": {
+   "reference": "studio/outputs/last-fare/estela-2-outfits/qwen/riding-breeches-b/riding-breeches-b_00001_.png",
+   "text": "Repaint this woman in the same petrol-blue riding jacket, white scarf, cream breeches and black riding boots, with riding gloves. Give her the body and face of a distinguished lady of fifty-five: a thin, bony, angular older figure with a straight waist, flat chest and thin legs, no hourglass curves; a gaunt face with hollow cheeks, deep smile lines, crow's feet, hooded eyes and a lined neck, ash-blonde hair with silver at the temples in a short set hairstyle. Upright, severe, dignified posture, not a model pose. Full body, both feet inside the picture. Keep the star-shaped diamond earrings, the plain grey background and the loose 1950s gouache painting style with visible brushstrokes. No photo-realism, no signature."
+  },
+  "evening": {
+   "reference": "studio/outputs/last-fare/estela-2-outfits/qwen/evening-b/evening-b_00001_.png",
+   "text": "Repaint this woman in a black velvet evening gown with long sleeves and a petrol-blue satin stole over her shoulders, holding a cigarette holder. Give her the body and face of a distinguished lady of fifty-five: a thin, bony, angular older figure with a straight waist, flat chest and thin legs, no hourglass curves; a gaunt face with hollow cheeks, deep smile lines, crow's feet, hooded eyes and a lined neck, ash-blonde hair with silver at the temples in a short set hairstyle. Upright, severe, dignified posture, not a model pose. Full body, both feet inside the picture. Keep the star-shaped diamond earrings, the plain grey background and the loose 1950s gouache painting style with visible brushstrokes. No photo-realism, no signature."
+  }
+ },
+ "note": "Age the whole figure, and make the clothes a lady's: no high slit, shoulders covered."
+}
