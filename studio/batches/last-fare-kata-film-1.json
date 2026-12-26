@@ -1,0 +1,65 @@
+{
+ "name": "last-fare/kata-film-1",
+ "note": "King and Dalva's kata: six moves that join end to start, and loop.",
+ "workflow": "studio/workflows/wan22-flf.api.json",
+ "width": 1280,
+ "height": 688,
+ "frames": 33,
+ "negative": "camera movement, zoom, morphing, extra limbs, extra people, blurry, text, photo, 3d render",
+ "clips": {
+  "1-block": {
+   "start": "studio/outputs/last-fare/kata-film/defense-1.png",
+   "end": "studio/outputs/last-fare/kata-film/defense-2.png",
+   "prompt": "Hand-painted 1950s pulp comic animation, bold outlines. Two women practise a kata side by side on a wooden pier at dawn, in perfect unison: a blonde woman in a crimson vest on the left, a dark-haired woman in a yellow jacket and yellow cap on the right. They lift the front knee and raise their forearms to block. Fast, crisp, controlled martial arts movement, both at the same moment. Hair and clothes move a little. The camera is locked, the taxi, pier, sea and sky stay still.",
+   "seeds": [
+    1,
+    2
+   ]
+  },
+  "2-guard": {
+   "start": "studio/outputs/last-fare/kata-film/defense-2.png",
+   "end": "studio/outputs/last-fare/kata-film/punch-1.png",
+   "prompt": "Hand-painted 1950s pulp comic animation, bold outlines. Two women practise a kata side by side on a wooden pier at dawn, in perfect unison: a blonde woman in a crimson vest on the left, a dark-haired woman in a yellow jacket and yellow cap on the right. They put the foot down and pull the fists back into guard. Fast, crisp, controlled martial arts movement, both at the same moment. Hair and clothes move a little. The camera is locked, the taxi, pier, sea and sky stay still.",
+   "seeds": [
+    1,
+    2
+   ]
+  },
+  "3-punch": {
+   "start": "studio/outputs/last-fare/kata-film/punch-1.png",
+   "end": "studio/outputs/last-fare/kata-film/punch-2.png",
+   "prompt": "Hand-painted 1950s pulp comic animation, bold outlines. Two women practise a kata side by side on a wooden pier at dawn, in perfect unison: a blonde woman in a crimson vest on the left, a dark-haired woman in a yellow jacket and yellow cap on the right. They punch straight to the right with a stretched arm. Fast, crisp, controlled martial arts movement, both at the same moment. Hair and clothes move a little. The camera is locked, the taxi, pier, sea and sky stay still.",
+   "seeds": [
+    1,
+    2
+   ]
+  },
+  "4-chamber": {
+   "start": "studio/outputs/last-fare/kata-film/punch-2.png",
+   "end": "studio/outputs/last-fare/kata-film/kick-1.png",
+   "prompt": "Hand-painted 1950s pulp comic animation, bold outlines. Two women practise a kata side by side on a wooden pier at dawn, in perfect unison: a blonde woman in a crimson vest on the left, a dark-haired woman in a yellow jacket and yellow cap on the right. They pull the arm back and lift one knee high to the chest. Fast, crisp, controlled martial arts movement, both at the same moment. Hair and clothes move a little. The camera is locked, the taxi, pier, sea and sky stay still.",
+   "seeds": [
+    1,
+    2
+   ]
+  },
+  "5-kick": {
+   "start": "studio/outputs/last-fare/kata-film/kick-1.png",
+   "end": "studio/outputs/last-fare/kata-film/kick-2.png",
+   "prompt": "Hand-painted 1950s pulp comic animation, bold outlines. Two women practise a kata side by side on a wooden pier at dawn, in perfect unison: a blonde woman in a crimson vest on the left, a dark-haired woman in a yellow jacket and yellow cap on the right. They snap the raised leg out into a high kick to the right. Fast, crisp, controlled martial arts movement, both at the same moment. Hair and clothes move a little. The camera is locked, the taxi, pier, sea and sky stay still.",
+   "seeds": [
+    1,
+    2
+   ]
+  },
+  "6-return": {
+   "start": "studio/outputs/last-fare/kata-film/kick-2.png",
+   "end": "studio/outputs/last-fare/kata-film/defense-1.png",
+   "prompt": "Hand-painted 1950s pulp comic animation, bold outlines. Two women practise a kata side by side on a wooden pier at dawn, in perfect unison: a blonde woman in a crimson vest on the left, a dark-haired woman in a yellow jacket and yellow cap on the right. They bring the leg down and return to the fighting stance. Fast, crisp, controlled martial arts movement, both at the same moment. Hair and clothes move a little. The camera is locked, the taxi, pier, sea and sky stay still.",
+   "seeds": [
+    1,
+    2
+   ]
+  }
+ }
+}
