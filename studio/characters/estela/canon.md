@@ -1,6 +1,6 @@
 # Estela Vidal (Dalva's archnemesis)
 
-Started 2026-12-26. No master image yet.
+Started 2026-12-26. No master image yet: the four picks below show slightly different women.
 
 ## Who she is (decided by Marco)
 - About 45, blonde. A rival reporter, more experienced than Dalva (35) and envious of her youth.
@@ -8,20 +8,28 @@ Started 2026-12-26. No master image yet.
 - She secretly writes the column "Estrela Vésper". Only the newspaper's owner (no name yet) knows.
 - Classy, clever and bitter. She smokes.
 - Sexy, but never overtly: cut, posture and gaze do it, not bare skin.
+- Star-shaped diamond earrings with every outfit (approved 2026-12-26): the clue to the column, in plain sight. (The brooch tried in
+  run 1 came out in none of the picks; the evening pick has a star earring.)
 - Dresses by preference. Several outfits, one of them riding gear with riding boots, for fighting.
 
+## Picks (Marco, 2026-12-26, run 1)
+- `picks/portrait.png` (B1.3), `picks/day.png` (B2.2), `picks/riding.png` (B3.2), `picks/evening.png` (B4.3).
+- All from Dalva's recipe: SDXL 1.0 base + Pulp Cover Art 0.8, dpmpp_2m karras, CFG 7, 30 steps, 832x1216.
+- Krea 2 was rejected: too photo-realistic, and she looked too young. Keep the loose, visible brushwork.
+
 ## Proposed (not decided)
-- Colours: midnight blue, black, cream and silver. Never yellow, which is Dalva's.
-- A small silver star brooch on every outfit: the clue to the column, in plain sight.
+- Colours: petrol blue, black, cream and silver. Never yellow, which is Dalva's.
 - Her everyday face is warm and sympathetic, because Dalva takes her for a friend.
 
-## Outfits (to test in run 1)
+## Outfits (as in the picks)
 | Outfit | What she wears |
 | --- | --- |
-| Day (default) | fitted midnight-blue wool dress, long sleeves, mid-calf, slim belt, black heels |
-| Riding | fitted black riding jacket, white stock tie, cream breeches, tall black boots, leather gloves |
-| Evening | long black velvet gown, modest neckline, long black gloves, silver earrings |
+| Day (default) | fitted petrol-blue dress, high collar, three-quarter sleeves, wide black belt, mid-calf, side slit, black heels |
+| Riding (main, and for fighting) | petrol-blue riding jacket, white neck scarf, cream breeches, tall black boots |
+| Riding with skirt | the same jacket, scarf and boots, with a petrol-blue skirt |
+| Evening | strapless petrol-blue and black velvet gown |
 
 ## Prompt rules
-- Say her age only when making the first images. In edits leave it out: naming it made Dalva look 55.
+- Age her once, on the portrait. After that leave age out of every edit: repeating it made Dalva look 55.
 - Batches: `studio/batches/estela-1-krea.json`, `estela-1-sdxl.json`.
+- Next: `estela-2-face.json` (age the portrait), then `estela-2-outfits.json` (that face on every outfit).

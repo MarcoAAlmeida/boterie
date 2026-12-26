@@ -1,0 +1,33 @@
+{
+ "name": "last-fare/estela-2-face",
+ "workflow": "studio/workflows/qwen-edit-2511.api.json",
+ "note": "Estela's portrait aged to about 45, in three strengths.",
+ "batches_per_cell": 1,
+ "steps": 4,
+ "sampler": "euler",
+ "scheduler": "simple",
+ "negative": "",
+ "same_seeds": true,
+ "prefix": "",
+ "models": {
+  "qwen": {
+   "ckpt": "-",
+   "cfg": 1.0
+  }
+ },
+ "batch_size": 4,
+ "concepts": {
+  "age-light": {
+   "reference": "studio/characters/estela/picks/portrait.png",
+   "text": "Make this woman look a few years older, in her early forties: slightly leaner cheeks and faint fine lines at the outer corners of the eyes. Keep her identity, her sly sideways look, blonde 1950s waves, red lips, star-shaped diamond earrings, blue blouse, the cigarette, the pose, the background and the loose 1950s gouache painting style with visible brushstrokes exactly the same. No glamour retouching, no photo-realism."
+  },
+  "age-mid": {
+   "reference": "studio/characters/estela/picks/portrait.png",
+   "text": "Make this woman look 45: leaner cheeks, fine lines around the eyes and at the corners of the mouth, slightly heavier eyelids, still elegant and striking. Keep her identity, her sly sideways look, blonde 1950s waves, red lips, star-shaped diamond earrings, blue blouse, the cigarette, the pose, the background and the loose 1950s gouache painting style with visible brushstrokes exactly the same. No glamour retouching, no photo-realism."
+  },
+  "age-strong": {
+   "reference": "studio/characters/estela/picks/portrait.png",
+   "text": "Make this woman look clearly in her late forties: hollower cheeks, visible lines around the eyes and mouth, heavier eyelids, a firmer jaw, still elegant and striking. Keep her identity, her sly sideways look, blonde 1950s waves, red lips, star-shaped diamond earrings, blue blouse, the cigarette, the pose, the background and the loose 1950s gouache painting style with visible brushstrokes exactly the same. No glamour retouching, no photo-realism."
+  }
+ }
+}

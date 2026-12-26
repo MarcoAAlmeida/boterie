@@ -1,0 +1,61 @@
+{
+ "name": "last-fare/estela-2-outfits",
+ "workflow": "studio/workflows/qwen-edit-2511-2img.api.json",
+ "note": "Estela's outfits, full length, with the aged face. face-a and face-b are chosen from estela-2-face.",
+ "batches_per_cell": 1,
+ "steps": 4,
+ "sampler": "euler",
+ "scheduler": "simple",
+ "negative": "",
+ "same_seeds": true,
+ "prefix": "",
+ "models": {
+  "qwen": {
+   "ckpt": "-",
+   "cfg": 1.0
+  }
+ },
+ "batch_size": 3,
+ "concepts": {
+  "day-a": {
+   "reference": "studio/characters/estela/picks/day.png",
+   "reference2": "studio/characters/estela/face-a.png",
+   "text": "Keep the woman's pose and petrol-blue dress with the wide black belt and side slit from image 1, and add black high heels. Give her the face, hair and star-shaped diamond earrings of the woman in image 2, with a cool, closed-mouth half-smile. Show her full body, head to toe, both feet inside the picture, on a plain light grey painted background. Keep the loose 1950s gouache painting style with visible brushstrokes, no photo-realism. Only one woman."
+  },
+  "riding-skirt-a": {
+   "reference": "studio/characters/estela/picks/riding.png",
+   "reference2": "studio/characters/estela/face-a.png",
+   "text": "Show the woman from image 1 standing, one hand on her hip, in the same petrol-blue riding jacket, white neck scarf, knee-length blue skirt and tall black riding boots. Give her the face, hair and star-shaped diamond earrings of the woman in image 2, with a cool, closed-mouth half-smile. Show her full body, head to toe, both feet inside the picture, on a plain light grey painted background. Keep the loose 1950s gouache painting style with visible brushstrokes, no photo-realism. Only one woman."
+  },
+  "riding-breeches-a": {
+   "reference": "studio/characters/estela/picks/riding.png",
+   "reference2": "studio/characters/estela/face-a.png",
+   "text": "Show the woman from image 1 standing, one hand on her hip, in the same petrol-blue riding jacket and white neck scarf, now with cream riding breeches and tall black riding boots to the knee. Give her the face, hair and star-shaped diamond earrings of the woman in image 2, with a cool, closed-mouth half-smile. Show her full body, head to toe, both feet inside the picture, on a plain light grey painted background. Keep the loose 1950s gouache painting style with visible brushstrokes, no photo-realism. Only one woman."
+  },
+  "evening-a": {
+   "reference": "studio/characters/estela/picks/evening.png",
+   "reference2": "studio/characters/estela/face-a.png",
+   "text": "Keep the strapless petrol-blue and black velvet gown from image 1, now seen as a floor-length gown, standing, holding a cigarette. Give her the face, hair and star-shaped diamond earrings of the woman in image 2, with a cool, closed-mouth half-smile. Show her full body, head to toe, both feet inside the picture, on a plain light grey painted background. Keep the loose 1950s gouache painting style with visible brushstrokes, no photo-realism. Only one woman."
+  },
+  "day-b": {
+   "reference": "studio/characters/estela/picks/day.png",
+   "reference2": "studio/characters/estela/face-b.png",
+   "text": "Keep the woman's pose and petrol-blue dress with the wide black belt and side slit from image 1, and add black high heels. Give her the face, hair and star-shaped diamond earrings of the woman in image 2, with a cool, closed-mouth half-smile. Show her full body, head to toe, both feet inside the picture, on a plain light grey painted background. Keep the loose 1950s gouache painting style with visible brushstrokes, no photo-realism. Only one woman."
+  },
+  "riding-skirt-b": {
+   "reference": "studio/characters/estela/picks/riding.png",
+   "reference2": "studio/characters/estela/face-b.png",
+   "text": "Show the woman from image 1 standing, one hand on her hip, in the same petrol-blue riding jacket, white neck scarf, knee-length blue skirt and tall black riding boots. Give her the face, hair and star-shaped diamond earrings of the woman in image 2, with a cool, closed-mouth half-smile. Show her full body, head to toe, both feet inside the picture, on a plain light grey painted background. Keep the loose 1950s gouache painting style with visible brushstrokes, no photo-realism. Only one woman."
+  },
+  "riding-breeches-b": {
+   "reference": "studio/characters/estela/picks/riding.png",
+   "reference2": "studio/characters/estela/face-b.png",
+   "text": "Show the woman from image 1 standing, one hand on her hip, in the same petrol-blue riding jacket and white neck scarf, now with cream riding breeches and tall black riding boots to the knee. Give her the face, hair and star-shaped diamond earrings of the woman in image 2, with a cool, closed-mouth half-smile. Show her full body, head to toe, both feet inside the picture, on a plain light grey painted background. Keep the loose 1950s gouache painting style with visible brushstrokes, no photo-realism. Only one woman."
+  },
+  "evening-b": {
+   "reference": "studio/characters/estela/picks/evening.png",
+   "reference2": "studio/characters/estela/face-b.png",
+   "text": "Keep the strapless petrol-blue and black velvet gown from image 1, now seen as a floor-length gown, standing, holding a cigarette. Give her the face, hair and star-shaped diamond earrings of the woman in image 2, with a cool, closed-mouth half-smile. Show her full body, head to toe, both feet inside the picture, on a plain light grey painted background. Keep the loose 1950s gouache painting style with visible brushstrokes, no photo-realism. Only one woman."
+  }
+ }
+}
