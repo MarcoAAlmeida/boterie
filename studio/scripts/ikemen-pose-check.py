@@ -3,12 +3,14 @@
 Usage: python studio/scripts/ikemen-pose-check.py <out.html> <batch.json> [<batch.json> ...]
 The page groups the pictures by pose. Each detail (facing, face, arms ...) is marked good or bad by clicking;
 "Copy results" gives the marks as text to paste into chat. Marks are kept in the browser.
+Batches from ikemen-guides.py work too: a four-frame sheet is cut up, turned upright where needed and also played.
 Overlap is the area shared by the two silhouettes over their joint area, best match within a small shift:
 100% is King's exact outline. Dalva's jacket, hair and cap are bulkier than King's, so 100% isn't the goal.
 The outline can't tell front from back: which way she faces has to be judged by eye.
 Pictures made from a turned guide are turned back first. Also writes overlap.csv in each batch's folder.
 """
 import csv
+import importlib.util
 import json
 import sys
 from pathlib import Path
@@ -47,13 +49,13 @@ FACING = {
     "flip": "We see her BACK and side. Head turned away, face towards the right.",
     "flash": "Chest towards us, face towards us, upside down.",
 }
-DETAILS = ["Facing", "Face", "Arms and hands", "Legs", "Cap", "Hair", "Jacket", "Trousers", "Shoes", "Clean edges"]
+DETAILS = ["Facing", "Face", "Arms and hands", "Legs", "Cap", "Hair", "Jacket", "Trousers", "Shoes", "Clean edges", "Same in every frame", "Movement"]
 PAGE = """<!doctype html><meta charset="utf-8"><title>Dalva: hard poses</title><style>
 body{background:#1e1e24;color:#eee;font:15px sans-serif;margin:0 24px 80px}h2{margin:34px 0 4px}p{color:#bbb;margin:4px 0 10px}
 #bar{position:sticky;top:0;background:#1e1e24;padding:12px 0;border-bottom:1px solid #444;z-index:2;display:flex;gap:14px;align-items:center}
 button{font:inherit;color:#eee;background:#33333d;border:1px solid #555;border-radius:6px;padding:5px 10px;cursor:pointer}
 .r{display:flex;gap:14px;flex-wrap:wrap}.c{width:300px;background:#26262e;border-radius:8px;padding:8px;box-sizing:border-box}
-.c.pick{outline:3px solid #4caf50}.c.no{opacity:.45}.c img{width:100%;border-radius:4px;display:block}.turn img{transform:rotate(180deg)}
+.c.pick{outline:3px solid #4caf50}.c.no{opacity:.45}.c img{width:100%;border-radius:4px;display:block;margin-bottom:4px}.turn img{transform:rotate(180deg)}
 .t{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}.t button{font-size:13px;padding:3px 8px}.good{background:#2e7d32}.bad{background:#b3261e}
 .h{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}.h span{display:flex;gap:5px}.h button{font-size:13px;padding:3px 8px}
 input{width:100%;box-sizing:border-box;margin-top:8px;background:#1e1e24;color:#eee;border:1px solid #555;border-radius:4px;padding:5px}
@@ -71,8 +73,8 @@ function text(){const o=[];for(const r of ROWS)for(const i of r.items){const s=S
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}document.getElementById('n').textContent=text().length+' pictures marked'}
 const all=document.getElementById('rows');
 for(const r of ROWS){$('h2',all,r.pose);$('p',all,'King: '+r.facing);const b=$('button',all,'Turn over');const w=$('div',all,'','r');b.style.marginBottom='8px';b.onclick=()=>w.classList.toggle('turn');
- const k=$('div',w,'','c');const kh=$('div',k,'','h');$('b',kh,'King');$('img',k).src=r.king;
- for(const i of r.items){const c=$('div',w,'','c'),h=$('div',c,'','h');$('b',h,i.code);const v=$('span',h),im=$('img',c);im.src=i.src;im.loading='lazy';im.style.cursor='zoom-in';im.onclick=()=>open(i.src);
+ const k=$('div',w,'','c');const kh=$('div',k,'','h');$('b',kh,'King');$('img',k).src=r.king;if(r.kingplay)$('img',k).src=r.kingplay;
+ for(const i of r.items){const c=$('div',w,'','c'),h=$('div',c,'','h');$('b',h,i.code);const v=$('span',h),im=$('img',c);im.src=i.src;im.loading='lazy';im.style.cursor='zoom-in';im.onclick=()=>open(i.src);if(i.play)$('img',c).src=i.play;
   const paint=[];for(const x of ['keep','reject']){const q=$('button',v,x=='keep'?'Keep':'Reject');q.onclick=()=>{const s=st(i.code);s.v=s.v==x?'':x;draw()};paint.push(()=>q.className=st(i.code).v==x?(x=='keep'?'good':'bad'):'')}
   const t=$('div',c,'','t');for(const d of D){const q=$('button',t,d);q.onclick=()=>{const s=st(i.code);s.d[d]=s.d[d]==1?-1:s.d[d]==-1?0:1;draw()};paint.push(()=>{const z=st(i.code).d[d];q.className=z==1?'good':z==-1?'bad':'';q.textContent=(z==1?'+ ':z==-1?'- ':'')+d})}
   const n=$('input',c);n.placeholder='Note (optional)';n.oninput=()=>{st(i.code).note=n.value.trim();save()};
@@ -81,6 +83,61 @@ document.getElementById('copy').onclick=async e=>{const t=text().join('\\n')||'N
  try{await navigator.clipboard.writeText(t)}catch(x){document.execCommand('copy')}e.target.textContent='Copied';setTimeout(()=>e.target.textContent='Copy results',1500)};
 document.getElementById('clear').onclick=()=>{if(confirm('Clear every mark?')){S={};save();location.reload()}};
 </script>"""
+
+
+def guides():
+    """POSES and cell() from ikemen-guides.py (its name can't be imported directly)."""
+    spec = importlib.util.spec_from_file_location("guides", Path(__file__).with_name("ikemen-guides.py"))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def cut(sheet, turn):
+    """The four frames of a 2x2 sheet, upright, in order."""
+    h = sheet.width // 2
+    cells = [sheet.crop((n % 2 * h, n // 2 * h, n % 2 * h + h, n // 2 * h + h)) for n in range(4)]
+    return [c.rotate(180) if turn else c for c in cells]
+
+
+def join(cells, path):
+    h = cells[0].width
+    im = Image.new("RGB", (2 * h, 2 * h))
+    for n, c in enumerate(cells):
+        im.paste(c, (n % 2 * h, n // 2 * h))
+    im.save(path)
+    play = path.with_suffix(".webp")
+    small = [c.resize((400, 400), Image.LANCZOS) for c in cells]
+    small[0].save(play, save_all=True, append_images=small[1:], duration=180, loop=0, quality=85)
+    return play
+
+
+def sheet_rows(batch, src, up, letter, poses, rel):
+    g = guides()
+    for r, (name, c) in enumerate(batch["concepts"].items(), 1):
+        pose, kind = name.rsplit("-", 1)
+        frames, which, turn, facing = g.POSES[pose]
+        ims = [Image.open(g.KING / f"{f}.png").convert("RGBA") for f in frames]
+        k = min(4.4, *(470 / max(i.size) for i in ims))
+        king = up / f"king-{name}.png"
+        item = {"pose": f"{pose}, {'four frames' if kind == 'sheet' else 'one frame'}", "items": [], "king": rel(king),
+                "facing": FACING[pose] if kind == "one" else "Compare each frame with King's, then watch it move."}
+        if kind == "sheet":
+            item["kingplay"] = rel(join([g.cell(i, k, 512) for i in ims], king))
+        else:
+            g.cell(ims[which], min(8, 900 / max(ims[which].size)), 1024).save(king)
+        poses[name] = item
+        k = 0
+        for m in batch["models"]:
+            for f in sorted((src / m / name).glob("*.png")):
+                k += 1
+                im, out = Image.open(f).convert("RGB"), up / f"{r:02}-{k}-{name}-{m}.png"
+                card = {"code": f"{letter}{r}.{k}", "src": rel(out)}
+                if kind == "sheet":
+                    card["play"] = rel(join(cut(im, turn), out))
+                else:
+                    (im.rotate(180) if turn else im).save(out)
+                item["items"].append(card)
 
 
 def main():
@@ -92,6 +149,9 @@ def main():
         src = ROOT / "studio/outputs" / batch["name"]
         up = src / "upright"
         up.mkdir(exist_ok=True)
+        if "guides-2/" in next(iter(batch["concepts"].values()))["reference"]:
+            sheet_rows(batch, src, up, chr(ord("C") + n), poses, rel)
+            continue
         rows = []
         for r, (name, c) in enumerate(batch["concepts"].items(), 1):
             pose = name.rsplit("-", 1)[0]
