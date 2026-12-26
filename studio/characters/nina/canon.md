@@ -54,5 +54,7 @@ Picked by Marco on 2026-12-06: `ref-face-01.png`, from `outputs/dead-air/dead-ai
   (`scripts/ikemen-shots.py`).
 - The cap stays on in every pose, flips and falls included. The one exception is the entrance, where
   she throws it, as King does with her hat.
-- The jacket stays buttoned.
+- The jacket stays buttoned, and has no belt.
+- How she is drawn: King's frames recoloured as Dalva, four consecutive frames on one sheet
+  (`scripts/ikemen-guides.py`). Single frames were all rejected (Marco, 2026-12-26).
 - Research: jaime, `research/ikemen/`. The game is played locally only.

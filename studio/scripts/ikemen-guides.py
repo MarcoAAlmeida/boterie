@@ -1,11 +1,14 @@
 """King's frames in Dalva's colours, alone or as 2x2 sheets of consecutive frames. Runs locally, no GPU.
 
-Usage: python studio/scripts/ikemen-guides.py   (after ikemen-shots.py)
+Usage: python studio/scripts/ikemen-guides.py         the six test poses (after ikemen-shots.py)
+       python studio/scripts/ikemen-guides.py --all   every drawing in shots.json, all at one scale, in
+       studio/outputs/last-fare/ikemen-set/ with sheets.json (which drawing is in which cell, and turned or not)
 King's waistcoat, trousers and gloves share one red, so a model can't tell them apart. Here each red pixel goes to
 the jacket or the trousers by its distance from the head, measured through the drawing, up to just below the gold belt.
 Writes studio/outputs/last-fare/ikemen-guides-2/ and studio/batches/last-fare-ikemen-poses-4*.json.
 """
 import json
+import sys
 from collections import deque
 from pathlib import Path
 
@@ -116,7 +119,9 @@ def recolour(im):
         v = lum(p)
         if k == "h":
             c = (20 + 60 * v, 20 + 60 * v, 30 + 70 * v)
-        elif k == "b" or (k == "w" and (y, x) not in shoe):
+        elif k == "b":
+            c = (235, 196, 18)  # no belt on her jacket: one flat yellow
+        elif (k == "w" and (y, x) not in shoe):
             c = tuple(np.array((255, 214, 20)) * (0.45 + 0.6 * v))
         elif k == "w" or (k == "o" and dh((y, x)) > far * 0.55):
             c = (18, 18, 22)
@@ -138,7 +143,64 @@ def cell(im, k, size):
     return c
 
 
+FULL = 3.7  # one scale for the whole set: the tallest drawing (134 px) fits a 512 px cell, the stance is 400 px
+
+
+def upside_down(im):
+    """Is the hair in the lower part of the drawing? Lying down doesn't count."""
+    a = np.array(im.convert("RGBA")).astype(int)
+    gold = (abs(a[..., 0] - 247) < 14) & (abs(a[..., 1] - 198) < 14) & (abs(a[..., 2] - 82) < 14)
+    gold |= (abs(a[..., 0] - 208) < 14) & (abs(a[..., 1] - 142) < 14) & (abs(a[..., 2] - 68) < 14)
+    ys = np.nonzero(gold & (a[..., 3] > 0))[0]
+    return len(ys) > 0 and np.median(ys) > im.height * 0.6 and im.height > im.width * 0.7
+
+
+def full_set():
+    out = ROOT / "studio/outputs/last-fare/ikemen-set"
+    out.mkdir(parents=True, exist_ok=True)
+    moves, sheets = {}, []
+    for s in json.loads((ROOT / "studio/characters/nina/ikemen/shots.json").read_text()):
+        moves.setdefault((s["stage"], s["move"]), []).append("{}-{}".format(*s["sprite"]))
+    for (stage, move), frames in moves.items():
+        for n in range(0, len(frames), 4):
+            four = frames[n:n + 4]
+            fill = [f for f in frames if f not in four][-(4 - len(four)):] if len(four) < 4 else []
+            cells = (fill + four + four * 3)[:4]  # a short sheet starts with earlier frames of the same move
+            raw = [Image.open(KING / f"{f}.png") for f in cells]
+            turn = bool(sum(upside_down(i) for i in raw) >= 2)
+            sheet = Image.new("RGB", (1024, 1024), BG)
+            for i, im in enumerate(raw):
+                c = cell(recolour(im), FULL, 512)
+                sheet.paste(c.rotate(180) if turn else c, (i % 2 * 512, i // 2 * 512))
+            name = f"{len(sheets) + 1:02}-{move.lower().replace(' ', '-')}-{n // 4 + 1}"
+            sheet.save(out / f"{name}.png")
+            sheets.append({"sheet": name, "stage": stage, "move": move, "cells": cells, "new": four, "turned": turn})
+    (out / "sheets.json").write_text("[\n" + ",\n".join(json.dumps(s) for s in sheets) + "\n]\n", encoding="utf-8")
+    look = ("a fitted yellow uniform jacket ending at the hips, with a white collar and one row of brass buttons at the front, no belt, "
+            "long dark navy trousers, black driving gloves, black low-heeled shoes")
+    cap = {"on": "a yellow flat-topped peaked cap with a black visor, jet-black 1950s wavy hair, " + look,
+           "throw": "jet-black 1950s wavy hair, " + look + ". The hat in the drawing is her yellow flat-topped peaked cap with a black visor: "
+                    "on her head, in her hand or flying exactly where the hat is; once she has let go of it, her hair is uncovered"}
+    text = ("This is an animation sheet: four frames of one fighter in one move. Redraw the fighter as dalvanina in all four frames, wearing {}. "
+            "Keep every frame in its place, with exactly the same pose, limbs, size and direction. Where the fighter is seen from behind, she is seen "
+            "from behind, with no buttons; where the face is in profile or hidden, it stays so.{} Smooth clean lines, no pixels. 1950s pulp poster "
+            "illustration, a few flat tones, dark outline. Plain light grey background, no shadow.")
+    concepts = {}
+    for s in sheets:
+        throw = s["sheet"].split("-", 1)[1] in ("entrance-1", "entrance-2", "entrance-3")
+        concepts[s["sheet"]] = {"reference": f"studio/outputs/last-fare/ikemen-set/{s['sheet']}.png",
+                                "text": text.format(cap["throw" if throw else "on"], "" if throw else " The cap is on her head in every frame.")}
+    batch = {"name": "last-fare/last-fare-ikemen-set-1", "note": "All 255 drawings of Dalva's fighter, on 73 four-frame sheets.",
+             "workflow": "studio/workflows/qwen-edit-2511-charlora.api.json", "batches_per_cell": 1, "batch_size": 4, "steps": 4, "sampler": "euler",
+             "scheduler": "simple", "negative": "", "same_seeds": True, "prefix": "",
+             "models": {"half": {"ckpt": "-", "cfg": 1.0, "char_lora": "dalva-v2.safetensors", "char_lora_strength": 0.5}}, "concepts": concepts}
+    (ROOT / "studio/batches/last-fare-ikemen-set-1.json").write_text(json.dumps(batch, indent=1) + "\n", encoding="utf-8")
+    print(len(sheets), "sheets,", sum(len(s["new"]) for s in sheets), "drawings, turned:", [s["sheet"] for s in sheets if s["turned"]])
+
+
 def main():
+    if "--all" in sys.argv:
+        return full_set()
     OUT.mkdir(parents=True, exist_ok=True)
     for name, (frames, _, turn, _) in POSES.items():
         ims = [recolour(Image.open(KING / f"{f}.png")) for f in frames]
