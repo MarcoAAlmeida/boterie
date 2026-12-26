@@ -146,6 +146,31 @@ def cell(im, k, size):
 FULL = 3.7  # one scale for the whole set: the tallest drawing (134 px) fits a 512 px cell, the stance is 400 px
 
 
+# Which way King faces in each cell (top left, top right, bottom left, bottom right), read by eye: F chest to us,
+# B back to us, - neither or unclear (nothing is said). Sheets not listed are FFFF. Without this, a "seen from
+# behind" sentence made the model draw even the stance from behind. Keep the words short: "her chest and face are
+# turned towards us, with the collar and buttons showing" made her drop her guard, or drew a portrait of her.
+# A sentence about keeping her arms and whole body didn't help either: it spoiled the heavy kick's last frame.
+FACING = {5: "-B--", 6: "---F", 14: "--B-", 15: "F-FF", 16: "FF-B", 17: "B-FF", 22: "FF--", 24: "FF--", 25: "B--B",
+          26: "F-B-", 27: "BF--", 28: "----", 29: "-F--", 30: "F---", 31: "----", 32: "----", 33: "-FFF", 36: "FF-B",
+          37: "B-FF", 38: "F---", 39: "---F", 42: "F--F", 43: "--FF", 44: "F---", 45: "----", 50: "F-BF", 51: "F-BF",
+          52: "-BFF", 55: "-B--", 56: "-B-F", 61: "----", 62: "-BFF", 63: "--B-", 64: "-FF-", 65: "BF--", 72: "F---",
+          73: "----"}
+CELLS = ("top left", "top right", "bottom left", "bottom right")
+
+
+def facing(n):
+    f = FACING.get(n, "FFFF")
+    out = ""
+    for letter, words in (("F", "we see the buttoned front of her jacket"), ("B", "we see the back of her jacket")):
+        where = [c for c, x in zip(CELLS, f) if x == letter]
+        if len(where) == 4:
+            out += f" In every frame {words}."
+        elif where:
+            out += f" In the {' and '.join(where)} frame{'s' if len(where) > 1 else ''} {words}."
+    return out
+
+
 def upside_down(im):
     """Is the hair in the lower part of the drawing? Lying down doesn't count."""
     a = np.array(im.convert("RGBA")).astype(int)
@@ -176,20 +201,27 @@ def full_set():
             sheet.save(out / f"{name}.png")
             sheets.append({"sheet": name, "stage": stage, "move": move, "cells": cells, "new": four, "turned": turn})
     (out / "sheets.json").write_text("[\n" + ",\n".join(json.dumps(s) for s in sheets) + "\n]\n", encoding="utf-8")
-    look = ("a fitted yellow uniform jacket ending at the hips, with a white collar and one row of brass buttons at the front, no belt, "
+    look = ("a fitted yellow uniform jacket ending at the hips, no belt, "
             "long dark navy trousers, black driving gloves, black low-heeled shoes")
     cap = {"on": "a yellow flat-topped peaked cap with a black visor, jet-black 1950s wavy hair, " + look,
-           "throw": "jet-black 1950s wavy hair, " + look + ". The hat in the drawing is her yellow flat-topped peaked cap with a black visor: "
-                    "on her head, in her hand or flying exactly where the hat is; once she has let go of it, her hair is uncovered"}
+           "throw": "jet-black 1950s wavy hair, light skin, " + look}
+    # the entrance: where her cap is, frame by frame (otherwise the model draws a second one in the air)
+    thrown = {"entrance-1": " In all four frames her yellow peaked cap with a black visor is on her head and her raised hand holds its visor. "
+                            "There is no other cap.",
+              "entrance-2": " There is one yellow peaked cap with a black visor in each frame: in the top left frame she is lifting it off her head; in "
+                            "the top right and bottom left frames she holds it out in her hand, her hair uncovered; in the bottom right frame it "
+                            "flies just beyond her hand, her hair uncovered.",
+              "entrance-3": " Her hair is uncovered in all four frames. In the two top frames her yellow peaked cap with a black visor flies in the "
+                            "air to the right. In the two bottom frames there is no cap at all."}
     text = ("This is an animation sheet: four frames of one fighter in one move. Redraw the fighter as dalvanina in all four frames, wearing {}. "
-            "Keep every frame in its place, with exactly the same pose, limbs, size and direction. Where the fighter is seen from behind, she is seen "
-            "from behind, with no buttons; where the face is in profile or hidden, it stays so.{} Smooth clean lines, no pixels. 1950s pulp poster "
+            "Keep every frame in its place, with exactly the same pose, limbs, size and direction.{} Where the "
+            "face is in profile or hidden, it stays so.{} Smooth clean lines, no pixels. 1950s pulp poster "
             "illustration, a few flat tones, dark outline. Plain light grey background, no shadow.")
     concepts = {}
     for s in sheets:
-        throw = s["sheet"].split("-", 1)[1] in ("entrance-1", "entrance-2", "entrance-3")
+        throw = thrown.get(s["sheet"].split("-", 1)[1])
         concepts[s["sheet"]] = {"reference": f"studio/outputs/last-fare/ikemen-set/{s['sheet']}.png",
-                                "text": text.format(cap["throw" if throw else "on"], "" if throw else " The cap is on her head in every frame.")}
+                                "text": text.format(cap["throw" if throw else "on"], facing(int(s["sheet"][:2])), throw or " The cap is on her head in every frame.")}
     batch = {"name": "last-fare/last-fare-ikemen-set-1", "note": "All 255 drawings of Dalva's fighter, on 73 four-frame sheets.",
              "workflow": "studio/workflows/qwen-edit-2511-charlora.api.json", "batches_per_cell": 1, "batch_size": 4, "steps": 4, "sampler": "euler",
              "scheduler": "simple", "negative": "", "same_seeds": True, "prefix": "",
