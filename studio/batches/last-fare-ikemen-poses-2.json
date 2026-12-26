@@ -1,0 +1,94 @@
+{
+ "name": "last-fare/last-fare-ikemen-poses-2",
+ "workflow": "studio/workflows/qwen-edit-2511-charlora.api.json",
+ "note": "King's hardest poses from one picture: the guide only, Dalva from her LoRA. king = as is, turned = rotated 180, grey = no colour.",
+ "batches_per_cell": 1,
+ "batch_size": 2,
+ "steps": 4,
+ "sampler": "euler",
+ "scheduler": "simple",
+ "negative": "",
+ "same_seeds": true,
+ "prefix": "",
+ "front": false,
+ "models": {
+  "one-lora10": {
+   "ckpt": "-",
+   "cfg": 1.0,
+   "char_lora": "dalva-v2.safetensors",
+   "char_lora_strength": 1.0
+  },
+  "one-lora05": {
+   "ckpt": "-",
+   "cfg": 1.0,
+   "char_lora": "dalva-v2.safetensors",
+   "char_lora_strength": 0.5
+  }
+ },
+ "concepts": {
+  "stance-king": {
+   "reference": "studio/outputs/last-fare/ikemen-guides/stance-king.png",
+   "text": "Keep the pose, the position of every arm and leg, the direction the body faces, the size and the framing exactly as they are. Change only the character: turn her into dalvanina, wearing a yellow flat-topped peaked cap with a glossy black visor and a brass badge, jet-black 1950s wavy hair, red lips, gold drop earrings, a fitted yellow buttoned uniform jacket with brass buttons and a white collar, long dark navy trousers, black driving gloves, black low-heeled shoes. The yellow cap is on her head. Clean 1950s pulp poster illustration, a few flat tones, dark outline. Plain light grey background, no shadow."
+  },
+  "kick-king": {
+   "reference": "studio/outputs/last-fare/ikemen-guides/kick-king.png",
+   "text": "Keep the pose, the position of every arm and leg, the direction the body faces, the size and the framing exactly as they are. Change only the character: turn her into dalvanina, wearing a yellow flat-topped peaked cap with a glossy black visor and a brass badge, jet-black 1950s wavy hair, red lips, gold drop earrings, a fitted yellow buttoned uniform jacket with brass buttons and a white collar, long dark navy trousers, black driving gloves, black low-heeled shoes. The yellow cap is on her head. Clean 1950s pulp poster illustration, a few flat tones, dark outline. Plain light grey background, no shadow."
+  },
+  "crouch-king": {
+   "reference": "studio/outputs/last-fare/ikemen-guides/crouch-king.png",
+   "text": "Keep the pose, the position of every arm and leg, the direction the body faces, the size and the framing exactly as they are. Change only the character: turn her into dalvanina, wearing a yellow flat-topped peaked cap with a glossy black visor and a brass badge, jet-black 1950s wavy hair, red lips, gold drop earrings, a fitted yellow buttoned uniform jacket with brass buttons and a white collar, long dark navy trousers, black driving gloves, black low-heeled shoes. The yellow cap is on her head. Clean 1950s pulp poster illustration, a few flat tones, dark outline. Plain light grey background, no shadow."
+  },
+  "tornado-king": {
+   "reference": "studio/outputs/last-fare/ikemen-guides/tornado-king.png",
+   "text": "Keep the pose, the position of every arm and leg, the direction the body faces, the size and the framing exactly as they are. Change only the character: turn her into dalvanina, wearing a yellow flat-topped peaked cap with a glossy black visor and a brass badge, jet-black 1950s wavy hair, red lips, gold drop earrings, a fitted yellow buttoned uniform jacket with brass buttons and a white collar, long dark navy trousers, black driving gloves, black low-heeled shoes. The yellow cap is on her head. Clean 1950s pulp poster illustration, a few flat tones, dark outline. Plain light grey background, no shadow."
+  },
+  "tornado-grey": {
+   "reference": "studio/outputs/last-fare/ikemen-guides/tornado-grey.png",
+   "text": "Keep the pose, the position of every arm and leg, the direction the body faces, the size and the framing exactly as they are. Change only the character: turn her into dalvanina, wearing a yellow flat-topped peaked cap with a glossy black visor and a brass badge, jet-black 1950s wavy hair, red lips, gold drop earrings, a fitted yellow buttoned uniform jacket with brass buttons and a white collar, long dark navy trousers, black driving gloves, black low-heeled shoes. The yellow cap is on her head. The picture is in grey: draw her in full colour. Clean 1950s pulp poster illustration, a few flat tones, dark outline. Plain light grey background, no shadow."
+  },
+  "lying-king": {
+   "reference": "studio/outputs/last-fare/ikemen-guides/lying-king.png",
+   "text": "Keep the pose, the position of every arm and leg, the direction the body faces, the size and the framing exactly as they are. Change only the character: turn her into dalvanina, wearing a yellow flat-topped peaked cap with a glossy black visor and a brass badge, jet-black 1950s wavy hair, red lips, gold drop earrings, a fitted yellow buttoned uniform jacket with brass buttons and a white collar, long dark navy trousers, black driving gloves, black low-heeled shoes. The yellow cap is on her head. Clean 1950s pulp poster illustration, a few flat tones, dark outline. Plain light grey background, no shadow."
+  },
+  "handstand-king": {
+   "reference": "studio/outputs/last-fare/ikemen-guides/handstand-king.png",
+   "text": "Keep the pose, the position of every arm and leg, the direction the body faces, the size and the framing exactly as they are. Change only the character: turn her into dalvanina, wearing a yellow flat-topped peaked cap with a glossy black visor and a brass badge, jet-black 1950s wavy hair, red lips, gold drop earrings, a fitted yellow buttoned uniform jacket with brass buttons and a white collar, long dark navy trousers, black driving gloves, black low-heeled shoes. She is upside down and the yellow cap is still on her head, held firmly in place. Clean 1950s pulp poster illustration, a few flat tones, dark outline. Plain light grey background, no shadow."
+  },
+  "handstand-turned": {
+   "reference": "studio/outputs/last-fare/ikemen-guides/handstand-turned.png",
+   "text": "Keep the pose, the position of every arm and leg, the direction the body faces, the size and the framing exactly as they are. Change only the character: turn her into dalvanina, wearing a yellow flat-topped peaked cap with a glossy black visor and a brass badge, jet-black 1950s wavy hair, red lips, gold drop earrings, a fitted yellow buttoned uniform jacket with brass buttons and a white collar, long dark navy trousers, black driving gloves, black low-heeled shoes. The yellow cap is on her head. Clean 1950s pulp poster illustration, a few flat tones, dark outline. Plain light grey background, no shadow."
+  },
+  "handstand-grey": {
+   "reference": "studio/outputs/last-fare/ikemen-guides/handstand-grey.png",
+   "text": "Keep the pose, the position of every arm and leg, the direction the body faces, the size and the framing exactly as they are. Change only the character: turn her into dalvanina, wearing a yellow flat-topped peaked cap with a glossy black visor and a brass badge, jet-black 1950s wavy hair, red lips, gold drop earrings, a fitted yellow buttoned uniform jacket with brass buttons and a white collar, long dark navy trousers, black driving gloves, black low-heeled shoes. She is upside down and the yellow cap is still on her head, held firmly in place. The picture is in grey: draw her in full colour. Clean 1950s pulp poster illustration, a few flat tones, dark outline. Plain light grey background, no shadow."
+  },
+  "headfall-king": {
+   "reference": "studio/outputs/last-fare/ikemen-guides/headfall-king.png",
+   "text": "Keep the pose, the position of every arm and leg, the direction the body faces, the size and the framing exactly as they are. Change only the character: turn her into dalvanina, wearing a yellow flat-topped peaked cap with a glossy black visor and a brass badge, jet-black 1950s wavy hair, red lips, gold drop earrings, a fitted yellow buttoned uniform jacket with brass buttons and a white collar, long dark navy trousers, black driving gloves, black low-heeled shoes. She is upside down and the yellow cap is still on her head, held firmly in place. Clean 1950s pulp poster illustration, a few flat tones, dark outline. Plain light grey background, no shadow."
+  },
+  "headfall-turned": {
+   "reference": "studio/outputs/last-fare/ikemen-guides/headfall-turned.png",
+   "text": "Keep the pose, the position of every arm and leg, the direction the body faces, the size and the framing exactly as they are. Change only the character: turn her into dalvanina, wearing a yellow flat-topped peaked cap with a glossy black visor and a brass badge, jet-black 1950s wavy hair, red lips, gold drop earrings, a fitted yellow buttoned uniform jacket with brass buttons and a white collar, long dark navy trousers, black driving gloves, black low-heeled shoes. The yellow cap is on her head. Clean 1950s pulp poster illustration, a few flat tones, dark outline. Plain light grey background, no shadow."
+  },
+  "flip-king": {
+   "reference": "studio/outputs/last-fare/ikemen-guides/flip-king.png",
+   "text": "Keep the pose, the position of every arm and leg, the direction the body faces, the size and the framing exactly as they are. Change only the character: turn her into dalvanina, wearing a yellow flat-topped peaked cap with a glossy black visor and a brass badge, jet-black 1950s wavy hair, red lips, gold drop earrings, a fitted yellow buttoned uniform jacket with brass buttons and a white collar, long dark navy trousers, black driving gloves, black low-heeled shoes. She is upside down and the yellow cap is still on her head, held firmly in place. Clean 1950s pulp poster illustration, a few flat tones, dark outline. Plain light grey background, no shadow."
+  },
+  "flip-turned": {
+   "reference": "studio/outputs/last-fare/ikemen-guides/flip-turned.png",
+   "text": "Keep the pose, the position of every arm and leg, the direction the body faces, the size and the framing exactly as they are. Change only the character: turn her into dalvanina, wearing a yellow flat-topped peaked cap with a glossy black visor and a brass badge, jet-black 1950s wavy hair, red lips, gold drop earrings, a fitted yellow buttoned uniform jacket with brass buttons and a white collar, long dark navy trousers, black driving gloves, black low-heeled shoes. The yellow cap is on her head. Clean 1950s pulp poster illustration, a few flat tones, dark outline. Plain light grey background, no shadow."
+  },
+  "flash-king": {
+   "reference": "studio/outputs/last-fare/ikemen-guides/flash-king.png",
+   "text": "Keep the pose, the position of every arm and leg, the direction the body faces, the size and the framing exactly as they are. Change only the character: turn her into dalvanina, wearing a yellow flat-topped peaked cap with a glossy black visor and a brass badge, jet-black 1950s wavy hair, red lips, gold drop earrings, a fitted yellow buttoned uniform jacket with brass buttons and a white collar, long dark navy trousers, black driving gloves, black low-heeled shoes. She is upside down and the yellow cap is still on her head, held firmly in place. Clean 1950s pulp poster illustration, a few flat tones, dark outline. Plain light grey background, no shadow."
+  },
+  "flash-turned": {
+   "reference": "studio/outputs/last-fare/ikemen-guides/flash-turned.png",
+   "text": "Keep the pose, the position of every arm and leg, the direction the body faces, the size and the framing exactly as they are. Change only the character: turn her into dalvanina, wearing a yellow flat-topped peaked cap with a glossy black visor and a brass badge, jet-black 1950s wavy hair, red lips, gold drop earrings, a fitted yellow buttoned uniform jacket with brass buttons and a white collar, long dark navy trousers, black driving gloves, black low-heeled shoes. The yellow cap is on her head. Clean 1950s pulp poster illustration, a few flat tones, dark outline. Plain light grey background, no shadow."
+  },
+  "flash-grey": {
+   "reference": "studio/outputs/last-fare/ikemen-guides/flash-grey.png",
+   "text": "Keep the pose, the position of every arm and leg, the direction the body faces, the size and the framing exactly as they are. Change only the character: turn her into dalvanina, wearing a yellow flat-topped peaked cap with a glossy black visor and a brass badge, jet-black 1950s wavy hair, red lips, gold drop earrings, a fitted yellow buttoned uniform jacket with brass buttons and a white collar, long dark navy trousers, black driving gloves, black low-heeled shoes. She is upside down and the yellow cap is still on her head, held firmly in place. The picture is in grey: draw her in full colour. Clean 1950s pulp poster illustration, a few flat tones, dark outline. Plain light grey background, no shadow."
+  }
+ }
+}

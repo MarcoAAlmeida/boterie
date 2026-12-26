@@ -1,0 +1,50 @@
+{
+ "name": "last-fare/last-fare-ikemen-poses-3",
+ "workflow": "studio/workflows/qwen-edit-2511-charlora.api.json",
+ "note": "Poses where King's face is hidden: view named, no face words.",
+ "batches_per_cell": 1,
+ "batch_size": 2,
+ "steps": 4,
+ "sampler": "euler",
+ "scheduler": "simple",
+ "negative": "",
+ "same_seeds": true,
+ "prefix": "",
+ "front": false,
+ "models": {
+  "one-lora10": {
+   "ckpt": "-",
+   "cfg": 1.0,
+   "char_lora": "dalva-v2.safetensors",
+   "char_lora_strength": 1.0
+  },
+  "one-lora05": {
+   "ckpt": "-",
+   "cfg": 1.0,
+   "char_lora": "dalva-v2.safetensors",
+   "char_lora_strength": 0.5
+  }
+ },
+ "concepts": {
+  "handstand-king": {
+   "reference": "studio/outputs/last-fare/ikemen-guides/handstand-king.png",
+   "text": "Keep the pose, the position of every arm and leg, the direction the body faces, the size and the framing exactly as they are. She is upside down in a handstand, both arms straight, both hands flat on the ground, seen from behind: her face is hidden. Change only the character: turn her into dalvanina, wearing a yellow flat-topped peaked cap seen from behind, jet-black 1950s wavy hair, the plain back of a fitted yellow uniform jacket, long dark navy trousers, black driving gloves, black low-heeled shoes. The yellow cap is on her head. Clean 1950s pulp poster illustration, a few flat tones, dark outline. Plain light grey background, no shadow."
+  },
+  "handstand-turned": {
+   "reference": "studio/outputs/last-fare/ikemen-guides/handstand-turned.png",
+   "text": "Keep the pose, the position of every arm and leg, the direction the body faces, the size and the framing exactly as they are. She is seen from behind, both arms straight up above her head: her face is hidden. Change only the character: turn her into dalvanina, wearing a yellow flat-topped peaked cap seen from behind, jet-black 1950s wavy hair, the plain back of a fitted yellow uniform jacket, long dark navy trousers, black driving gloves, black low-heeled shoes. The yellow cap is on her head. Clean 1950s pulp poster illustration, a few flat tones, dark outline. Plain light grey background, no shadow."
+  },
+  "tornado-king": {
+   "reference": "studio/outputs/last-fare/ikemen-guides/tornado-king.png",
+   "text": "Keep the pose, the position of every arm and leg, the direction the body faces, the size and the framing exactly as they are. She is seen from behind: we see her back, and her head is turned away in profile. Change only the character: turn her into dalvanina, wearing a yellow flat-topped peaked cap seen from behind, jet-black 1950s wavy hair, the plain back of a fitted yellow uniform jacket, long dark navy trousers, black driving gloves, black low-heeled shoes. The yellow cap is on her head. Clean 1950s pulp poster illustration, a few flat tones, dark outline. Plain light grey background, no shadow."
+  },
+  "lying-king": {
+   "reference": "studio/outputs/last-fare/ikemen-guides/lying-king.png",
+   "text": "Keep the pose, the position of every arm and leg, the direction the body faces, the size and the framing exactly as they are. She falls backwards, her head hangs down at the left, lower than her chest, seen from the back of the head: her face is hidden. Change only the character: turn her into dalvanina, wearing a yellow flat-topped peaked cap seen from behind, jet-black 1950s wavy hair, the plain back of a fitted yellow uniform jacket, long dark navy trousers, black driving gloves, black low-heeled shoes. The yellow cap is on her head. Clean 1950s pulp poster illustration, a few flat tones, dark outline. Plain light grey background, no shadow."
+  },
+  "headfall-turned": {
+   "reference": "studio/outputs/last-fare/ikemen-guides/headfall-turned.png",
+   "text": "Keep the pose, the position of every arm and leg, the direction the body faces, the size and the framing exactly as they are. She is seen from behind, arms at her sides: we see her back and the back of her head, her face is hidden. Change only the character: turn her into dalvanina, wearing a yellow flat-topped peaked cap seen from behind, jet-black 1950s wavy hair, the plain back of a fitted yellow uniform jacket, long dark navy trousers, black driving gloves, black low-heeled shoes. The yellow cap is on her head. Clean 1950s pulp poster illustration, a few flat tones, dark outline. Plain light grey background, no shadow."
+  }
+ }
+}

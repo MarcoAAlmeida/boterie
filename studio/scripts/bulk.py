@@ -191,7 +191,7 @@ def main():
             if job["reference2"] not in uploaded:
                 uploaded[job["reference2"]] = upload_image(base, ROOT / job["reference2"])
             ref2 = uploaded[job["reference2"]]
-        r = http_json(f"{base}/prompt", {"prompt": fill(wf_template, cfg, job, ref, ref2), "client_id": client})
+        r = http_json(f"{base}/prompt", {"prompt": fill(wf_template, cfg, job, ref, ref2), "client_id": client, "front": cfg.get("front", False)})
         pending[r["prompt_id"]] = job
     print(f"queued {len(pending)} jobs ({len(jobs) - len(pending)} already done)")
 

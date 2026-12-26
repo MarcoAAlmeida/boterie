@@ -1,0 +1,42 @@
+{
+ "name": "last-fare/last-fare-ikemen-pose-lock-one",
+ "workflow": "studio/workflows/qwen-edit-2511-charlora.api.json",
+ "note": "What makes the model keep King's pose? Edit wording, LoRA strength, one or two pictures.",
+ "batches_per_cell": 1,
+ "batch_size": 2,
+ "steps": 4,
+ "sampler": "euler",
+ "scheduler": "simple",
+ "negative": "",
+ "same_seeds": true,
+ "prefix": "",
+ "front": true,
+ "models": {
+  "one-lora10": {
+   "ckpt": "-",
+   "cfg": 1.0,
+   "char_lora": "dalva-v2.safetensors",
+   "char_lora_strength": 1.0
+  },
+  "one-lora05": {
+   "ckpt": "-",
+   "cfg": 1.0,
+   "char_lora": "dalva-v2.safetensors",
+   "char_lora_strength": 0.5
+  }
+ },
+ "concepts": {
+  "kick": {
+   "reference": "studio/outputs/last-fare/ikemen-guides/kick-king.png",
+   "text": "Keep the pose, the position of every arm and leg, the direction the body faces, the size and the framing exactly as they are. Change only the character: turn her into dalvanina, wearing a yellow flat-topped peaked cap with a black visor, jet-black 1950s wavy hair, red lips, gold drop earrings, a fitted yellow buttoned uniform jacket with brass buttons and a white collar, long dark navy trousers, black driving gloves, black low-heeled shoes. Clean 1950s pulp poster illustration, a few flat tones, dark outline. Plain light grey background, no shadow."
+  },
+  "stance": {
+   "reference": "studio/outputs/last-fare/ikemen-guides/stance-king.png",
+   "text": "Keep the pose, the position of every arm and leg, the direction the body faces, the size and the framing exactly as they are. Change only the character: turn her into dalvanina, wearing a yellow flat-topped peaked cap with a black visor, jet-black 1950s wavy hair, red lips, gold drop earrings, a fitted yellow buttoned uniform jacket with brass buttons and a white collar, long dark navy trousers, black driving gloves, black low-heeled shoes. Clean 1950s pulp poster illustration, a few flat tones, dark outline. Plain light grey background, no shadow."
+  },
+  "handstand": {
+   "reference": "studio/outputs/last-fare/ikemen-guides/handstand-king.png",
+   "text": "Keep the pose, the position of every arm and leg, the direction the body faces, the size and the framing exactly as they are. Change only the character: turn her into dalvanina, wearing a yellow flat-topped peaked cap with a black visor, jet-black 1950s wavy hair, red lips, gold drop earrings, a fitted yellow buttoned uniform jacket with brass buttons and a white collar, long dark navy trousers, black driving gloves, black low-heeled shoes. Clean 1950s pulp poster illustration, a few flat tones, dark outline. Plain light grey background, no shadow."
+  }
+ }
+}
