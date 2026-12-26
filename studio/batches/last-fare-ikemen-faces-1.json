@@ -1,0 +1,59 @@
+{
+ "name": "last-fare/last-fare-ikemen-faces-1",
+ "note": "Blank faces on picked drawings, finished on enlarged heads.",
+ "workflow": "studio/workflows/qwen-edit-2511-charlora.api.json",
+ "batches_per_cell": 1,
+ "batch_size": 4,
+ "steps": 4,
+ "sampler": "euler",
+ "scheduler": "simple",
+ "negative": "",
+ "same_seeds": true,
+ "prefix": "",
+ "models": {
+  "half": {
+   "ckpt": "-",
+   "cfg": 1.0,
+   "char_lora": "dalva-v2.safetensors",
+   "char_lora_strength": 0.5
+  }
+ },
+ "concepts": {
+  "01": {
+   "reference": "studio/outputs/last-fare/ikemen-faces/01.png",
+   "text": "Four close-ups of the same woman, dalvanina, from a comic. Her face is unfinished. Finish only the face in each picture: draw her nose, closed red lips and chin with thin dark lines, in the direction her head already points. The visor's shadow hides her eyes. Keep the cap, hair, jacket, gloves, outlines, colours and position of everything exactly as they are. Plain light grey background."
+  },
+  "02": {
+   "reference": "studio/outputs/last-fare/ikemen-faces/02.png",
+   "text": "Four close-ups of the same woman, dalvanina, from a comic. Her face is unfinished. Finish only the face in each picture: draw her nose, closed red lips and chin with thin dark lines, in the direction her head already points. The visor's shadow hides her eyes. Keep the cap, hair, jacket, gloves, outlines, colours and position of everything exactly as they are. Plain light grey background."
+  },
+  "03": {
+   "reference": "studio/outputs/last-fare/ikemen-faces/03.png",
+   "text": "Four close-ups of the same woman, dalvanina, from a comic. Her face is unfinished. Finish only the face in each picture: draw her nose, closed red lips and chin with thin dark lines, in the direction her head already points. The visor's shadow hides her eyes. Keep the cap, hair, jacket, gloves, outlines, colours and position of everything exactly as they are. Plain light grey background."
+  },
+  "04": {
+   "reference": "studio/outputs/last-fare/ikemen-faces/04.png",
+   "text": "Four close-ups of the same woman, dalvanina, from a comic. Her face is unfinished. Finish only the face in each picture: draw her nose, closed red lips and chin with thin dark lines, in the direction her head already points. The visor's shadow hides her eyes. Keep the cap, hair, jacket, gloves, outlines, colours and position of everything exactly as they are. Plain light grey background."
+  },
+  "05": {
+   "reference": "studio/outputs/last-fare/ikemen-faces/05.png",
+   "text": "Four close-ups of the same woman, dalvanina, from a comic. Her face is unfinished. Finish only the face in each picture: draw her nose, closed red lips and chin with thin dark lines, in the direction her head already points. The visor's shadow hides her eyes. Keep the cap, hair, jacket, gloves, outlines, colours and position of everything exactly as they are. Plain light grey background."
+  },
+  "06": {
+   "reference": "studio/outputs/last-fare/ikemen-faces/06.png",
+   "text": "Four close-ups of the same woman, dalvanina, from a comic. Her face is unfinished. Finish only the face in each picture: draw her nose, closed red lips and chin with thin dark lines, in the direction her head already points. The visor's shadow hides her eyes. Keep the cap, hair, jacket, gloves, outlines, colours and position of everything exactly as they are. Plain light grey background."
+  },
+  "07": {
+   "reference": "studio/outputs/last-fare/ikemen-faces/07.png",
+   "text": "Four close-ups of the same woman, dalvanina, from a comic. Her face is unfinished. Finish only the face in each picture: draw her nose, closed red lips and chin with thin dark lines, in the direction her head already points. The visor's shadow hides her eyes. Keep the cap, hair, jacket, gloves, outlines, colours and position of everything exactly as they are. Plain light grey background."
+  },
+  "08": {
+   "reference": "studio/outputs/last-fare/ikemen-faces/08.png",
+   "text": "Four close-ups of the same woman, dalvanina, from a comic. Her face is unfinished. Finish only the face in each picture: draw her nose, closed red lips and chin with thin dark lines, in the direction her head already points. The visor's shadow hides her eyes. Keep the cap, hair, jacket, gloves, outlines, colours and position of everything exactly as they are. Plain light grey background."
+  },
+  "09": {
+   "reference": "studio/outputs/last-fare/ikemen-faces/09.png",
+   "text": "Four close-ups of the same woman, dalvanina, from a comic. Her face is unfinished. Finish only the face in each picture: draw her nose, closed red lips and chin with thin dark lines, in the direction her head already points. The visor's shadow hides her eyes. Keep the cap, hair, jacket, gloves, outlines, colours and position of everything exactly as they are. Plain light grey background."
+  }
+ }
+}

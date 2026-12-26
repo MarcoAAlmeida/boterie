@@ -1,13 +1,17 @@
 """Builds Dalva as an IKEMEN GO character from Marco's picked sheets, on a copy of King (runs locally).
 
-1. Cuts the picked sheets (characters/nina/ikemen/picks.txt) into single drawings on a transparent
+1. Cuts the picked sheets (characters/nina/ikemen/picks.txt and picks-2.txt) into single drawings on a transparent
    background, brings them all to one 32-colour palette, and saves them with their ground point in
    studio/outputs/last-fare/dalva-sprites/ (sprites.json), for any other game too.
 2. Copies King to chars/Dalva and writes a new Sprite.sff (King's sprites, with Dalva's drawings in
    place of his) and Anim.air (Dalva's drawings carry a scale of 1/3.7, so she has King's size and his hit
    boxes fit). Drawings without a pick use King's frame in Dalva's colours.
 
-Usage: python -X utf8 studio/scripts/ikemen-build.py [game folder]     (default C:/Games/Ikemen_GO-2)
+Repaired heads (ikemen-faces.py, "face-NN" lines in the picks) are pasted in before cutting. The fastest kicks get
+King's motion smear in code: the middle of the drawn leg is pinched to a streak.
+
+Usage: python -X utf8 studio/scripts/ikemen-build.py [game folder] [character folder]
+       (default C:/Games/Ikemen_GO-2 and its chars/Dalva; give another character folder for a trial)
 """
 import importlib.util
 import io
@@ -20,14 +24,13 @@ from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageFilter
+from PIL import Image, ImageDraw, ImageFilter
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "studio/scripts"))
 import ikemen_sff  # noqa: E402
 
 LF = ROOT / "studio/outputs/last-fare"
-SRC = LF / "last-fare-ikemen-set-1/half"
 OUT = LF / "dalva-sprites"
 NINA = ROOT / "studio/characters/nina/ikemen"
 SCALE = 3.7
@@ -73,13 +76,46 @@ def parts(mask):
     return sorted(out, key=lambda p: -len(p[0]))
 
 
+def mend(c, sheet, i, box):
+    """Pastes a repaired head back, its edge blended into the drawing."""
+    h = Image.open(sheet).convert("RGB").resize((1024, 1024), Image.LANCZOS)
+    h = h.crop((i % 2 * 512 + 4, i // 2 * 512 + 4, i % 2 * 512 + 508, i // 2 * 512 + 508)).resize((116, 116), Image.LANCZOS)
+    m = Image.new("L", (116, 116))
+    ImageDraw.Draw(m).ellipse([20, 20, 96, 96], fill=255)
+    c.paste(h, tuple(box), m.filter(ImageFilter.GaussianBlur(5)))
+
+
+def pinch(c, hip, ankle):
+    """Motion smear: the kicking leg thins to a streak halfway between hip and ankle, as in King's frames."""
+    a = np.array(c)
+    hip, ankle = np.array(hip, float), np.array(ankle, float)
+    n = np.linalg.norm(ankle - hip)
+    u = (ankle - hip) / n
+    yy, xx = np.mgrid[0:512, 0:512]
+    dx, dy = xx - hip[0], yy - hip[1]
+    s, v = (dx * u[0] + dy * u[1]) / n, dy * u[0] - dx * u[1]
+    near = (s > 0.18) & (s < 0.92) & (abs(v) < 30)
+    d = np.clip(1 - abs(s - 0.55) / 0.37, 0, 1)
+    v2 = v / np.where(near, 1 - 0.86 * d ** 1.2, 1)
+    far = near & (abs(v2) > 30)  # beyond the leg: background
+    sx = np.clip(np.where(near, hip[0] + s * n * u[0] - v2 * u[1], xx), 0, 511).round().astype(int)
+    sy = np.clip(np.where(near, hip[1] + s * n * u[1] + v2 * u[0], yy), 0, 511).round().astype(int)
+    out = a[sy, sx]
+    out[far] = np.median(a[:6].reshape(-1, 3), axis=0)
+    return Image.fromarray(out.astype("uint8"))
+
+
 def cut(job):
     """One 512 px cell to a transparent drawing: the grey goes, also between arm and body; specks go too."""
-    path, i, turned = job
+    path, i, turned, head, leg = job
     im = Image.open(path).convert("RGB").resize((1024, 1024), Image.LANCZOS)
     c = im.crop((i % 2 * 512, i // 2 * 512, i % 2 * 512 + 512, i // 2 * 512 + 512))
     if turned:
         c = c.rotate(180)
+    if head:
+        mend(c, *head)
+    if leg:
+        c = pinch(c, *leg)
     a = np.array(c).astype(int)
     edge = np.concatenate([a[:6].reshape(-1, 3), a[-6:].reshape(-1, 3), a[:, :6].reshape(-1, 3)])
     bg = np.median(edge, axis=0)
@@ -113,8 +149,8 @@ def palette(cells):
     return np.array(out[:31])
 
 
-def recoloured(im):
-    return guides().recolour(im)
+def recoloured(job):
+    return guides().recolour(*job)
 
 
 def is_king(im):
@@ -154,21 +190,39 @@ def write_sff(path, sprites):
 
 def main():
     game = Path(sys.argv[1] if len(sys.argv) > 1 else "C:/Games/Ikemen_GO-2")
-    king, dalva = game / "chars/King", game / "chars/Dalva"
-    picks = dict(re.findall(r"^(\S+): (\d)", (NINA / "picks.txt").read_text(encoding="utf-8"), re.M))
-    sheets = json.loads((LF / "ikemen-set/sheets.json").read_text())
+    king = game / "chars/King"
+    dalva = Path(sys.argv[2]) if len(sys.argv) > 2 else game / "chars/Dalva"
+    picks, sheets = {}, []
+    for n in (1, 2):
+        txt, sh = NINA / f"picks{'' if n == 1 else '-2'}.txt", LF / f"ikemen-set{'' if n == 1 else '-2'}/sheets.json"
+        if txt.exists():
+            picks.update(re.findall(r"^(\S+): (\d)", txt.read_text(encoding="utf-8"), re.M))
+            sheets += [dict(s, src=LF / f"last-fare-ikemen-set-{n}/half", two=n == 2) for s in json.loads(sh.read_text())]
+    # a frame drawn again in the second set replaces the first one
+    heads = json.loads((LF / "ikemen-faces/heads.json").read_text()) if (LF / "ikemen-faces/heads.json").exists() else {}
+    legs = guides().FULL_LEGS
     act = (king / "Palettes/Default.act").read_bytes()
     sprites = ikemen_sff.read(king / "Sprite.sff", act=act)
 
-    jobs, names = [], []
+    jobs, names, scale = [], [], {}
     for s in sheets:
         if s["sheet"] in picks:
             for f in s["new"]:
-                path = sorted((SRC / s["sheet"]).glob("*_.png"))[int(picks[s["sheet"]]) - 1]
-                jobs.append((path, s["cells"].index(f), s["turned"]))
-                names.append(tuple(map(int, f.split("-"))))
+                i, key = s["cells"].index(f), tuple(map(int, f.split("-")))
+                path = sorted((s["src"] / s["sheet"]).glob("*_.png"))[int(picks[s["sheet"]]) - 1]
+                h, head = heads.get(f), None
+                if h and f"face-{h['sheet']}" in picks:
+                    tries = sorted((LF / f"last-fare-ikemen-faces-1/half/{h['sheet']}").glob("*_.png"))
+                    head = (str(tries[int(picks[f"face-{h['sheet']}"]) - 1]), h["cell"], h["box"])
+                leg = None
+                if s["sheet"] in legs:
+                    k = 1024 / 596
+                    leg = [(x * k - i % 2 * 512, y * k - i // 2 * 512) for x, y in legs[s["sheet"]][i]]
+                jobs.append((str(path), i, s["turned"], head, leg))
+                names.append(key)
+                scale[key] = min(SCALE, 500 / sprites[key][0].width) if s["two"] else SCALE
     OUT.mkdir(parents=True, exist_ok=True)
-    cache, stamp = OUT / "cells.npz", repr([(str(p), p.stat().st_mtime, i, t) for p, i, t in jobs])
+    cache, stamp = OUT / "cells.npz", repr([(Path(j[0]).stat().st_mtime, *j) for j in jobs])
     old = np.load(cache) if cache.exists() else None
     if old is not None and str(old["stamp"]) == stamp:
         cells = list(old["cells"])
@@ -177,42 +231,58 @@ def main():
             cells = list(pool.map(cut, jobs, chunksize=8))
         np.savez_compressed(cache, cells=np.stack(cells), stamp=stamp)
     pal = palette(cells)
-    info, drawn = {}, set()
+    info, drawn, done = {}, set(), {}
     for key, c in zip(names, cells):
         kim, (ax, ay) = sprites[key]
+        k = scale[key]
         im = flat(c, pal)
         # where King's ground point falls in the cell (see cell() in ikemen-guides.py)
-        x = (512 - round(kim.width * SCALE)) // 2 + ax * SCALE
-        y = (512 - round(kim.height * SCALE)) // 2 + ay * SCALE
+        x = (512 - round(kim.width * k)) // 2 + ax * k
+        y = (512 - round(kim.height * k)) // 2 + ay * k
         box = im.getbbox()
         im = im.crop(box)
         axis = (round(x - box[0]), round(y - box[1]))
         name = "{}-{}".format(*key)
         im.save(OUT / f"{name}.png")
-        info[name] = {"axis": axis, "size": im.size}
-        sprites[key] = (im, axis)
+        info[name] = {"axis": axis, "size": im.size, "scale": round(1 / k, 5)}
+        done[key] = (im, axis)
         drawn.add(key)
-    (OUT / "sprites.json").write_text(json.dumps({"scale": round(1 / SCALE, 5), "sprites": info}, indent=1), encoding="utf-8")
+    same = json.loads((NINA / "missing.json").read_text())["same"]
+    for a, b in same.items():  # King's frames that show the same drawing twice
+        a, b = tuple(map(int, a.split("-"))), tuple(map(int, b.split("-")))
+        if b in done and a not in done:
+            (_, ka), (_, kb), (im, axis), k = sprites[a], sprites[b], done[b], scale[b]
+            done[a] = (im, (axis[0] + round((ka[0] - kb[0]) * k), axis[1] + round((ka[1] - kb[1]) * k)))
+            scale[a] = k
+            drawn.add(a)
+    sprites.update(done)
+    (OUT / "sprites.json").write_text(json.dumps({"sprites": info}, indent=1), encoding="utf-8")
 
-    stand_in = [tuple(map(int, f.split("-"))) for s in sheets if s["sheet"] not in picks for f in s["new"]]
+    stand_in = {tuple(map(int, f.split("-"))) for s in sheets if s["sheet"] not in picks for f in s["new"]}
+    stand_in = sorted(k for k in stand_in if k not in drawn)
     left_out = [k for k, (im, _) in sprites.items() if k[0] < 8000 and k not in drawn and k not in stand_in and is_king(im)]  # 8000 up: effects
     (OUT / "left-out.json").write_text(json.dumps(left_out), encoding="utf-8")
     todo = stand_in + left_out
     with ProcessPoolExecutor(4) as pool:
-        for key, im in zip(todo, pool.map(recoloured, [sprites[k][0] for k in todo], chunksize=16)):
+        for key, im in zip(todo, pool.map(recoloured, [(sprites[k][0], "{}-{}".format(*k)) for k in todo], chunksize=16)):
             sprites[key] = (im, sprites[key][1])
 
     if not dalva.exists():
         shutil.copytree(king, dalva)
         (dalva / "King.def").rename(dalva / "Dalva.def")
     write_sff(dalva / "Sprite.sff", sprites)
-    text, k = (king / "Anim.air").read_bytes().decode("latin-1"), f"{1 / SCALE:.5f}"
+    text = (king / "Anim.air").read_bytes().decode("latin-1")
 
     def scaled(m):
         f = [v.strip() for v in m[1].split(",")]
         if (int(f[0]), int(f[1])) not in drawn:
             return m[0]
+        k = f"{1 / scale[int(f[0]), int(f[1])]:.5f}"
         return ",".join((f + ["", ""])[:7] + [k, k]) + m[2]
+    if (190, 6) in drawn:  # her entrance: the cap goes from her hand to her head, then she takes her stance
+        enter = [(6, 24), (5, 6), (4, 7), (3, 7), (2, 6), (1, 5), (0, 34)]
+        new = "[Begin Action 190]\r\n" + "".join(f"190,{i}, 0,0, {t}\r\n" for i, t in enter) + "0,0, 0,0, 2\r\n\r\n"
+        text = re.sub(r"\[Begin Action 190\].*?(?=\r?\n[;\[])", lambda m: new, text, count=1, flags=re.S)
     text = re.sub(r"^([ \t]*-?\d+[ \t]*,[ \t]*-?\d+[ \t]*,[^;\r\n]*?)([ \t]*(?:;[^\r\n]*)?\r?)$", scaled, text, flags=re.M)
     (dalva / "Anim.air").write_bytes(text.encode("latin-1"))
     d = (king / "King.def").read_bytes().decode("latin-1")

@@ -274,6 +274,47 @@ def full_set():
     print(len(sheets), "sheets,", sum(len(s["new"]) for s in sheets), "drawings, turned:", [s["sheet"] for s in sheets if s["turned"]])
 
 
+# Hand-painted fixes on three kick sheets and the two entrance sheets, in px of a 596 px sheet.
+# Kicks: King's blurred leg confuses the model, so the guide gets a full leg (hip, ankle); ikemen-build.py blurs it.
+FULL_LEGS = {"127-1231": [((140, 98), (228, 57)), ((418, 108), (526, 60)), ((134, 405), (226, 405)), ((418, 408), (532, 408))],
+             "128-1231-1201": [((128, 114), (240, 163)), ((410, 122), (538, 170)), ((122, 408), (236, 353)), ((400, 401), (540, 389))],
+             "129-1201": [((118, 106), (238, 90)), ((408, 104), (528, 151)), ((118, 412), (232, 446)), ((408, 408), (536, 388))]}
+# Entrance: a peaked cap in place of King's brimmed hat (middle, tilt), and whether it is on her head.
+CAPS = {"130-190": [((196, 54), 0, False), ((484, 48), -18, False), ((153, 334), -24, True), ((450, 334), -24, True)],
+        "131-190": [((153, 36), -24, True), ((453, 43), 0, True), ((152, 343), 0, True), ((451, 343), 0, True)]}
+
+
+def paint(sheet, name):
+    k = 1024 / 596
+    d = ImageDraw.Draw(sheet)
+    for (x0, y0), (x1, y1) in FULL_LEGS.get(name, []):
+        n = max(1, ((x1 - x0) ** 2 + (y1 - y0) ** 2) ** .5)
+        ux, uy = (y1 - y0) / n, -(x1 - x0) / n
+        quad = [(x0 + ux * 15, y0 + uy * 15), (x1 + ux * 10, y1 + uy * 10), (x1 - ux * 10, y1 - uy * 10), (x0 - ux * 15, y0 - uy * 15)]
+        d.polygon([(x * k, y * k) for x, y in quad], fill=(58, 78, 150), outline=(30, 36, 80))
+    for (cx, cy), tilt, on in CAPS.get(name, []):
+        im = Image.new("RGBA", (200, 200))
+        e = ImageDraw.Draw(im)
+        if on:  # hair and face where the hat was
+            sheet.paste(BG, [int((cx - 14) * k), int((cy - 22) * k), int((cx + 42) * k), int((cy + 26) * k)])
+            d.ellipse([(cx - 16) * k, (cy - 2) * k, (cx + 8) * k, (cy + 34) * k], fill=(34, 34, 44))
+            d.ellipse([(cx - 5) * k, (cy + 2) * k, (cx + 13) * k, (cy + 31) * k], fill=(250, 190, 150), outline=(60, 30, 20))
+            d.line([(cx + 42) * k, (cy + 36) * k, (cx + 30) * k, (cy + 10) * k], fill=(240, 200, 20), width=22)
+        else:
+            hx = 116 if cx < 300 else 425  # her long hair, down to the shoulder behind her
+            for x, y, r in ((-6, 46, 13), (-10, 58, 11), (-9, 70, 9)):
+                d.ellipse([(hx + x - r) * k, (y - r) * k, (hx + x + r) * k, (y + r) * k], fill=(26, 26, 34))
+            sheet.paste(BG, [int((cx - 29) * k), int((cy - 18) * k), int((cx + 34) * k), int((cy + 30) * k)])
+            d.line([(cx - 34) * k, (cy + 20) * k, (cx - 8) * k, (cy + 13) * k], fill=(240, 200, 20), width=18)
+            d.ellipse([(cx - 12) * k, (cy + 5) * k, (cx + 3) * k, (cy + 18) * k], fill=(20, 20, 24))
+        e.polygon([(62, 70), (138, 70), (146, 84), (134, 104), (66, 104), (54, 84)], fill=(250, 212, 24), outline=(20, 20, 24), width=3)
+        e.polygon([(90, 104), (136, 104), (156, 118), (120, 118)], fill=(20, 20, 24))
+        im = im.rotate(-tilt, Image.BICUBIC)
+        sheet.paste(im, (int(cx * k) - 100, int(cy * k) - 92), im)
+        if on:
+            d.ellipse([(cx + 20) * k, (cy + 0) * k, (cx + 35) * k, (cy + 15) * k], fill=(20, 20, 24))
+
+
 def second_set():
     """The frames the first set left out or Marco rejected: missing.json, four to a sheet, numbered from 74."""
     todo = json.loads((ROOT / "studio/characters/nina/ikemen/missing.json").read_text())
@@ -307,6 +348,7 @@ def second_set():
         new = [f for f in dict.fromkeys(four) if f not in done]
         done |= set(new)
         name = f"{n:03}-{'-'.join(dict.fromkeys(f.split('-')[0] for f in four))}"
+        paint(sheet, name)
         sheet.save(out / f"{name}.png")
         sheets.append({"sheet": name, "cells": cells, "new": new, "turned": turn, "smear": [f in SMEAR for f in cells]})
     (out / "sheets.json").write_text("[\n" + ",\n".join(json.dumps(s) for s in sheets) + "\n]\n", encoding="utf-8")
@@ -319,10 +361,6 @@ def second_set():
         if n in LEGS_UP:
             words += (" One or both legs are raised high: everything navy blue in the drawing is a trouser leg with a black shoe at its end, "
                       "everything yellow is her jacket.")
-        where = [c for c, f in zip(CELLS, s["smear"]) if f]
-        if where:
-            words += (f" In the {' and '.join(where)} frames the kick is so fast that the kicking leg is a motion smear: below the knee the navy "
-                      "trouser leg thins to a sharp streak, then comes the black shoe, exactly as in the drawing. Leave the streak thin.")
         on = " The cap is on her head in every frame."
         if s["cells"][0] == "190-6":
             on = (" She has one cap, a yellow flat-topped peaked cap with a black visor. In the two top frames she holds it out in her hand and "
@@ -333,7 +371,8 @@ def second_set():
         concepts[s["sheet"]] = {"reference": f"studio/outputs/last-fare/ikemen-set-2/{s['sheet']}.png", "text": (
             f"This is an animation sheet: four frames of one fighter in one move. Redraw the fighter as dalvanina in all four frames, wearing "
             f"{cap if on.startswith(' The cap') else ''}{look}. Keep every frame in its place, with exactly the same pose, limbs, size and "
-            f"direction.{words} Where the face is in profile or hidden, it stays so.{on} Smooth clean lines, no pixels. 1950s pulp poster "
+            f"direction.{words} Where the face is in profile or hidden, it stays so.{on} Where her face shows, draw her nose, closed red "
+            "lips and chin; the visor's shadow may hide her eyes. Smooth clean lines, no pixels. 1950s pulp poster "
             "illustration, a few flat tones, dark outline. Plain light grey background, no shadow.")}
     batch = json.loads((ROOT / "studio/batches/last-fare-ikemen-set-1.json").read_text(encoding="utf-8"))
     batch.update(name="last-fare/last-fare-ikemen-set-2", concepts=concepts,

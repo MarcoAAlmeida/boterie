@@ -1,0 +1,28 @@
+{
+ "name": "last-fare/last-fare-ikemen-art-2",
+ "note": "Portrait and splash screens for Dalva's fighter.",
+ "workflow": "studio/workflows/qwen-edit-2511-2img-charlora.api.json",
+ "batches_per_cell": 2,
+ "batch_size": 4,
+ "steps": 4,
+ "sampler": "euler",
+ "scheduler": "simple",
+ "negative": "",
+ "same_seeds": true,
+ "prefix": "",
+ "models": {
+  "v2": {
+   "ckpt": "-",
+   "cfg": 1.0,
+   "char_lora": "dalva-v2.safetensors",
+   "char_lora_strength": 0.8
+  }
+ },
+ "concepts": {
+  "b-sifu": {
+   "reference": "studio/outputs/last-fare/ikemen-art-refs/taxi.png",
+   "reference2": "studio/outputs/last-fare/ikemen-art-refs/king.png",
+   "text": "The same yellow 1950s taxi stands in the background on an empty pier at dawn, headlights on, lighting two women who train martial arts in front of it. On the left King, the tall athletic blonde woman of the second picture: short straight chin-length blonde hair, blue eyes, white dress shirt, black bow tie, crimson vest, crimson trousers, about thirty-five, the teacher, calm, one hand raised to correct her student. On the right dalvanina, a woman of about forty with jet-black 1950s wavy hair, fair skin and red lipstick, in a fitted yellow taxi uniform jacket with brass buttons, white collar, no belt, long dark navy trousers, black driving gloves and a yellow flat-topped peaked cap with a glossy black visor, the student, doing a high side kick with one leg stretched up, balanced on the other. Full figures, wide shot. The roof sign has no letters. 1950s pulp magazine cover painting, visible brush strokes, dramatic light, deep blue night shadows, rich yellow. No text, no lettering, no signature."
+  }
+ }
+}

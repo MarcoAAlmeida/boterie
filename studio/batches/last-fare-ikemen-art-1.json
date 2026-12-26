@@ -1,0 +1,43 @@
+{
+ "name": "last-fare/last-fare-ikemen-art-1",
+ "note": "Portrait and splash screens for Dalva's fighter.",
+ "workflow": "studio/workflows/qwen-edit-2511-charlora.api.json",
+ "batches_per_cell": 2,
+ "batch_size": 4,
+ "steps": 4,
+ "sampler": "euler",
+ "scheduler": "simple",
+ "negative": "",
+ "same_seeds": true,
+ "prefix": "",
+ "models": {
+  "v2": {
+   "ckpt": "-",
+   "cfg": 1.0,
+   "char_lora": "dalva-v2.safetensors",
+   "char_lora_strength": 0.8
+  }
+ },
+ "concepts": {
+  "portrait": {
+   "reference": "studio/outputs/last-fare/ikemen-art-refs/dalva.png",
+   "text": "Paint a new portrait of dalvanina, a woman of about forty with jet-black 1950s wavy hair, fair skin and red lipstick, in a fitted yellow taxi uniform jacket with brass buttons, white collar, no belt, long dark navy trousers, black driving gloves and a yellow flat-topped peaked cap with a glossy black visor. Seen from the waist up, turned three quarters to the right, arms crossed, chin slightly down. The visor's shadow falls across her eyes; her nose, her red lips with a hint of a smile and her chin are lit. Plain dark blue background. 1950s pulp magazine cover painting, visible brush strokes, dramatic light, deep blue night shadows, rich yellow. No text, no lettering, no signature."
+  },
+  "a-last-fare": {
+   "reference": "studio/outputs/last-fare/ikemen-art-refs/taxi.png",
+   "text": "Keep the same yellow 1950s taxi, now parked on a wet city street at night with its headlights on and rain shining on the road. The driver's seat is empty. In front of the taxi on the right stands dalvanina, a woman of about forty with jet-black 1950s wavy hair, fair skin and red lipstick, in a fitted yellow taxi uniform jacket with brass buttons, white collar, no belt, long dark navy trousers, black driving gloves and a yellow flat-topped peaked cap with a glossy black visor. She leans back against the front fender, full figure, pulling one glove tight, looking at us from under the visor. The roof sign is a plain lit yellow box without letters. 1950s pulp magazine cover painting, visible brush strokes, dramatic light, deep blue night shadows, rich yellow. No text, no lettering, no signature."
+  },
+  "c-knockout": {
+   "reference": "studio/outputs/last-fare/ikemen-art-refs/taxi.png",
+   "text": "The same yellow 1950s taxi stands in a dark alley with its headlights on. In front of it, on the right, stands dalvanina, a woman of about forty with jet-black 1950s wavy hair, fair skin and red lipstick, in a fitted yellow taxi uniform jacket with brass buttons, white collar, no belt, long dark navy trousers, black driving gloves and a yellow flat-topped peaked cap with a glossy black visor, full figure, setting her cap straight with one hand, calm, with a hint of a smile. Behind her on the wet ground lies a beaten man in a dark suit and hat, seen from behind, no blood. The roof sign has no letters. 1950s pulp magazine cover painting, visible brush strokes, dramatic light, deep blue night shadows, rich yellow. No text, no lettering, no signature."
+  },
+  "portrait-front": {
+   "reference": "studio/outputs/last-fare/ikemen-art-refs/dalva.png",
+   "text": "Paint a new portrait of dalvanina, a woman of about forty with jet-black 1950s wavy hair, fair skin and red lipstick, in a fitted yellow taxi uniform jacket with brass buttons, white collar, no belt, long dark navy trousers, black driving gloves and a yellow flat-topped peaked cap with a glossy black visor. Seen from the waist up, facing us, arms crossed, head tilted a little, a challenging look. The visor's shadow falls across her eyes, which look straight at us from the dark; her nose, her red lips with a hint of a smile and her chin are lit. Plain dark blue background. 1950s pulp magazine cover painting, visible brush strokes, dramatic light, deep blue night shadows, rich yellow. No text, no lettering, no signature."
+  },
+  "c-knockout-2": {
+   "reference": "studio/outputs/last-fare/ikemen-art-refs/taxi.png",
+   "text": "The same yellow 1950s taxi stands in a dark alley with its headlights on. In front of it, on the right, stands dalvanina, a woman of about forty with jet-black 1950s wavy hair, fair skin and red lipstick, in a fitted yellow taxi uniform jacket with brass buttons, white collar, no belt, long dark navy trousers, black driving gloves and a yellow flat-topped peaked cap with a glossy black visor, full figure, setting her cap straight with one hand, calm, with a hint of a smile. Behind her a burly man in a grey suit sits dazed on the ground against the brick wall, knocked out in a fist fight, chin on his chest, his hat beside him, like a comic strip. The ground is clean blue-grey cobblestone. Wide shot, she is seen from head to shoes. The roof sign is a plain lit yellow box. 1950s pulp magazine cover painting, visible brush strokes, dramatic light, deep blue night shadows, rich yellow. No text, no lettering, no signature."
+  }
+ }
+}

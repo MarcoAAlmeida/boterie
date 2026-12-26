@@ -3,11 +3,14 @@
 Click a try to pick it (again to clear), or "None is good"; notes are optional. "Copy results" gives
 one line per marked sheet. Marks stay in the browser (localStorage) when the page is rebuilt.
 
-Usage: python -X utf8 studio/scripts/ikemen-set-page.py   (after ikemen-guides.py --all and the batch
+With "2": the second set, plus the repaired faces and the portrait and splash screens, in ikemen-set-page-2/.
+
+Usage: python -X utf8 studio/scripts/ikemen-set-page.py [2]   (after ikemen-guides.py --all and the batch
        last-fare-ikemen-set-1; writes studio/outputs/last-fare/ikemen-set-page/index.html)
 """
 import importlib.util
 import json
+import sys
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
@@ -15,8 +18,9 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[2]
 LF = ROOT / "studio/outputs/last-fare"
-SRC = LF / "last-fare-ikemen-set-1/half"
-OUT = LF / "ikemen-set-page"
+TWO = sys.argv[1:] == ["2"]
+SRC = LF / f"last-fare-ikemen-set-{2 if TWO else 1}/half"
+OUT = LF / ("ikemen-set-page-2" if TWO else "ikemen-set-page")
 
 
 def cells(path, turned):
@@ -44,11 +48,30 @@ def build(s):
         spec = importlib.util.spec_from_file_location("guides", ROOT / "studio/scripts/ikemen-guides.py")
         g = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(g)
-        save([g.cell(Image.open(g.KING / f"{c}.png").convert("RGBA"), g.FULL, 512).convert("RGB") for c in s["cells"]], d / "King")
+        king = [Image.open(g.KING / f"{c}.png").convert("RGBA") for c in s["cells"]]
+        save([g.cell(k, min(g.FULL, 500 / k.width), 512).convert("RGB") for k in king], d / "King")
     for i, f in enumerate(tries, 1):
         if not (d / f"{i}.webp").exists():
             save(cells(f, s["turned"]), d / str(i))
-    return {"n": s["sheet"], "t": len(tries), "f": len(s["new"])}
+    return {"n": s["sheet"], "t": len(tries), "k": "set"}
+
+
+def extras():
+    """Repaired faces (picked per sheet of four) and the paintings."""
+    rows = []
+    art = sorted(d for b in LF.glob("last-fare-ikemen-art-*") for d in b.glob("*/*") if d.is_dir())
+    for kind, dirs in (("art", art), ("face", sorted((LF / "last-fare-ikemen-faces-1/half").glob("*")))):
+        for src in dirs:
+            name = f"{kind}-{src.name}"
+            d = OUT / name
+            d.mkdir(parents=True, exist_ok=True)
+            tries = sorted(src.glob("*_.png"))
+            for i, f in enumerate(tries, 1):
+                Image.open(f).convert("RGB").save(d / f"{i}.jpg", quality=92)
+            if kind == "face":
+                Image.open(LF / f"ikemen-faces/{src.name}.png").save(d / "King.jpg", quality=92)
+            rows.append({"n": name, "t": len(tries), "k": kind})
+    return rows
 
 
 HTML = """<!doctype html><meta charset="utf-8"><title>Dalva's fighter set</title><style>
@@ -56,23 +79,23 @@ body{background:#1e1e24;color:#eee;font:15px system-ui,sans-serif;margin:0 20px 
 #bar{position:sticky;top:0;background:#1e1e24;padding:12px 0;border-bottom:1px solid #444;z-index:2}
 button{background:#33333d;color:#eee;border:1px solid #555;border-radius:5px;padding:6px 12px;font:inherit;cursor:pointer}
 .row{display:flex;gap:10px}.c{background:#28282f;border:3px solid #28282f;border-radius:8px;padding:6px;flex:0 1 310px}
-.c img{width:100%;border-radius:4px;display:block;margin-top:4px}.t{cursor:pointer}.t:hover{border-color:#777}
+.art .row{flex-wrap:wrap}.art .c{flex:0 1 480px}.c img{width:100%;border-radius:4px;display:block;margin-top:4px}.t{cursor:pointer}.t:hover{border-color:#777}
 .on{border-color:#3fbf5f;background:#1f3a27}.none .t{opacity:.45}.none .no{background:#a33}a{color:#9cf;float:right}
 h2{font-size:18px;margin:26px 0 8px}input{background:#1a1a20;color:#eee;border:1px solid #555;border-radius:5px;padding:6px;width:420px;font:inherit}
 textarea{width:100%;height:120px;background:#1a1a20;color:#eee;display:none}body.left section.done{display:none}</style>
 <div id="bar"><button id="copy">Copy results</button> <button id="left">Show only unmarked</button> <b id="count"></b>
 <span>Click the try you want on each sheet, or None is good. Top: the four frames. Bottom: the same frames moving.</span>
 <textarea id="out"></textarea></div><main></main><script>
-const S=__DATA__,K='dalva-set-1',M=JSON.parse(localStorage.getItem(K)||'{}'),main=document.querySelector('main');
+const S=__DATA__,K='__KEY__',M=JSON.parse(localStorage.getItem(K)||'{}'),main=document.querySelector('main');
 function results(){return S.filter(s=>M[s.n]&&(M[s.n].p||M[s.n].note)).map(s=>s.n+': '+(M[s.n].p||'not picked')+(M[s.n].note?' | '+M[s.n].note:'')).join('\\n')}
 function paint(){localStorage.setItem(K,JSON.stringify(M));let k=0;for(const s of S){const m=M[s.n]||{},e=document.getElementById(s.n);
 if(m.p)k++;e.classList.toggle('none',m.p==='none');e.classList.toggle('done',!!m.p);
 e.querySelectorAll('.t').forEach(t=>t.classList.toggle('on',t.dataset.i===m.p))}
 document.getElementById('count').textContent=k+' of '+S.length+' marked'}
 function pick(n,v){const m=M[n]=M[n]||{};m.p=m.p===v?'':v;paint()}
-for(const s of S){const e=document.createElement('section');e.id=s.n;
-let h='<h2>'+s.n+'</h2><div class="row"><div class="c">King<img loading="lazy" src="'+s.n+'/King.jpg"><img loading="lazy" src="'+s.n+'/King.webp"></div>';
-for(let i=1;i<=s.t;i++)h+='<div class="c t" data-i="'+i+'">Try '+i+' <a target="_blank" href="'+s.n+'/'+i+'.jpg">full size</a><img loading="lazy" src="'+s.n+'/'+i+'.jpg"><img loading="lazy" src="'+s.n+'/'+i+'.webp"></div>';
+for(const s of S){const e=document.createElement('section');e.id=s.n;e.className=s.k;const pic=(d,i)=>'<img loading="lazy" src="'+d+'/'+i+'.jpg">'+(s.k==='set'?'<img loading="lazy" src="'+d+'/'+i+'.webp">':'');
+let h='<h2>'+s.n+'</h2><div class="row">'+(s.k==='art'?'':'<div class="c">'+(s.k==='face'?'Before':'King')+pic(s.n,'King')+'</div>');
+for(let i=1;i<=s.t;i++)h+='<div class="c t" data-i="'+i+'">Try '+i+' <a target="_blank" href="'+s.n+'/'+i+'.jpg">full size</a>'+pic(s.n,i)+'</div>';
 e.innerHTML=h+'</div><p><button class="no">None is good</button> <input placeholder="Note (optional)"></p>';main.append(e);
 e.querySelectorAll('.t').forEach(t=>t.onclick=v=>{if(v.target.tagName!=='A')pick(s.n,t.dataset.i)});
 e.querySelector('.no').onclick=()=>pick(s.n,'none');
@@ -84,10 +107,13 @@ paint();</script>"""
 
 
 def main():
-    sheets = json.loads((LF / "ikemen-set/sheets.json").read_text())
+    sheets = json.loads((LF / f"ikemen-set{'-2' if TWO else ''}/sheets.json").read_text())
     with ProcessPoolExecutor(6) as pool:
         data = [d for d in pool.map(build, sheets) if d]
-    (OUT / "index.html").write_text(HTML.replace("__DATA__", json.dumps(data)), encoding="utf-8")
+    if TWO:
+        data = extras() + data
+    page = HTML.replace("__DATA__", json.dumps(data)).replace("__KEY__", f"dalva-set-{2 if TWO else 1}")
+    (OUT / "index.html").write_text(page, encoding="utf-8")
     print(len(data), "of", len(sheets), "sheets ->", OUT / "index.html")
 
 
