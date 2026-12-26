@@ -1,0 +1,47 @@
+{
+ "name": "last-fare/last-fare-ikemen-poses-4-one",
+ "note": "King in Dalva's colours as the guide: four frames together, or one with its facing written.",
+ "workflow": "studio/workflows/qwen-edit-2511-charlora.api.json",
+ "batches_per_cell": 1,
+ "batch_size": 4,
+ "steps": 4,
+ "sampler": "euler",
+ "scheduler": "simple",
+ "negative": "",
+ "same_seeds": true,
+ "prefix": "",
+ "models": {
+  "half": {
+   "ckpt": "-",
+   "cfg": 1.0,
+   "char_lora": "dalva-v2.safetensors",
+   "char_lora_strength": 0.5
+  }
+ },
+ "concepts": {
+  "kick-one": {
+   "reference": "studio/outputs/last-fare/ikemen-guides-2/kick-one.png",
+   "text": "Redraw this fighter as dalvanina, wearing a yellow flat-topped peaked cap with a black visor, jet-black 1950s wavy hair, a fitted yellow uniform jacket ending at the hips, long dark navy trousers, black driving gloves, black low-heeled shoes. Keep exactly the same pose, limbs, size and direction. She is seen from the side, turned to the right, her head in profile looking right, not at the viewer. Her near leg stands on the ground; the far leg kicks. The cap is on her head. Smooth clean lines, no pixels. 1950s pulp poster illustration, a few flat tones, dark outline. Plain light grey background, no shadow."
+  },
+  "tornado-one": {
+   "reference": "studio/outputs/last-fare/ikemen-guides-2/tornado-one.png",
+   "text": "Redraw this fighter as dalvanina, wearing a yellow flat-topped peaked cap with a black visor, jet-black 1950s wavy hair, a fitted yellow uniform jacket ending at the hips, long dark navy trousers, black driving gloves, black low-heeled shoes. Keep exactly the same pose, limbs, size and direction. She spins in the air. Seen from behind: we see the plain back of her jacket, no buttons, and her head in profile looking left. The cap is on her head. Smooth clean lines, no pixels. 1950s pulp poster illustration, a few flat tones, dark outline. Plain light grey background, no shadow."
+  },
+  "lying-one": {
+   "reference": "studio/outputs/last-fare/ikemen-guides-2/lying-one.png",
+   "text": "Redraw this fighter as dalvanina, wearing a yellow flat-topped peaked cap with a black visor, jet-black 1950s wavy hair, a fitted yellow uniform jacket ending at the hips, long dark navy trousers, black driving gloves, black low-heeled shoes. Keep exactly the same pose, limbs, size and direction. She falls flat on her back: chest and face point up to the sky, her head hangs back at the left. The cap is on her head. Smooth clean lines, no pixels. 1950s pulp poster illustration, a few flat tones, dark outline. Plain light grey background, no shadow."
+  },
+  "handstand-one": {
+   "reference": "studio/outputs/last-fare/ikemen-guides-2/handstand-one.png",
+   "text": "Redraw this fighter as dalvanina, wearing a yellow flat-topped peaked cap with a black visor, jet-black 1950s wavy hair, a fitted yellow uniform jacket ending at the hips, long dark navy trousers, black driving gloves, black low-heeled shoes. Keep exactly the same pose, limbs, size and direction. Seen from behind: we see the plain back of her jacket, no buttons; both arms straight, hands together; head in profile. The cap is on her head. Smooth clean lines, no pixels. 1950s pulp poster illustration, a few flat tones, dark outline. Plain light grey background, no shadow."
+  },
+  "headfall-one": {
+   "reference": "studio/outputs/last-fare/ikemen-guides-2/headfall-one.png",
+   "text": "Redraw this fighter as dalvanina, wearing a yellow flat-topped peaked cap with a black visor, jet-black 1950s wavy hair, a fitted yellow uniform jacket ending at the hips, long dark navy trousers, black driving gloves, black low-heeled shoes. Keep exactly the same pose, limbs, size and direction. Seen from behind: we see the plain back of her jacket, no buttons; arms at her sides; head in profile looking right. The cap is on her head. Smooth clean lines, no pixels. 1950s pulp poster illustration, a few flat tones, dark outline. Plain light grey background, no shadow."
+  },
+  "flip-one": {
+   "reference": "studio/outputs/last-fare/ikemen-guides-2/flip-one.png",
+   "text": "Redraw this fighter as dalvanina, wearing a yellow flat-topped peaked cap with a black visor, jet-black 1950s wavy hair, a fitted yellow uniform jacket ending at the hips, long dark navy trousers, black driving gloves, black low-heeled shoes. Keep exactly the same pose, limbs, size and direction. Seen from behind and a little from the side: we see the back of her jacket; head turned away to the left. The cap is on her head. Smooth clean lines, no pixels. 1950s pulp poster illustration, a few flat tones, dark outline. Plain light grey background, no shadow."
+  }
+ }
+}

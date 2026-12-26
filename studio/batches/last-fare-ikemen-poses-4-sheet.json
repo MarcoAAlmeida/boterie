@@ -1,0 +1,54 @@
+{
+ "name": "last-fare/last-fare-ikemen-poses-4-sheet",
+ "note": "King in Dalva's colours as the guide: four frames together, or one with its facing written.",
+ "workflow": "studio/workflows/qwen-edit-2511-charlora.api.json",
+ "batches_per_cell": 1,
+ "batch_size": 4,
+ "steps": 4,
+ "sampler": "euler",
+ "scheduler": "simple",
+ "negative": "",
+ "same_seeds": true,
+ "prefix": "",
+ "models": {
+  "half": {
+   "ckpt": "-",
+   "cfg": 1.0,
+   "char_lora": "dalva-v2.safetensors",
+   "char_lora_strength": 0.5
+  },
+  "half-d85": {
+   "ckpt": "-",
+   "cfg": 1.0,
+   "char_lora": "dalva-v2.safetensors",
+   "char_lora_strength": 0.5,
+   "denoise": 0.85
+  }
+ },
+ "concepts": {
+  "kick-sheet": {
+   "reference": "studio/outputs/last-fare/ikemen-guides-2/kick-sheet.png",
+   "text": "This is an animation sheet: four frames of one fighter in one move. Redraw the fighter as dalvanina in all four frames, wearing a yellow flat-topped peaked cap with a black visor, jet-black 1950s wavy hair, a fitted yellow uniform jacket ending at the hips, long dark navy trousers, black driving gloves, black low-heeled shoes. Keep every frame in its place, with exactly the same pose, limbs, size and direction. Where the fighter is seen from behind, she is seen from behind; where the face is in profile or hidden, it stays so. The cap is on her head in every frame. Smooth clean lines, no pixels. 1950s pulp poster illustration, a few flat tones, dark outline. Plain light grey background, no shadow."
+  },
+  "tornado-sheet": {
+   "reference": "studio/outputs/last-fare/ikemen-guides-2/tornado-sheet.png",
+   "text": "This is an animation sheet: four frames of one fighter in one move. Redraw the fighter as dalvanina in all four frames, wearing a yellow flat-topped peaked cap with a black visor, jet-black 1950s wavy hair, a fitted yellow uniform jacket ending at the hips, long dark navy trousers, black driving gloves, black low-heeled shoes. Keep every frame in its place, with exactly the same pose, limbs, size and direction. Where the fighter is seen from behind, she is seen from behind; where the face is in profile or hidden, it stays so. The cap is on her head in every frame. Smooth clean lines, no pixels. 1950s pulp poster illustration, a few flat tones, dark outline. Plain light grey background, no shadow."
+  },
+  "lying-sheet": {
+   "reference": "studio/outputs/last-fare/ikemen-guides-2/lying-sheet.png",
+   "text": "This is an animation sheet: four frames of one fighter in one move. Redraw the fighter as dalvanina in all four frames, wearing a yellow flat-topped peaked cap with a black visor, jet-black 1950s wavy hair, a fitted yellow uniform jacket ending at the hips, long dark navy trousers, black driving gloves, black low-heeled shoes. Keep every frame in its place, with exactly the same pose, limbs, size and direction. Where the fighter is seen from behind, she is seen from behind; where the face is in profile or hidden, it stays so. The cap is on her head in every frame. Smooth clean lines, no pixels. 1950s pulp poster illustration, a few flat tones, dark outline. Plain light grey background, no shadow."
+  },
+  "handstand-sheet": {
+   "reference": "studio/outputs/last-fare/ikemen-guides-2/handstand-sheet.png",
+   "text": "This is an animation sheet: four frames of one fighter in one move. Redraw the fighter as dalvanina in all four frames, wearing a yellow flat-topped peaked cap with a black visor, jet-black 1950s wavy hair, a fitted yellow uniform jacket ending at the hips, long dark navy trousers, black driving gloves, black low-heeled shoes. Keep every frame in its place, with exactly the same pose, limbs, size and direction. Where the fighter is seen from behind, she is seen from behind; where the face is in profile or hidden, it stays so. The cap is on her head in every frame. Smooth clean lines, no pixels. 1950s pulp poster illustration, a few flat tones, dark outline. Plain light grey background, no shadow."
+  },
+  "headfall-sheet": {
+   "reference": "studio/outputs/last-fare/ikemen-guides-2/headfall-sheet.png",
+   "text": "This is an animation sheet: four frames of one fighter in one move. Redraw the fighter as dalvanina in all four frames, wearing a yellow flat-topped peaked cap with a black visor, jet-black 1950s wavy hair, a fitted yellow uniform jacket ending at the hips, long dark navy trousers, black driving gloves, black low-heeled shoes. Keep every frame in its place, with exactly the same pose, limbs, size and direction. Where the fighter is seen from behind, she is seen from behind; where the face is in profile or hidden, it stays so. The cap is on her head in every frame. Smooth clean lines, no pixels. 1950s pulp poster illustration, a few flat tones, dark outline. Plain light grey background, no shadow."
+  },
+  "flip-sheet": {
+   "reference": "studio/outputs/last-fare/ikemen-guides-2/flip-sheet.png",
+   "text": "This is an animation sheet: four frames of one fighter in one move. Redraw the fighter as dalvanina in all four frames, wearing a yellow flat-topped peaked cap with a black visor, jet-black 1950s wavy hair, a fitted yellow uniform jacket ending at the hips, long dark navy trousers, black driving gloves, black low-heeled shoes. Keep every frame in its place, with exactly the same pose, limbs, size and direction. Where the fighter is seen from behind, she is seen from behind; where the face is in profile or hidden, it stays so. The cap is on her head in every frame. Smooth clean lines, no pixels. 1950s pulp poster illustration, a few flat tones, dark outline. Plain light grey background, no shadow."
+  }
+ }
+}
