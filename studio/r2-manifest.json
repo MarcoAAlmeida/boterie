@@ -1,0 +1,89 @@
+{
+  "bucket": "boterie-studio",
+  "objects": {
+    "datasets/dalva/dalva-v1/dataset.zip": {
+      "bytes": 92390091,
+      "sha256": "066ba14cea60fb87b7ec38defed17431f1446e0364cb11c21c60c26a3c1a5272",
+      "source": "dataset.zip",
+      "verified": "2026-12-25"
+    },
+    "datasets/dalva/dalva-v2/dataset.zip": {
+      "bytes": 56287291,
+      "sha256": "449cc6adad300e4d5a1a492506f6c7140e3f7cf09696a1edd168005d95f0d8c5",
+      "source": "dataset.zip",
+      "verified": "2026-12-25"
+    },
+    "loras/attrition/a2-spanish-comic-QComic-01_000008000.safetensors": {
+      "bytes": 295146168,
+      "sha256": "c4e1ce8d8450bdc7c96cfcbeae0c5fa14727082391250fb531debe1173e72344",
+      "source": "studio/outputs/attrition/lora/QComic-01_000008000.safetensors",
+      "verified": "2026-12-25"
+    },
+    "loras/dalva/dalva-v1/dalva-v1.safetensors": {
+      "bytes": 295144544,
+      "sha256": "ed64ba7c2c19b617b722fcb8c69d23116f7d0f6196b02b47b51bca5285b5f1af",
+      "source": "studio/outputs/last-fare/lora-dalva-v1/out/dalva-v1.safetensors",
+      "verified": "2026-12-25"
+    },
+    "loras/dalva/dalva-v1/dalva-v1.yaml": {
+      "bytes": 2612,
+      "sha256": "38edc97c6d71af9adfe3fdd32271707a28d3861e1f8f91610cc9fe6d0e31e38f",
+      "source": "studio/training/dalva-v1.yaml",
+      "verified": "2026-12-25"
+    },
+    "loras/dalva/dalva-v1/dalva-v1_000000250.safetensors": {
+      "bytes": 295144544,
+      "sha256": "968147f4789e84f673d71d19b54450214ec20f99ba778a3e635148f68f84aa1a",
+      "source": "studio/outputs/last-fare/lora-dalva-v1/out/dalva-v1_000000250.safetensors",
+      "verified": "2026-12-25"
+    },
+    "loras/dalva/dalva-v2/dalva-v2.safetensors": {
+      "bytes": 295144544,
+      "sha256": "a4874578e031472af1bb7249f3c31e9e94d84b3b10dfc197ae621f984f2cc127",
+      "source": "studio/outputs/last-fare/lora-dalva-v2/out/dalva-v2.safetensors",
+      "verified": "2026-12-25"
+    },
+    "loras/dalva/dalva-v2/dalva-v2.yaml": {
+      "bytes": 2557,
+      "sha256": "7db6eef0ea3b88ff909826506914514b8c80c929736fdf925823ba722b2dc2a9",
+      "source": "studio/training/dalva-v2.yaml",
+      "verified": "2026-12-25"
+    },
+    "loras/dalva/dalva-v2/dalva-v2_000000250.safetensors": {
+      "bytes": 295144544,
+      "sha256": "bfb271f66056738d5ea7e551568210e9bae82323a50ad8a499851b6bdd2a8401",
+      "source": "studio/outputs/last-fare/lora-dalva-v2/out/dalva-v2_000000250.safetensors",
+      "verified": "2026-12-25"
+    },
+    "loras/dalva/dalva-v2/dalva-v2_000000500.safetensors": {
+      "bytes": 295144544,
+      "sha256": "b271c6fa938059b578981f6e0a6783cd23dff1cc9f7f35afad602ae64d6c29c4",
+      "source": "studio/outputs/last-fare/lora-dalva-v2/out/dalva-v2_000000500.safetensors",
+      "verified": "2026-12-25"
+    },
+    "loras/dalva/dalva-v2/dalva-v2_000000750.safetensors": {
+      "bytes": 295144544,
+      "sha256": "8e22a52d549e017f3e09ffb6991c4b8539ba580821bca45a90e181c8e6c6d2c1",
+      "source": "studio/outputs/last-fare/lora-dalva-v2/out/dalva-v2_000000750.safetensors",
+      "verified": "2026-12-25"
+    },
+    "loras/dalva/dalva-v2/dalva-v2_000001000.safetensors": {
+      "bytes": 295144544,
+      "sha256": "6d228683bc7c9c72a7eba27c99104bfe26adb24d45c7025e8fc8416a7ab0d24f",
+      "source": "studio/outputs/last-fare/lora-dalva-v2/out/dalva-v2_000001000.safetensors",
+      "verified": "2026-12-25"
+    },
+    "loras/dalva/dalva-v2/dalva-v2_000001250.safetensors": {
+      "bytes": 295144544,
+      "sha256": "5b2a4b16e7fc456a402f4f3b15ae9561363095e96d6e79c3a792af712cc9f27d",
+      "source": "studio/outputs/last-fare/lora-dalva-v2/out/dalva-v2_000001250.safetensors",
+      "verified": "2026-12-25"
+    },
+    "loras/jah/jah-q1-step3000.safetensors": {
+      "bytes": 295144536,
+      "sha256": "1047ce76456f3f986d96e82459087e899c2459844e4167aa6c033c353333629d",
+      "source": "studio/outputs/jah/lora-jah-q1/out/jah-q1.safetensors",
+      "verified": "2026-12-25"
+    }
+  }
+}

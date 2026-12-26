@@ -171,7 +171,8 @@ Each session follows these steps. Say which step we're on.
 5. Harvest. Before the pod goes away: download the kept images and the
    workflow (UI JSON and API export) to my machine, into `studio/`. Use the
    file browser, SSH/scp, or `runpodctl receive`. Confirm the files exist
-   locally.
+   locally. After a training run, or when a batch has picks worth keeping,
+   archive them in R2 too (section 6, "R2 archive").
 6. Shut down. Terminate (or stop, if we agreed to keep it) with my yes. Then
    list pods and volumes to prove nothing is left billing.
 7. Record. Write `studio/sessions/YYYY-MM-DD-N.md` (template in section 6)
@@ -210,6 +211,8 @@ studio/
   README.md                 my own notes: how a session works, MCP tool names
   models.md                 checkpoint names, sources, URLs, sizes
   scripts/fetch-models.sh   bootstrap downloads (runs on the pod)
+  scripts/archive-r2.py     archives weights, datasets and picks in R2 (runs locally)
+  r2-manifest.json          what is in the R2 archive: key, size, SHA-256
   profiles/sfw.md           prefix + negative per model
   workflows/                <name>.json and <name>.api.json
   sessions/                 one file per session
@@ -238,6 +241,48 @@ Create files when first needed. Session file:
 
 Numbers come from me or the billing page, never estimates. Leave blanks and
 ask.
+
+### R2 archive
+
+`studio/outputs/` is gitignored, so what is only there is one disk failure
+from gone. Two R2 buckets, two jobs:
+
+| Bucket | For | How |
+| --- | --- | --- |
+| `boterie-studio` (private) | The studio's archive: LoRA weights, datasets, picked images | `studio/scripts/archive-r2.py` here |
+| `jaime-games-media` (served publicly) | Finished files a game loads | `scripts/media.ts` in jaime-games (its AGENTS.md, "Media in the bucket") |
+
+Never put weights, datasets or raw outputs in `jaime-games-media`, and never
+give `boterie-studio` a public address.
+
+Keys in `boterie-studio`:
+
+```
+loras/<character>/<name>/      final weights, step checkpoints, training config
+datasets/<character>/<name>/   dataset.zip (targets, captions, control images)
+images/<project>/<batch>/      picked images and the batch's manifest.csv
+```
+
+Two older objects keep their flat keys, because docs point to them:
+`loras/jah/jah-q1-step3000.safetensors` and
+`loras/attrition/a2-spanish-comic-QComic-01_000008000.safetensors`.
+
+- Archive every LoRA we train, right after harvest, with its config and
+  dataset: `python studio/scripts/archive-r2.py lora <character> <name>
+  <folder> --config <yaml>`. Picks: `... images <project>/<batch> <file>...`.
+  To get one back: `... get <key> <file>`, which checks the hash.
+- The script lists each object in `studio/r2-manifest.json` once it has been
+  downloaded again and its SHA-256 matches. Commit that file.
+- An object never changes. New bytes get a new name; the script refuses to
+  overwrite. Delete from the bucket only after I say yes.
+- Picks only, not whole batches, and no jah-v1/v2 weights (old look). The
+  free tier is 10 GB for the whole Cloudflare account; tell me before an
+  upload would pass it. Use Standard storage: Infrequent Access has no free
+  tier.
+- wrangler sends files up to 315 MB, one at a time (the script stops at
+  300 MB). Bigger ones need rclone and an R2 key: ask first.
+- No R2 key on a pod for now. If we want checkpoints uploaded during
+  training, use a separate drop-off bucket with a key for that bucket only.
 
 ## 7. Secrets
 
