@@ -34,6 +34,13 @@ Comfy-Org/Wan_2.2_ComfyUI_Repackaged|split_files/loras/wan2.2_i2v_lightx2v_4step
 Comfy-Org/Wan_2.2_ComfyUI_Repackaged|split_files/text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors|text_encoders
 Comfy-Org/Wan_2.2_ComfyUI_Repackaged|split_files/vae/wan_2.1_vae.safetensors|vae
 " ;;
+  # Krea 2 Turbo text-to-image, fp8 (8 steps, cfg 1), and SDXL base for the Pulp Cover Art LoRA. About 26 GB.
+  krea2) LIST="
+Comfy-Org/Krea-2|diffusion_models/krea2_turbo_fp8_scaled.safetensors|diffusion_models
+Comfy-Org/Krea-2|text_encoders/qwen3vl_4b_fp8_scaled.safetensors|text_encoders
+Comfy-Org/Krea-2|vae/qwen_image_vae.safetensors|vae
+stabilityai/stable-diffusion-xl-base-1.0|sd_xl_base_1.0.safetensors|checkpoints
+" ;;
   *) echo "unknown SET $SET"; exit 1 ;;
 esac
 

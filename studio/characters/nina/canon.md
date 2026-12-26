@@ -27,8 +27,14 @@ Picked by Marco on 2026-12-06: `ref-face-01.png`, from `outputs/dead-air/dead-ai
   `sheet/` (Marco's picks from last-fare-sheet-dalva-1): 34-left #2, 34-right #4, profile #3, back #3,
   driving #1, face-wary #3, face-sly #3, face-startled #2, face-awe #3. Front and neutral are the masters.
 
+## Story (Marco, 2026-12-26)
+- She was a reporter, unjustly accused of spreading false news. Now she works as a bouncer and drives
+  a cab to make ends meet.
+- Estela Vidal framed her, and Dalva doesn't know: see `../estela/canon.md`.
+
 ## Look
-- About 40, a face with character: arched dark eyebrows, sharp sideways glance, a hint of a knowing half-smile.
+- 35 (Marco, 2026-12-26; canon said about 40 before, but she reads younger). The approved pictures
+  stay as they are. A face with character: arched dark eyebrows, sharp sideways glance, a hint of a knowing half-smile.
 - Jet-black hair in 1950s waves, chin to shoulder length, swept back from the forehead.
 - Fair skin with warm cheeks, red lipstick (her one signature), small gold earrings.
 - Not sexualised: practical clothes, competent before pretty.

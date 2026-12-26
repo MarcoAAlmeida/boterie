@@ -1,0 +1,45 @@
+{
+ "name": "last-fare/estela-1-krea",
+ "workflow": "studio/workflows/krea2-turbo-lora.api.json",
+ "note": "Estela Vidal, run 1: who she is. Pick one woman and a style. nolora replaces retropulp, which is in paid early access on Civitai (2026-12-26).",
+ "batches_per_cell": 1,
+ "batch_size": 3,
+ "width": 832,
+ "height": 1216,
+ "same_seeds": true,
+ "seed_base": 20261226,
+ "steps": 8,
+ "sampler": "euler",
+ "scheduler": "simple",
+ "prefix": "a tasteful, fully clothed, family-friendly illustration, ",
+ "negative": "",
+ "models": {
+  "illustration": {
+   "ckpt": "-",
+   "cfg": 1.0,
+   "char_lora": "pulp-illustration_krea2.safetensors",
+   "char_lora_strength": 0.8,
+   "style": "pulp illustration, oil painting, colorful, high contrast, semi realistic, detailed, 1950s style, "
+  },
+  "baumhofer": {
+   "ckpt": "-",
+   "cfg": 1.0,
+   "char_lora": "Walter_BAUMHOFER_krea2_3279644_epoch_20.safetensors",
+   "char_lora_strength": 1.0,
+   "style": "Walter Baumhofer style, 1950s magazine cover oil painting, "
+  },
+  "nolora": {
+   "ckpt": "-",
+   "cfg": 1.0,
+   "char_lora": "pulp-illustration_krea2.safetensors",
+   "char_lora_strength": 0.0,
+   "style": "1950s pulp magazine cover painting, gouache and oil paint, visible brushstrokes, film noir, dramatic light and deep shadows, "
+  }
+ },
+ "concepts": {
+  "portrait": "an elegant blonde woman of 45, a mature face with high cheekbones, fine lines around the eyes, cool intelligent grey-blue eyes, a composed, bitter hint of a smile, honey-blonde hair in a polished 1950s wave swept back from the forehead, dark red lipstick, a small silver star brooch, wearing a fitted midnight-blue wool dress with long sleeves, holding a lit cigarette near her face, head and shoulders portrait, looking slightly past the viewer, a dim newspaper office at night behind her.",
+  "day-full": "an elegant blonde woman of 45, a mature face with high cheekbones, fine lines around the eyes, cool intelligent grey-blue eyes, a composed, bitter hint of a smile, honey-blonde hair in a polished 1950s wave swept back from the forehead, dark red lipstick, a small silver star brooch, wearing a fitted midnight-blue wool dress with long sleeves, mid-calf length, a slim belt, black high heels, a cigarette in one hand, full-body view, head to toe, shoes visible, standing in a relaxed, confident pose, plain light grey background. ",
+  "riding-full": "an elegant blonde woman of 45, a mature face with high cheekbones, fine lines around the eyes, cool intelligent grey-blue eyes, a composed, bitter hint of a smile, honey-blonde hair in a polished 1950s wave swept back from the forehead, dark red lipstick, a small silver star brooch, wearing riding clothes: a fitted black riding jacket buttoned over a white stock tie, cream riding breeches, tall polished black leather riding boots to the knee, black leather gloves, full-body view, head to toe, shoes visible, standing in a relaxed, confident pose, plain light grey background. ",
+  "evening-full": "an elegant blonde woman of 45, a mature face with high cheekbones, fine lines around the eyes, cool intelligent grey-blue eyes, a composed, bitter hint of a smile, honey-blonde hair in a polished 1950s wave swept back from the forehead, dark red lipstick, a small silver star brooch, wearing a long black velvet evening gown with a modest neckline, long black gloves, silver earrings, a cigarette holder in one hand, full-body view, head to toe, shoes visible, standing in a relaxed, confident pose, plain light grey background. "
+ }
+}

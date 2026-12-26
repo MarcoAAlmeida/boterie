@@ -87,6 +87,9 @@ Each needs Marco's yes before it is added here.
 | lora:toonforge | qwen_image_2512_toonforge_fixed.safetensors | model 2323722, version 2614061 "v1.0" | Qwen-Image | 71492240 | `american style cartoon` | Approved 2026-12-22 (Attrition style test) |
 | lora:graphicportrait | Graphic_Portrait.safetensors | model 170039, version 191091 "SDXL v1.0" | SDXL 1.0 | 340776924 | `pop art, drawing` | Approved 2026-12-22 (Attrition style test) |
 | lora:vectorcartoon | vector_cartoon_illustration_xl.safetensors | model 278230, version 313440 "v1.0" | SDXL 1.0 | 456501252 | `Vector Cartoon Illustration` | Approved 2026-12-22 (Attrition style test) |
+| lora:pulpillustration | pulp-illustration_krea2.safetensors | model 3004319, version 3408464 | Krea 2 | 228588968 | `pulp illustration, oil painting, ...` (its "sexy, wicked" left out) | Approved 2026-12-26 (Estela Vidal). SHA256 DEDD17A10B34D69F99F0240D8A2983241F419775DF9D5F34588AC45F1E1C079B |
+| lora:retropulp | retropulp.safetensors | model 2958510, version 3388761 "Pulp v1.0" | Krea 2 | 228588968 | none; samples use strength 0.5-0.7 | Approved 2026-12-26, but not downloaded: paid early access (403). SHA256 405FBA1C28E61F224299C5E0844515AEF00EFBD19CC801927D06F7F894739186 |
+| lora:baumhofer | Walter_BAUMHOFER_krea2_3279644_epoch_20.safetensors | model 2903269, version 3283052 | Krea 2 | 228588904 | `Walter Baumhofer style` | Approved 2026-12-26 (Estela Vidal). SHA256 6C5677F25DD389C00E087742DD74EDE40EF60BAAB868C8BE09FBE9E298CED5F3 |
 
 - rpgchara: RPG Maker sprite sheets (3x4 grid: directions x 3 walk frames).
   Creator recommends 768x1280. SHA256 4AED8BF2CA7819DC1DABA5B072F52B72FEA35AFBE131D4C0E199D7D5254B3FEF.
@@ -125,3 +128,9 @@ built from ComfyUI's template `image_qwen_image_edit_2511` (ComfyUI 0.45).
 Settings: Lightning 4 steps, CFG 1.0, euler/simple, shift 3.1 (ModelSamplingAuraFlow), CFGNorm 1.
 Without the LoRA the template uses 20–40 steps at CFG 4. On an A40 (EU-SE-1) all files plus
 NoobAI downloaded in about 45 s.
+
+## Krea 2 Turbo (approved 2026-12-26 for Estela Vidal)
+
+Text to image, Comfy-Org/Krea-2 on Hugging Face (krea-2-community-license). Installed by
+`scripts/fetch-models-hf.sh` (SET=krea2). Workflow: `workflows/krea2-turbo-lora.api.json`, with the settings of
+ComfyUI's template: 8 steps, cfg 1, euler/simple, zeroed negative (so SFW wording must be in the prompt).

@@ -35,6 +35,9 @@ MODELS=(
   "lora:toonforge|qwen_image_2512_toonforge_fixed.safetensors|https://civitai.com/api/download/models/2614061?type=Model&format=SafeTensor|71492240|CIVITAI_TOKEN"
   "lora:graphicportrait|Graphic_Portrait.safetensors|https://civitai.com/api/download/models/191091?type=Model&format=SafeTensor|340776924|CIVITAI_TOKEN"
   "lora:vectorcartoon|vector_cartoon_illustration_xl.safetensors|https://civitai.com/api/download/models/313440?type=Model&format=SafeTensor|456501252|CIVITAI_TOKEN"
+  "lora:pulpillustration|pulp-illustration_krea2.safetensors|https://civitai.com/api/download/models/3408464?type=Model&format=SafeTensor|228588968|CIVITAI_TOKEN"
+  "lora:retropulp|retropulp.safetensors|https://civitai.com/api/download/models/3388761?type=Model&format=SafeTensor|228588968|CIVITAI_TOKEN"
+  "lora:baumhofer|Walter_BAUMHOFER_krea2_3279644_epoch_20.safetensors|https://civitai.com/api/download/models/3283052?type=Model&format=SafeTensor|228588904|CIVITAI_TOKEN"
 )
 
 find_comfy() {
