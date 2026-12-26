@@ -1,6 +1,6 @@
 {
  "name": "last-fare/kata-film-1",
- "note": "King and Dalva: a punch (1,2,3) and a kick (1,4,5,6), both from a bobbing guard and back to it, so each one loops.",
+ "note": "King and Dalva: a punch (1,2,3) and a kick (1,4,5,6), both from a bobbing guard and back to it, so each one loops. The fast- clips are the same moves in about half the time; both versions share the bob.",
  "workflow": "studio/workflows/wan22-flf.api.json",
  "width": 1280,
  "height": 688,
@@ -62,6 +62,56 @@
    "end": "studio/outputs/last-fare/kata-film/punch-1.png",
    "frames": 33,
    "prompt": "Hand-painted 1950s pulp comic animation, bold outlines. Two women practise a kata side by side on a wooden pier at dusk, in perfect unison: a blonde woman in a crimson vest on the left, a dark-haired woman in a yellow jacket and yellow cap on the right. They fold the leg, set the foot down and settle back into a lightly bouncing guard. Their bodies are alive and never freeze: weight shifts from foot to foot, knees give softly, shoulders rise and fall with the breath, hair and clothes follow. The dark-haired woman's face stays in full view, eyes open under the cap, her fists never cover it. The camera is locked; the taxi, pier, sea and sky stay still.",
+   "seeds": [
+    1,
+    2
+   ]
+  },
+  "fast-2-punch": {
+   "start": "studio/outputs/last-fare/kata-film/punch-1.png",
+   "end": "studio/outputs/last-fare/kata-film/punch-2.png",
+   "frames": 9,
+   "prompt": "Hand-painted 1950s pulp comic animation, bold outlines. Two women practise a kata side by side on a wooden pier at dusk, in perfect unison: a blonde woman in a crimson vest on the left, a dark-haired woman in a yellow jacket and yellow cap on the right. They drive a fast straight punch to the right, hips and shoulders turning into it. Explosive full-speed strike, whip-fast, done in a blink. Their bodies are alive and never freeze: weight shifts from foot to foot, knees give softly, shoulders rise and fall with the breath, hair and clothes follow. The dark-haired woman's face stays in full view, eyes open under the cap, her fists never cover it. The camera is locked; the taxi, pier, sea and sky stay still.",
+   "seeds": [
+    1,
+    2
+   ]
+  },
+  "fast-3-punch-back": {
+   "start": "studio/outputs/last-fare/kata-film/punch-2.png",
+   "end": "studio/outputs/last-fare/kata-film/punch-1.png",
+   "frames": 17,
+   "prompt": "Hand-painted 1950s pulp comic animation, bold outlines. Two women practise a kata side by side on a wooden pier at dusk, in perfect unison: a blonde woman in a crimson vest on the left, a dark-haired woman in a yellow jacket and yellow cap on the right. They snap the arm back into guard and settle into a light bounce. Explosive full-speed strike, whip-fast, done in a blink. Their bodies are alive and never freeze: weight shifts from foot to foot, knees give softly, shoulders rise and fall with the breath, hair and clothes follow. The dark-haired woman's face stays in full view, eyes open under the cap, her fists never cover it. The camera is locked; the taxi, pier, sea and sky stay still.",
+   "seeds": [
+    1,
+    2
+   ]
+  },
+  "fast-4-knee": {
+   "start": "studio/outputs/last-fare/kata-film/punch-1.png",
+   "end": "studio/outputs/last-fare/kata-film/kick-1.png",
+   "frames": 17,
+   "prompt": "Hand-painted 1950s pulp comic animation, bold outlines. Two women practise a kata side by side on a wooden pier at dusk, in perfect unison: a blonde woman in a crimson vest on the left, a dark-haired woman in a yellow jacket and yellow cap on the right. They shift their weight to the back leg and lift the front knee high to the chest. Explosive full-speed strike, whip-fast, done in a blink. Their bodies are alive and never freeze: weight shifts from foot to foot, knees give softly, shoulders rise and fall with the breath, hair and clothes follow. The dark-haired woman's face stays in full view, eyes open under the cap, her fists never cover it. The camera is locked; the taxi, pier, sea and sky stay still.",
+   "seeds": [
+    1,
+    2
+   ]
+  },
+  "fast-5-kick": {
+   "start": "studio/outputs/last-fare/kata-film/kick-1.png",
+   "end": "studio/outputs/last-fare/kata-film/kick-2.png",
+   "frames": 9,
+   "prompt": "Hand-painted 1950s pulp comic animation, bold outlines. Two women practise a kata side by side on a wooden pier at dusk, in perfect unison: a blonde woman in a crimson vest on the left, a dark-haired woman in a yellow jacket and yellow cap on the right. They snap the raised leg out into a fast high kick to the right, leaning back. Explosive full-speed strike, whip-fast, done in a blink. Their bodies are alive and never freeze: weight shifts from foot to foot, knees give softly, shoulders rise and fall with the breath, hair and clothes follow. The dark-haired woman's face stays in full view, eyes open under the cap, her fists never cover it. The camera is locked; the taxi, pier, sea and sky stay still.",
+   "seeds": [
+    1,
+    2
+   ]
+  },
+  "fast-6-kick-back": {
+   "start": "studio/outputs/last-fare/kata-film/kick-2.png",
+   "end": "studio/outputs/last-fare/kata-film/punch-1.png",
+   "frames": 17,
+   "prompt": "Hand-painted 1950s pulp comic animation, bold outlines. Two women practise a kata side by side on a wooden pier at dusk, in perfect unison: a blonde woman in a crimson vest on the left, a dark-haired woman in a yellow jacket and yellow cap on the right. They fold the leg, set the foot down and settle back into a lightly bouncing guard. Explosive full-speed strike, whip-fast, done in a blink. Their bodies are alive and never freeze: weight shifts from foot to foot, knees give softly, shoulders rise and fall with the breath, hair and clothes follow. The dark-haired woman's face stays in full view, eyes open under the cap, her fists never cover it. The camera is locked; the taxi, pier, sea and sky stay still.",
    "seeds": [
     1,
     2
