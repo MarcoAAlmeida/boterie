@@ -1,4 +1,24 @@
-# Marco's picks for the second set, 2026-12-26 (faces: "try 4 were much, much better")
+# Marco's picks for the second set, 2026-12-26 (http://localhost:8793, ikemen-set-page.py 2)
+art-kata-ready: none
+art-sifu-hair: none
+art-two: none | Try 1 not too bad, but King is too tall
+art-one: none
+art-defense-1: none
+art-defense-2: 1
+art-kick-1: 4
+art-kick-2: 1
+art-punch-1: none | king not a giant
+art-punch-2: 1
+art-defense-1b: 1
+art-punch-1b: 1
+art-sifu-2: 2
+art-plate: 4
+art-a-last-fare: none | nothing new, have plenty of those poses elsewhere
+art-c-knockout: 8
+art-portrait: 8
+art-portrait-front: none | nothing new
+art-c-knockout-2: 2 | like hand at waist
+art-b-sifu: 8 | cynthia needs to minimally consistent
 newface-01: 4
 newface-02: 4
 newface-03: 4
@@ -6,3 +26,49 @@ newface-04: 4
 newface-05: 4
 newface-06: 4
 newface-07: 4
+074-171: 3
+075-171: 3
+076-171: 3
+077-182: 1
+078-182: 4
+079-192: 4
+080-192: 4
+081-210: 1
+082-210: 3
+083-225: 2
+084-235: 4
+085-240: 3
+086-245: 3
+087-255: 2
+088-255: 2
+089-410: 2
+090-420: 1
+091-440: 1
+092-458: 1
+093-458: 1
+094-620: 1
+095-630: 1
+096-640: 1
+097-710: 1
+098-730: 1
+099-810: 1
+100-810: 2
+101-810: 2
+102-1100: 2
+103-1100: 1
+104-1100: 3
+105-1231: 3
+106-5910: 3
+107-5920: 4
+108-5950: 4
+109-1201: 1
+110-110-171: 1
+111-171-191: 1
+112-191-192-195: 1
+113-195-205: 1
+114-225-235-240: 2
+127-1231: 1
+128-1231-1201: 2
+129-1201: 2
+130-190: 7
+131-190: 1
