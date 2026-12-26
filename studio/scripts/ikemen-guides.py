@@ -278,6 +278,7 @@ def full_set():
 # Kicks: King's blurred leg confuses the model, so the guide gets a full leg (hip, ankle); ikemen-build.py blurs it.
 FULL_LEGS = {"127-1231": [((140, 98), (228, 57)), ((418, 108), (526, 60)), ((134, 405), (226, 405)), ((418, 408), (532, 408))],
              "128-1231-1201": [((128, 114), (240, 163)), ((410, 122), (538, 170)), ((122, 408), (236, 353)), ((400, 401), (540, 389))],
+             "66-trap-shot-1": [None, None, None, ((421, 404), (532, 360))],  # drawn full in the first set
              "129-1201": [((118, 106), (238, 90)), ((408, 104), (528, 151)), ((118, 412), (232, 446)), ((408, 408), (536, 388))]}
 # Entrance: a peaked cap in place of King's brimmed hat (middle, tilt), and whether it is on her head.
 CAPS = {"130-190": [((196, 54), 0, False), ((484, 48), -18, False), ((153, 334), -24, True), ((450, 334), -24, True)],

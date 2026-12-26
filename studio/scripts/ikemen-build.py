@@ -7,7 +7,7 @@
    place of his) and Anim.air (Dalva's drawings carry a scale of 1/3.7, so she has King's size and his hit
    boxes fit). Drawings without a pick use King's frame in Dalva's colours.
 
-Repaired heads (ikemen-faces.py, "face-NN" lines in the picks) are pasted in before cutting. The fastest kicks get
+Repaired heads (ikemen-faces.py, "newface-NN" lines in the picks) are pasted in before cutting. The fastest kicks get
 King's motion smear in code: the middle of the drawn leg is pinched to a streak.
 
 Usage: python -X utf8 studio/scripts/ikemen-build.py [game folder] [character folder]
@@ -80,9 +80,17 @@ def mend(c, sheet, i, box):
     """Pastes a repaired head back, its edge blended into the drawing."""
     h = Image.open(sheet).convert("RGB").resize((1024, 1024), Image.LANCZOS)
     h = h.crop((i % 2 * 512 + 4, i // 2 * 512 + 4, i % 2 * 512 + 508, i // 2 * 512 + 508)).resize((116, 116), Image.LANCZOS)
+    n = np.array(h).astype(int)  # its grey background gets the drawing's own grey, so that cut() removes it
+    n[(n.min(axis=2) > 165) & (n.max(axis=2) - n.min(axis=2) < 20)] = np.median(np.array(c)[:6].reshape(-1, 3), axis=0)
+    h = Image.fromarray(n.astype("uint8"))
+    # line it up: the shift at which cap, hair and collar match best (the face itself is meant to differ)
+    old, new = (np.array(x.convert("L")).astype(int) for x in (c.crop((box[0], box[1], box[0] + 116, box[1] + 116)), h))
+    a = old[14:102, 14:102]
+    _, dx, dy = min((np.minimum(abs(a - new[14 - y:102 - y, 14 - x:102 - x]), 90).mean() + 0.05 * (abs(x) + abs(y)), x, y)
+                    for x in range(-10, 11) for y in range(-10, 11))
     m = Image.new("L", (116, 116))
     ImageDraw.Draw(m).ellipse([20, 20, 96, 96], fill=255)
-    c.paste(h, tuple(box), m.filter(ImageFilter.GaussianBlur(5)))
+    c.paste(h, (box[0] + dx, box[1] + dy), m.filter(ImageFilter.GaussianBlur(3)))
 
 
 def pinch(c, hip, ankle):
@@ -199,7 +207,7 @@ def main():
             picks.update(re.findall(r"^(\S+): (\d)", txt.read_text(encoding="utf-8"), re.M))
             sheets += [dict(s, src=LF / f"last-fare-ikemen-set-{n}/half", two=n == 2) for s in json.loads(sh.read_text())]
     # a frame drawn again in the second set replaces the first one
-    heads = json.loads((LF / "ikemen-faces/heads.json").read_text()) if (LF / "ikemen-faces/heads.json").exists() else {}
+    heads = json.loads((LF / "ikemen-faces-2/heads.json").read_text())
     legs = guides().FULL_LEGS
     act = (king / "Palettes/Default.act").read_bytes()
     sprites = ikemen_sff.read(king / "Sprite.sff", act=act)
@@ -211,11 +219,11 @@ def main():
                 i, key = s["cells"].index(f), tuple(map(int, f.split("-")))
                 path = sorted((s["src"] / s["sheet"]).glob("*_.png"))[int(picks[s["sheet"]]) - 1]
                 h, head = heads.get(f), None
-                if h and f"face-{h['sheet']}" in picks:
-                    tries = sorted((LF / f"last-fare-ikemen-faces-1/half/{h['sheet']}").glob("*_.png"))
-                    head = (str(tries[int(picks[f"face-{h['sheet']}"]) - 1]), h["cell"], h["box"])
+                if h and f"newface-{h['sheet']}" in picks:
+                    tries = sorted((LF / f"last-fare-ikemen-faces-2/half/{h['sheet']}").glob("*_.png"))
+                    head = (str(tries[int(picks[f"newface-{h['sheet']}"]) - 1]), h["cell"], h["box"])
                 leg = None
-                if s["sheet"] in legs:
+                if s["sheet"] in legs and legs[s["sheet"]][i]:
                     k = 1024 / 596
                     leg = [(x * k - i % 2 * 512, y * k - i // 2 * 512) for x, y in legs[s["sheet"]][i]]
                 jobs.append((str(path), i, s["turned"], head, leg))

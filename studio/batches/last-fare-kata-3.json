@@ -1,0 +1,59 @@
+{
+ "name": "last-fare/last-fare-kata-3",
+ "note": "The kata film: three moves, first and last picture.",
+ "workflow": "studio/workflows/qwen-edit-2511-2img-charlora.api.json",
+ "batches_per_cell": 1,
+ "batch_size": 4,
+ "steps": 4,
+ "sampler": "euler",
+ "scheduler": "simple",
+ "negative": "",
+ "same_seeds": true,
+ "prefix": "",
+ "models": {
+  "v2": {
+   "ckpt": "-",
+   "cfg": 1.0,
+   "char_lora": "dalva-v2.safetensors",
+   "char_lora_strength": 0.6
+  }
+ },
+ "concepts": {
+  "kick-1": {
+   "reference": "studio/outputs/last-fare/kata-guides/kick-1.png",
+   "reference2": "studio/outputs/last-fare/ikemen-art-refs/king.png",
+   "text": "Two women practise a kata next to each other on a pier at dawn, a yellow taxi with its headlights on behind them. The two figures in the first picture are rough: paint them properly into the scene, in the same place, size and pose, both facing right. Both stand on one leg with the other knee pulled up high to the chest, fists up. On the left King, the woman of the second picture: short feathered blonde hair with a side parting, tousled, loose bangs, exactly the hair of the second picture, white shirt, black bow tie, crimson vest, long crimson trousers, crimson fingerless gloves, white shoes. On the right dalvanina: jet-black 1950s wavy hair, yellow flat-topped peaked cap with a black visor, buttoned yellow jacket without a belt, long dark navy trousers, black gloves, black shoes, face and eyes clearly visible, red lips. The pier, taxi, sea, sky and camera stay exactly as they are. Shadows under their feet. 1950s pulp magazine cover painting, bold dark outlines, visible brush strokes. No text, no signature."
+  },
+  "kick-2": {
+   "reference": "studio/outputs/last-fare/kata-guides/kick-2.png",
+   "reference2": "studio/outputs/last-fare/ikemen-art-refs/king.png",
+   "text": "Two women practise a kata next to each other on a pier at dawn, a yellow taxi with its headlights on behind them. The two figures in the first picture are rough: paint them properly into the scene, in the same place, size and pose, both facing right. Both stand on one leg and kick high to the right, the kicking leg stretched out straight. On the left King, the woman of the second picture: short feathered blonde hair with a side parting, tousled, loose bangs, exactly the hair of the second picture, white shirt, black bow tie, crimson vest, long crimson trousers, crimson fingerless gloves, white shoes. On the right dalvanina: jet-black 1950s wavy hair, yellow flat-topped peaked cap with a black visor, buttoned yellow jacket without a belt, long dark navy trousers, black gloves, black shoes, face and eyes clearly visible, red lips. The pier, taxi, sea, sky and camera stay exactly as they are. Shadows under their feet. 1950s pulp magazine cover painting, bold dark outlines, visible brush strokes. No text, no signature."
+  },
+  "punch-1": {
+   "reference": "studio/outputs/last-fare/kata-guides/punch-1.png",
+   "reference2": "studio/outputs/last-fare/ikemen-art-refs/king.png",
+   "text": "Two women practise a kata next to each other on a pier at dawn, a yellow taxi with its headlights on behind them. The two figures in the first picture are rough: paint them properly into the scene, in the same place, size and pose, both facing right. Both stand upright in the same stance, one fist back at the chest, ready to punch, King exactly as tall as in the first picture. On the left King, the woman of the second picture: short feathered blonde hair with a side parting, tousled, loose bangs, exactly the hair of the second picture, white shirt, black bow tie, crimson vest, long crimson trousers, crimson fingerless gloves, white shoes. On the right dalvanina: jet-black 1950s wavy hair, yellow flat-topped peaked cap with a black visor, buttoned yellow jacket without a belt, long dark navy trousers, black gloves, black shoes, face and eyes clearly visible, red lips. The pier, taxi, sea, sky and camera stay exactly as they are. Shadows under their feet. 1950s pulp magazine cover painting, bold dark outlines, visible brush strokes. No text, no signature."
+  },
+  "punch-2": {
+   "reference": "studio/outputs/last-fare/kata-guides/punch-2.png",
+   "reference2": "studio/outputs/last-fare/ikemen-art-refs/king.png",
+   "text": "Two women practise a kata next to each other on a pier at dawn, a yellow taxi with its headlights on behind them. The two figures in the first picture are rough: paint them properly into the scene, in the same place, size and pose, both facing right. Both punch to the right, the arm stretched out straight at shoulder height. On the left King, the woman of the second picture: short feathered blonde hair with a side parting, tousled, loose bangs, exactly the hair of the second picture, white shirt, black bow tie, crimson vest, long crimson trousers, crimson fingerless gloves, white shoes. On the right dalvanina: jet-black 1950s wavy hair, yellow flat-topped peaked cap with a black visor, buttoned yellow jacket without a belt, long dark navy trousers, black gloves, black shoes, face and eyes clearly visible, red lips. The pier, taxi, sea, sky and camera stay exactly as they are. Shadows under their feet. 1950s pulp magazine cover painting, bold dark outlines, visible brush strokes. No text, no signature."
+  },
+  "defense-1": {
+   "reference": "studio/outputs/last-fare/kata-guides/defense-1.png",
+   "reference2": "studio/outputs/last-fare/ikemen-art-refs/king.png",
+   "text": "Two women practise a kata next to each other on a pier at dawn, a yellow taxi with its headlights on behind them. The two figures in the first picture are rough: paint them properly into the scene, in the same place, size and pose, both facing right. Both stand upright in the same fighting stance, both fists up, King exactly as tall as in the first picture. On the left King, the woman of the second picture: short feathered blonde hair with a side parting, tousled, loose bangs, exactly the hair of the second picture, white shirt, black bow tie, crimson vest, long crimson trousers, crimson fingerless gloves, white shoes. On the right dalvanina: jet-black 1950s wavy hair, yellow flat-topped peaked cap with a black visor, buttoned yellow jacket without a belt, long dark navy trousers, black gloves, black shoes, face and eyes clearly visible, red lips. The pier, taxi, sea, sky and camera stay exactly as they are. Shadows under their feet. 1950s pulp magazine cover painting, bold dark outlines, visible brush strokes. No text, no signature."
+  },
+  "defense-2": {
+   "reference": "studio/outputs/last-fare/kata-guides/defense-2.png",
+   "reference2": "studio/outputs/last-fare/ikemen-art-refs/king.png",
+   "text": "Two women practise a kata next to each other on a pier at dawn, a yellow taxi with its headlights on behind them. The two figures in the first picture are rough: paint them properly into the scene, in the same place, size and pose, both facing right. Both block: forearms raised in front of the face, the front knee lifted as a shield. On the left King, the woman of the second picture: short feathered blonde hair with a side parting, tousled, loose bangs, exactly the hair of the second picture, white shirt, black bow tie, crimson vest, long crimson trousers, crimson fingerless gloves, white shoes. On the right dalvanina: jet-black 1950s wavy hair, yellow flat-topped peaked cap with a black visor, buttoned yellow jacket without a belt, long dark navy trousers, black gloves, black shoes, face and eyes clearly visible, red lips. The pier, taxi, sea, sky and camera stay exactly as they are. Shadows under their feet. 1950s pulp magazine cover painting, bold dark outlines, visible brush strokes. No text, no signature."
+  },
+  "sifu": {
+   "reference": "studio/outputs/last-fare/kata-guides/sifu.png",
+   "reference2": "studio/outputs/last-fare/ikemen-art-refs/king.png",
+   "text": "A teacher trains her student on a pier at dawn, a yellow taxi with its headlights on behind them. The two figures in the first picture are rough: paint them properly into the scene, in the same place, size and pose, facing each other. King, the calm teacher, faces right and holds up one open hand to stop the kick. Dalvanina, the student, faces left and kicks high at that hand, her leg stretched out straight. On the left King, the woman of the second picture: short feathered blonde hair with a side parting, tousled, loose bangs, exactly the hair of the second picture, white shirt, black bow tie, crimson vest, long crimson trousers, crimson fingerless gloves, white shoes. On the right dalvanina: jet-black 1950s wavy hair, yellow flat-topped peaked cap with a black visor, buttoned yellow jacket without a belt, long dark navy trousers, black gloves, black shoes, face and eyes clearly visible, red lips. The pier, taxi, sea, sky and camera stay exactly as they are. Shadows under their feet. 1950s pulp magazine cover painting, bold dark outlines, visible brush strokes. No text, no signature."
+  }
+ },
+ "front": true
+}

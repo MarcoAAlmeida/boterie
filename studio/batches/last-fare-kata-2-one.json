@@ -1,0 +1,28 @@
+{
+ "name": "last-fare/last-fare-kata-2-one",
+ "note": "Kata base again: King with a short crop, Dalva dark-haired and facing the same way.",
+ "workflow": "studio/workflows/qwen-edit-2511-charlora.api.json",
+ "batches_per_cell": 1,
+ "batch_size": 4,
+ "steps": 4,
+ "sampler": "euler",
+ "scheduler": "simple",
+ "negative": "",
+ "same_seeds": true,
+ "prefix": "",
+ "models": {
+  "v2": {
+   "ckpt": "-",
+   "cfg": 1.0,
+   "char_lora": "dalva-v2.safetensors",
+   "char_lora_strength": 0.6
+  }
+ },
+ "concepts": {
+  "one": {
+   "reference": "studio/outputs/last-fare/ikemen-art-refs/kata.png",
+   "text": "The blonde woman on the left gets a different haircut: a short boyish crop, straight feathered strands without curls or waves, side parting, long loose bangs falling over the forehead, tips over the ears, shaved close at the neck. The dark-haired woman on the right, dalvanina, keeps her jet-black wavy hair, yellow cap, yellow jacket and navy trousers. Both now stand next to each other in the same pose, both facing the right edge of the picture: knees bent, left fist forward, right fist at the hip. Keep the pier, the taxi with its headlights, the sky, the camera and the painting style exactly as they are. Full figures. No text, no signature."
+  }
+ },
+ "front": true
+}

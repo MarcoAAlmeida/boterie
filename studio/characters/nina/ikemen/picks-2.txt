@@ -1,0 +1,8 @@
+# Marco's picks for the second set, 2026-12-26 (faces: "try 4 were much, much better")
+newface-01: 4
+newface-02: 4
+newface-03: 4
+newface-04: 4
+newface-05: 4
+newface-06: 4
+newface-07: 4

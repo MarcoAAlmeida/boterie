@@ -1,0 +1,28 @@
+{
+ "name": "last-fare/last-fare-kata-plate",
+ "note": "The pier without people, for the kata film.",
+ "workflow": "studio/workflows/qwen-edit-2511-charlora.api.json",
+ "batches_per_cell": 1,
+ "batch_size": 4,
+ "steps": 4,
+ "sampler": "euler",
+ "scheduler": "simple",
+ "negative": "",
+ "same_seeds": true,
+ "prefix": "",
+ "models": {
+  "v2": {
+   "ckpt": "-",
+   "cfg": 1.0,
+   "char_lora": "dalva-v2.safetensors",
+   "char_lora_strength": 0.6
+  }
+ },
+ "concepts": {
+  "plate": {
+   "reference": "studio/outputs/last-fare/ikemen-art-refs/kata.png",
+   "text": "Remove both women and their shadows. Only the empty wooden pier with the yellow taxi, its headlights, the sea and the sky stays, exactly as it is."
+  }
+ },
+ "front": true
+}

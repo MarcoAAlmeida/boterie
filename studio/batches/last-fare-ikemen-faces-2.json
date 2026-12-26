@@ -1,0 +1,51 @@
+{
+ "name": "last-fare/last-fare-ikemen-faces-2",
+ "note": "Blank faces on picked drawings, finished on enlarged heads.",
+ "workflow": "studio/workflows/qwen-edit-2511-charlora.api.json",
+ "batches_per_cell": 1,
+ "batch_size": 4,
+ "steps": 4,
+ "sampler": "euler",
+ "scheduler": "simple",
+ "negative": "",
+ "same_seeds": true,
+ "prefix": "",
+ "models": {
+  "half": {
+   "ckpt": "-",
+   "cfg": 1.0,
+   "char_lora": "dalva-v2.safetensors",
+   "char_lora_strength": 0.5
+  }
+ },
+ "concepts": {
+  "01": {
+   "reference": "studio/outputs/last-fare/ikemen-faces-2/01.png",
+   "text": "Four close-ups of the same woman, dalvanina, from a comic. Redraw each picture with clean lines, keeping her head, cap, hair, arms, size, position and the direction she looks exactly as they are. Her face is a rough sketch: draw it properly in the same place, with a clear dark eyebrow and eye in the shadow of the visor, a strong nose with a shadow beside it, full red lips and a firm jaw, a fierce, focused look. Bold black lines and a few flat tones, 1950s pulp comic. Plain light grey background."
+  },
+  "02": {
+   "reference": "studio/outputs/last-fare/ikemen-faces-2/02.png",
+   "text": "Four close-ups of the same woman, dalvanina, from a comic. Redraw each picture with clean lines, keeping her head, cap, hair, arms, size, position and the direction she looks exactly as they are. Her face is a rough sketch: draw it properly in the same place, with a clear dark eyebrow and eye in the shadow of the visor, a strong nose with a shadow beside it, full red lips and a firm jaw, a fierce, focused look. Bold black lines and a few flat tones, 1950s pulp comic. Plain light grey background."
+  },
+  "03": {
+   "reference": "studio/outputs/last-fare/ikemen-faces-2/03.png",
+   "text": "Four close-ups of the same woman, dalvanina, from a comic. Redraw each picture with clean lines, keeping her head, cap, hair, arms, size, position and the direction she looks exactly as they are. Her face is a rough sketch: draw it properly in the same place, with a clear dark eyebrow and eye in the shadow of the visor, a strong nose with a shadow beside it, full red lips and a firm jaw, a fierce, focused look. Bold black lines and a few flat tones, 1950s pulp comic. Plain light grey background."
+  },
+  "04": {
+   "reference": "studio/outputs/last-fare/ikemen-faces-2/04.png",
+   "text": "Four close-ups of the same woman, dalvanina, from a comic. Redraw each picture with clean lines, keeping her head, cap, hair, arms, size, position and the direction she looks exactly as they are. Her face is a rough sketch: draw it properly in the same place, with a clear dark eyebrow and eye in the shadow of the visor, a strong nose with a shadow beside it, full red lips and a firm jaw, a fierce, focused look. Bold black lines and a few flat tones, 1950s pulp comic. Plain light grey background."
+  },
+  "05": {
+   "reference": "studio/outputs/last-fare/ikemen-faces-2/05.png",
+   "text": "Four close-ups of the same woman, dalvanina, from a comic. Redraw each picture with clean lines, keeping her head, cap, hair, arms, size, position and the direction she looks exactly as they are. Her face is a rough sketch: draw it properly in the same place, with a clear dark eyebrow and eye in the shadow of the visor, a strong nose with a shadow beside it, full red lips and a firm jaw, a fierce, focused look. Bold black lines and a few flat tones, 1950s pulp comic. Plain light grey background."
+  },
+  "06": {
+   "reference": "studio/outputs/last-fare/ikemen-faces-2/06.png",
+   "text": "Four close-ups of the same woman, dalvanina, from a comic. Redraw each picture with clean lines, keeping her head, cap, hair, arms, size, position and the direction she looks exactly as they are. Her face is a rough sketch: draw it properly in the same place, with a clear dark eyebrow and eye in the shadow of the visor, a strong nose with a shadow beside it, full red lips and a firm jaw, a fierce, focused look. Bold black lines and a few flat tones, 1950s pulp comic. Plain light grey background."
+  },
+  "07": {
+   "reference": "studio/outputs/last-fare/ikemen-faces-2/07.png",
+   "text": "Four close-ups of the same woman, dalvanina, from a comic. Redraw each picture with clean lines, keeping her head, cap, hair, arms, size, position and the direction she looks exactly as they are. Her face is a rough sketch: draw it properly in the same place, with a clear dark eyebrow and eye in the shadow of the visor, a strong nose with a shadow beside it, full red lips and a firm jaw, a fierce, focused look. Bold black lines and a few flat tones, 1950s pulp comic. Plain light grey background."
+  }
+ }
+}

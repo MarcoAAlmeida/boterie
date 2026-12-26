@@ -38,6 +38,23 @@ def save(four, stem):
     small[0].save(f"{stem}.webp", save_all=True, append_images=small[1:], duration=140, loop=0, quality=85)
 
 
+def module(name):
+    sys.path.insert(0, str(ROOT / "studio/scripts"))
+    spec = importlib.util.spec_from_file_location(name.replace("-", "_"), ROOT / f"studio/scripts/{name}.py")
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+def blurred(four, sheet):
+    """The kick blur that ikemen-build.py adds, so the page shows what the game will."""
+    legs = module("ikemen-guides").FULL_LEGS.get(sheet)
+    if not legs:
+        return four
+    pinch, k = module("ikemen-build").pinch, 1024 / 596
+    return [pinch(c, *[(x * k - i % 2 * 512, y * k - i // 2 * 512) for x, y in legs[i]]) if legs[i] else c for i, c in enumerate(four)]
+
+
 def build(s):
     tries = sorted((SRC / s["sheet"]).glob("*_.png"))
     if len(tries) < 4:
@@ -52,15 +69,15 @@ def build(s):
         save([g.cell(k, min(g.FULL, 500 / k.width), 512).convert("RGB") for k in king], d / "King")
     for i, f in enumerate(tries, 1):
         if not (d / f"{i}.webp").exists():
-            save(cells(f, s["turned"]), d / str(i))
+            save(blurred(cells(f, s["turned"]), s["sheet"]), d / str(i))
     return {"n": s["sheet"], "t": len(tries), "k": "set"}
 
 
 def extras():
     """Repaired faces (picked per sheet of four) and the paintings."""
     rows = []
-    art = sorted(d for b in LF.glob("last-fare-ikemen-art-*") for d in b.glob("*/*") if d.is_dir())
-    for kind, dirs in (("art", art), ("face", sorted((LF / "last-fare-ikemen-faces-1/half").glob("*")))):
+    art = [d for g in ("last-fare-kata-*", "last-fare-ikemen-art-*") for b in sorted(LF.glob(g)) for d in sorted(b.glob("*/*")) if d.is_dir()]
+    for kind, dirs in (("art", art), ("newface", sorted((LF / "last-fare-ikemen-faces-2/half").glob("*")))):
         for src in dirs:
             name = f"{kind}-{src.name}"
             d = OUT / name
@@ -68,9 +85,17 @@ def extras():
             tries = sorted(src.glob("*_.png"))
             for i, f in enumerate(tries, 1):
                 Image.open(f).convert("RGB").save(d / f"{i}.jpg", quality=92)
-            if kind == "face":
-                Image.open(LF / f"ikemen-faces/{src.name}.png").save(d / "King.jpg", quality=92)
-            rows.append({"n": name, "t": len(tries), "k": kind})
+            if kind == "newface":  # the picked drawings as they were
+                f, before = module("ikemen-faces"), Image.new("RGB", (1024, 1024), (200, 200, 200))
+                heads = json.loads((LF / "ikemen-faces-2/heads.json").read_text())
+                for n, h in heads.items():
+                    if h["sheet"] == src.name:
+                        x, y = h["box"]
+                        c = f.cell(n).crop((x, y, x + f.HEAD, y + f.HEAD)).resize((504, 504), Image.LANCZOS)
+                        before.paste(c, (h["cell"] % 2 * 512 + 4, h["cell"] // 2 * 512 + 4))
+                before.save(d / "King.jpg", quality=92)
+            if tries:
+                rows.append({"n": name, "t": len(tries), "k": "face" if kind == "newface" else kind})
     return rows
 
 

@@ -2,6 +2,9 @@
 
   python -X utf8 studio/scripts/ikemen-faces.py make <frame> ...   cuts those heads out, enlarges them, four to a
         sheet, in studio/outputs/last-fare/ikemen-faces/, and writes studio/batches/last-fare-ikemen-faces-1.json
+  python -X utf8 studio/scripts/ikemen-faces.py clean <frame> ...  the same, but starting from the faces that
+        ikemen-transplant.py put in: ikemen-faces-2/ and last-fare-ikemen-faces-2.json. This is the one that
+        works: asked to finish an empty face, the model adds lips and little else, or turns her to the front.
 Upside-down heads are turned upright on the sheet. heads.json says where every head came from.
 """
 import json
@@ -52,8 +55,17 @@ TEXT = ("Four close-ups of the same woman, dalvanina, from a comic. Her face is 
         "the cap, hair, jacket, gloves, outlines, colours and position of everything exactly as they are. Plain light grey background.")
 
 
+CLEAN = ("Four close-ups of the same woman, dalvanina, from a comic. Redraw each picture with clean lines, keeping her head, cap, hair, arms, size, "
+         "position and the direction she looks exactly as they are. Her face is a rough sketch: draw it properly in the same place, with "
+         "a clear dark eyebrow and eye in the shadow of the visor, a strong nose with a shadow beside it, full red lips and a firm jaw, a fierce, "
+         "focused look. Bold black lines and a few flat tones, 1950s pulp comic. Plain light grey background.")
+
+
 def main():
-    frames = sys.argv[2:]
+    global OUT
+    clean, frames = sys.argv[1] == "clean", sys.argv[2:]
+    if clean:
+        OUT = LF / "ikemen-faces-2"
     OUT.mkdir(parents=True, exist_ok=True)
     concepts, heads = {}, {}
     for n in range(0, len(frames), 4):
@@ -63,15 +75,18 @@ def main():
             x, y = head_of(f)
             box = [int(x - HEAD / 2), int(y - HEAD / 2)]
             h = cell(f).crop((*box, box[0] + HEAD, box[1] + HEAD)).resize((504, 504), Image.LANCZOS)
+            if clean:
+                h = Image.open(LF / f"ikemen-transplant/{f}.png").resize((504, 504), Image.LANCZOS)
             sheet.paste(h, (i % 2 * 512 + 4, i // 2 * 512 + 4))
             heads.setdefault(f, {"sheet": f"{n // 4 + 1:02}", "cell": i, "box": box})
         name = f"{n // 4 + 1:02}"
         sheet.save(OUT / f"{name}.png")
-        concepts[name] = {"reference": f"studio/outputs/last-fare/ikemen-faces/{name}.png", "text": TEXT}
+        concepts[name] = {"reference": f"studio/outputs/last-fare/{OUT.name}/{name}.png", "text": CLEAN if clean else TEXT}
     (OUT / "heads.json").write_text(json.dumps(heads, indent=1), encoding="utf-8")
     batch = json.loads((ROOT / "studio/batches/last-fare-ikemen-set-1.json").read_text(encoding="utf-8"))
-    batch.update(name="last-fare/last-fare-ikemen-faces-1", note="Blank faces on picked drawings, finished on enlarged heads.", concepts=concepts)
-    (ROOT / "studio/batches/last-fare-ikemen-faces-1.json").write_text(json.dumps(batch, indent=1) + "\n", encoding="utf-8")
+    no = 2 if clean else 1
+    batch.update(name=f"last-fare/last-fare-ikemen-faces-{no}", note="Blank faces on picked drawings, finished on enlarged heads.", concepts=concepts)
+    (ROOT / f"studio/batches/last-fare-ikemen-faces-{no}.json").write_text(json.dumps(batch, indent=1) + "\n", encoding="utf-8")
     print(len(heads), "heads on", len(concepts), "sheets")
 
 
