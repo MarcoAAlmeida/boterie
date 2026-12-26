@@ -35,16 +35,16 @@ def overlap(a, b):
     return best
 
 
-# which way King faces in each pose, read from his frames at full size
+# which way King faces in each pose, read from her frames at full size
 FACING = {
     "stance": "Body and face turned to the right, three-quarter view.",
     "kick": "Seen from the side, leaning back. Head low, face in profile to the right.",
     "crouch": "Body and face turned to the right, three-quarter view.",
-    "tornado": "We see his BACK. Head in profile, looking left.",
-    "lying": "On his back, chest and face UP, head hanging back at the left.",
-    "handstand": "We see mostly his BACK. Head in profile, face on the left side of the head.",
-    "headfall": "We see his BACK. Head in profile, face on the left side of the head.",
-    "flip": "We see his BACK and side. Head turned away, face towards the right.",
+    "tornado": "We see her BACK. Head in profile, looking left.",
+    "lying": "On her back, chest and face UP, head hanging back at the left.",
+    "handstand": "We see mostly her BACK. Head in profile, face on the left side of the head.",
+    "headfall": "We see her BACK. Head in profile, face on the left side of the head.",
+    "flip": "We see her BACK and side. Head turned away, face towards the right.",
     "flash": "Chest towards us, face towards us, upside down.",
 }
 DETAILS = ["Facing", "Face", "Arms and hands", "Legs", "Cap", "Hair", "Jacket", "Trousers", "Shoes", "Clean edges"]
