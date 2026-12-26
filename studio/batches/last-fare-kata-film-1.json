@@ -1,6 +1,6 @@
 {
  "name": "last-fare/kata-film-1",
- "note": "King and Dalva: a punch (1,2,3) and a kick (1,4,5,6), both from a bobbing guard and back to it, so each one loops. The fast- clips are the same moves in about half the time; both versions share the bob.",
+ "note": "King and Dalva: a punch (1,2,3) and a kick (1,4,5,6), both from a bobbing guard and back to it, so each one loops. The fast- clips are the same moves in about half the time; both versions share the bob. 1-bob came out as an extra punch, so bob replaces it. The 9-frame fast strikes came out smeared: kata-join.py makes the fast films from every second frame instead.",
  "workflow": "studio/workflows/wan22-flf.api.json",
  "width": 1280,
  "height": 688,
@@ -115,6 +115,17 @@
    "seeds": [
     1,
     2
+   ]
+  },
+  "bob": {
+   "start": "studio/outputs/last-fare/kata-film/punch-1.png",
+   "end": "studio/outputs/last-fare/kata-film/punch-1.png",
+   "frames": 33,
+   "prompt": "Hand-painted 1950s pulp comic animation, bold outlines. Two women wait side by side on a wooden pier at dusk, a blonde woman in a crimson vest on the left, a dark-haired woman in a yellow jacket and yellow cap on the right. They hold the same guard the whole time, both fists stay up near the chin, arms bent. They only bounce lightly on the spot, together, on the same beat: knees bend and stretch, the whole body goes down and up twice, shoulders and hair follow. Nobody extends an arm. Faces in full view, eyes open. The camera is locked; the taxi, pier, sea and sky stay still.",
+   "seeds": [
+    1,
+    2,
+    3
    ]
   }
  }

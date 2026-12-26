@@ -52,8 +52,10 @@ Picked by Marco on 2026-12-06: `ref-face-01.png`, from `outputs/dead-air/dead-ai
   `scripts/ikemen-mock-dalva.py`).
 - Moves: King's (by Jmorphman). The 255 drawings to make are in `ikemen/shots.json`
   (`scripts/ikemen-shots.py`).
-- The cap stays on in every pose, flips and falls included. The one exception is the entrance, where
-  she throws it, as King does with her hat.
+- The cap stays on in every pose, flips and falls included. The one exception is the entrance: she
+  holds it, puts it on and takes her stance (King throws the hat; Dalva doesn't).
+- The brim may shade her eyes, but she always has a face.
+- King is her sifu.
 - The jacket stays buttoned, and has no belt.
 - Her eyes may be hidden in the shadow of the cap's visor (Marco, 2026-12-26).
 - How she is drawn: King's frames recoloured as Dalva, four consecutive frames on one sheet
