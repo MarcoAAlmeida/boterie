@@ -39,8 +39,20 @@ Picked by Marco on 2026-12-06: `ref-face-01.png`, from `outputs/dead-air/dead-ai
   patch. Shape reference: a black product photo kept out of git (`studio/outputs/last-fare/refs/cap-chauffeur-black.jpg`).
 - A fitted yellow taxi company uniform jacket with brass buttons, a matching yellow peaked cap,
   a white collar, dark trousers and driving gloves.
+- **Always trousers** (Marco, 2026-12-26), never a skirt, in every picture and game. Say "dark trousers"
+  in the prompt.
 - Prompt text: the `dalva` field in `games/last-fare/shots.json`.
 
 ## Consistency
 - Keep the face with IP-Adapter Plus (approved 2026-11-17, `scripts/setup-ipadapter.sh`), using this image as
   the reference. A character LoRA comes later, if the reference sheet holds up.
+
+## As a fighter (IKEMEN GO, 2026-12-26)
+- Finish: poster shading with a dark outline, 32 colours, about 424 px tall (mock-up B,
+  `scripts/ikemen-mock-dalva.py`).
+- Moves: King's (by Jmorphman). The 255 drawings to make are in `ikemen/shots.json`
+  (`scripts/ikemen-shots.py`).
+- The cap stays on in every pose, flips and falls included. The one exception is the entrance, where
+  she throws it, as King does with her hat.
+- The jacket stays buttoned.
+- Research: jaime, `research/ikemen/`. The game is played locally only.
