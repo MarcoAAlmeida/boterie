@@ -1,0 +1,109 @@
+{
+ "name": "last-fare/bootleg-second-dalva-c",
+ "workflow": "studio/workflows/qwen-edit-2511-charlora.api.json",
+ "note": "Bootleg Dalva's second pass.",
+ "batches_per_cell": 1,
+ "steps": 4,
+ "sampler": "euler",
+ "scheduler": "simple",
+ "negative": "",
+ "seed": 918981675,
+ "prefix": "",
+ "batch_size": 4,
+ "front": false,
+ "models": {
+  "half": {
+   "ckpt": "-",
+   "cfg": 1.0,
+   "char_lora": "dalva-v2.safetensors",
+   "char_lora_strength": 0.5
+  }
+ },
+ "concepts": {
+  "frame-183": {
+   "title": "230,3",
+   "reference": "studio/outputs/last-fare/bootleg-second-dalva-c-guides/king-183.png",
+   "text": "Redraw the fighter as dalvanina. Keep exactly the same pose, arms, hands, legs, size, place and direction as image 1. Fitted yellow uniform jacket buttoned shut, ending at the hips, no belt; yellow flat-topped peaked cap with a black visor over jet-black 1950s wavy hair; long dark navy trousers, black driving gloves, black low-heeled shoes. She has two arms and two legs. She leans far back on her standing leg, one arm folded over her head, the other hanging behind her; the other leg kicks straight out to the right at hip height. No hat. Smooth clean lines, no pixels, dark outline. No motion lines. Plain grey background."
+  },
+  "frame-185": {
+   "title": "230,5",
+   "reference": "studio/outputs/last-fare/bootleg-second-dalva-c-guides/king-185.png",
+   "text": "Redraw the fighter as dalvanina. Keep exactly the same pose, arms, hands, legs, size, place and direction as image 1. Fitted yellow uniform jacket buttoned shut, ending at the hips, no belt; yellow flat-topped peaked cap with a black visor over jet-black 1950s wavy hair; long dark navy trousers, black driving gloves, black low-heeled shoes. She has two arms and two legs. She leans back; the kicking leg is already coming down, below hip height, its foot low at the right. No hat. Smooth clean lines, no pixels, dark outline. No motion lines. Plain grey background."
+  },
+  "frame-200": {
+   "title": "250,1",
+   "reference": "studio/outputs/last-fare/bootleg-second-dalva-c-guides/king-200.png",
+   "text": "Redraw the fighter as dalvanina, seen from behind. Keep exactly the same pose, arms, hands, legs, size, place and direction as image 1. We see the plain back of her fitted yellow uniform jacket, ending at the hips: no buttons, no lapels, no belt. Her head is turned away from us: we see the back of her jet-black 1950s wavy hair and of her yellow flat-topped peaked cap, and none of her face. Long dark navy trousers, black driving gloves, black low-heeled shoes. One arm hangs straight down behind her. Her leg kicks high to the upper right. Her kicking leg is straight and high; her foot is stretched, the shoe's toe pointing forward along the line of the leg, not up. No hat. Smooth clean lines, no pixels, dark outline. No motion lines. Plain grey background."
+  },
+  "frame-201": {
+   "title": "250,2",
+   "reference": "studio/outputs/last-fare/bootleg-second-dalva-c-guides/king-201.png",
+   "text": "Redraw the fighter as dalvanina, seen from behind. Keep exactly the same pose, arms, hands, legs, size, place and direction as image 1. We see the plain back of her fitted yellow uniform jacket, ending at the hips: no buttons, no lapels, no belt. Her head is turned away from us: we see the back of her jet-black 1950s wavy hair and of her yellow flat-topped peaked cap, and none of her face. Long dark navy trousers, black driving gloves, black low-heeled shoes. One arm hangs straight down behind her. Her leg kicks high to the upper right. Her kicking leg is straight and high; her foot is stretched, the shoe's toe pointing forward along the line of the leg, not up. No hat. Smooth clean lines, no pixels, dark outline. No motion lines. Plain grey background."
+  },
+  "frame-246": {
+   "title": "450,2",
+   "reference": "studio/outputs/last-fare/bootleg-second-dalva-c-guides/king-246.png",
+   "text": "Redraw the fighter as dalvanina, seen from behind. Keep exactly the same pose, arms, hands, legs, size, place and direction as image 1. We see the plain back of her fitted yellow uniform jacket, ending at the hips: no buttons, no lapels, no belt. Her head is turned away from us: we see the back of her jet-black 1950s wavy hair and of her yellow flat-topped peaked cap, and none of her face. Long dark navy trousers, black driving gloves, black low-heeled shoes. She crouches with one hand on the ground, the other arm raised, and one leg stretched out along the ground to the right. No hat. Smooth clean lines, no pixels, dark outline. No motion lines. Plain grey background."
+  },
+  "frame-247": {
+   "title": "450,3",
+   "reference": "studio/outputs/last-fare/bootleg-second-dalva-c-guides/king-247.png",
+   "text": "Redraw the fighter as dalvanina, seen from behind. Keep exactly the same pose, arms, hands, legs, size, place and direction as image 1. We see the plain back of her fitted yellow uniform jacket, ending at the hips: no buttons, no lapels, no belt. Her head is turned away from us: we see the back of her jet-black 1950s wavy hair and of her yellow flat-topped peaked cap, and none of her face. Long dark navy trousers, black driving gloves, black low-heeled shoes. She crouches with one hand on the ground, the other arm raised, and one leg stretched out along the ground to the right. No hat. Smooth clean lines, no pixels, dark outline. No motion lines. Plain grey background."
+  },
+  "frame-327": {
+   "title": "1000,2",
+   "reference": "studio/outputs/last-fare/bootleg-second-dalva-c-guides/king-327.png",
+   "text": "Redraw the fighter as dalvanina, seen from behind. Keep exactly the same pose, arms, hands, legs, size, place and direction as image 1. We see the plain back of her fitted yellow uniform jacket, ending at the hips: no buttons, no lapels, no belt. Her head is turned away from us: we see the back of her jet-black 1950s wavy hair and of her yellow flat-topped peaked cap, and none of her face. Long dark navy trousers, black driving gloves, black low-heeled shoes. She is in the air, one leg folded under her, the other kicking to the upper right. No hat. Smooth clean lines, no pixels, dark outline. No motion lines. Plain grey background."
+  },
+  "frame-328": {
+   "title": "1000,3",
+   "reference": "studio/outputs/last-fare/bootleg-second-dalva-c-guides/king-328.png",
+   "text": "Redraw the fighter as dalvanina, seen from behind. Keep exactly the same pose, arms, hands, legs, size, place and direction as image 1. We see the plain back of her fitted yellow uniform jacket, ending at the hips: no buttons, no lapels, no belt. Her head is turned away from us: we see the back of her jet-black 1950s wavy hair and of her yellow flat-topped peaked cap, and none of her face. Long dark navy trousers, black driving gloves, black low-heeled shoes. She is in the air, one leg folded under her, the other kicking to the upper right. No hat. Smooth clean lines, no pixels, dark outline. No motion lines. Plain grey background."
+  },
+  "frame-329": {
+   "title": "1000,4",
+   "reference": "studio/outputs/last-fare/bootleg-second-dalva-c-guides/king-329.png",
+   "text": "Redraw the fighter as dalvanina, seen from behind. Keep exactly the same pose, arms, hands, legs, size, place and direction as image 1. We see the plain back of her fitted yellow uniform jacket, ending at the hips: no buttons, no lapels, no belt. Her head is turned away from us: we see the back of her jet-black 1950s wavy hair and of her yellow flat-topped peaked cap, and none of her face. Long dark navy trousers, black driving gloves, black low-heeled shoes. She is in the air, turning; one leg is raised behind her arm. No hat. Smooth clean lines, no pixels, dark outline. No motion lines. Plain grey background."
+  },
+  "frame-341": {
+   "title": "1100,8",
+   "reference": "studio/outputs/last-fare/bootleg-second-dalva-c-guides/king-341.png",
+   "text": "Redraw the fighter as dalvanina. Keep exactly the same pose, arms, hands, legs, size, place and direction as image 1. Fitted yellow uniform jacket buttoned shut, ending at the hips, no belt; yellow flat-topped peaked cap with a black visor over jet-black 1950s wavy hair; long dark navy trousers, black driving gloves, black low-heeled shoes. She has two arms and two legs. She is curled in a tight ball in the air, upside down, both knees folded to her chest and both feet together; no leg is stretched. No hat. Smooth clean lines, no pixels, dark outline. No motion lines. Plain grey background."
+  },
+  "frame-343": {
+   "title": "1100,10",
+   "reference": "studio/outputs/last-fare/bootleg-second-dalva-c-guides/king-343.png",
+   "text": "Redraw the fighter as dalvanina. Keep exactly the same pose, arms, hands, legs, size, place and direction as image 1. Fitted yellow uniform jacket buttoned shut, ending at the hips, no belt; yellow flat-topped peaked cap with a black visor over jet-black 1950s wavy hair; long dark navy trousers, black driving gloves, black low-heeled shoes. She has two arms and two legs. She comes down with one leg stretched to the lower right and the other knee at her chest; both forearms are crossed in front of her face. No hat. Smooth clean lines, no pixels, dark outline. No motion lines. Plain grey background."
+  },
+  "frame-344": {
+   "title": "1100,11",
+   "reference": "studio/outputs/last-fare/bootleg-second-dalva-c-guides/king-344.png",
+   "text": "Redraw the fighter as dalvanina. Keep exactly the same pose, arms, hands, legs, size, place and direction as image 1. Fitted yellow uniform jacket buttoned shut, ending at the hips, no belt; yellow flat-topped peaked cap with a black visor over jet-black 1950s wavy hair; long dark navy trousers, black driving gloves, black low-heeled shoes. She has two arms and two legs. She comes down with one leg stretched to the lower right and the other knee at her chest; both forearms are crossed in front of her face. No hat. Smooth clean lines, no pixels, dark outline. No motion lines. Plain grey background."
+  },
+  "frame-362": {
+   "title": "1201,9",
+   "reference": "studio/outputs/last-fare/bootleg-second-dalva-c-guides/king-362.png",
+   "text": "Redraw the fighter as dalvanina, seen from behind. Keep exactly the same pose, arms, hands, legs, size, place and direction as image 1. We see the plain back of her fitted yellow uniform jacket, ending at the hips: no buttons, no lapels, no belt. Her head is turned away from us: we see the back of her jet-black 1950s wavy hair and of her yellow flat-topped peaked cap, and none of her face. Long dark navy trousers, black driving gloves, black low-heeled shoes. One arm hangs down, the other is raised. Her leg kicks high to the upper right. Her kicking leg is straight and high; her foot is stretched, the shoe's toe pointing forward along the line of the leg, not up. No hat. Smooth clean lines, no pixels, dark outline. No motion lines. Plain grey background."
+  },
+  "frame-363": {
+   "title": "1201,10",
+   "reference": "studio/outputs/last-fare/bootleg-second-dalva-c-guides/king-363.png",
+   "text": "Redraw the fighter as dalvanina, seen from behind. Keep exactly the same pose, arms, hands, legs, size, place and direction as image 1. We see the plain back of her fitted yellow uniform jacket, ending at the hips: no buttons, no lapels, no belt. Her head is turned away from us: we see the back of her jet-black 1950s wavy hair and of her yellow flat-topped peaked cap, and none of her face. Long dark navy trousers, black driving gloves, black low-heeled shoes. One arm hangs down, the other is raised. Her leg kicks high to the upper right. Her kicking leg is straight and high; her foot is stretched, the shoe's toe pointing forward along the line of the leg, not up. No hat. Smooth clean lines, no pixels, dark outline. No motion lines. Plain grey background."
+  },
+  "frame-364": {
+   "title": "1201,11",
+   "reference": "studio/outputs/last-fare/bootleg-second-dalva-c-guides/king-364.png",
+   "text": "Redraw the fighter as dalvanina, seen from behind. Keep exactly the same pose, arms, hands, legs, size, place and direction as image 1. We see the plain back of her fitted yellow uniform jacket, ending at the hips: no buttons, no lapels, no belt. Her head is turned away from us: we see the back of her jet-black 1950s wavy hair and of her yellow flat-topped peaked cap, and none of her face. Long dark navy trousers, black driving gloves, black low-heeled shoes. She is turning, bent forward, one arm folded at her side. No hat. Smooth clean lines, no pixels, dark outline. No motion lines. Plain grey background."
+  },
+  "frame-365": {
+   "title": "1201,12",
+   "reference": "studio/outputs/last-fare/bootleg-second-dalva-c-guides/king-365.png",
+   "text": "Redraw the fighter as dalvanina, seen from behind. Keep exactly the same pose, arms, hands, legs, size, place and direction as image 1. We see the plain back of her fitted yellow uniform jacket, ending at the hips: no buttons, no lapels, no belt. Her head is turned away from us: we see the back of her jet-black 1950s wavy hair and of her yellow flat-topped peaked cap, and none of her face. Long dark navy trousers, black driving gloves, black low-heeled shoes. She is turning; one leg is raised to the left, knee bent. No hat. Smooth clean lines, no pixels, dark outline. No motion lines. Plain grey background."
+  },
+  "frame-379": {
+   "title": "1231,11",
+   "reference": "studio/outputs/last-fare/bootleg-second-dalva-c-guides/king-379.png",
+   "text": "Redraw the fighter as dalvanina, seen from behind. Keep exactly the same pose, arms, hands, legs, size, place and direction as image 1. We see the plain back of her fitted yellow uniform jacket, ending at the hips: no buttons, no lapels, no belt. Her head is turned away from us: we see the back of her jet-black 1950s wavy hair and of her yellow flat-topped peaked cap, and none of her face. Long dark navy trousers, black driving gloves, black low-heeled shoes. She is turning, bent forward; one leg is raised to the left, one arm folded at her side. No hat. Smooth clean lines, no pixels, dark outline. No motion lines. Plain grey background."
+  }
+ }
+}
