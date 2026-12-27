@@ -428,14 +428,23 @@ text, count = re.subn(r"(?m)^(\[State -1, (?:Hadouken|(?:Ryukoku|Shinku) Hadoken
                       lambda m: m[1] + block(lock), clean(text))
 assert count == 5, "Dalva's five Hadouken commands not found"
 
-# Ryukoku Hadoken for beginners: Down, Down + low kick (or any punch), with about half a second for each step
-KICK = " || NumExplod(90000230) || NumExplod(90000235)"
+# Supers for beginners, with about half a second for each step:
+# Down, Down + low punch = Shinku Hadoken; Down, Down + low kick = Ryukoku Hadoken
+def buttons(rule, one, two):
+    rule, count = re.subn(r"(?m)^triggerAll = NumExplod\(90000[^\n]*$", f"triggerAll = NumExplod({one}) || NumExplod({two})", rule)
+    assert count == 1, "the super's buttons not found"
+    return rule
+
+
 a = text.index("[State -1, Ryukoku Hadoken (easy)]")
 b = text.index("[State -1, Shinku Hadoken (easy)]", a)
-rule = text[a:b].replace(KICK, "")
-rule, count = re.subn(r"(?m)^(triggerAll = NumExplod\(90000200\).*)$", lambda m: m[1] + KICK, rule)
-assert count == 1, "Ryukoku Hadoken's buttons not found"
-text = text[:a] + rule + text[b:]
+c = text.index("[State -1, Ryukoku Hadoken]", b)
+beam, ball = text[a:b], text[b:c]
+ball, count = re.subn(r"(?m)^triggerAll = \(ifElse\(P2dist x < 0[^\n]*$",
+                      "triggerAll = !NumExplod(90010006) && !NumExplod(90010104)\ntriggerAll = NumExplod(90012602)", ball)
+assert count == 1, "Shinku Hadoken's motion not found"
+ball = ball.replace("(easy)", "(down, down)").replace(BEGIN + "\n", "").replace(END + "\n", "")
+text = text[:a] + buttons(beam, 90000230, 90000235) + block(buttons(ball, 90000200, 90000205)) + text[b:]
 for step in ("2nd Down", "1st Down", "Neutral"):
     a = text.index(f"[State -1, D, D: {step}]")
     b = text.index("[State", a + 1)
@@ -444,5 +453,6 @@ write(p, text, enc, nl)
 
 p = GAME / "chars/Dalva/DalvaMovelist.dat"
 text, enc, nl = read(p)
-write(p, re.sub(r"(?m)^(Ryukoku Hadoken\t).*$", r"\1_D_D^A/^P", text.replace("\r\n", "\n")), enc, nl)
+text = re.sub(r"(?m)^(Ryukoku Hadoken\t).*$", r"\1_D_D^A", text.replace("\r\n", "\n"))
+write(p, re.sub(r"(?m)^(Shinku Hadoken[^\t\n]*\t).*$", r"\1_D_D^X", text), enc, nl)
 print("issues:", ", ".join(arc(i, l) for i in ISSUES for l in LANGS))
