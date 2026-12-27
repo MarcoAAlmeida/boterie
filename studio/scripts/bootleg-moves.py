@@ -12,9 +12,9 @@ from PIL import Image, ImageFilter
 LAST = Path(__file__).resolve().parents[1] / "outputs/last-fare"
 OUT = LAST / "bootleg-2-full-moves"
 SIZE = .8  # of the game's drawing size
-# move: one or two versions, each a list of (round, concept, number in the file name)
+# the stance is one drawing moved by bootleg-stance.py. move: one or two versions, each a list of (round, concept, number in the file name)
 PICKS = {
-    "1-stance": [[("2", "stance-1-face", 4), ("2", "stance-2-face", 1)], [("2", "stance-1-outfit", 5), ("2", "stance-2-outfit", 4)]],
+    "1-stance": [[("3", "stance-1-one", v), ("3", "stance-2-one", v)] for v in (1, 2)],
     "2-kick": [[("2", "kick-1-face", 2), ("2b", "kick-2-face", 2)], [("2", "kick-1-outfit", 2), ("2b", "kick-2-outfit", 3)]],
     "3-knockdown": [[("2b", "fall-1-face", 1), ("2b", "fall-2-face", 2)], [("2b", "fall-1-outfit", 2), ("2b", "fall-2-outfit", 2)]],
     "4-hadouken": [[("2c", "hadouken-1-guard", 1), ("2c", "hadouken-2-guard", 1)], [("2c", "hadouken-1-guard", 1), ("2c", "hadouken-2-guard", 5)]],

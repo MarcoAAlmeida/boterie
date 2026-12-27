@@ -1,7 +1,7 @@
 """The review page for a redrawn fighter's moves: one block per move, with King (or Ryu), today's Dalva and Bootleg Dalva under each other,
 each with its animation and all its sprites, at one scale, on one ground line, frame by frame in step.
 
-Usage: python -X utf8 studio/scripts/bootleg-moves-page.py C:/Games/Pulp-Fight/chars <out.html under studio/outputs/last-fare>
+Usage: python -X utf8 studio/scripts/bootleg-moves-page.py C:/Games/Pulp-Fight/chars <out.html under studio/outputs/last-fare> [move ...]
 The sheets shown are PICKS in bootleg-moves.py. Click a sprite to see that frame of all of them side by side.
 """
 import json
@@ -67,6 +67,8 @@ def main():
     folder.mkdir(parents=True, exist_ok=True)
     data = []
     for move, (title, origin, frames, note) in MOVES.items():
+        if sys.argv[3:] and move not in sys.argv[3:]:
+            continue
         rows = []  # name, [(picture, x, y)] around the axis, in page pixels
         first = []
         for g, i, _, up in frames:
