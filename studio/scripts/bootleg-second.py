@@ -1,6 +1,6 @@
 """Bootleg Dalva's second pass: the frames Marco rejected and those where the first pass turned her the wrong way.
 
-Usage: python -X utf8 studio/scripts/bootleg-second.py <batch name> <part>...     parts: kick entrance hold face dalva dalva:<n>,<n>,... back:<n>,<n>,... trace:all or trace:<n>,<n>,... strength:<a>,<b>
+Usage: python -X utf8 studio/scripts/bootleg-second.py <batch name> <part>...     parts: kick entrance hold face dalva dalva:<n>,<n>,... back:<n>,<n>,... trace:all or trace:<n>,<n>,... turn:<n>,<n>,... strength:<a>,<b>
 Writes studio/batches/<batch name>.json and its guides, at the same place and scale as frames.json, so the page can place them.
 kick:     240,1 and 240,2 from King's own drawing in Dalva's colours, because Dalva's drawings have the wrong pose
 entrance: 190,6 to 190,0, she puts her mask on where Dalva puts her cap on
@@ -44,7 +44,7 @@ BARE = "Her face is bare, without any mask: we see her eyes, brows, nose and red
 MASK = "small stiff matte black eye mask with two almond eyeholes"
 FRONT = WHO + "No cap or hat on her head. She wears a plain matte black mask band across her eyes with almond eyeholes. The jacket covers her waist: no bare skin. She has two arms and two legs. "
 SPIN = " Her kicking leg is straight and high; her foot is stretched, the boot's toe pointing forward along the line of the leg, not up."
-# frames traced from King because Dalva's own drawing is wrong: how we see her, and what to watch
+# frames traced from King because Dalva's own drawing is wrong (380 to 388, 407 and 451: hers is right, use turn): how we see her, and what to watch
 TRACE = {
     183: (FRONT, "She leans far back on her standing leg, one arm folded over her head, the other hanging behind her; the other leg kicks straight out to the right at hip height."),
     185: (FRONT, "She leans back; the kicking leg is already coming down, below hip height, its foot low at the right."),
@@ -69,6 +69,15 @@ TRACE = {
     363: (BACK + AWAY, " One arm hangs down, the other is raised. Her leg kicks high to the upper right." + SPIN),
     364: (BACK + AWAY, " She is turning, bent forward, one arm folded at her side."),
     379: (BACK + AWAY, " She is turning, bent forward; one leg is raised to the left, one arm folded at her side."),
+    380: (FRONT, "She jumps, one arm straight up beside her head, both knees bent. Her face is in profile."),
+    381: (BACK + SIDE, " She is in the air, one arm stretched to the upper right, both knees bent."),
+    382: (BACK + SIDE, " She is in the air, one arm raised over her head, the other stretched back to the left, both knees bent."),
+    383: (BACK + AWAY, " She flies sideways, body level, one leg stretched to the upper right, one arm reaching down to the left."),
+    384: (BACK + AWAY, " She is in the air, leaning down to the left, one arm reaching to the ground, one leg stretched to the upper right."),
+    387: (BACK + SIDE, " She lands on one knee, one arm hanging straight down."),
+    388: (BACK + SIDE, " She is in the air, one leg raised to the upper left behind her arm, the other folded under her."),
+    407: (BACK + SIDE, " She stands on one leg, the other kicks low to the right."),
+    451: (FRONT, "She is upside down in the air, rolling: head at the bottom, knees folded to her chest."),
     365: (BACK + AWAY, " She is turning; one leg is raised to the left, knee bent."),
 }
 ENTRANCE = {
@@ -151,6 +160,9 @@ def main():
         elif p.startswith("trace:"):
             for n in map(int, p[6:].split(",")) if p[6:] != "all" else TRACE:
                 add(n, "".join(TRACE[n]), king(n))
+        elif p.startswith("turn:"):  # Dalva's drawing is right; only the first pass's words were not
+            for n in map(int, p[5:].split(",")):
+                add(n, "".join(TRACE[n]))
         elif p == "face":  # the first pass turned her face into a black shape; King's is hidden, but Marco wants hers seen
             for n in (275, 276):
                 add(n, FRONT + "Her head is in profile to the right: we see her nose, red lips and chin below the mask. The mask only covers a narrow band at her eyes.")
