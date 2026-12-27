@@ -13,6 +13,7 @@ Marks and notes stay in the browser (localStorage, by page name): give a new rou
 """
 import json
 import os
+import shutil
 import sys
 from pathlib import Path
 
@@ -88,7 +89,15 @@ setSpeed(.5);requestAnimationFrame(tick);paint();</script></html>"""
 
 def main():
     out = Path(sys.argv[1]).resolve()
-    rel = lambda p: os.path.relpath(p, out.parent).replace(os.sep, "/")  # noqa: E731
+    def rel(p):
+        p = Path(p).resolve()
+        if not p.is_relative_to(out.parent.resolve()):  # the local server only reaches the page's own folder
+            copy = out.parent / "refs" / f"{p.parent.name}-{p.name}"
+            copy.parent.mkdir(exist_ok=True)
+            shutil.copyfile(p, copy)
+            p = copy.resolve()
+        return os.path.relpath(p, out.parent.resolve()).replace(os.sep, "/")
+
     data = []
 
     def anim(ref):

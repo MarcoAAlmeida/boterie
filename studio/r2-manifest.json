@@ -13,6 +13,12 @@
       "source": "dataset.zip",
       "verified": "2026-12-25"
     },
+    "datasets/estela/estela-v1/dataset.zip": {
+      "bytes": 49689365,
+      "sha256": "1544abbaf9625b764658fc3bd0c8c06f9fa1421a149642b55a6fda7a1da80d0b",
+      "source": "dataset.zip",
+      "verified": "2026-12-27"
+    },
     "loras/attrition/a2-spanish-comic-QComic-01_000008000.safetensors": {
       "bytes": 295146168,
       "sha256": "c4e1ce8d8450bdc7c96cfcbeae0c5fa14727082391250fb531debe1173e72344",
@@ -78,6 +84,36 @@
       "sha256": "5b2a4b16e7fc456a402f4f3b15ae9561363095e96d6e79c3a792af712cc9f27d",
       "source": "studio/outputs/last-fare/lora-dalva-v2/out/dalva-v2_000001250.safetensors",
       "verified": "2026-12-25"
+    },
+    "loras/estela/estela-v1/estela-v1.yaml": {
+      "bytes": 2528,
+      "sha256": "9edb830e1aff58eb2635ce028d94d26a12600d86bc373850adcf64fbc47f2398",
+      "source": "studio/training/estela-v1.yaml",
+      "verified": "2026-12-27"
+    },
+    "loras/estela/estela-v1/estela-v1_000000250.safetensors": {
+      "bytes": 295144552,
+      "sha256": "eb27ff37b0ce90d8e127beeef1256d6834106e2869b39ef95170716a857a1758",
+      "source": "studio/outputs/last-fare/lora-estela-v1/out/estela-v1_000000250.safetensors",
+      "verified": "2026-12-27"
+    },
+    "loras/estela/estela-v1/estela-v1_000000500.safetensors": {
+      "bytes": 295144552,
+      "sha256": "dfd94931cadeaec72e40823fbf81cb9cba3196eb27a44c00c560edaf89abc8c5",
+      "source": "studio/outputs/last-fare/lora-estela-v1/out/estela-v1_000000500.safetensors",
+      "verified": "2026-12-27"
+    },
+    "loras/estela/estela-v1/estela-v1_000000750.safetensors": {
+      "bytes": 295144552,
+      "sha256": "41889617fc3105beaa81d81d9875efc9bac5df83756562f75f21e5c143bf4cb9",
+      "source": "studio/outputs/last-fare/lora-estela-v1/out/estela-v1_000000750.safetensors",
+      "verified": "2026-12-27"
+    },
+    "loras/estela/estela-v1/estela-v1_000001000.safetensors": {
+      "bytes": 295144552,
+      "sha256": "b24a0bbaac7f6f2a9edf2641dbeed765378d46172099a89585e296bb00c9991e",
+      "source": "studio/outputs/last-fare/lora-estela-v1/out/estela-v1_000001000.safetensors",
+      "verified": "2026-12-27"
     },
     "loras/jah/jah-q1-step3000.safetensors": {
       "bytes": 295144536,
