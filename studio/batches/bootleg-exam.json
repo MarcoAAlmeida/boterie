@@ -1,0 +1,70 @@
+{
+ "name": "last-fare/bootleg-exam",
+ "workflow": "studio/workflows/qwen-edit-2511-charlora.api.json",
+ "note": "The Hadouken drawn one frame at a time with the Bootleg LoRA, after 750 and 1000 steps.",
+ "show_reference": true,
+ "batches_per_cell": 1,
+ "steps": 4,
+ "sampler": "euler",
+ "scheduler": "simple",
+ "negative": "",
+ "same_seeds": true,
+ "prefix": "",
+ "batch_size": 2,
+ "models": {
+  "step750": {
+   "ckpt": "-",
+   "cfg": 1.0,
+   "char_lora": "bootleg-v1-750.safetensors",
+   "char_lora_strength": 1.0
+  },
+  "step1000": {
+   "ckpt": "-",
+   "cfg": 1.0,
+   "char_lora": "bootleg-v1-1000.safetensors",
+   "char_lora_strength": 1.0
+  }
+ },
+ "concepts": {
+  "frame-1": {
+   "title": "Hadouken, frame 1",
+   "reference": "studio/outputs/last-fare/bootleg-exam-guides/1.png",
+   "text": "Redraw the fighter as bootlegdalva, one open hand near her chin, the other at her hip, same pose, plain grey background."
+  },
+  "frame-2": {
+   "title": "Hadouken, frame 2",
+   "reference": "studio/outputs/last-fare/bootleg-exam-guides/2.png",
+   "text": "Redraw the fighter as bootlegdalva, leaning back, both hands cupped at her hip, one above the other, nothing between them, same pose, plain grey background."
+  },
+  "frame-3": {
+   "title": "Hadouken, frame 3",
+   "reference": "studio/outputs/last-fare/bootleg-exam-guides/3.png",
+   "text": "Redraw the fighter as bootlegdalva, leaning back, both hands cupped at her hip, one above the other, nothing between them, same pose, plain grey background."
+  },
+  "frame-4": {
+   "title": "Hadouken, frame 4",
+   "reference": "studio/outputs/last-fare/bootleg-exam-guides/4.png",
+   "text": "Redraw the fighter as bootlegdalva, leaning back, both hands cupped at her hip, one above the other, nothing between them, same pose, plain grey background."
+  },
+  "frame-5": {
+   "title": "Hadouken, frame 5",
+   "reference": "studio/outputs/last-fare/bootleg-exam-guides/5.png",
+   "text": "Redraw the fighter as bootlegdalva, lunging, both arms stretched to the right, wrists together, both palms open, fingers spread, same pose, plain grey background."
+  },
+  "frame-6": {
+   "title": "Hadouken, frame 6",
+   "reference": "studio/outputs/last-fare/bootleg-exam-guides/6.png",
+   "text": "Redraw the fighter as bootlegdalva, lunging, both arms stretched to the right, wrists together, both palms open, fingers spread, same pose, plain grey background."
+  },
+  "frame-7": {
+   "title": "Hadouken, frame 7",
+   "reference": "studio/outputs/last-fare/bootleg-exam-guides/7.png",
+   "text": "Redraw the fighter as bootlegdalva, lunging, both arms stretched to the right, hands relaxing, same pose, plain grey background."
+  },
+  "frame-8": {
+   "title": "Hadouken, frame 8",
+   "reference": "studio/outputs/last-fare/bootleg-exam-guides/8.png",
+   "text": "Redraw the fighter as bootlegdalva, on guard, both fists near her chin, same pose, plain grey background."
+  }
+ }
+}
