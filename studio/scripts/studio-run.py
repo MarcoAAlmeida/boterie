@@ -1,9 +1,10 @@
 """Puts a fighter's run on the review page (jaime.stream/studio), and reads Marco's marks back. Runs locally.
 
-Usage: python -X utf8 studio/scripts/studio-run.py create <run> <title> <guides folder with frames.json> <fighter folder> [original's folder]
+Usage: python -X utf8 studio/scripts/studio-run.py create <run> <title> <guides folder with frames.json> <fighter folder> [original's folder] [zoom]
        python -X utf8 studio/scripts/studio-run.py send <run> <batch folder/model>     sends pictures that are on this computer
        python -X utf8 studio/scripts/studio-run.py token <run> <file>                  writes the rented machine's upload token to a file
        python -X utf8 studio/scripts/studio-run.py marks <run> [out.json]
+zoom: how many of the fighter's pixels one of the original's pixels is (3.7 unless given).
 Needs STUDIO_SECRET (in .env, the same as jaime's). STUDIO_URL chooses another site, such as http://127.0.0.1:8788.
 The token can only add pictures to its run; studio-send.sh uses it on the machine.
 """
@@ -23,7 +24,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 URL = os.environ.get("STUDIO_URL", "https://jaime.stream").rstrip("/")
-ZOOM = 3.7  # one of King's pixels is this many of Dalva's
 NAMES = {0: "Stance", 5: "Turning", 6: "Turning, crouched", 10: "Crouching down", 11: "Crouched", 12: "Standing up", 20: "Walking forward", 21: "Walking back",
          40: "Jump start", 47: "Landing", 100: "Running", 105: "Hopping back", 120: "Guard start", 121: "Guard start, crouched", 122: "Guard start, in the air",
          130: "Guard", 131: "Guard, crouched", 132: "Guard, in the air", 140: "Guard end", 170: "Losing", 175: "Draw", 190: "Entrance", 195: "Taunt",
@@ -70,14 +70,15 @@ def png(im):
     return b.getvalue()
 
 
-def create(run, title, guides, fighter, original=None):
+def create(run, title, guides, fighter, original=None, zoom=3.7):
+    zoom = float(zoom)
     sys.path[:0] = [str(ROOT / "studio/scripts"), str(ROOT.parent / "jaime/research/ikemen")]
     from character import Character
     import ikemen_sff
     frames = json.loads((Path(guides) / "frames.json").read_text("utf-8"))
     by = {tuple(f["sprite"]): n for n, f in frames.items()}
     her = Character(fighter)
-    sources = [(her.folder.name, her, 1.0)] + ([(Path(original).name, Character(original), 1 / ZOOM)] if original else [])
+    sources = [(her.folder.name, her, 1.0)] + ([(Path(original).name, Character(original), 1 / zoom)] if original else [])
     refs, files = {n: {} for n in frames}, []
     for name, c, scale in reversed(sources):  # the original first
         sprites = c.images(set(by)) if c is not her else ikemen_sff.read(c.file("sprite"), set(by), None)
@@ -87,7 +88,7 @@ def create(run, title, guides, fighter, original=None):
             refs[by[k]][name] = {"file": file, "axis": list(axis), "scale": scale}
     moves, seen = [], set()
     for a, shown in her.actions.items():
-        used = [{"drawing": by[f["sprite"]], "ticks": f["ticks"] if f["ticks"] > 0 else 30, "x": round(f["offset"][0] * ZOOM), "y": round(f["offset"][1] * ZOOM)}
+        used = [{"drawing": by[f["sprite"]], "ticks": f["ticks"] if f["ticks"] > 0 else 30, "x": round(f["offset"][0] * zoom), "y": round(f["offset"][1] * zoom)}
                 for f in shown if f["sprite"] in by]
         if used and (key := json.dumps(used)) not in seen:
             seen.add(key)

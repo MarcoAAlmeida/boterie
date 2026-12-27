@@ -336,6 +336,47 @@ How I review images, films or sprites, every time there is something to pick (Ma
 A page that needs more than still images (moving sprites, side-by-side play) gets its own script,
 with the same buttons, notes and "Copy all".
 
+### The studio page (a fighter's frames)
+
+When the drawings are frames of a fighter's moves, use https://jaime.stream/studio instead of a
+local page. It is private to me. Every move plays beside the originals, in step; each drawing's
+tries are accepted or rejected, with notes. Marks save by themselves, so there is no "Copy all".
+For anything else (faces, costumes, films) use the local pages above. The code is in jaime
+(its AGENTS.md, "Studio").
+
+One batch of drawings is a run, with a name such as `<character>-full`. It needs:
+
+- A guides folder with `frames.json`: `{"<n>": {"sprite": [group, item], "scale": s, "axis": [x, y]}}`.
+  `scale` is the picture's pixels per pixel of the fighter's sprite; `axis` is where the sprite's
+  axis falls in the picture. `bootleg-full.py` is an example that writes one.
+- Pictures in `<batch>/<model>/frame-<n>/*.png`, with the same `<n>`.
+
+Steps:
+
+1. `studio-run.py create <run> "<title>" <guides> <fighter folder> [original's folder] [zoom]`.
+   `zoom` is how many of the fighter's pixels one of the original's pixels is. Work it out for each
+   pair: a wrong one shows the original too big or too small.
+2. `studio-run.py token <run> <file>` writes the pod's upload token. Copy it and `studio-send.sh` to
+   the pod (`chmod 600` the token, remove Windows line endings from the script) and start the script
+   beside the drawing job. Each picture is sent as it is drawn. It prints `SENT <count>` when the job
+   has ended and all have arrived: wait for that before terminating.
+   Pictures already here: `studio-run.py send <run> <batch>/<model>`.
+3. Look at the first pictures yourself, then give me `https://jaime.stream/studio/<run>`.
+4. When I say "check my marks": `studio-run.py marks <run> <out.json>`. `pick` is the accepted try.
+   Accepted with a note: keep it, but fix that. Rejected: redraw. Unmarked: undecided. A drawing used
+   in several moves has one mark.
+
+Rules:
+
+- An uploaded picture never changes. A new round needs a new model folder name (it is part of the
+  file name) or a new run.
+- A pod only gets a run's token, which can add pictures to that run and nothing else. Never put
+  `STUDIO_SECRET` (in `.env`) on a pod, print it or commit it.
+- The page is for review, not the archive: still copy and check the pictures here before
+  terminating, and archive picks in R2 (section 6).
+- One console per run: don't touch a run or a pod that another console started.
+- A push to jaime's `main` deploys the page. Ask me first.
+
 ### Before redrawing a fighter
 
 Count every drawing first with `studio/scripts/fighter-poses.py` and commit the list
