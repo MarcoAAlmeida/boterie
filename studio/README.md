@@ -72,3 +72,14 @@ The `runpod-docs` MCP (https://docs.runpod.io/mcp) has search_runpod_documentati
   training (rank 16, batch 2, 1024 px) about 2.35 s/step.
 - Background jobs (training) log to their own file, not the console log tab:
   watch with `ssh <pod-ssh-user>@ssh.runpod.io` then `tail -f <log>`.
+
+## Reviewing pictures on jaime.stream/studio
+
+Any batch of `bulk.py` (faces, costume sheets, covers) can be a run there, not only a fighter's frames.
+
+1. `studio-run.py pictures <run> "<title>" <batch.json> [...]`, before the pod: it checks the names and
+   puts the references there. A concept is a group; a model is a variant, and its `"label"` (such as
+   the LoRA strength) is on every picture.
+2. On the pod, `studio-send.sh` once per model folder. Pictures already here: `studio-run.py send <run> <batch>/<model>`.
+3. `studio-run.py marks <run> [out.json]`: each picture has its own verdict and note
+   (`picture/<group>/<file>`), and each group a note (`group/<id>`).

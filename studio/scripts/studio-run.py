@@ -1,10 +1,13 @@
 """Puts a fighter's run on the review page (jaime.stream/studio), and reads Marco's marks back. Runs locally.
 
 Usage: python -X utf8 studio/scripts/studio-run.py create <run> <title> <guides folder with frames.json> <fighter folder> [original's folder] [zoom]
+       python -X utf8 studio/scripts/studio-run.py pictures <run> <title> <batch.json> [...]   a run of any other pictures: faces, costumes, covers
        python -X utf8 studio/scripts/studio-run.py send <run> <batch folder/model>     sends pictures that are on this computer
        python -X utf8 studio/scripts/studio-run.py token <run> <file>                  writes the rented machine's upload token to a file
        python -X utf8 studio/scripts/studio-run.py marks <run> [out.json]
 zoom: how many of the fighter's pixels one of the original's pixels is (3.7 unless given).
+pictures: any batches of bulk.py. A concept is a group ("title", "reference", "reference2"); a model is a variant, shown by its
+"label" on every picture. Batches that share a concept name share the group. Run it before the pod: it also checks the names.
 Needs STUDIO_SECRET (in .env, the same as jaime's). STUDIO_URL chooses another site, such as http://127.0.0.1:8788.
 The token can only add pictures to its run; studio-send.sh uses it on the machine.
 """
@@ -107,13 +110,48 @@ def create(run, title, guides, fighter, original=None, zoom=3.7):
     print(len(drawings), "drawings,", len(moves), "moves,", len(rest), "in no move ->", f"{URL}/studio/{run}")
 
 
+def named(what, name):
+    if not re.fullmatch(r"[A-Za-z0-9_-][A-Za-z0-9._-]{0,63}", name):
+        sys.exit(f"{what} '{name}': use only letters, digits, '-', '_' and '.', at most 64, not starting with '.'")
+    return name
+
+
+def pictures(run, title, *batches):
+    groups, files = {}, {}
+    for path in batches:
+        b = json.loads(Path(path).read_text("utf-8"))
+        for c, concept in b["concepts"].items():
+            c, concept = named("concept", c), concept if isinstance(concept, dict) else {}
+            g = groups.setdefault(c, {"id": c, "title": concept.get("title", c), "note": "", "refs": [], "variants": []})
+            g["note"] = " ".join(filter(None, [g["note"], b.get("note") if b.get("note") not in g["note"] else ""]))
+            for key, label in (("reference", "Reference"), ("reference2", "Reference 2")):
+                if r := concept.get(key) or (b.get(key) if key == "reference" else None):
+                    data, kind = (ROOT / r).read_bytes(), Path(r).suffix.lower().replace("jpeg", "jpg")
+                    if kind not in (".png", ".jpg", ".webp"):
+                        sys.exit(f"{r}: only png, jpg and webp")
+                    file = f"refs/{hashlib.sha256(data).hexdigest()[:16]}{kind}"  # named by its bytes, because a sent picture never changes
+                    files[file] = data
+                    if file not in [x["file"] for x in g["refs"]]:
+                        g["refs"].append({"label": label, "file": file})
+            for m, model in b["models"].items():
+                if named("model", m) in [v["id"] for v in g["variants"]]:
+                    sys.exit(f"model '{m}' is in two batches of the concept '{c}': rename one")
+                g["variants"].append({"id": m, "label": model.get("label", m)})
+    send(run, list(files.items()))
+    call("PUT", run, "/manifest", "manage", json.dumps({"kind": "pictures", "title": title, "createdAt": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
+                                                         "drawings": [], "moves": [], "groups": list(groups.values())}).encode())
+    print(len(groups), "groups,", sum(len(g["variants"]) for g in groups.values()), "variants ->", f"{URL}/studio/{run}")
+
+
 def main():
     what, run, *rest = sys.argv[1:]
     if what == "create":
         create(run, *rest)
+    elif what == "pictures":
+        pictures(run, *rest)
     elif what == "send":
         folder = Path(rest[0])
-        send(run, [(f"tries/{f.parent.name.removeprefix('frame-')}/{folder.name}-{f.name}", f.read_bytes()) for f in sorted(folder.glob("frame-*/*.png"))])
+        send(run, [(f"tries/{f.parent.name.removeprefix('frame-')}/{folder.name}-{f.name}", f.read_bytes()) for f in sorted(folder.glob("*/*.png"))])
     elif what == "token":
         Path(rest[0]).write_text(token("add", run), "utf-8")
     elif what == "marks":
