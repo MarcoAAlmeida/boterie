@@ -10,6 +10,7 @@ import re
 import shutil
 import struct
 import sys
+from importlib import import_module
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
@@ -17,6 +18,7 @@ from PIL import Image, ImageDraw, ImageFont
 from pulp_fight_skin import sff
 
 HERE = Path(__file__).resolve().parent
+suits = import_module("ikemen-suits")
 GAME = Path(sys.argv[1])
 BEGIN, END = "; STORY >>> pulp-fight-story.py", "; <<< STORY"
 
@@ -325,6 +327,57 @@ def estela():
 
 estela()
 
+
+def wear(path, palettes):
+    """Puts the colours 1,1 1,2 ... of a drawings file (SFF v2); the drawings themselves stay as they are."""
+    d = path.read_bytes()
+    at_pal, count, at_data, size, at_rest, rest = struct.unpack_from("<6I", d, 44)
+    table, data = d[at_pal:at_pal + 16 * count], bytearray(d[at_data:at_data + size])
+    for i, colours in enumerate(palettes):
+        if i < count:
+            struct.pack_into("1024s", data, struct.unpack_from("<I", table, 16 * i + 8)[0], colours)
+        else:
+            table += struct.pack("<4H2I", 1, i + 1, 256, i, len(data), 1024)
+            data += colours
+    assert at_pal + 16 * count == at_data and at_data + size == at_rest and not rest, f"unexpected layout: {path.name}"
+    head = bytearray(d[:at_pal])
+    at_data = at_pal + len(table)
+    struct.pack_into("<6I", head, 44, at_pal, len(table) // 16, at_data, len(data), at_data + len(data), 0)
+    path.write_bytes(bytes(head) + table + bytes(data))
+
+
+def dalvas():
+    """Dalva in yellow, pink, grey or khaki, by the button that picks her; Bootleg Dalva (once Pub Dalva) in oxblood."""
+    folder = GAME / "chars/Dalva"
+    for old, new in (("PubDalva.def", "BootlegDalva.def"), ("PubSprite.sff", "BootlegSprite.sff")):
+        if (folder / old).exists():
+            (folder / old).replace(folder / new)
+    for name in ("BootlegDalva.def", "Dalva.def", "Command.cmd", "States/System.st", "States/Special.st", "States/Helpers.st"):
+        text, enc, nl = read(folder / name)
+        text = text.replace("\r\n", "\n").replace("Pub Dalva", "Bootleg Dalva").replace("PubSprite.sff", "BootlegSprite.sff")
+        text = text.replace("[State 5900, Bootleg Dalva's Suit]\ntype = RemapPal\ntrigger1 = Name = \"Bootleg Dalva\"",
+                            "[State 5900, Her Suit]\ntype = RemapPal\ntrigger1 = 1")
+        if name.endswith(".def"):
+            keys = "".join(f"{b}{n} = {i + 1 + (6 if n else 0)}\n" for n in ("", 2) for i, b in enumerate("xyzabc"))
+            text = re.sub(r"(?m)^\[Palette Keymap\]\n(?:\w+ = \d+\n)+", "[Palette Keymap]\n" + keys, text)
+        write(folder / name, text, enc, nl)
+    assert "[State 5900, Her Suit]" in read(folder / "States/System.st")[0], "Dalva's suit rule not found"
+    d = (folder / "Sprite.sff").read_bytes()
+    at_pal, _, at_data = struct.unpack_from("<3I", d, 44)
+    first = at_data + struct.unpack_from("<I", d, at_pal + 8)[0]
+    yellow = [tuple(d[first + i:first + i + 4]) for i in range(0, 1024, 4)]
+
+    def dyed(suit):
+        new = suits.swap(suit)
+        return b"".join(bytes((*new.get(c[:3], c[:3]), c[3])) for c in yellow)
+
+    assert set(suits.JACKET + suits.TROUSERS) <= {c[:3] for c in yellow}, "Dalva's own colours not found"
+    wear(folder / "Sprite.sff", [dyed(s) for s in ("now", "H", "A", "G", "now", "H") * 2])  # x y z a b c
+    wear(folder / "BootlegSprite.sff", [dyed("B")] * 12)
+
+
+dalvas()
+
 talks = []
 for issue in ISSUES:
     n = issue["n"]
@@ -430,12 +483,12 @@ text, count = re.subn(r"(?m)^(\[State -1, (?:Hadouken|(?:Ryukoku|Shinku) Hadoken
                       lambda m: m[1] + block(lock), clean(text))
 assert count == 5, "Dalva's five Hadouken commands not found"
 
-# Pub Dalva also throws her Hadouken in the air
+# Bootleg Dalva also throws her Hadouken in the air
 a = text.index("[State -1, Hadouken]")
 b = text.index("[State -1,", a + 5)
 rule = text[a:b].replace(BEGIN + "\n", "").replace(END + "\n", "")
 for old, new in (("[State -1, Hadouken]", "[State -1, Hadouken in the air]"), ("value = 1600\n", "value = 1630\n"),
-                 ("StateType != A", "StateType = A"), ('triggerAll = !var(39) || Name = "Pub Dalva"', 'triggerAll = Name = "Pub Dalva"')):
+                 ("StateType != A", "StateType = A"), ('triggerAll = !var(39) || Name = "Bootleg Dalva"', 'triggerAll = Name = "Bootleg Dalva"')):
     assert rule.count(old) == 1, old
     rule = rule.replace(old, new)
 rule, count = re.subn(r"(?m)^trigger1 = .*\n(?:trigger2 = .*\n?)?", "trigger1 = ctrl\n", rule)
@@ -465,12 +518,13 @@ for step in ("2nd Down", "1st Down", "Neutral"):
     text = text[:a] + re.sub(r"(?mi)^((?:remove|pauseMove|superMove)Time) = .*$", r"\1 = 32", text[a:b]) + text[b:]
 write(p, text, enc, nl)
 
-# Pub Dalva has her own square, beside Dalva's; the full 4 x 4 grid gets a fifth row
+# Bootleg Dalva has her own square, beside Dalva's; the full 4 x 4 grid gets a fifth row
 p = GAME / "data/select.def"
 text, enc, nl = read(p)
-text = re.sub(r"(?m)^slot = \{\s*\n\s*(Dalva, [^\n]*?), previous=d, next=w\s*\n\s*(Dalva/PubDalva\.def, [^\n]*?), previous=d, next=w(, order=0)\s*\n\}",
+text = re.sub(r"(?m)^slot = \{\s*\n\s*(Dalva, [^\n]*?), previous=d, next=w\s*\n\s*(Dalva/(?:Pub|Bootleg)Dalva\.def, [^\n]*?), previous=d, next=w(, order=0)\s*\n\}",
               r"\1\n\2\3", text.replace("\r\n", "\n"))
-assert re.search(r"(?m)^Dalva/PubDalva\.def, .*order=0$", text), "Pub Dalva's square not found"
+text = text.replace("Dalva/PubDalva.def", "Dalva/BootlegDalva.def")
+assert re.search(r"(?m)^Dalva/BootlegDalva\.def, .*order=0$", text), "Bootleg Dalva's square not found"
 write(p, text, enc, nl)
 p = GAME / "data/ikemen1/system.def"
 text, enc, nl = read(p)
@@ -478,8 +532,8 @@ text, count = re.subn(r"(?ms)(^\[Select Info\].*?^rows = )\d+", r"\g<1>5", text.
 assert count == 1, "the character grid not found"
 write(p, text, enc, nl)
 
-# Pub Dalva's own Hadouken: the ball takes 50% longer to cross the screen, and the throw takes half the time
-PUB_SLOWER, PUB_THROW, PUB_AIR, PUB_FALL = 1.5, 1620, 1630, 5
+# Bootleg Dalva's own Hadouken: the ball takes 50% longer to cross the screen, and the throw takes half the time
+BOOTLEG_SLOWER, BOOTLEG_THROW, BOOTLEG_AIR, BOOTLEG_FALL = 1.5, 1620, 1630, 5
 p = GAME / "chars/Dalva/Anim.air"
 text, enc, nl = read(p)
 text = clean(text)
@@ -494,55 +548,55 @@ def quick(m):
     return m[1] + str(new)
 
 
-fast = re.sub(r"(?m)^(\d+,\d+,-?\d+,-?\d+,)(\d+)", quick, throw).replace("Action 1600]", f"Action {PUB_THROW}]")
-assert f"Action {PUB_THROW}]" not in text and at[0] == 45
+fast = re.sub(r"(?m)^(\d+,\d+,-?\d+,-?\d+,)(\d+)", quick, throw).replace("Action 1600]", f"Action {BOOTLEG_THROW}]")
+assert f"Action {BOOTLEG_THROW}]" not in text and at[0] == 45
 write(p, text.rstrip() + "\n" + block(fast), enc, nl)
 
 p = GAME / "chars/Dalva/States/Special.st"
 text, enc, nl = read(p)
-text, count = re.subn(r"(?ms)^\[StateDef 1600\]\n.*?\n(?=\n)", lambda m: m[0] + block(f"""[State 1600, Pub Dalva throws faster]
+text, count = re.subn(r"(?ms)^\[StateDef 1600\]\n.*?\n(?=\n)", lambda m: m[0] + block(f"""[State 1600, Bootleg Dalva throws faster]
 type = ChangeAnim
-trigger1 = !Time && Name = "Pub Dalva"
-value = {PUB_THROW}"""), clean(text))
+trigger1 = !Time && Name = "Bootleg Dalva"
+value = {BOOTLEG_THROW}"""), clean(text))
 assert count == 1, "Hadouken's throw not found"
 # ... and in the air: the same throw while the jump goes on, then she falls and can throw again
 throw = re.search(r"(?ms)^\[StateDef 1600\]\n.*?(?=^\[StateDef|^;=====)", clean(text))[0].rstrip()
-air = throw.replace("1600]", f"{PUB_AIR}]").replace("[State 1600,", f"[State {PUB_AIR},")
-for old, new in (("type = S\n", "type = A\n"), ("anim = 1600\n", f"anim = {PUB_THROW}\n"), ("velSet = 0,0\n", "")):
+air = throw.replace("1600]", f"{BOOTLEG_AIR}]").replace("[State 1600,", f"[State {BOOTLEG_AIR},")
+for old, new in (("type = S\n", "type = A\n"), ("anim = 1600\n", f"anim = {BOOTLEG_THROW}\n"), ("velSet = 0,0\n", "")):
     assert air.count(old) == 1, old
     air = air.replace(old, new)
 air, count = re.subn(r"(?ms)^\[State \d+, ChangeState\]\n.*", "", air)
 assert count == 1, "the end of Hadouken's throw not found"
 text = text.rstrip() + "\n" + block(air.rstrip() + f"""
 
-[State {PUB_AIR}, Gravity]
+[State {BOOTLEG_AIR}, Gravity]
 type = Gravity
 trigger1 = 1
 
-[State {PUB_AIR}, Landing]
+[State {BOOTLEG_AIR}, Landing]
 type = ChangeState
 trigger1 = Vel Y > 0 && Pos Y > -Vel Y
 value = 52
 
-[State {PUB_AIR}, Back to the jump]
+[State {BOOTLEG_AIR}, Back to the jump]
 type = ChangeAnim
 trigger1 = !AnimTime
 value = 41
-elem = PUB_FALL
+elem = BOOTLEG_FALL
 
-[State {PUB_AIR}, Can act again]
+[State {BOOTLEG_AIR}, Can act again]
 type = ChangeState
 trigger1 = Anim = 41
 value = 51
-ctrl = 1""".replace("PUB_FALL", str(PUB_FALL)))
+ctrl = 1""".replace("BOOTLEG_FALL", str(BOOTLEG_FALL)))
 write(p, text, enc, nl)
 
 p = GAME / "chars/Dalva/States/Helpers.st"
 text, enc, nl = read(p)
-text, count = re.subn(r"(?ms)^\[State (1605|1615), VelSet\]\n.*?\n(?=\n)", lambda m: m[0] + block(f"""[State {m[1]}, Pub Dalva's balls are slower]
+text, count = re.subn(r"(?ms)^\[State (1605|1615), VelSet\]\n.*?\n(?=\n)", lambda m: m[0] + block(f"""[State {m[1]}, Bootleg Dalva's balls are slower]
 type = VelSet
-trigger1 = Root, Name = "Pub Dalva"
-x = Vel X / {PUB_SLOWER}"""), clean(text))
+trigger1 = Root, Name = "Bootleg Dalva"
+x = Vel X / {BOOTLEG_SLOWER}"""), clean(text))
 assert count == 2, "Hadouken's ball not found"
 write(p, text, enc, nl)
 
