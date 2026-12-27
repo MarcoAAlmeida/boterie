@@ -430,6 +430,18 @@ text, count = re.subn(r"(?m)^(\[State -1, (?:Hadouken|(?:Ryukoku|Shinku) Hadoken
                       lambda m: m[1] + block(lock), clean(text))
 assert count == 5, "Dalva's five Hadouken commands not found"
 
+# Pub Dalva also throws her Hadouken in the air
+a = text.index("[State -1, Hadouken]")
+b = text.index("[State -1,", a + 5)
+rule = text[a:b].replace(BEGIN + "\n", "").replace(END + "\n", "")
+for old, new in (("[State -1, Hadouken]", "[State -1, Hadouken in the air]"), ("value = 1600\n", "value = 1630\n"),
+                 ("StateType != A", "StateType = A"), ('triggerAll = !var(39) || Name = "Pub Dalva"', 'triggerAll = Name = "Pub Dalva"')):
+    assert rule.count(old) == 1, old
+    rule = rule.replace(old, new)
+rule, count = re.subn(r"(?m)^trigger1 = .*\n(?:trigger2 = .*\n?)?", "trigger1 = ctrl\n", rule)
+assert count == 1, "when she may throw not found"
+text = text[:a] + block(rule) + text[a:]
+
 # Supers for beginners, with about half a second for each step:
 # Down, Down + low punch = Shinku Hadoken; Down, Down + low kick = Ryukoku Hadoken
 def buttons(rule, one, two):
@@ -467,7 +479,7 @@ assert count == 1, "the character grid not found"
 write(p, text, enc, nl)
 
 # Pub Dalva's own Hadouken: the ball takes 50% longer to cross the screen, and the throw takes half the time
-PUB_SLOWER, PUB_THROW = 1.5, 1620
+PUB_SLOWER, PUB_THROW, PUB_AIR, PUB_FALL = 1.5, 1620, 1630, 5
 p = GAME / "chars/Dalva/Anim.air"
 text, enc, nl = read(p)
 text = clean(text)
@@ -493,6 +505,36 @@ type = ChangeAnim
 trigger1 = !Time && Name = "Pub Dalva"
 value = {PUB_THROW}"""), clean(text))
 assert count == 1, "Hadouken's throw not found"
+# ... and in the air: the same throw while the jump goes on, then she falls and can throw again
+throw = re.search(r"(?ms)^\[StateDef 1600\]\n.*?(?=^\[StateDef|^;=====)", clean(text))[0].rstrip()
+air = throw.replace("1600]", f"{PUB_AIR}]").replace("[State 1600,", f"[State {PUB_AIR},")
+for old, new in (("type = S\n", "type = A\n"), ("anim = 1600\n", f"anim = {PUB_THROW}\n"), ("velSet = 0,0\n", "")):
+    assert air.count(old) == 1, old
+    air = air.replace(old, new)
+air, count = re.subn(r"(?ms)^\[State \d+, ChangeState\]\n.*", "", air)
+assert count == 1, "the end of Hadouken's throw not found"
+text = text.rstrip() + "\n" + block(air.rstrip() + f"""
+
+[State {PUB_AIR}, Gravity]
+type = Gravity
+trigger1 = 1
+
+[State {PUB_AIR}, Landing]
+type = ChangeState
+trigger1 = Vel Y > 0 && Pos Y > -Vel Y
+value = 52
+
+[State {PUB_AIR}, Back to the jump]
+type = ChangeAnim
+trigger1 = !AnimTime
+value = 41
+elem = PUB_FALL
+
+[State {PUB_AIR}, Can act again]
+type = ChangeState
+trigger1 = Anim = 41
+value = 51
+ctrl = 1""".replace("PUB_FALL", str(PUB_FALL)))
 write(p, text, enc, nl)
 
 p = GAME / "chars/Dalva/States/Helpers.st"
