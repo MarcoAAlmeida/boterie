@@ -5,7 +5,7 @@ H=root@$1; P=$2; B=$3; LOG=$4; O="-o BatchMode=yes -o ConnectTimeout=15"; bad=0
 cd "$(dirname "$0")/../outputs/last-fare" && mkdir -p "$B" && cd "$B" || exit 1
 R=/workspace/boterie/studio/outputs/last-fare/$B
 while true; do
-  L=$(timeout 60 ssh $O -p "$P" "$H" "grep -hoE 'EXAM_DONE|FAILED.*' $LOG | tail -1 | sed 's/^/END /'; cd $R 2>/dev/null && find . -name '*.png' -mmin +0.1" < /dev/null); rc=$?
+  L=$(timeout 60 ssh $O -p "$P" "$H" "grep -hoE 'EXAM_DONE|FAILED:.*' $LOG | tail -1 | sed 's/^/END /'; cd $R 2>/dev/null && find . -name '*.png' -mmin +0.1" < /dev/null); rc=$?
   if [ $rc -eq 255 ] || [ $rc -eq 124 ]; then bad=$((bad+1)); [ $bad -ge 12 ] && { echo "UNREACHABLE"; exit 1; }; sleep 30; continue; fi
   bad=0
   comm -23 <(echo "$L" | grep '^\./' | sort) <(find . -name '*.png' | sort) > .todo
