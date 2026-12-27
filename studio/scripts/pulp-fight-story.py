@@ -478,8 +478,8 @@ text, count = re.subn(r"(?ms)(^\[Select Info\].*?^rows = )\d+", r"\g<1>5", text.
 assert count == 1, "the character grid not found"
 write(p, text, enc, nl)
 
-# Pub Dalva's own Hadouken: the ball takes 50% longer to cross the screen, and the throw takes half the time
-PUB_SLOWER, PUB_THROW, PUB_AIR, PUB_FALL = 1.5, 1620, 1630, 5
+# Pub Dalva's own Hadouken: the ball takes 2.25 times as long to cross the screen (50% longer, twice), and the throw takes half the time
+PUB_SLOWER, PUB_THROW, PUB_AIR, PUB_FALL = 2.25, 1620, 1630, 5
 p = GAME / "chars/Dalva/Anim.air"
 text, enc, nl = read(p)
 text = clean(text)
