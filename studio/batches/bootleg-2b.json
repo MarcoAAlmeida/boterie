@@ -1,0 +1,77 @@
+{
+ "name": "last-fare/bootleg-2b",
+ "workflow": "studio/workflows/qwen-edit-2511-2img.api.json",
+ "show_reference": true,
+ "note": "The knockdown and the end of the kick again, from guides with dark trousers.",
+ "batches_per_cell": 1,
+ "steps": 4,
+ "sampler": "euler",
+ "scheduler": "simple",
+ "negative": "",
+ "same_seeds": true,
+ "prefix": "",
+ "models": {
+  "qwen": {
+   "ckpt": "-",
+   "cfg": 1.0
+  }
+ },
+ "batch_size": 3,
+ "concepts": {
+  "kick-2-outfit": {
+   "reference": "studio/outputs/last-fare/bootleg-2b-guides/kick-2.png",
+   "reference2": "studio/outputs/last-fare/bootleg-2b-guides/ref-outfit.png",
+   "title": "kick-2, copying her head and outfit, second pass",
+   "text": "Redraw the four drawings in image 1, four moments of one movement of the same woman, in the same 2 by 2 layout. She ends a high kick and comes back on guard. In all four her chest is towards us. Top left: her left arm is bent behind her head, the other fist in front of her chest, one leg kicking straight out to the right. Top right: one fist high above her head, the other raised beside her face, one knee up. Bottom left: both fists high above her head, one knee up. Bottom right: both fists raised in front of her face. Keep exactly the same pose, limbs, size, place and direction as image 1 in every one of the four. Image 2 shows her head, large, and apart from it her outfit, small, without a head: copy the face and the clothes, never that pose. In all four she has exactly that face, arched dark eyebrows, grey-blue eyes, jet-black 1950s waves to the jaw, small gold earrings, bright red lips. Replace the yellow jacket, the cap, the wide trousers and the low shoes in all four drawings: she wears a fitted black leather jacket, buttoned shut over the chest, with wide lapels and the collar turned up; a black leather belt with a square buckle is worn around the outside of the jacket at the waist, and below the belt the jacket continues and flares over the hips, down to the top of the thighs, longer than the yellow one; only the neck of a dark charcoal turtleneck shows at the collar; oxblood-red leather gloves; slim black trousers tucked into shiny black knee-high leather boots with a low solid heel. The clothes are exactly the same in all four. She also wears a plain matte black band over her eyes, the same in every drawing: smooth, no shine, no ornament, two almond-shaped eyeholes, tied behind her head; her eyes are clearly visible through it. No hat, no cap, nothing shading her face. Her expression is concentrated and fierce, teeth clenched. Fully dressed, never revealing. Polished 1950s pulp comic illustration: clean confident dark outline, crisp modelled light, rich blacks with visible blue-grey light on every fold so that the figure reads. Plain light grey background, no shadow, no text, no frame lines.",
+   "skip": [
+    1,
+    2
+   ]
+  },
+  "kick-2-face": {
+   "reference": "studio/outputs/last-fare/bootleg-2b-guides/kick-2.png",
+   "reference2": "studio/outputs/last-fare/bootleg-2b-guides/ref-face.png",
+   "title": "kick-2, copying her head only, second pass",
+   "text": "Redraw the four drawings in image 1, four moments of one movement of the same woman, in the same 2 by 2 layout. She ends a high kick and comes back on guard. In all four her chest is towards us. Top left: her left arm is bent behind her head, the other fist in front of her chest, one leg kicking straight out to the right. Top right: one fist high above her head, the other raised beside her face, one knee up. Bottom left: both fists high above her head, one knee up. Bottom right: both fists raised in front of her face. Keep exactly the same pose, limbs, size, place and direction as image 1 in every one of the four. Image 2 shows her head. In all four she has exactly that face, arched dark eyebrows, grey-blue eyes, jet-black 1950s waves to the jaw, small gold earrings, bright red lips. Replace the yellow jacket, the cap, the wide trousers and the low shoes in all four drawings: she wears a fitted black leather jacket, buttoned shut over the chest, with wide lapels and the collar turned up; a black leather belt with a square buckle is worn around the outside of the jacket at the waist, and below the belt the jacket continues and flares over the hips, down to the top of the thighs, longer than the yellow one; only the neck of a dark charcoal turtleneck shows at the collar; oxblood-red leather gloves; slim black trousers tucked into shiny black knee-high leather boots with a low solid heel. The clothes are exactly the same in all four. She also wears a plain matte black band over her eyes, the same in every drawing: smooth, no shine, no ornament, two almond-shaped eyeholes, tied behind her head; her eyes are clearly visible through it. No hat, no cap, nothing shading her face. Her expression is concentrated and fierce, teeth clenched. Fully dressed, never revealing. Polished 1950s pulp comic illustration: clean confident dark outline, crisp modelled light, rich blacks with visible blue-grey light on every fold so that the figure reads. Plain light grey background, no shadow, no text, no frame lines.",
+   "skip": [
+    1
+   ]
+  },
+  "fall-1-outfit": {
+   "reference": "studio/outputs/last-fare/bootleg-2b-guides/fall-1.png",
+   "reference2": "studio/outputs/last-fare/bootleg-2b-guides/ref-outfit.png",
+   "title": "fall-1, copying her head and outfit, second pass",
+   "text": "Redraw the four drawings in image 1, four moments of one movement of the same woman, in the same 2 by 2 layout. She is knocked backwards through the air: leaning back, then flat on her back, then head down with her legs up, then landing on her shoulders. She never looks at us: her head is thrown back and her face is seen from the side. Keep exactly the same pose, limbs, size, place and direction as image 1 in every one of the four. Image 2 shows her head, large, and apart from it her outfit, small, without a head: copy the face and the clothes, never that pose. In all four she has exactly that face, arched dark eyebrows, grey-blue eyes, jet-black 1950s waves to the jaw, small gold earrings, bright red lips. Replace the yellow jacket, the cap, the wide trousers and the low shoes in all four drawings: she wears a fitted black leather jacket, buttoned shut over the chest, with wide lapels and the collar turned up; a black leather belt with a square buckle is worn around the outside of the jacket at the waist, and below the belt the jacket continues and flares over the hips, down to the top of the thighs, longer than the yellow one; only the neck of a dark charcoal turtleneck shows at the collar; oxblood-red leather gloves; slim black trousers tucked into shiny black knee-high leather boots with a low solid heel. The clothes are exactly the same in all four. She also wears a plain matte black band over her eyes, the same in every drawing: smooth, no shine, no ornament, two almond-shaped eyeholes, tied behind her head; her eyes are clearly visible through it. No hat, no cap, nothing shading her face. Her expression is shocked, mouth open, looking up and away from us. Fully dressed, never revealing. Polished 1950s pulp comic illustration: clean confident dark outline, crisp modelled light, rich blacks with visible blue-grey light on every fold so that the figure reads. Plain light grey background, no shadow, no text, no frame lines.",
+   "skip": [
+    1,
+    3
+   ]
+  },
+  "fall-1-face": {
+   "reference": "studio/outputs/last-fare/bootleg-2b-guides/fall-1.png",
+   "reference2": "studio/outputs/last-fare/bootleg-2b-guides/ref-face.png",
+   "title": "fall-1, copying her head only, second pass",
+   "text": "Redraw the four drawings in image 1, four moments of one movement of the same woman, in the same 2 by 2 layout. She is knocked backwards through the air: leaning back, then flat on her back, then head down with her legs up, then landing on her shoulders. She never looks at us: her head is thrown back and her face is seen from the side. Keep exactly the same pose, limbs, size, place and direction as image 1 in every one of the four. Image 2 shows her head. In all four she has exactly that face, arched dark eyebrows, grey-blue eyes, jet-black 1950s waves to the jaw, small gold earrings, bright red lips. Replace the yellow jacket, the cap, the wide trousers and the low shoes in all four drawings: she wears a fitted black leather jacket, buttoned shut over the chest, with wide lapels and the collar turned up; a black leather belt with a square buckle is worn around the outside of the jacket at the waist, and below the belt the jacket continues and flares over the hips, down to the top of the thighs, longer than the yellow one; only the neck of a dark charcoal turtleneck shows at the collar; oxblood-red leather gloves; slim black trousers tucked into shiny black knee-high leather boots with a low solid heel. The clothes are exactly the same in all four. She also wears a plain matte black band over her eyes, the same in every drawing: smooth, no shine, no ornament, two almond-shaped eyeholes, tied behind her head; her eyes are clearly visible through it. No hat, no cap, nothing shading her face. Her expression is shocked, mouth open, looking up and away from us. Fully dressed, never revealing. Polished 1950s pulp comic illustration: clean confident dark outline, crisp modelled light, rich blacks with visible blue-grey light on every fold so that the figure reads. Plain light grey background, no shadow, no text, no frame lines.",
+   "skip": [
+    2,
+    3
+   ]
+  },
+  "fall-2-outfit": {
+   "reference": "studio/outputs/last-fare/bootleg-2b-guides/fall-2.png",
+   "reference2": "studio/outputs/last-fare/bootleg-2b-guides/ref-outfit.png",
+   "title": "fall-2, copying her head and outfit, second pass",
+   "text": "Redraw the four drawings in image 1, four moments of one movement of the same woman, in the same 2 by 2 layout. She bounces and ends lying flat on her back. She never looks at us: her face points up and is seen from the side. Keep exactly the same pose, limbs, size, place and direction as image 1 in every one of the four. Image 2 shows her head, large, and apart from it her outfit, small, without a head: copy the face and the clothes, never that pose. In all four she has exactly that face, arched dark eyebrows, grey-blue eyes, jet-black 1950s waves to the jaw, small gold earrings, bright red lips. Replace the yellow jacket, the cap, the wide trousers and the low shoes in all four drawings: she wears a fitted black leather jacket, buttoned shut over the chest, with wide lapels and the collar turned up; a black leather belt with a square buckle is worn around the outside of the jacket at the waist, and below the belt the jacket continues and flares over the hips, down to the top of the thighs, longer than the yellow one; only the neck of a dark charcoal turtleneck shows at the collar; oxblood-red leather gloves; slim black trousers tucked into shiny black knee-high leather boots with a low solid heel. The clothes are exactly the same in all four. She also wears a plain matte black band over her eyes, the same in every drawing: smooth, no shine, no ornament, two almond-shaped eyeholes, tied behind her head; her eyes are clearly visible through it. No hat, no cap, nothing shading her face. Her expression is in pain at first, then unconscious with closed eyes. Fully dressed, never revealing. Polished 1950s pulp comic illustration: clean confident dark outline, crisp modelled light, rich blacks with visible blue-grey light on every fold so that the figure reads. Plain light grey background, no shadow, no text, no frame lines."
+  },
+  "fall-2-face": {
+   "reference": "studio/outputs/last-fare/bootleg-2b-guides/fall-2.png",
+   "reference2": "studio/outputs/last-fare/bootleg-2b-guides/ref-face.png",
+   "title": "fall-2, copying her head only, second pass",
+   "text": "Redraw the four drawings in image 1, four moments of one movement of the same woman, in the same 2 by 2 layout. She bounces and ends lying flat on her back. She never looks at us: her face points up and is seen from the side. Keep exactly the same pose, limbs, size, place and direction as image 1 in every one of the four. Image 2 shows her head. In all four she has exactly that face, arched dark eyebrows, grey-blue eyes, jet-black 1950s waves to the jaw, small gold earrings, bright red lips. Replace the yellow jacket, the cap, the wide trousers and the low shoes in all four drawings: she wears a fitted black leather jacket, buttoned shut over the chest, with wide lapels and the collar turned up; a black leather belt with a square buckle is worn around the outside of the jacket at the waist, and below the belt the jacket continues and flares over the hips, down to the top of the thighs, longer than the yellow one; only the neck of a dark charcoal turtleneck shows at the collar; oxblood-red leather gloves; slim black trousers tucked into shiny black knee-high leather boots with a low solid heel. The clothes are exactly the same in all four. She also wears a plain matte black band over her eyes, the same in every drawing: smooth, no shine, no ornament, two almond-shaped eyeholes, tied behind her head; her eyes are clearly visible through it. No hat, no cap, nothing shading her face. Her expression is in pain at first, then unconscious with closed eyes. Fully dressed, never revealing. Polished 1950s pulp comic illustration: clean confident dark outline, crisp modelled light, rich blacks with visible blue-grey light on every fold so that the figure reads. Plain light grey background, no shadow, no text, no frame lines.",
+   "skip": [
+    1
+   ]
+  }
+ },
+ "seed_base": 20261227
+}

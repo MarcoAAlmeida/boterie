@@ -1,0 +1,47 @@
+{
+ "name": "last-fare/bootleg-2c",
+ "workflow": "studio/workflows/qwen-edit-2511-2img.api.json",
+ "show_reference": true,
+ "note": "The Hadouken with empty hands (the game draws the ball), and the entrance.",
+ "batches_per_cell": 2,
+ "steps": 4,
+ "sampler": "euler",
+ "scheduler": "simple",
+ "negative": "",
+ "same_seeds": true,
+ "prefix": "",
+ "models": {
+  "qwen": {
+   "ckpt": "-",
+   "cfg": 1.0
+  }
+ },
+ "batch_size": 3,
+ "concepts": {
+  "hadouken-1-guard": {
+   "reference": "studio/outputs/last-fare/bootleg-2c-guides/hadouken-1.png",
+   "reference2": "studio/outputs/last-fare/bootleg-2c-guides/ref-guard.png",
+   "title": "hadouken-1, third pass",
+   "text": "Redraw the four drawings in image 1, four moments of one movement of the same woman, in the same 2 by 2 layout. Top left: one open hand raised in front of her chin, the other at her hip. Top right, bottom left and bottom right: she winds up, leaning back, both gloved hands together at her hip on the left side, cupped one above the other like holding an invisible ball, elbows bent; the space between the hands is empty grey. Keep exactly the same pose, arms, hands, legs, size, place and direction as image 1 in every one of the four. Image 2 shows the same woman in her new clothes: copy her face, mask, hair and clothes from it, never that pose. Replace the yellow jacket, the cap, the wide trousers and the low shoes in all four drawings: she wears a fitted black leather jacket, buttoned shut over the chest, with wide lapels and the collar turned up; a black leather belt with a square buckle is worn around the outside of the jacket at the waist, and below the belt the jacket continues and flares over the hips, down to the top of the thighs, longer than the yellow one; only the neck of a dark charcoal turtleneck shows at the collar; oxblood-red leather gloves; slim black trousers tucked into shiny black knee-high leather boots with a low solid heel. The clothes are exactly the same in all four. She also wears a plain matte black band over her eyes, the same in every drawing: smooth, no shine, no ornament, two almond-shaped eyeholes, tied behind her head; her eyes are clearly visible through it. No hat, no cap, nothing shading her face. Her expression is concentrated, lips pressed together, eyes fixed on the opponent at the right. Fully dressed, never revealing. Polished 1950s pulp comic illustration: clean confident dark outline, crisp modelled light, rich blacks with visible blue-grey light on every fold so that the figure reads. Plain light grey background, no shadow, no text, no frame lines. Only the woman, no effects, no objects, no light.",
+   "skip": [
+    6
+   ]
+  },
+  "hadouken-2-guard": {
+   "reference": "studio/outputs/last-fare/bootleg-2c-guides/hadouken-2.png",
+   "reference2": "studio/outputs/last-fare/bootleg-2c-guides/ref-guard.png",
+   "title": "hadouken-2, third pass",
+   "text": "Redraw the four drawings in image 1, four moments of one movement of the same woman, in the same 2 by 2 layout. Top left and top right: a deep lunge to the right, BOTH arms stretched straight out to the right side by side, both wrists together, both open palms pushed forward, one hand pointing up and the other pointing down. Bottom left: the same lunge, both arms still stretched out, hands relaxing. Bottom right: both fists raised near her chin. Keep exactly the same pose, arms, hands, legs, size, place and direction as image 1 in every one of the four. Image 2 shows the same woman in her new clothes: copy her face, mask, hair and clothes from it, never that pose. Replace the yellow jacket, the cap, the wide trousers and the low shoes in all four drawings: she wears a fitted black leather jacket, buttoned shut over the chest, with wide lapels and the collar turned up; a black leather belt with a square buckle is worn around the outside of the jacket at the waist, and below the belt the jacket continues and flares over the hips, down to the top of the thighs, longer than the yellow one; only the neck of a dark charcoal turtleneck shows at the collar; oxblood-red leather gloves; slim black trousers tucked into shiny black knee-high leather boots with a low solid heel. The clothes are exactly the same in all four. She also wears a plain matte black band over her eyes, the same in every drawing: smooth, no shine, no ornament, two almond-shaped eyeholes, tied behind her head; her eyes are clearly visible through it. No hat, no cap, nothing shading her face. Her expression is fierce, shouting with her mouth open, eyes fixed on the opponent at the right. Fully dressed, never revealing. Polished 1950s pulp comic illustration: clean confident dark outline, crisp modelled light, rich blacks with visible blue-grey light on every fold so that the figure reads. Plain light grey background, no shadow, no text, no frame lines. Only the woman, no effects, no objects, no light."
+  },
+  "entrance-guard-cape": {
+   "reference": "studio/outputs/last-fare/bootleg-2c-guides/entrance.png",
+   "reference2": "studio/outputs/last-fare/bootleg-2c-guides/ref-guard-cape.png",
+   "title": "entrance, third pass",
+   "text": "Redraw the four drawings in image 1, four moments of one movement of the same woman, in the same 2 by 2 layout. Top left: she wears a long black cape with an oxblood-red lining over both shoulders, open in front, one hand raised to her head. Top right: she still wears the cape, one hand at its collar. Bottom left and bottom right: no cape at all, only the jacket; one arm stretched out to the right with an open, empty hand, as if she had just thrown something away. Keep exactly the same pose, arms, hands, legs, size, place and direction as image 1 in every one of the four. Image 2 shows the same woman in her new clothes and, at the right, the cape: copy her face, mask, hair and clothes from it, never that pose. Replace the yellow jacket, the cap, the wide trousers and the low shoes in all four drawings: she wears a fitted black leather jacket, buttoned shut over the chest, with wide lapels and the collar turned up; a black leather belt with a square buckle is worn around the outside of the jacket at the waist, and below the belt the jacket continues and flares over the hips, down to the top of the thighs, longer than the yellow one; only the neck of a dark charcoal turtleneck shows at the collar; oxblood-red leather gloves; slim black trousers tucked into shiny black knee-high leather boots with a low solid heel. The clothes are exactly the same in all four. She also wears a plain matte black band over her eyes, the same in every drawing: smooth, no shine, no ornament, two almond-shaped eyeholes, tied behind her head; her eyes are clearly visible through it. No hat, no cap, nothing shading her face. Her expression is cool and amused, a small smile, eyes on the opponent at the right. Fully dressed, never revealing. Polished 1950s pulp comic illustration: clean confident dark outline, crisp modelled light, rich blacks with visible blue-grey light on every fold so that the figure reads. Plain light grey background, no shadow, no text, no frame lines. Only the woman, no effects, no objects, no light.",
+   "skip": [
+    3
+   ]
+  }
+ },
+ "seed_base": 20261228
+}

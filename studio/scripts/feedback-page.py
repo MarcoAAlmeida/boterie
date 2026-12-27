@@ -72,7 +72,7 @@ const four=!!(r.anim&&r.anim.cells.length);if(r.anim){if(four)document.getElemen
 const big1=(src,alt)=>{const g=el('img',{src,alt,loading:'lazy'});g.onclick=()=>open(src);return g};
 row.append(el('div',{className:'c w ref'},el('b',{textContent:'Original'}),sheet(big1(r.anim.own,'Original sprites'),four),...(four?[player(r.anim.own,r.anim)]:[])));
 if(r.anim.full)row.append(el('div',{className:'c w ref'},el('b',{textContent:'Original, every frame of the move'}),big1(r.anim.stills,'Every frame'),player(r.anim.full,r.anim,true)))}
-for(const i of r.images){const k=all.length,p=el('img',{src:i.src,loading:'lazy',alt:i.code+' '+r.name});p.onclick=()=>show(k);
+for(const i of r.images){const k=all.length,p=el('img',{src:i.src,loading:'lazy',alt:i.code+' '+r.name});p.onclick=()=>show(k);if(!r.anim)p.onload=()=>{if(p.naturalWidth>1.6*p.naturalHeight)e.style.width='760px'};
 const y=el('button',{className:'y',textContent:'Accept'}),n=el('button',{className:'n',textContent:'Reject'});y.onclick=()=>mark(i.code,'yes');n.onclick=()=>mark(i.code,'no');
 const e=el('div',{className:r.anim?'c w':'c'},el('b',{textContent:i.code}),sheet(p,four),...(four?[player(i.src,r.anim),wrong(i.code)]:[]),el('div',{className:'b'},y,n),note(i.code,'Feedback on this image'));all.push({...i,name:r.name,e,own:r.anim&&r.anim.own});row.append(e)}
 main.append(el('h3',{textContent:r.code+': '+r.name}),row,el('div',{className:'r'},note(r.code,'Feedback on the whole row')))}}
