@@ -1,0 +1,69 @@
+{
+ "name": "last-fare/last-fare-kata-4",
+ "note": "The Hadouken kata: Ryu and Dalva in three warehouses, stance, charge and throw.",
+ "workflow": "studio/workflows/qwen-edit-2511-2img-charlora.api.json",
+ "batches_per_cell": 1,
+ "batch_size": 4,
+ "steps": 4,
+ "sampler": "euler",
+ "scheduler": "simple",
+ "negative": "",
+ "same_seeds": true,
+ "prefix": "",
+ "models": {
+  "v2": {
+   "ckpt": "-",
+   "cfg": 1.0,
+   "char_lora": "dalva-v2.safetensors",
+   "char_lora_strength": 0.6
+  }
+ },
+ "concepts": {
+  "a-moonlight-1-stance": {
+   "reference": "studio/outputs/last-fare/kata-warehouse/a-moonlight-1-stance.png",
+   "reference2": "studio/outputs/last-fare/kata-warehouse/ryu.png",
+   "text": "A man and a woman practise a kata next to each other in an abandoned warehouse at night, moonlight falling in beams through a broken glass roof. The two figures in the first picture are rough: paint them properly into the scene, in the same place, size and pose, both facing right. Both stand in the same fighting stance, one fist up near the chin, the other fist low at the waist, calm, at the start of the move. On the left Ryu, the man of the second picture: short dark hair, red headband, white sleeveless karate suit, black belt, red gloves, bare feet, muscular. On the right dalvanina: slim, jet-black 1950s wavy hair, yellow flat-topped peaked cap with a black visor, buttoned yellow jacket without a belt, long dark navy trousers, black gloves, black shoes, face and eyes clearly visible, red lips. The warehouse, its light and the camera stay exactly as they are. Shadows under their feet. 1950s pulp magazine cover painting, bold dark outlines, visible brush strokes. No text, no signature."
+  },
+  "a-moonlight-2-charge": {
+   "reference": "studio/outputs/last-fare/kata-warehouse/a-moonlight-2-charge.png",
+   "reference2": "studio/outputs/last-fare/kata-warehouse/ryu.png",
+   "text": "A man and a woman practise a kata next to each other in an abandoned warehouse at night, moonlight falling in beams through a broken glass roof. The two figures in the first picture are rough: paint them properly into the scene, in the same place, size and pose, both facing right. Both wind up in the same pose: knees bent, body twisted, both hands drawn back together at the hip on their left, palms open around a small glowing ball of blue-white light. The light shines on their hands and clothes. On the left Ryu, the man of the second picture: short dark hair, red headband, white sleeveless karate suit, black belt, red gloves, bare feet, muscular. On the right dalvanina: slim, jet-black 1950s wavy hair, yellow flat-topped peaked cap with a black visor, buttoned yellow jacket without a belt, long dark navy trousers, black gloves, black shoes, face and eyes clearly visible, red lips. The warehouse, its light and the camera stay exactly as they are. Shadows under their feet. 1950s pulp magazine cover painting, bold dark outlines, visible brush strokes. No text, no signature."
+  },
+  "a-moonlight-3-throw": {
+   "reference": "studio/outputs/last-fare/kata-warehouse/a-moonlight-3-throw.png",
+   "reference2": "studio/outputs/last-fare/kata-warehouse/ryu.png",
+   "text": "A man and a woman practise a kata next to each other in an abandoned warehouse at night, moonlight falling in beams through a broken glass roof. The two figures in the first picture are rough: paint them properly into the scene, in the same place, size and pose, both facing right. Both throw at the same moment in the same pose: a deep lunge, both arms stretched straight out to the right, palms open one above the other, a glowing blue-white ball of energy with a short tail just leaving their hands. The light shines on their arms and on the floor. On the left Ryu, the man of the second picture: short dark hair, red headband, white sleeveless karate suit, black belt, red gloves, bare feet, muscular. On the right dalvanina: slim, jet-black 1950s wavy hair, yellow flat-topped peaked cap with a black visor, buttoned yellow jacket without a belt, long dark navy trousers, black gloves, black shoes, face and eyes clearly visible, red lips. The warehouse, its light and the camera stay exactly as they are. Shadows under their feet. 1950s pulp magazine cover painting, bold dark outlines, visible brush strokes. No text, no signature."
+  },
+  "b-taxi-1-stance": {
+   "reference": "studio/outputs/last-fare/kata-warehouse/b-taxi-1-stance.png",
+   "reference2": "studio/outputs/last-fare/kata-warehouse/ryu.png",
+   "text": "A man and a woman practise a kata next to each other in an abandoned warehouse at night, a yellow taxi with its headlights on behind them. The two figures in the first picture are rough: paint them properly into the scene, in the same place, size and pose, both facing right. Both stand in the same fighting stance, one fist up near the chin, the other fist low at the waist, calm, at the start of the move. On the left Ryu, the man of the second picture: short dark hair, red headband, white sleeveless karate suit, black belt, red gloves, bare feet, muscular. On the right dalvanina: slim, jet-black 1950s wavy hair, yellow flat-topped peaked cap with a black visor, buttoned yellow jacket without a belt, long dark navy trousers, black gloves, black shoes, face and eyes clearly visible, red lips. The warehouse, its light and the camera stay exactly as they are. Shadows under their feet. 1950s pulp magazine cover painting, bold dark outlines, visible brush strokes. No text, no signature."
+  },
+  "b-taxi-2-charge": {
+   "reference": "studio/outputs/last-fare/kata-warehouse/b-taxi-2-charge.png",
+   "reference2": "studio/outputs/last-fare/kata-warehouse/ryu.png",
+   "text": "A man and a woman practise a kata next to each other in an abandoned warehouse at night, a yellow taxi with its headlights on behind them. The two figures in the first picture are rough: paint them properly into the scene, in the same place, size and pose, both facing right. Both wind up in the same pose: knees bent, body twisted, both hands drawn back together at the hip on their left, palms open around a small glowing ball of blue-white light. The light shines on their hands and clothes. On the left Ryu, the man of the second picture: short dark hair, red headband, white sleeveless karate suit, black belt, red gloves, bare feet, muscular. On the right dalvanina: slim, jet-black 1950s wavy hair, yellow flat-topped peaked cap with a black visor, buttoned yellow jacket without a belt, long dark navy trousers, black gloves, black shoes, face and eyes clearly visible, red lips. The warehouse, its light and the camera stay exactly as they are. Shadows under their feet. 1950s pulp magazine cover painting, bold dark outlines, visible brush strokes. No text, no signature."
+  },
+  "b-taxi-3-throw": {
+   "reference": "studio/outputs/last-fare/kata-warehouse/b-taxi-3-throw.png",
+   "reference2": "studio/outputs/last-fare/kata-warehouse/ryu.png",
+   "text": "A man and a woman practise a kata next to each other in an abandoned warehouse at night, a yellow taxi with its headlights on behind them. The two figures in the first picture are rough: paint them properly into the scene, in the same place, size and pose, both facing right. Both throw at the same moment in the same pose: a deep lunge, both arms stretched straight out to the right, palms open one above the other, a glowing blue-white ball of energy with a short tail just leaving their hands. The light shines on their arms and on the floor. On the left Ryu, the man of the second picture: short dark hair, red headband, white sleeveless karate suit, black belt, red gloves, bare feet, muscular. On the right dalvanina: slim, jet-black 1950s wavy hair, yellow flat-topped peaked cap with a black visor, buttoned yellow jacket without a belt, long dark navy trousers, black gloves, black shoes, face and eyes clearly visible, red lips. The warehouse, its light and the camera stay exactly as they are. Shadows under their feet. 1950s pulp magazine cover painting, bold dark outlines, visible brush strokes. No text, no signature."
+  },
+  "c-dawn-1-stance": {
+   "reference": "studio/outputs/last-fare/kata-warehouse/c-dawn-1-stance.png",
+   "reference2": "studio/outputs/last-fare/kata-warehouse/ryu.png",
+   "text": "A man and a woman practise a kata next to each other in an abandoned warehouse at dawn, its huge doors open onto the harbour behind them. The two figures in the first picture are rough: paint them properly into the scene, in the same place, size and pose, both facing right. Both stand in the same fighting stance, one fist up near the chin, the other fist low at the waist, calm, at the start of the move. On the left Ryu, the man of the second picture: short dark hair, red headband, white sleeveless karate suit, black belt, red gloves, bare feet, muscular. On the right dalvanina: slim, jet-black 1950s wavy hair, yellow flat-topped peaked cap with a black visor, buttoned yellow jacket without a belt, long dark navy trousers, black gloves, black shoes, face and eyes clearly visible, red lips. The warehouse, its light and the camera stay exactly as they are. Shadows under their feet. 1950s pulp magazine cover painting, bold dark outlines, visible brush strokes. No text, no signature."
+  },
+  "c-dawn-2-charge": {
+   "reference": "studio/outputs/last-fare/kata-warehouse/c-dawn-2-charge.png",
+   "reference2": "studio/outputs/last-fare/kata-warehouse/ryu.png",
+   "text": "A man and a woman practise a kata next to each other in an abandoned warehouse at dawn, its huge doors open onto the harbour behind them. The two figures in the first picture are rough: paint them properly into the scene, in the same place, size and pose, both facing right. Both wind up in the same pose: knees bent, body twisted, both hands drawn back together at the hip on their left, palms open around a small glowing ball of blue-white light. The light shines on their hands and clothes. On the left Ryu, the man of the second picture: short dark hair, red headband, white sleeveless karate suit, black belt, red gloves, bare feet, muscular. On the right dalvanina: slim, jet-black 1950s wavy hair, yellow flat-topped peaked cap with a black visor, buttoned yellow jacket without a belt, long dark navy trousers, black gloves, black shoes, face and eyes clearly visible, red lips. The warehouse, its light and the camera stay exactly as they are. Shadows under their feet. 1950s pulp magazine cover painting, bold dark outlines, visible brush strokes. No text, no signature."
+  },
+  "c-dawn-3-throw": {
+   "reference": "studio/outputs/last-fare/kata-warehouse/c-dawn-3-throw.png",
+   "reference2": "studio/outputs/last-fare/kata-warehouse/ryu.png",
+   "text": "A man and a woman practise a kata next to each other in an abandoned warehouse at dawn, its huge doors open onto the harbour behind them. The two figures in the first picture are rough: paint them properly into the scene, in the same place, size and pose, both facing right. Both throw at the same moment in the same pose: a deep lunge, both arms stretched straight out to the right, palms open one above the other, a glowing blue-white ball of energy with a short tail just leaving their hands. The light shines on their arms and on the floor. On the left Ryu, the man of the second picture: short dark hair, red headband, white sleeveless karate suit, black belt, red gloves, bare feet, muscular. On the right dalvanina: slim, jet-black 1950s wavy hair, yellow flat-topped peaked cap with a black visor, buttoned yellow jacket without a belt, long dark navy trousers, black gloves, black shoes, face and eyes clearly visible, red lips. The warehouse, its light and the camera stay exactly as they are. Shadows under their feet. 1950s pulp magazine cover painting, bold dark outlines, visible brush strokes. No text, no signature."
+  }
+ },
+ "front": true
+}

@@ -1,0 +1,40 @@
+{
+ "name": "last-fare/last-fare-hadouken-hands-2",
+ "note": "Dalva's hands at the moment the ball leaves, in Ryu's shape.",
+ "workflow": "studio/workflows/qwen-edit-2511-charlora.api.json",
+ "batches_per_cell": 2,
+ "batch_size": 4,
+ "steps": 4,
+ "sampler": "euler",
+ "scheduler": "simple",
+ "negative": "",
+ "same_seeds": true,
+ "prefix": "",
+ "models": {
+  "v2": {
+   "ckpt": "-",
+   "cfg": 1.0,
+   "char_lora": "dalva-v2.safetensors",
+   "char_lora_strength": 0.6
+  }
+ },
+ "concepts": {
+  "sheet": {
+   "reference": "studio/outputs/last-fare/hadouken-hands/sheet.png",
+   "text": "This is an animation sheet of one fighter, dalvanina. Keep all four frames as they are. Only repaint the woman's two forearms and gloves more finely, in the same place, size and shape: two slender arms in yellow jacket sleeves, stretched out to the right. Her two hands make the Hadouken shape: the wrists are pressed together and bent back, both palms face forward to the right, the upper hand has its fingers pointing straight up, the lower hand has its fingers pointing straight down, like an open mouth, seen from the side. She wears full black leather gloves that cover every fingertip, no skin shows on her hands. Dark outline, plain grey background. No white outline around her. No text."
+  },
+  "a-moonlight": {
+   "reference": "studio/outputs/last-fare/hadouken-hands/a-moonlight.png",
+   "text": "Keep this picture exactly as it is: the room, the light, the ball, the man and the woman. Only repaint the woman's two forearms and gloves more finely, in the same place, size and shape: two slender arms in yellow jacket sleeves, stretched out to the right. Her two hands make the Hadouken shape: the wrists are pressed together and bent back, both palms face forward to the right, the upper hand has its fingers pointing straight up, the lower hand has its fingers pointing straight down, like an open mouth, seen from the side. She wears full black leather gloves that cover every fingertip, no skin shows on her hands. The blue light of the ball shines on the edges of the gloves. No white outline around her. No text."
+  },
+  "b-taxi": {
+   "reference": "studio/outputs/last-fare/hadouken-hands/b-taxi.png",
+   "text": "Keep this picture exactly as it is: the room, the light, the ball, the man and the woman. Only repaint the woman's two forearms and gloves more finely, in the same place, size and shape: two slender arms in yellow jacket sleeves, stretched out to the right. Her two hands make the Hadouken shape: the wrists are pressed together and bent back, both palms face forward to the right, the upper hand has its fingers pointing straight up, the lower hand has its fingers pointing straight down, like an open mouth, seen from the side. She wears full black leather gloves that cover every fingertip, no skin shows on her hands. The blue light of the ball shines on the edges of the gloves. No white outline around her. No text."
+  },
+  "c-dawn": {
+   "reference": "studio/outputs/last-fare/hadouken-hands/c-dawn.png",
+   "text": "Keep this picture exactly as it is: the room, the light, the ball, the man and the woman. Only repaint the woman's two forearms and gloves more finely, in the same place, size and shape: two slender arms in yellow jacket sleeves, stretched out to the right. Her two hands make the Hadouken shape: the wrists are pressed together and bent back, both palms face forward to the right, the upper hand has its fingers pointing straight up, the lower hand has its fingers pointing straight down, like an open mouth, seen from the side. She wears full black leather gloves that cover every fingertip, no skin shows on her hands. The blue light of the ball shines on the edges of the gloves. No white outline around her. No text."
+  }
+ },
+ "front": true
+}

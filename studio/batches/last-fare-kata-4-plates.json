@@ -1,0 +1,36 @@
+{
+ "name": "last-fare/last-fare-kata-4-plates",
+ "note": "Three empty warehouses for the Hadouken kata.",
+ "workflow": "studio/workflows/qwen-edit-2511-charlora.api.json",
+ "batches_per_cell": 1,
+ "batch_size": 4,
+ "steps": 4,
+ "sampler": "euler",
+ "scheduler": "simple",
+ "negative": "",
+ "same_seeds": true,
+ "prefix": "",
+ "models": {
+  "v2": {
+   "ckpt": "-",
+   "cfg": 1.0,
+   "char_lora": "dalva-v2.safetensors",
+   "char_lora_strength": 0.6
+  }
+ },
+ "concepts": {
+  "a-moonlight": {
+   "reference": "studio/outputs/last-fare/last-fare-kata-plate/v2/plate/plate_00004_.png",
+   "text": "Replace the pier, the sea and the sky by the inside of an abandoned warehouse: moonlight falls in hard blue beams through a broken glass roof onto a cracked concrete floor; rusted steel columns, hanging chains, stacked wooden crates and broken high windows in the dark behind. No taxi. Nobody is there. The floor in the front stays empty and flat, seen from the same camera height. Keep the painting style: 1950s pulp magazine cover painting, bold dark outlines, visible brush strokes. No people, no text, no signature."
+  },
+  "b-taxi": {
+   "reference": "studio/outputs/last-fare/last-fare-kata-plate/v2/plate/plate_00004_.png",
+   "text": "Replace the pier, the sea and the sky by the inside of an abandoned warehouse: the same yellow taxi stands in the middle of the hall with its headlights on, throwing warm light over a wet concrete floor with puddles; brick walls, rusted steel columns, hanging chains and wooden crates in the dark behind. Nobody is there. The floor in the front stays empty and flat, seen from the same camera height. Keep the painting style: 1950s pulp magazine cover painting, bold dark outlines, visible brush strokes. No people, no text, no signature."
+  },
+  "c-dawn": {
+   "reference": "studio/outputs/last-fare/last-fare-kata-plate/v2/plate/plate_00004_.png",
+   "text": "Replace the pier, the sea and the sky by the inside of an abandoned warehouse: huge sliding doors stand open at the back onto a harbour at dawn, orange light and long shadows on a dusty wooden floor; rusted cranes, steel columns, broken windows and old barrels at the sides. No taxi. Nobody is there. The floor in the front stays empty and flat, seen from the same camera height. Keep the painting style: 1950s pulp magazine cover painting, bold dark outlines, visible brush strokes. No people, no text, no signature."
+  }
+ },
+ "front": true
+}

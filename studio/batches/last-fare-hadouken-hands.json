@@ -1,0 +1,40 @@
+{
+ "name": "last-fare/last-fare-hadouken-hands",
+ "note": "Dalva's hands at the moment the ball leaves, in Ryu's shape.",
+ "workflow": "studio/workflows/qwen-edit-2511-charlora.api.json",
+ "batches_per_cell": 2,
+ "batch_size": 4,
+ "steps": 4,
+ "sampler": "euler",
+ "scheduler": "simple",
+ "negative": "",
+ "same_seeds": true,
+ "prefix": "",
+ "models": {
+  "v2": {
+   "ckpt": "-",
+   "cfg": 1.0,
+   "char_lora": "dalva-v2.safetensors",
+   "char_lora_strength": 0.6
+  }
+ },
+ "concepts": {
+  "sheet": {
+   "reference": "studio/outputs/last-fare/hadouken-hands/sheet.png",
+   "text": "This is an animation sheet of one fighter, dalvanina. Keep the top left frame as it is. In the other three frames redraw only her two hands and forearms. Both her arms are stretched out to the right, close together, in yellow sleeves, with black leather gloves. Her two hands make the Hadouken shape: the wrists are pressed together and bent back, both palms face forward to the right, the upper hand has its fingers pointing straight up, the lower hand has its fingers pointing straight down, like an open mouth, seen from the side. Each hand has four fingers and a thumb. Clean dark outlines, a few light edges on the gloves so that the fingers can be told apart. No text."
+  },
+  "a-moonlight": {
+   "reference": "studio/outputs/last-fare/hadouken-hands/a-moonlight.png",
+   "text": "Keep this picture exactly as it is: the room, the light, the ball, the man and the woman. Only redraw the woman's two hands and forearms, which are roughly painted. Both her arms are stretched out to the right, close together, in yellow sleeves, with black leather gloves. Her two hands make the Hadouken shape: the wrists are pressed together and bent back, both palms face forward to the right, the upper hand has its fingers pointing straight up, the lower hand has its fingers pointing straight down, like an open mouth, seen from the side. Each hand has four fingers and a thumb. Clean dark outlines, a few light edges on the gloves so that the fingers can be told apart. No text."
+  },
+  "b-taxi": {
+   "reference": "studio/outputs/last-fare/hadouken-hands/b-taxi.png",
+   "text": "Keep this picture exactly as it is: the room, the light, the ball, the man and the woman. Only redraw the woman's two hands and forearms, which are roughly painted. Both her arms are stretched out to the right, close together, in yellow sleeves, with black leather gloves. Her two hands make the Hadouken shape: the wrists are pressed together and bent back, both palms face forward to the right, the upper hand has its fingers pointing straight up, the lower hand has its fingers pointing straight down, like an open mouth, seen from the side. Each hand has four fingers and a thumb. Clean dark outlines, a few light edges on the gloves so that the fingers can be told apart. No text."
+  },
+  "c-dawn": {
+   "reference": "studio/outputs/last-fare/hadouken-hands/c-dawn.png",
+   "text": "Keep this picture exactly as it is: the room, the light, the ball, the man and the woman. Only redraw the woman's two hands and forearms, which are roughly painted. Both her arms are stretched out to the right, close together, in yellow sleeves, with black leather gloves. Her two hands make the Hadouken shape: the wrists are pressed together and bent back, both palms face forward to the right, the upper hand has its fingers pointing straight up, the lower hand has its fingers pointing straight down, like an open mouth, seen from the side. Each hand has four fingers and a thumb. Clean dark outlines, a few light edges on the gloves so that the fingers can be told apart. No text."
+  }
+ },
+ "front": true
+}

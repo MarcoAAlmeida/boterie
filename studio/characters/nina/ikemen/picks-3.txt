@@ -1,0 +1,16 @@
+135-throw-wind-up: 2
+139-charge: 3
+136-throw-push: 1
+137-throw-return-charge: 1
+138-out-of-breath: 1
+a-moonlight-1-stance: 2
+a-moonlight-3-throw: 2
+b-taxi-1-stance: 4
+b-taxi-2-charge: 4
+b-taxi-3-throw: 4
+c-dawn-1-stance: 1
+c-dawn-2-charge: 4
+c-dawn-3-throw: 4
+room-a-moonlight: 2
+room-b-taxi: 2
+room-c-dawn: 2

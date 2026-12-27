@@ -1,0 +1,132 @@
+{
+ "name": "last-fare/kata-film-2",
+ "note": "The Hadouken kata in three warehouses. Marco's picks; dawn stance and charge are the same tries redrawn in the unchanged room (last-fare-kata-4b).",
+ "workflow": "studio/workflows/wan22-flf.api.json",
+ "width": 1280,
+ "height": 688,
+ "frames": 33,
+ "negative": "camera movement, zoom, frozen, stiff, still image, morphing, extra limbs, extra people, covered face, hidden eyes, blurry, text, photo, 3d render",
+ "clips": {
+  "a-moonlight-bob": {
+   "start": "studio/outputs/last-fare/last-fare-kata-4/v2/a-moonlight-1-stance/a-moonlight-1-stance_00002_.png",
+   "end": "studio/outputs/last-fare/last-fare-kata-4/v2/a-moonlight-1-stance/a-moonlight-1-stance_00002_.png",
+   "frames": 33,
+   "seeds": [
+    1,
+    2
+   ],
+   "prompt": "Hand-painted 1950s pulp comic animation, bold outlines. Two fighters side by side in an abandoned warehouse at night, moonlight falling in beams through a broken glass roof: a dark-haired man in a white karate suit with a red headband on the left, a dark-haired woman in a yellow jacket and yellow cap on the right. Both hold the same guard and only bounce lightly on the spot, together, on the same beat: knees bend and stretch, shoulders and hair follow. Nobody extends an arm. Her face in full view, eyes open. The camera is locked; the room and its light stay still."
+  },
+  "a-moonlight-charge": {
+   "start": "studio/outputs/last-fare/last-fare-kata-4/v2/a-moonlight-1-stance/a-moonlight-1-stance_00002_.png",
+   "end": "studio/outputs/last-fare/last-fare-kata-4/v2/a-moonlight-2-charge/a-moonlight-2-charge_00002_.png",
+   "frames": 17,
+   "seeds": [
+    1,
+    2
+   ],
+   "prompt": "Hand-painted 1950s pulp comic animation, bold outlines. Two fighters side by side in an abandoned warehouse at night, moonlight falling in beams through a broken glass roof: a dark-haired man in a white karate suit with a red headband on the left, a dark-haired woman in a yellow jacket and yellow cap on the right. Together, in the same rhythm, both sink into their knees and draw both hands back to the hip, where a small ball of blue-white light starts to glow between their palms. Her face in full view, eyes open. The camera is locked; the room and its light stay still."
+  },
+  "a-moonlight-throw": {
+   "start": "studio/outputs/last-fare/last-fare-kata-4/v2/a-moonlight-2-charge/a-moonlight-2-charge_00002_.png",
+   "end": "studio/outputs/last-fare/hadouken-hands/a-moonlight-done.png",
+   "frames": 17,
+   "seeds": [
+    1,
+    2
+   ],
+   "prompt": "Hand-painted 1950s pulp comic animation, bold outlines. Two fighters side by side in an abandoned warehouse at night, moonlight falling in beams through a broken glass roof: a dark-haired man in a white karate suit with a red headband on the left, a dark-haired woman in a yellow jacket and yellow cap on the right. Together, at the same instant, both lunge forward and push both hands straight out to the right, wrists together, palms forward, the upper hand pointing up and the lower hand pointing down; the glowing blue-white ball shoots from their hands with a bright flash. Her face in full view, eyes open. The camera is locked; the room and its light stay still."
+  },
+  "a-moonlight-return": {
+   "start": "studio/outputs/last-fare/hadouken-hands/a-moonlight-done.png",
+   "end": "studio/outputs/last-fare/last-fare-kata-4/v2/a-moonlight-1-stance/a-moonlight-1-stance_00002_.png",
+   "frames": 33,
+   "seeds": [
+    1,
+    2
+   ],
+   "prompt": "Hand-painted 1950s pulp comic animation, bold outlines. Two fighters side by side in an abandoned warehouse at night, moonlight falling in beams through a broken glass roof: a dark-haired man in a white karate suit with a red headband on the left, a dark-haired woman in a yellow jacket and yellow cap on the right. The balls of light burst into sparks and fade away right in front of their hands. Together, in the same rhythm, both pull their arms back, stand up and return to their guard. Her face in full view, eyes open. The camera is locked; the room and its light stay still."
+  },
+  "b-taxi-bob": {
+   "start": "studio/outputs/last-fare/last-fare-kata-4/v2/b-taxi-1-stance/b-taxi-1-stance_00004_.png",
+   "end": "studio/outputs/last-fare/last-fare-kata-4/v2/b-taxi-1-stance/b-taxi-1-stance_00004_.png",
+   "frames": 33,
+   "seeds": [
+    1,
+    2
+   ],
+   "prompt": "Hand-painted 1950s pulp comic animation, bold outlines. Two fighters side by side in an abandoned warehouse at night, a yellow taxi with its headlights on behind them: a dark-haired man in a white karate suit with a red headband on the left, a dark-haired woman in a yellow jacket and yellow cap on the right. Both hold the same guard and only bounce lightly on the spot, together, on the same beat: knees bend and stretch, shoulders and hair follow. Nobody extends an arm. Her face in full view, eyes open. The camera is locked; the room and its light stay still."
+  },
+  "b-taxi-charge": {
+   "start": "studio/outputs/last-fare/last-fare-kata-4/v2/b-taxi-1-stance/b-taxi-1-stance_00004_.png",
+   "end": "studio/outputs/last-fare/last-fare-kata-4/v2/b-taxi-2-charge/b-taxi-2-charge_00004_.png",
+   "frames": 17,
+   "seeds": [
+    1,
+    2
+   ],
+   "prompt": "Hand-painted 1950s pulp comic animation, bold outlines. Two fighters side by side in an abandoned warehouse at night, a yellow taxi with its headlights on behind them: a dark-haired man in a white karate suit with a red headband on the left, a dark-haired woman in a yellow jacket and yellow cap on the right. Together, in the same rhythm, both sink into their knees and draw both hands back to the hip, where a small ball of blue-white light starts to glow between their palms. Her face in full view, eyes open. The camera is locked; the room and its light stay still."
+  },
+  "b-taxi-throw": {
+   "start": "studio/outputs/last-fare/last-fare-kata-4/v2/b-taxi-2-charge/b-taxi-2-charge_00004_.png",
+   "end": "studio/outputs/last-fare/hadouken-hands/b-taxi-done.png",
+   "frames": 17,
+   "seeds": [
+    1,
+    2
+   ],
+   "prompt": "Hand-painted 1950s pulp comic animation, bold outlines. Two fighters side by side in an abandoned warehouse at night, a yellow taxi with its headlights on behind them: a dark-haired man in a white karate suit with a red headband on the left, a dark-haired woman in a yellow jacket and yellow cap on the right. Together, at the same instant, both lunge forward and push both hands straight out to the right, wrists together, palms forward, the upper hand pointing up and the lower hand pointing down; the glowing blue-white ball shoots from their hands with a bright flash. Her face in full view, eyes open. The camera is locked; the room and its light stay still."
+  },
+  "b-taxi-return": {
+   "start": "studio/outputs/last-fare/hadouken-hands/b-taxi-done.png",
+   "end": "studio/outputs/last-fare/last-fare-kata-4/v2/b-taxi-1-stance/b-taxi-1-stance_00004_.png",
+   "frames": 33,
+   "seeds": [
+    1,
+    2
+   ],
+   "prompt": "Hand-painted 1950s pulp comic animation, bold outlines. Two fighters side by side in an abandoned warehouse at night, a yellow taxi with its headlights on behind them: a dark-haired man in a white karate suit with a red headband on the left, a dark-haired woman in a yellow jacket and yellow cap on the right. The balls of light burst into sparks and fade away right in front of their hands. Together, in the same rhythm, both pull their arms back, stand up and return to their guard. Her face in full view, eyes open. The camera is locked; the room and its light stay still."
+  },
+  "c-dawn-bob": {
+   "start": "studio/outputs/last-fare/last-fare-kata-4b/v2/c-dawn-1-stance/c-dawn-1-stance_00001_.png",
+   "end": "studio/outputs/last-fare/last-fare-kata-4b/v2/c-dawn-1-stance/c-dawn-1-stance_00001_.png",
+   "frames": 33,
+   "seeds": [
+    2,
+    3,
+    4
+   ],
+   "prompt": "Hand-painted 1950s pulp comic animation, bold outlines. Two fighters side by side in an abandoned warehouse at dawn, its huge doors open onto the harbour behind them: a dark-haired man in a white karate suit with a red headband on the left, a dark-haired woman in a yellow jacket and yellow cap on the right. Both hold the same guard and only bounce lightly on the spot, together, on the same beat: knees bend and stretch, shoulders and hair follow. Their arms stay folded in the same place the whole time: one fist at the chin, one at the waist. Nobody punches, nobody extends an arm. Her face in full view, eyes open. The camera is locked; the room and its light stay still."
+  },
+  "c-dawn-charge": {
+   "start": "studio/outputs/last-fare/last-fare-kata-4b/v2/c-dawn-1-stance/c-dawn-1-stance_00001_.png",
+   "end": "studio/outputs/last-fare/last-fare-kata-4b/v2/c-dawn-2-charge/c-dawn-2-charge_00004_.png",
+   "frames": 17,
+   "seeds": [
+    1,
+    2
+   ],
+   "prompt": "Hand-painted 1950s pulp comic animation, bold outlines. Two fighters side by side in an abandoned warehouse at dawn, its huge doors open onto the harbour behind them: a dark-haired man in a white karate suit with a red headband on the left, a dark-haired woman in a yellow jacket and yellow cap on the right. Together, in the same rhythm, both sink into their knees and draw both hands back to the hip, where a small ball of blue-white light starts to glow between their palms. Her face in full view, eyes open. The camera is locked; the room and its light stay still."
+  },
+  "c-dawn-throw": {
+   "start": "studio/outputs/last-fare/last-fare-kata-4b/v2/c-dawn-2-charge/c-dawn-2-charge_00004_.png",
+   "end": "studio/outputs/last-fare/hadouken-hands/c-dawn-done.png",
+   "frames": 17,
+   "seeds": [
+    1,
+    2
+   ],
+   "prompt": "Hand-painted 1950s pulp comic animation, bold outlines. Two fighters side by side in an abandoned warehouse at dawn, its huge doors open onto the harbour behind them: a dark-haired man in a white karate suit with a red headband on the left, a dark-haired woman in a yellow jacket and yellow cap on the right. Together, at the same instant, both lunge forward and push both hands straight out to the right, wrists together, palms forward, the upper hand pointing up and the lower hand pointing down; the glowing blue-white ball shoots from their hands with a bright flash. Her face in full view, eyes open. The camera is locked; the room and its light stay still."
+  },
+  "c-dawn-return": {
+   "start": "studio/outputs/last-fare/hadouken-hands/c-dawn-done.png",
+   "end": "studio/outputs/last-fare/last-fare-kata-4b/v2/c-dawn-1-stance/c-dawn-1-stance_00001_.png",
+   "frames": 33,
+   "seeds": [
+    1,
+    2
+   ],
+   "prompt": "Hand-painted 1950s pulp comic animation, bold outlines. Two fighters side by side in an abandoned warehouse at dawn, its huge doors open onto the harbour behind them: a dark-haired man in a white karate suit with a red headband on the left, a dark-haired woman in a yellow jacket and yellow cap on the right. The balls of light burst into sparks and fade away right in front of their hands. Together, in the same rhythm, both pull their arms back, stand up and return to their guard. Her face in full view, eyes open. The camera is locked; the room and its light stay still."
+  }
+ }
+}

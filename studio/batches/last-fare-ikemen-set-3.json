@@ -1,0 +1,49 @@
+{
+ "name": "last-fare/last-fare-ikemen-set-3",
+ "note": "Dalva's Hadouken, giant ball, beam and out-of-breath poses: 16 drawings on 4 sheets.",
+ "workflow": "studio/workflows/qwen-edit-2511-charlora.api.json",
+ "batches_per_cell": 1,
+ "batch_size": 4,
+ "steps": 4,
+ "sampler": "euler",
+ "scheduler": "simple",
+ "negative": "",
+ "same_seeds": true,
+ "prefix": "",
+ "models": {
+  "half": {
+   "ckpt": "-",
+   "cfg": 1.0,
+   "char_lora": "dalva-v2.safetensors",
+   "char_lora_strength": 0.5
+  },
+  "more": {
+   "ckpt": "-",
+   "cfg": 1.0,
+   "char_lora": "dalva-v2.safetensors",
+   "char_lora_strength": 0.7
+  }
+ },
+ "concepts": {
+  "135-throw-wind-up": {
+   "reference": "studio/outputs/last-fare/ikemen-set-3/135-throw-wind-up.png",
+   "text": "This is an animation sheet: four frames of one fighter in one move. Redraw the fighter as dalvanina in all four frames, wearing a yellow flat-topped peaked cap with a black visor, jet-black 1950s wavy hair, a fitted yellow uniform jacket with long sleeves ending at the hips, no belt, long dark navy trousers, black driving gloves, black low-heeled shoes. She is a slim woman with a narrow waist and slender arms. Keep every frame in its place, with the same pose, limbs, size and direction. She winds up to throw: in the bottom frames both hands are drawn back together at her hip on the left, open, while she looks right. The cap is on her head in every frame. Where her face shows, draw her nose, closed red lips and chin; the visor's shadow may hide her eyes. Smooth clean lines, no pixels. 1950s pulp poster illustration, a few flat tones, dark outline. Plain light grey background, no shadow."
+  },
+  "136-throw-push": {
+   "reference": "studio/outputs/last-fare/ikemen-set-3/136-throw-push.png",
+   "text": "This is an animation sheet: four frames of one fighter in one move. Redraw the fighter as dalvanina in all four frames, wearing a yellow flat-topped peaked cap with a black visor, jet-black 1950s wavy hair, a fitted yellow uniform jacket with long sleeves ending at the hips, no belt, long dark navy trousers, black driving gloves, black low-heeled shoes. She is a slim woman with a narrow waist and slender arms. Keep every frame in its place, with the same pose, limbs, size and direction. In the top left frame both hands are still back at her hip. In the other three frames both arms are stretched straight out to the right, hands open, one above the other, in a deep lunge. The cap is on her head in every frame. Where her face shows, draw her nose, closed red lips and chin; the visor's shadow may hide her eyes. Smooth clean lines, no pixels. 1950s pulp poster illustration, a few flat tones, dark outline. Plain light grey background, no shadow."
+  },
+  "137-throw-return-charge": {
+   "reference": "studio/outputs/last-fare/ikemen-set-3/137-throw-return-charge.png",
+   "text": "This is an animation sheet: four frames of one fighter in one move. Redraw the fighter as dalvanina in all four frames, wearing a yellow flat-topped peaked cap with a black visor, jet-black 1950s wavy hair, a fitted yellow uniform jacket with long sleeves ending at the hips, no belt, long dark navy trousers, black driving gloves, black low-heeled shoes. She is a slim woman with a narrow waist and slender arms. Keep every frame in its place, with the same pose, limbs, size and direction. In the top left frame both arms are stretched out to the right. In the next two she returns to her fighting stance, fists up. In the bottom right frame both hands are drawn back together at her hip on the left, open. The cap is on her head in every frame. Where her face shows, draw her nose, closed red lips and chin; the visor's shadow may hide her eyes. Smooth clean lines, no pixels. 1950s pulp poster illustration, a few flat tones, dark outline. Plain light grey background, no shadow."
+  },
+  "138-out-of-breath": {
+   "reference": "studio/outputs/last-fare/ikemen-set-3/138-out-of-breath.png",
+   "text": "This is an animation sheet: four frames of one fighter in one move. Redraw the fighter as dalvanina in all four frames, wearing a yellow flat-topped peaked cap with a black visor, jet-black 1950s wavy hair, a fitted yellow uniform jacket with long sleeves ending at the hips, no belt, long dark navy trousers, black driving gloves, black low-heeled shoes. She is a slim woman with a narrow waist and slender arms. Keep every frame in its place, with the same pose, limbs, size and direction. She is exhausted: in the top left frame she staggers, one hand on her chest. In the other three frames she kneels on one knee, one hand on the ground, her head bowed, the top of her cap towards us. The cap is on her head in every frame. Where her face shows, draw her nose, closed red lips and chin; the visor's shadow may hide her eyes. Smooth clean lines, no pixels. 1950s pulp poster illustration, a few flat tones, dark outline. Plain light grey background, no shadow."
+  },
+  "139-charge": {
+   "reference": "studio/outputs/last-fare/ikemen-set-3/139-charge.png",
+   "text": "This is an animation sheet: four frames of one fighter in one move. Redraw the fighter as dalvanina in all four frames, wearing a yellow flat-topped peaked cap with a black visor, jet-black 1950s wavy hair, a fitted yellow uniform jacket with long sleeves ending at the hips, no belt, long dark navy trousers, black driving gloves, black low-heeled shoes. She is a slim woman with a narrow waist and slender arms. Keep every frame in its place, with the same pose, limbs, size and direction. She charges an energy throw. In all four frames both of her arms are pulled back to the left, behind her hip: one arm crosses in front of her belly, the other elbow points back. Her two open hands are close together at the left side of her body, palms facing each other, as if they held a small ball between them. Her head looks right. No hand is on the right side, no hand on her waist. The cap is on her head in every frame. Where her face shows, draw her nose, closed red lips and chin; the visor's shadow may hide her eyes. Smooth clean lines, no pixels. 1950s pulp poster illustration, a few flat tones, dark outline. Plain light grey background, no shadow."
+  }
+ }
+}
