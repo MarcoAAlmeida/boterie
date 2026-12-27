@@ -158,7 +158,9 @@ NUMBER = {"en": "No.", "pt": "Nº"}
 
 def read(p):
     raw = p.read_bytes()
-    for enc in ("utf-8-sig", "cp1252", "latin-1"):
+    if raw.startswith(b"\xef\xbb\xbf;---") or raw.startswith(b"\xef\xbb\xbf\r\n"):
+        raw = raw[3:]  # a mark an earlier version of this script added
+    for enc in ("utf-8-sig" if raw.startswith(b"\xef\xbb\xbf") else "utf-8", "cp1252", "latin-1"):
         try:
             return raw.decode(enc), enc, "\r\n" if b"\r\n" in raw else "\n"
         except UnicodeDecodeError:
@@ -449,6 +451,19 @@ for step in ("2nd Down", "1st Down", "Neutral"):
     a = text.index(f"[State -1, D, D: {step}]")
     b = text.index("[State", a + 1)
     text = text[:a] + re.sub(r"(?mi)^((?:remove|pauseMove|superMove)Time) = .*$", r"\1 = 32", text[a:b]) + text[b:]
+write(p, text, enc, nl)
+
+# Pub Dalva has her own square, beside Dalva's; the full 4 x 4 grid gets a fifth row
+p = GAME / "data/select.def"
+text, enc, nl = read(p)
+text = re.sub(r"(?m)^slot = \{\s*\n\s*(Dalva, [^\n]*?), previous=d, next=w\s*\n\s*(Dalva/PubDalva\.def, [^\n]*?), previous=d, next=w(, order=0)\s*\n\}",
+              r"\1\n\2\3", text.replace("\r\n", "\n"))
+assert re.search(r"(?m)^Dalva/PubDalva\.def, .*order=0$", text), "Pub Dalva's square not found"
+write(p, text, enc, nl)
+p = GAME / "data/ikemen1/system.def"
+text, enc, nl = read(p)
+text, count = re.subn(r"(?ms)(^\[Select Info\].*?^rows = )\d+", r"\g<1>5", text.replace("\r\n", "\n"), count=1)
+assert count == 1, "the character grid not found"
 write(p, text, enc, nl)
 
 # Pub Dalva's own Hadouken: the ball takes 50% longer to cross the screen, and the throw takes half the time
