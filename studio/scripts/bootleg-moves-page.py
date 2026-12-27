@@ -29,7 +29,7 @@ MOVES = {
     "2-kick": ("High kick", "King", [(240, 0, 2, 0), (240, 1, 2, 0), (240, 2, 2, 0), (240, 3, 4, 0), (240, 4, 4, 0), (240, 5, 5, 0), (240, 6, 4, 0), (10, 0, 4, 0)], ""),
     "3-knockdown": ("Knocked down", "King", [(5030, 0, 6, 0), (5030, 20, 8, 0), (5030, 40, 8, 0), (5040, 0, 5, 0), (5040, 1, 8, -20), (5040, 2, 4, 0), (5040, 4, 4, 0), (5040, 10, 20, 0)], ""),
     "4-hadouken": ("Hadouken", "Ryu", [(1600, 0, 3, 0), (1600, 1, 3, 0), (1600, 2, 4, 0), (1600, 5, 5, 0), (1600, 6, 8, 0), (1600, 8, 12, 0), (1600, 10, 5, 0), (1600, 12, 8, 0)],
-                   "8 of the 11 drawings. The game draws the ball."),
+                   "8 of the 11 drawings. The game draws the ball. Versions 1 and 2: Bootleg LoRA at strength 1. Versions 3 and 4: at 1.5. Version 5: no LoRA, to compare."),
     "5-entrance": ("Entrance", "King", [(190, 0, 24, 0), (190, 3, 8, 0), (190, 5, 6, 0), (190, 5, 6, 0), (190, 6, 6, 0), (190, 6, 6, 0), (190, 6, 24, 0)],
                    "4 of the 7 drawings, played backwards: King puts the hat on, Bootleg throws her cape off. The cape is its own drawing, so she repeats while it flies."),
 }
