@@ -1,0 +1,114 @@
+{
+ "name": "last-fare/bootleg-second-c",
+ "workflow": "studio/workflows/qwen-edit-2511-charlora.api.json",
+ "note": "Bootleg Dalva's second pass.",
+ "batches_per_cell": 1,
+ "steps": 4,
+ "sampler": "euler",
+ "scheduler": "simple",
+ "negative": "",
+ "seed": 918981675,
+ "prefix": "",
+ "batch_size": 4,
+ "front": true,
+ "models": {
+  "s15": {
+   "ckpt": "-",
+   "cfg": 1.0,
+   "char_lora": "bootleg-v1-250.safetensors",
+   "char_lora_strength": 1.5
+  }
+ },
+ "concepts": {
+  "frame-189": {
+   "title": "235,2",
+   "reference": "studio/outputs/last-fare/bootleg-full-guides/189.png",
+   "text": "Redraw the fighter as bootlegdalva, seen from behind. Keep exactly the same pose, arms, hands, legs, size, place and direction as image 1. Replace the yellow jacket, the cap, the wide blue trousers and the low shoes. We see the plain back of her jacket with one seam down the middle: no buttons, no lapels, no zip, no belt buckle. The jacket covers her waist and reaches her hips, over the top of the trousers: no bare skin. She wears a fitted black leather jacket ending at the hips with a black leather belt, dark oxblood-red leather gloves, slim matte charcoal trousers tucked into shiny black knee-high leather boots with a low solid heel. Her head is turned away from us: we see the back of her jet-black 1950s waves and the thin black band of her mask tied over the hair, and at most the edge of her cheek in profile. Never draw her face towards us. No hat. Smooth clean lines, no pixels, dark outline. No motion lines. Plain grey background."
+  },
+  "frame-190": {
+   "title": "235,3",
+   "reference": "studio/outputs/last-fare/bootleg-full-guides/190.png",
+   "text": "Redraw the fighter as bootlegdalva, seen from behind. Keep exactly the same pose, arms, hands, legs, size, place and direction as image 1. Replace the yellow jacket, the cap, the wide blue trousers and the low shoes. We see the plain back of her jacket with one seam down the middle: no buttons, no lapels, no zip, no belt buckle. The jacket covers her waist and reaches her hips, over the top of the trousers: no bare skin. She wears a fitted black leather jacket ending at the hips with a black leather belt, dark oxblood-red leather gloves, slim matte charcoal trousers tucked into shiny black knee-high leather boots with a low solid heel. Her head is turned away from us: we see the back of her jet-black 1950s waves and the thin black band of her mask tied over the hair, and at most the edge of her cheek in profile. Never draw her face towards us. No hat. Smooth clean lines, no pixels, dark outline. No motion lines. Plain grey background."
+  },
+  "frame-191": {
+   "title": "235,4",
+   "reference": "studio/outputs/last-fare/bootleg-full-guides/191.png",
+   "text": "Redraw the fighter as bootlegdalva, seen from behind. Keep exactly the same pose, arms, hands, legs, size, place and direction as image 1. Replace the yellow jacket, the cap, the wide blue trousers and the low shoes. We see the plain back of her jacket with one seam down the middle: no buttons, no lapels, no zip, no belt buckle. The jacket covers her waist and reaches her hips, over the top of the trousers: no bare skin. She wears a fitted black leather jacket ending at the hips with a black leather belt, dark oxblood-red leather gloves, slim matte charcoal trousers tucked into shiny black knee-high leather boots with a low solid heel. Her head is turned away from us: we see the back of her jet-black 1950s waves and the thin black band of her mask tied over the hair, and at most the edge of her cheek in profile. Never draw her face towards us. No hat. Smooth clean lines, no pixels, dark outline. No motion lines. Plain grey background."
+  },
+  "frame-200": {
+   "title": "250,1",
+   "reference": "studio/outputs/last-fare/bootleg-full-guides/200.png",
+   "text": "Redraw the fighter as bootlegdalva, seen from behind. Keep exactly the same pose, arms, hands, legs, size, place and direction as image 1. Replace the yellow jacket, the cap, the wide blue trousers and the low shoes. We see the plain back of her jacket with one seam down the middle: no buttons, no lapels, no zip, no belt buckle. The jacket covers her waist and reaches her hips, over the top of the trousers: no bare skin. She wears a fitted black leather jacket ending at the hips with a black leather belt, dark oxblood-red leather gloves, slim matte charcoal trousers tucked into shiny black knee-high leather boots with a low solid heel. Her head is turned away from us: we see the back of her jet-black 1950s waves and the thin black band of her mask tied over the hair, and at most the edge of her cheek in profile. Never draw her face towards us. No hat. Smooth clean lines, no pixels, dark outline. No motion lines. Plain grey background."
+  },
+  "frame-201": {
+   "title": "250,2",
+   "reference": "studio/outputs/last-fare/bootleg-full-guides/201.png",
+   "text": "Redraw the fighter as bootlegdalva, seen from behind. Keep exactly the same pose, arms, hands, legs, size, place and direction as image 1. Replace the yellow jacket, the cap, the wide blue trousers and the low shoes. We see the plain back of her jacket with one seam down the middle: no buttons, no lapels, no zip, no belt buckle. The jacket covers her waist and reaches her hips, over the top of the trousers: no bare skin. She wears a fitted black leather jacket ending at the hips with a black leather belt, dark oxblood-red leather gloves, slim matte charcoal trousers tucked into shiny black knee-high leather boots with a low solid heel. Her head is turned away from us: we see the back of her jet-black 1950s waves and the thin black band of her mask tied over the hair, and at most the edge of her cheek in profile. Never draw her face towards us. No hat. Smooth clean lines, no pixels, dark outline. No motion lines. Plain grey background."
+  },
+  "frame-246": {
+   "title": "450,2",
+   "reference": "studio/outputs/last-fare/bootleg-full-guides/246.png",
+   "text": "Redraw the fighter as bootlegdalva, seen from behind. Keep exactly the same pose, arms, hands, legs, size, place and direction as image 1. Replace the yellow jacket, the cap, the wide blue trousers and the low shoes. We see the plain back of her jacket with one seam down the middle: no buttons, no lapels, no zip, no belt buckle. The jacket covers her waist and reaches her hips, over the top of the trousers: no bare skin. She wears a fitted black leather jacket ending at the hips with a black leather belt, dark oxblood-red leather gloves, slim matte charcoal trousers tucked into shiny black knee-high leather boots with a low solid heel. Her head is turned away from us: we see the back of her jet-black 1950s waves and the thin black band of her mask tied over the hair, and at most the edge of her cheek in profile. Never draw her face towards us. No hat. Smooth clean lines, no pixels, dark outline. No motion lines. Plain grey background."
+  },
+  "frame-247": {
+   "title": "450,3",
+   "reference": "studio/outputs/last-fare/bootleg-full-guides/247.png",
+   "text": "Redraw the fighter as bootlegdalva, seen from behind. Keep exactly the same pose, arms, hands, legs, size, place and direction as image 1. Replace the yellow jacket, the cap, the wide blue trousers and the low shoes. We see the plain back of her jacket with one seam down the middle: no buttons, no lapels, no zip, no belt buckle. The jacket covers her waist and reaches her hips, over the top of the trousers: no bare skin. She wears a fitted black leather jacket ending at the hips with a black leather belt, dark oxblood-red leather gloves, slim matte charcoal trousers tucked into shiny black knee-high leather boots with a low solid heel. Her head is turned away from us: we see the back of her jet-black 1950s waves and the thin black band of her mask tied over the hair, and at most the edge of her cheek in profile. Never draw her face towards us. No hat. Smooth clean lines, no pixels, dark outline. No motion lines. Plain grey background."
+  },
+  "frame-248": {
+   "title": "450,4",
+   "reference": "studio/outputs/last-fare/bootleg-full-guides/248.png",
+   "text": "Redraw the fighter as bootlegdalva, seen from behind. Keep exactly the same pose, arms, hands, legs, size, place and direction as image 1. Replace the yellow jacket, the cap, the wide blue trousers and the low shoes. We see the plain back of her jacket with one seam down the middle: no buttons, no lapels, no zip, no belt buckle. The jacket covers her waist and reaches her hips, over the top of the trousers: no bare skin. She wears a fitted black leather jacket ending at the hips with a black leather belt, dark oxblood-red leather gloves, slim matte charcoal trousers tucked into shiny black knee-high leather boots with a low solid heel. Her head is turned away from us: we see the back of her jet-black 1950s waves and the thin black band of her mask tied over the hair, and at most the edge of her cheek in profile. Never draw her face towards us. No hat. Smooth clean lines, no pixels, dark outline. No motion lines. Plain grey background."
+  },
+  "frame-275": {
+   "title": "640,2",
+   "reference": "studio/outputs/last-fare/bootleg-full-guides/275.png",
+   "text": "Redraw the fighter as bootlegdalva, seen from behind. Keep exactly the same pose, arms, hands, legs, size, place and direction as image 1. Replace the yellow jacket, the cap, the wide blue trousers and the low shoes. We see the plain back of her jacket with one seam down the middle: no buttons, no lapels, no zip, no belt buckle. The jacket covers her waist and reaches her hips, over the top of the trousers: no bare skin. She wears a fitted black leather jacket ending at the hips with a black leather belt, dark oxblood-red leather gloves, slim matte charcoal trousers tucked into shiny black knee-high leather boots with a low solid heel. Her head is turned away from us: we see the back of her jet-black 1950s waves and the thin black band of her mask tied over the hair, and at most the edge of her cheek in profile. Never draw her face towards us. No hat. Smooth clean lines, no pixels, dark outline. No motion lines. Plain grey background."
+  },
+  "frame-276": {
+   "title": "640,3",
+   "reference": "studio/outputs/last-fare/bootleg-full-guides/276.png",
+   "text": "Redraw the fighter as bootlegdalva, seen from behind. Keep exactly the same pose, arms, hands, legs, size, place and direction as image 1. Replace the yellow jacket, the cap, the wide blue trousers and the low shoes. We see the plain back of her jacket with one seam down the middle: no buttons, no lapels, no zip, no belt buckle. The jacket covers her waist and reaches her hips, over the top of the trousers: no bare skin. She wears a fitted black leather jacket ending at the hips with a black leather belt, dark oxblood-red leather gloves, slim matte charcoal trousers tucked into shiny black knee-high leather boots with a low solid heel. Her head is turned away from us: we see the back of her jet-black 1950s waves and the thin black band of her mask tied over the hair, and at most the edge of her cheek in profile. Never draw her face towards us. No hat. Smooth clean lines, no pixels, dark outline. No motion lines. Plain grey background."
+  },
+  "frame-326": {
+   "title": "1000,1",
+   "reference": "studio/outputs/last-fare/bootleg-full-guides/326.png",
+   "text": "Redraw the fighter as bootlegdalva, seen from behind. Keep exactly the same pose, arms, hands, legs, size, place and direction as image 1. Replace the yellow jacket, the cap, the wide blue trousers and the low shoes. We see the plain back of her jacket with one seam down the middle: no buttons, no lapels, no zip, no belt buckle. The jacket covers her waist and reaches her hips, over the top of the trousers: no bare skin. She wears a fitted black leather jacket ending at the hips with a black leather belt, dark oxblood-red leather gloves, slim matte charcoal trousers tucked into shiny black knee-high leather boots with a low solid heel. Her head is turned away from us: we see the back of her jet-black 1950s waves and the thin black band of her mask tied over the hair, and at most the edge of her cheek in profile. Never draw her face towards us. No hat. Smooth clean lines, no pixels, dark outline. No motion lines. Plain grey background."
+  },
+  "frame-327": {
+   "title": "1000,2",
+   "reference": "studio/outputs/last-fare/bootleg-full-guides/327.png",
+   "text": "Redraw the fighter as bootlegdalva, seen from behind. Keep exactly the same pose, arms, hands, legs, size, place and direction as image 1. Replace the yellow jacket, the cap, the wide blue trousers and the low shoes. We see the plain back of her jacket with one seam down the middle: no buttons, no lapels, no zip, no belt buckle. The jacket covers her waist and reaches her hips, over the top of the trousers: no bare skin. She wears a fitted black leather jacket ending at the hips with a black leather belt, dark oxblood-red leather gloves, slim matte charcoal trousers tucked into shiny black knee-high leather boots with a low solid heel. Her head is turned away from us: we see the back of her jet-black 1950s waves and the thin black band of her mask tied over the hair, and at most the edge of her cheek in profile. Never draw her face towards us. No hat. Smooth clean lines, no pixels, dark outline. No motion lines. Plain grey background."
+  },
+  "frame-328": {
+   "title": "1000,3",
+   "reference": "studio/outputs/last-fare/bootleg-full-guides/328.png",
+   "text": "Redraw the fighter as bootlegdalva, seen from behind. Keep exactly the same pose, arms, hands, legs, size, place and direction as image 1. Replace the yellow jacket, the cap, the wide blue trousers and the low shoes. We see the plain back of her jacket with one seam down the middle: no buttons, no lapels, no zip, no belt buckle. The jacket covers her waist and reaches her hips, over the top of the trousers: no bare skin. She wears a fitted black leather jacket ending at the hips with a black leather belt, dark oxblood-red leather gloves, slim matte charcoal trousers tucked into shiny black knee-high leather boots with a low solid heel. Her head is turned away from us: we see the back of her jet-black 1950s waves and the thin black band of her mask tied over the hair, and at most the edge of her cheek in profile. Never draw her face towards us. No hat. Smooth clean lines, no pixels, dark outline. No motion lines. Plain grey background."
+  },
+  "frame-362": {
+   "title": "1201,9",
+   "reference": "studio/outputs/last-fare/bootleg-full-guides/362.png",
+   "text": "Redraw the fighter as bootlegdalva, seen from behind. Keep exactly the same pose, arms, hands, legs, size, place and direction as image 1. Replace the yellow jacket, the cap, the wide blue trousers and the low shoes. We see the plain back of her jacket with one seam down the middle: no buttons, no lapels, no zip, no belt buckle. The jacket covers her waist and reaches her hips, over the top of the trousers: no bare skin. She wears a fitted black leather jacket ending at the hips with a black leather belt, dark oxblood-red leather gloves, slim matte charcoal trousers tucked into shiny black knee-high leather boots with a low solid heel. Her head is turned away from us: we see the back of her jet-black 1950s waves and the thin black band of her mask tied over the hair, and at most the edge of her cheek in profile. Never draw her face towards us. No hat. Smooth clean lines, no pixels, dark outline. No motion lines. Plain grey background."
+  },
+  "frame-363": {
+   "title": "1201,10",
+   "reference": "studio/outputs/last-fare/bootleg-full-guides/363.png",
+   "text": "Redraw the fighter as bootlegdalva, seen from behind. Keep exactly the same pose, arms, hands, legs, size, place and direction as image 1. Replace the yellow jacket, the cap, the wide blue trousers and the low shoes. We see the plain back of her jacket with one seam down the middle: no buttons, no lapels, no zip, no belt buckle. The jacket covers her waist and reaches her hips, over the top of the trousers: no bare skin. She wears a fitted black leather jacket ending at the hips with a black leather belt, dark oxblood-red leather gloves, slim matte charcoal trousers tucked into shiny black knee-high leather boots with a low solid heel. Her head is turned away from us: we see the back of her jet-black 1950s waves and the thin black band of her mask tied over the hair, and at most the edge of her cheek in profile. Never draw her face towards us. No hat. Smooth clean lines, no pixels, dark outline. No motion lines. Plain grey background."
+  },
+  "frame-364": {
+   "title": "1201,11",
+   "reference": "studio/outputs/last-fare/bootleg-full-guides/364.png",
+   "text": "Redraw the fighter as bootlegdalva, seen from behind. Keep exactly the same pose, arms, hands, legs, size, place and direction as image 1. Replace the yellow jacket, the cap, the wide blue trousers and the low shoes. We see the plain back of her jacket with one seam down the middle: no buttons, no lapels, no zip, no belt buckle. The jacket covers her waist and reaches her hips, over the top of the trousers: no bare skin. She wears a fitted black leather jacket ending at the hips with a black leather belt, dark oxblood-red leather gloves, slim matte charcoal trousers tucked into shiny black knee-high leather boots with a low solid heel. Her head is turned away from us: we see the back of her jet-black 1950s waves and the thin black band of her mask tied over the hair, and at most the edge of her cheek in profile. Never draw her face towards us. No hat. Smooth clean lines, no pixels, dark outline. No motion lines. Plain grey background."
+  },
+  "frame-365": {
+   "title": "1201,12",
+   "reference": "studio/outputs/last-fare/bootleg-full-guides/365.png",
+   "text": "Redraw the fighter as bootlegdalva, seen from behind. Keep exactly the same pose, arms, hands, legs, size, place and direction as image 1. Replace the yellow jacket, the cap, the wide blue trousers and the low shoes. We see the plain back of her jacket with one seam down the middle: no buttons, no lapels, no zip, no belt buckle. The jacket covers her waist and reaches her hips, over the top of the trousers: no bare skin. She wears a fitted black leather jacket ending at the hips with a black leather belt, dark oxblood-red leather gloves, slim matte charcoal trousers tucked into shiny black knee-high leather boots with a low solid heel. Her head is turned away from us: we see the back of her jet-black 1950s waves and the thin black band of her mask tied over the hair, and at most the edge of her cheek in profile. Never draw her face towards us. No hat. Smooth clean lines, no pixels, dark outline. No motion lines. Plain grey background."
+  },
+  "frame-379": {
+   "title": "1231,11",
+   "reference": "studio/outputs/last-fare/bootleg-full-guides/379.png",
+   "text": "Redraw the fighter as bootlegdalva, seen from behind. Keep exactly the same pose, arms, hands, legs, size, place and direction as image 1. Replace the yellow jacket, the cap, the wide blue trousers and the low shoes. We see the plain back of her jacket with one seam down the middle: no buttons, no lapels, no zip, no belt buckle. The jacket covers her waist and reaches her hips, over the top of the trousers: no bare skin. She wears a fitted black leather jacket ending at the hips with a black leather belt, dark oxblood-red leather gloves, slim matte charcoal trousers tucked into shiny black knee-high leather boots with a low solid heel. Her head is turned away from us: we see the back of her jet-black 1950s waves and the thin black band of her mask tied over the hair, and at most the edge of her cheek in profile. Never draw her face towards us. No hat. Smooth clean lines, no pixels, dark outline. No motion lines. Plain grey background."
+  }
+ }
+}

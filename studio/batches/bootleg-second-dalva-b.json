@@ -1,0 +1,34 @@
+{
+ "name": "last-fare/bootleg-second-dalva-b",
+ "workflow": "studio/workflows/qwen-edit-2511-charlora.api.json",
+ "note": "Bootleg Dalva's second pass.",
+ "batches_per_cell": 1,
+ "steps": 4,
+ "sampler": "euler",
+ "scheduler": "simple",
+ "negative": "",
+ "seed": 918981675,
+ "prefix": "",
+ "batch_size": 4,
+ "front": true,
+ "models": {
+  "half": {
+   "ckpt": "-",
+   "cfg": 1.0,
+   "char_lora": "dalva-v2.safetensors",
+   "char_lora_strength": 0.5
+  }
+ },
+ "concepts": {
+  "frame-34": {
+   "title": "240,1",
+   "reference": "studio/outputs/last-fare/bootleg-second-dalva-b-guides/king-34.png",
+   "text": "Redraw the fighter as dalvanina, seen from behind. Keep exactly the same pose, arms, hands, legs, size, place and direction as image 1. We see the plain back of her fitted yellow uniform jacket, ending at the hips: no buttons, no lapels, no belt. Her head is turned away from us: we see the back of her jet-black 1950s wavy hair and of her yellow flat-topped peaked cap, and none of her face. Long dark navy trousers, black driving gloves, black low-heeled shoes. She stands on her left leg, on the ground at the right; her right leg is raised to the left, knee bent. No hat. Smooth clean lines, no pixels, dark outline. No motion lines. Plain grey background."
+  },
+  "frame-35": {
+   "title": "240,2",
+   "reference": "studio/outputs/last-fare/bootleg-second-dalva-b-guides/king-35.png",
+   "text": "Redraw the fighter as dalvanina, seen from behind. Keep exactly the same pose, arms, hands, legs, size, place and direction as image 1. We see the plain back of her fitted yellow uniform jacket, ending at the hips: no buttons, no lapels, no belt. Her head is turned away from us: we see the back of her jet-black 1950s wavy hair and of her yellow flat-topped peaked cap, and none of her face. Long dark navy trousers, black driving gloves, black low-heeled shoes. She stands on her left leg; her right leg is stretched out straight to the left at hip height. No hat. Smooth clean lines, no pixels, dark outline. No motion lines. Plain grey background."
+  }
+ }
+}
