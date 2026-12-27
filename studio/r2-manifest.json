@@ -1,6 +1,12 @@
 {
   "bucket": "boterie-studio",
   "objects": {
+    "datasets/dalva/bootleg-v1/dataset.zip": {
+      "bytes": 12461172,
+      "sha256": "a41cded8ae3b61a14aa6c7bb134989249b56b602dab01c3e03bdd7b2e0d9d1d1",
+      "source": "dataset.zip",
+      "verified": "2026-12-27"
+    },
     "datasets/dalva/dalva-v1/dataset.zip": {
       "bytes": 92390091,
       "sha256": "066ba14cea60fb87b7ec38defed17431f1446e0364cb11c21c60c26a3c1a5272",
@@ -24,6 +30,18 @@
       "sha256": "c4e1ce8d8450bdc7c96cfcbeae0c5fa14727082391250fb531debe1173e72344",
       "source": "studio/outputs/attrition/lora/QComic-01_000008000.safetensors",
       "verified": "2026-12-25"
+    },
+    "loras/dalva/bootleg-v1/bootleg-v1.yaml": {
+      "bytes": 2414,
+      "sha256": "ced439f11efc6265d91532105545a9ac1fa1eaa2f6609fa04c985a84d438d1ad",
+      "source": "studio/training/bootleg-v1.yaml",
+      "verified": "2026-12-27"
+    },
+    "loras/dalva/bootleg-v1/bootleg-v1_000000250.safetensors": {
+      "bytes": 295144552,
+      "sha256": "10031e82466204c082111a06a36816a5a060cc3a6ca5b1912db399c2e0b62267",
+      "source": "studio/outputs/last-fare/lora-bootleg-v1/out/bootleg-v1_000000250.safetensors",
+      "verified": "2026-12-27"
     },
     "loras/dalva/dalva-v1/dalva-v1.safetensors": {
       "bytes": 295144544,
