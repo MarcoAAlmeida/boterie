@@ -1,9 +1,12 @@
 """Makes Bootleg Dalva's Hadouken from the exam's pictures: poses that are nearly the same in Dalva's drawings share one new drawing, placed where
 each of them stands, so hands can't change between them; and the trousers get one charcoal in every frame.
 
-Usage: python -X utf8 studio/scripts/bootleg-hold.py
+Usage: python -X utf8 studio/scripts/bootleg-hold.py          the version Marco accepted, picked by eye
+       python -X utf8 studio/scripts/bootleg-hold.py picks    the one bootleg-pick.py chose (hadouken-<1,2>-picked)
 Writes studio/outputs/last-fare/bootleg-5/qwen/hadouken-<1,2>-hold/exam_00001_.png, for bootleg-moves-page.py.
 """
+import json
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -39,9 +42,12 @@ def trousers(im):
 
 
 def main():
-    cells = []
-    for n, src in USE.items():
-        im = Image.open(sorted((LAST / f"bootleg-exam-2/{SOURCE[0]}/frame-{src}").glob("*.png"))[SOURCE[1]]).convert("RGB").resize((1024, 1024), Image.LANCZOS)
+    cells, name, use = [], "hold", {n: (s, sorted((LAST / f"bootleg-exam-2/{SOURCE[0]}/frame-{s}").glob("*.png"))[SOURCE[1]]) for n, s in USE.items()}
+    if sys.argv[1:] == ["picks"]:
+        name, picks = "picked", json.loads((LAST / "bootleg-exam-2/picks.json").read_text("utf-8"))
+        use = {int(n): (int(q.get("borrow", n)), LAST / "bootleg-exam-2" / q["file"]) for n, q in picks.items()}
+    for n, (src, path) in use.items():
+        im = Image.open(path).convert("RGB").resize((1024, 1024), Image.LANCZOS)
         im = trousers(im)
         if src != n:
             (x, y), (u, v) = feet(n), feet(src)
@@ -54,7 +60,7 @@ def main():
         sheet = Image.new("RGB", (1024, 1024))
         for i, c in enumerate(cells[half * 4:half * 4 + 4]):
             sheet.paste(c, (i % 2 * 512, i // 2 * 512))
-        out = LAST / f"bootleg-5/qwen/hadouken-{half + 1}-hold"
+        out = LAST / f"bootleg-5/qwen/hadouken-{half + 1}-{name}"
         out.mkdir(parents=True, exist_ok=True)
         sheet.save(out / "exam_00001_.png")
 
