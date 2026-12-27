@@ -3,7 +3,8 @@
 Usage: python -X utf8 studio/scripts/feedback-page.py <out.html> <batch.json | picks folder> [...]
 Keep <out.html> under studio/outputs/. Each batch is a section (A, B...), each concept a row (A1, A2...), each image
 a code (A1.1, A1.2...). Click an image to see it large; there the arrow keys move, A accepts, R rejects.
-A batch with "show_reference": true shows each concept's reference picture first. A concept's optional "title" is its heading.
+A batch with "show_reference": true shows each concept's reference picture first. A concept's optional "title" is its heading;
+its optional "skip" lists tries to leave out (1, 2...), for the ones that are plainly broken.
 Marks and notes stay in the browser (localStorage, by page name): give a new round a new file name.
 "Copy all" gives one line per marked image or noted row, and says how many are still unmarked.
 """
@@ -74,7 +75,7 @@ def main():
             b = json.loads(Path(arg).read_text(encoding="utf-8"))
             name, about = b["name"].split("/")[-1], b.get("note", "")
             rows = [(c.get("title", k), ROOT / c["reference"] if b.get("show_reference") else None,
-                     sorted((ROOT / "studio/outputs" / b["name"]).glob(f"*/{k}/*.png"))) for k, c in b["concepts"].items()]
+                     [p for i, p in enumerate(sorted((ROOT / "studio/outputs" / b["name"]).glob(f"*/{k}/*.png")), 1) if i not in c.get("skip", [])]) for k, c in b["concepts"].items()]
         rows = [r for r in rows if r[2]]
         data.append({"code": letter, "name": name, "note": about, "rows": [
             {"code": f"{letter}{i}", "name": t, "ref": rel(ref) if ref else "", "images": [{"code": f"{letter}{i}.{j}", "src": rel(p)} for j, p in enumerate(ps, 1)]}

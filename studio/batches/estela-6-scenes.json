@@ -54,8 +54,11 @@
   },
   "guard": {
    "reference": "studio/characters/estela/picks-3/typewriter.png",
-   "text": "Show this same woman full body in a fighting stance, both fists raised, in a petrol-blue dress with long sleeves and a high collar, black belt, long skirt split at the front, dark stockings, black ankle boots. Plain grey background. Keep her face, bone structure, age and short set golden-blonde hair exactly the same; a little silver at the temples; star-shaped diamond earrings. Do not make her younger. 1950s pulp gouache painting with loose visible brushstrokes, no signature, no text, one woman."
+   "text": "Show this same woman full body in a fighting stance, both fists raised, in a petrol-blue dress with long sleeves and a high collar, black belt, long skirt split at the front, dark stockings, black ankle boots. Plain grey background. Keep her face, bone structure, age and short set golden-blonde hair exactly the same; a little silver at the temples; star-shaped diamond earrings. Do not make her younger. 1950s pulp gouache painting with loose visible brushstrokes, no signature, no text, one woman.",
+   "skip": [
+    3
+   ]
   }
  },
- "note": "New pictures of the settled face, for the LoRA."
+ "note": "New pictures for the LoRA. Accept only the ones that are clearly her."
 }

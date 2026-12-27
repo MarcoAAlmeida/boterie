@@ -1,0 +1,46 @@
+{
+ "name": "last-fare/estela-6-blend",
+ "workflow": "studio/workflows/qwen-edit-2511.api.json",
+ "batches_per_cell": 1,
+ "steps": 4,
+ "sampler": "euler",
+ "scheduler": "simple",
+ "negative": "",
+ "same_seeds": true,
+ "prefix": "",
+ "models": {
+  "qwen": {
+   "ckpt": "-",
+   "cfg": 1.0
+  }
+ },
+ "batch_size": 3,
+ "concepts": {
+  "day": {
+   "reference": "studio/outputs/last-fare/estela-6-swapped/day.png",
+   "text": "This picture was made by pasting a head onto a painting. Make it one finished painting: paint the missing neck and collar edges, join the head to the neck, and even out the background and the light. Keep this woman's face, eyes, brows, nose, lips, jaw, hair and expression exactly the same. Her earrings are star-shaped diamonds, and her hair has a little silver at the temples. Keep the clothes and shoulders exactly the same. 1950s pulp gouache painting with loose visible brushstrokes, no signature.",
+   "title": "Day dress"
+  },
+  "coat-dress": {
+   "reference": "studio/outputs/last-fare/estela-6-swapped/coat-dress.png",
+   "text": "This picture was made by pasting a head onto a painting. Make it one finished painting: paint the missing neck and collar edges, join the head to the neck, and even out the background and the light. Keep this woman's face, eyes, brows, nose, lips, jaw, hair and expression exactly the same. Her earrings are star-shaped diamonds, and her hair has a little silver at the temples. Keep the clothes and shoulders exactly the same. 1950s pulp gouache painting with loose visible brushstrokes, no signature.",
+   "title": "Coat dress"
+  },
+  "evening": {
+   "reference": "studio/outputs/last-fare/estela-6-swapped/evening.png",
+   "text": "This picture was made by pasting a head onto a painting. Make it one finished painting: paint the missing neck and collar edges, join the head to the neck, and even out the background and the light. Keep this woman's face, eyes, brows, nose, lips, jaw, hair and expression exactly the same. Her earrings are star-shaped diamonds, and her hair has a little silver at the temples. Keep the clothes and shoulders exactly the same. 1950s pulp gouache painting with loose visible brushstrokes, no signature.",
+   "title": "Evening gown"
+  },
+  "riding-breeches": {
+   "reference": "studio/outputs/last-fare/estela-6-swapped/riding-breeches.png",
+   "text": "This picture was made by pasting a head onto a painting. Make it one finished painting: paint the missing neck and collar edges, join the head to the neck, and even out the background and the light. Keep this woman's face, eyes, brows, nose, lips, jaw, hair and expression exactly the same. Her earrings are star-shaped diamonds, and her hair has a little silver at the temples. Keep the clothes and shoulders exactly the same. 1950s pulp gouache painting with loose visible brushstrokes, no signature.",
+   "title": "Riding, breeches"
+  },
+  "riding-skirt": {
+   "reference": "studio/outputs/last-fare/estela-6-swapped/riding-skirt.png",
+   "text": "This picture was made by pasting a head onto a painting. Make it one finished painting: paint the missing neck and collar edges, join the head to the neck, and even out the background and the light. Keep this woman's face, eyes, brows, nose, lips, jaw, hair and expression exactly the same. Her earrings are star-shaped diamonds, and her hair has a little silver at the temples. Keep the clothes and shoulders exactly the same. 1950s pulp gouache painting with loose visible brushstrokes, no signature.",
+   "title": "Riding, skirt"
+  }
+ },
+ "note": "Her head from your D pictures, on every outfit. Is it the same woman now?"
+}
