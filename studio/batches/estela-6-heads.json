@@ -1,0 +1,46 @@
+{
+ "name": "last-fare/estela-6-heads",
+ "workflow": "studio/workflows/qwen-edit-2511-2img.api.json",
+ "note": "Her settled face on every outfit, drawn on the enlarged head.",
+ "batches_per_cell": 1,
+ "steps": 4,
+ "sampler": "euler",
+ "scheduler": "simple",
+ "negative": "",
+ "same_seeds": true,
+ "prefix": "",
+ "models": {
+  "qwen": {
+   "ckpt": "-",
+   "cfg": 1.0
+  }
+ },
+ "batch_size": 4,
+ "concepts": {
+  "day": {
+   "reference": "studio/outputs/last-fare/estela-6-crops/day.png",
+   "reference2": "studio/characters/estela/face-cold.png",
+   "text": "Replace the face and hair of the woman in image 1 with those of the woman in image 2: the same person, same eyes, brows, nose, red lips, jaw and age, the same short set golden-blonde 1950s hair, ending above the collar, with a little silver at the temples. Star-shaped diamond earrings. Calm, cold, closed-mouth look. Keep the clothes, neck, shoulders, background, head size and position of image 1 exactly. 1950s pulp gouache painting with loose visible brushstrokes, no signature."
+  },
+  "coat-dress": {
+   "reference": "studio/outputs/last-fare/estela-6-crops/coat-dress.png",
+   "reference2": "studio/characters/estela/face-cold.png",
+   "text": "Replace the face and hair of the woman in image 1 with those of the woman in image 2: the same person, same eyes, brows, nose, red lips, jaw and age, the same short set golden-blonde 1950s hair, ending above the collar, with a little silver at the temples. Star-shaped diamond earrings. Calm, cold, closed-mouth look. Keep the clothes, neck, shoulders, background, head size and position of image 1 exactly. 1950s pulp gouache painting with loose visible brushstrokes, no signature."
+  },
+  "evening": {
+   "reference": "studio/outputs/last-fare/estela-6-crops/evening.png",
+   "reference2": "studio/characters/estela/face-cold.png",
+   "text": "Replace the face and hair of the woman in image 1 with those of the woman in image 2: the same person, same eyes, brows, nose, red lips, jaw and age, the same short set golden-blonde 1950s hair, ending above the collar, with a little silver at the temples. Star-shaped diamond earrings. Calm, cold, closed-mouth look. Keep the clothes, neck, shoulders, background, head size and position of image 1 exactly. 1950s pulp gouache painting with loose visible brushstrokes, no signature."
+  },
+  "riding-breeches": {
+   "reference": "studio/outputs/last-fare/estela-6-crops/riding-breeches.png",
+   "reference2": "studio/characters/estela/face-cold.png",
+   "text": "Replace the face and hair of the woman in image 1 with those of the woman in image 2: the same person, same eyes, brows, nose, red lips, jaw and age, the same short set golden-blonde 1950s hair, ending above the collar, with a little silver at the temples. Star-shaped diamond earrings. Calm, cold, closed-mouth look. Keep the clothes, neck, shoulders, background, head size and position of image 1 exactly. 1950s pulp gouache painting with loose visible brushstrokes, no signature."
+  },
+  "riding-skirt": {
+   "reference": "studio/outputs/last-fare/estela-6-crops/riding-skirt.png",
+   "reference2": "studio/characters/estela/face-cold.png",
+   "text": "Replace the face and hair of the woman in image 1 with those of the woman in image 2: the same person, same eyes, brows, nose, red lips, jaw and age, the same short set golden-blonde 1950s hair, ending above the collar, with a little silver at the temples. Star-shaped diamond earrings. Calm, cold, closed-mouth look. Keep the clothes, neck, shoulders, background, head size and position of image 1 exactly. 1950s pulp gouache painting with loose visible brushstrokes, no signature."
+  }
+ }
+}

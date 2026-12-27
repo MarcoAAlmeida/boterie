@@ -1,0 +1,54 @@
+{
+ "name": "last-fare/estela-6-moves",
+ "workflow": "studio/workflows/qwen-edit-2511.api.json",
+ "batches_per_cell": 1,
+ "steps": 4,
+ "sampler": "euler",
+ "scheduler": "simple",
+ "negative": "",
+ "same_seeds": true,
+ "prefix": "",
+ "models": {
+  "qwen": {
+   "ckpt": "-",
+   "cfg": 1.0
+  }
+ },
+ "batch_size": 2,
+ "concepts": {
+  "stand": {
+   "reference": "studio/outputs/last-fare/mature-guides-2/stand.png",
+   "text": "Repaint this rough animation sheet of four frames as a finished painting. She stands on guard, turned to the right: one forearm raised across her chin, the other folded across her waist, hands close to her body. Do not change any pose: every arm, hand, leg, fold of the skirt, size and direction stays exactly where it is. She is an elegant blonde lady in her forties with short set golden 1950s hair, in a petrol-blue dress with long sleeves and a high collar, a black belt, a long skirt split at the front, dark stockings and black ankle boots. Oil and gouache pulp magazine cover painting, soft modelled light and shadow, visible brushstrokes, no outlines, no pixels, no cartoon. Plain light grey background, no text."
+  },
+  "stand-one": {
+   "reference": "studio/outputs/last-fare/mature-guides-2/stand-one.png",
+   "text": "Repaint this rough figure as a finished painting. She stands on guard, turned to the right: one forearm raised across her chin, the other folded across her waist, hands close to her body. Do not change any pose: every arm, hand, leg, fold of the skirt, size and direction stays exactly where it is. She is an elegant blonde lady in her forties with short set golden 1950s hair, in a petrol-blue dress with long sleeves and a high collar, a black belt, a long skirt split at the front, dark stockings and black ankle boots. Oil and gouache pulp magazine cover painting, soft modelled light and shadow, visible brushstrokes, no outlines, no pixels, no cartoon. Plain light grey background, no text."
+  },
+  "slash": {
+   "reference": "studio/outputs/last-fare/mature-guides-2/slash.png",
+   "text": "Repaint this rough animation sheet of four frames as a finished painting. She lunges to the right. In the last two frames she strikes with a closed fist at the end of a straight arm; in the third we see her back and the back of her head. Do not change any pose: every arm, hand, leg, fold of the skirt, size and direction stays exactly where it is. She is an elegant blonde lady in her forties with short set golden 1950s hair, in a petrol-blue dress with long sleeves and a high collar, a black belt, a long skirt split at the front, dark stockings and black ankle boots. Oil and gouache pulp magazine cover painting, soft modelled light and shadow, visible brushstrokes, no outlines, no pixels, no cartoon. Plain light grey background, no text."
+  },
+  "slash-one": {
+   "reference": "studio/outputs/last-fare/mature-guides-2/slash-one.png",
+   "text": "Repaint this rough figure as a finished painting. She lunges to the right and strikes with a closed fist at the end of a straight arm; we see her back and the back of her head. Do not change any pose: every arm, hand, leg, fold of the skirt, size and direction stays exactly where it is. She is an elegant blonde lady in her forties with short set golden 1950s hair, in a petrol-blue dress with long sleeves and a high collar, a black belt, a long skirt split at the front, dark stockings and black ankle boots. Oil and gouache pulp magazine cover painting, soft modelled light and shadow, visible brushstrokes, no outlines, no pixels, no cartoon. Plain light grey background, no text."
+  },
+  "kick": {
+   "reference": "studio/outputs/last-fare/mature-guides-2/kick.png",
+   "text": "Repaint this rough animation sheet of four frames as a finished painting. She turns away and kicks high to the right on one leg: we see her back, and her head is turned away from us. Her skirt flies open. Do not change any pose: every arm, hand, leg, fold of the skirt, size and direction stays exactly where it is. She is an elegant blonde lady in her forties with short set golden 1950s hair, in a petrol-blue dress with long sleeves and a high collar, a black belt, a long skirt split at the front, dark stockings and black ankle boots. Oil and gouache pulp magazine cover painting, soft modelled light and shadow, visible brushstrokes, no outlines, no pixels, no cartoon. Plain light grey background, no text."
+  },
+  "kick-one": {
+   "reference": "studio/outputs/last-fare/mature-guides-2/kick-one.png",
+   "text": "Repaint this rough figure as a finished painting. She turns away and kicks high to the right on one leg: we see her back, and her head is turned away from us. Her skirt flies open. Do not change any pose: every arm, hand, leg, fold of the skirt, size and direction stays exactly where it is. She is an elegant blonde lady in her forties with short set golden 1950s hair, in a petrol-blue dress with long sleeves and a high collar, a black belt, a long skirt split at the front, dark stockings and black ankle boots. Oil and gouache pulp magazine cover painting, soft modelled light and shadow, visible brushstrokes, no outlines, no pixels, no cartoon. Plain light grey background, no text."
+  },
+  "fall": {
+   "reference": "studio/outputs/last-fare/mature-guides-2/fall.png",
+   "text": "Repaint this rough animation sheet of four frames as a finished painting. She is thrown backwards, her head at the left. In the third frame she is upside down. In the last she lies on the ground. Do not change any pose: every arm, hand, leg, fold of the skirt, size and direction stays exactly where it is. She is an elegant blonde lady in her forties with short set golden 1950s hair, in a petrol-blue dress with long sleeves and a high collar, a black belt, a long skirt split at the front, dark stockings and black ankle boots. Oil and gouache pulp magazine cover painting, soft modelled light and shadow, visible brushstrokes, no outlines, no pixels, no cartoon. Plain light grey background, no text."
+  },
+  "fall-one": {
+   "reference": "studio/outputs/last-fare/mature-guides-2/fall-one.png",
+   "text": "Repaint this rough figure as a finished painting. She falls head first, upside down, her head at the bottom left, her feet at the top right. Do not change any pose: every arm, hand, leg, fold of the skirt, size and direction stays exactly where it is. She is an elegant blonde lady in her forties with short set golden 1950s hair, in a petrol-blue dress with long sleeves and a high collar, a black belt, a long skirt split at the front, dark stockings and black ankle boots. Oil and gouache pulp magazine cover painting, soft modelled light and shadow, visible brushstrokes, no outlines, no pixels, no cartoon. Plain light grey background, no text."
+  }
+ },
+ "note": "Recoloured, smoothed frames, painted. Four frames per sheet, and one large frame.",
+ "show_reference": true
+}

@@ -1,55 +1,138 @@
-"""Mature's frames as 2x2 sheets of one move, to test whether they can become Estela. Runs locally, no GPU.
+"""Mature's frames recoloured as Estela in her split dress, smooth instead of pixelated. Runs locally, no GPU.
 
 Usage: python studio/scripts/mature-guides.py C:/Games/Pulp-Fight/chars/cvsmature
-Writes studio/outputs/last-fare/mature-guides/<move>.png and studio/batches/estela-5-moves.json.
+Writes studio/outputs/last-fare/mature-guides-2/<move>.png (2x2 sheets) and <move>-one.png (one frame, large).
+Her palette keeps the body parts in separate slots (seen by painting each slot its own colour): 14, 17, 18 legs;
+4 skirt lining; 1, 2, 20, 21 waistcoat; 3, 5, 6, 7, 23, 24 sleeves, skirt and boots; 9 to 16 head and hands.
 """
-import json
 import sys
+from collections import deque
 from pathlib import Path
 
-from PIL import Image
+import numpy as np
+from PIL import Image, ImageFilter
 
 import ikemen_sff
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / "studio/outputs/last-fare/mature-guides"
-MOVES = {  # move: (four frames, what the pictures show)
-    "stand": ([(0, 5), (0, 0), (0, 2), (0, 4)], "She stands in her fighting stance, turned a little to the right, both hands raised."),
-    "slash": ([(210, 1), (210, 2), (210, 4), (210, 6)], "She lunges to the right and strikes with an open hand. In the third and fourth frames her arm is stretched out to the right."),
-    "kick": ([(250, 1), (250, 2), (250, 3), (250, 4)], "She turns and kicks high to the right, standing on one leg."),
-    "fall": ([(5030, 10), (5030, 20), (5030, 40), (5040, 10)], "She is hit and falls backwards; her head stays at the left. In the last frame she lies flat."),
-}
-CLOTHES = {
-    "dress": "a fitted petrol-blue dress with long sleeves and a high collar, a wide black belt, a long skirt split high at the front exactly where the skirt in the picture is split, dark stockings, black heeled boots",
-    "breeches": "a fitted petrol-blue riding jacket, a white neck scarf, tight cream riding breeches and tall black riding boots, and no skirt at all: paint background where the skirt was",
-}
+OUT = ROOT / "studio/outputs/last-fare/mature-guides-2"
+BG = (200, 200, 200)
+MOVES = {"stand": [(0, 5), (0, 0), (0, 2), (0, 4)], "slash": [(210, 1), (210, 2), (210, 4), (210, 6)],
+         "kick": [(250, 1), (250, 2), (250, 3), (250, 4)], "fall": [(5030, 10), (5030, 20), (5030, 40), (5040, 10)]}
+ONE = {"stand": (0, 5), "slash": (210, 4), "kick": (250, 3), "fall": (5030, 40)}
+SLOTS = b"".join(bytes((255 - i, i, 0)) for i in range(256))  # every slot its own colour: green = the slot number
+CLOTH = {4: .3, 5: .42, 24: .42, 23: .55, 6: .62, 3: .8, 7: 1.0, 22: .8, 1: .7, 2: .85, 21: .92, 20: 1.1}
+PETROL, GOLD, SKIN = np.array((20, 118, 138)), np.array((236, 188, 84)), np.array((240, 196, 160))
+
+
+def slots(folder, keys):
+    act = b"".join(SLOTS[c:c + 3] for c in range(765, -1, -3))
+    sprites = ikemen_sff.read(folder / "cvsmature.sff", set(keys), act)
+    return {k: np.where(np.array(im)[..., 3] > 0, np.array(im)[..., 1], 0) for k, (im, _) in sprites.items()}
+
+
+def blobs(mask):
+    seen = np.zeros_like(mask)
+    for y, x in zip(*np.nonzero(mask)):
+        if seen[y, x]:
+            continue
+        q, out = deque([(y, x)]), []
+        seen[y, x] = True
+        while q:
+            cy, cx = q.popleft()
+            out.append((cy, cx))
+            for ny in range(max(0, cy - 1), min(mask.shape[0], cy + 2)):
+                for nx in range(max(0, cx - 1), min(mask.shape[1], cx + 2)):
+                    if mask[ny, nx] and not seen[ny, nx]:
+                        seen[ny, nx] = True
+                        q.append((ny, nx))
+        yield out
+
+
+def recolour(s):
+    out = np.zeros((*s.shape, 4), np.uint8)
+    out[s > 0, 3] = 255
+    flesh = (s >= 8) & (s <= 19)
+    parts = sorted(blobs(flesh), key=len, reverse=True)
+    hairy = lambda b: sum(s[p] in (11, 15) for p in b)  # noqa: E731
+    legs = [b for b in parts if len(b) > 25 and sum(s[p] in (14, 17, 18) for p in b) > .6 * len(b)]
+    head = max((b for b in parts if b not in legs), key=hairy, default=[])
+    dist = np.full(s.shape, 9999)
+    q = deque(head)
+    for p in head:
+        dist[p] = 0
+    while q:
+        y, x = q.popleft()
+        for ny, nx in ((y + 1, x), (y - 1, x), (y, x + 1), (y, x - 1)):
+            if 0 <= ny < s.shape[0] and 0 <= nx < s.shape[1] and s[ny, nx] and dist[ny, nx] > dist[y, x] + 1:
+                dist[ny, nx] = dist[y, x] + 1
+                q.append((ny, nx))
+    # greys that the dress doesn't reach through cloth are boots
+    cloth = np.isin(s, list(CLOTH))
+    dress = set(max(blobs(cloth), key=len))
+    for b in blobs(cloth):  # sleeves cut off by a hand or the hair are near the head
+        if min(dist[q] for q in b) < .55 * max(d for d in dist[s > 0] if d < 9999):
+            dress |= set(b)
+    far = max(d for d in dist[s > 0] if d < 9999)
+    for y, x in zip(*np.nonzero(s)):
+        k = s[y, x]
+        if k == 4 and (y, x) in dress:
+            c = (8, 40, 50)
+        elif k in CLOTH or k == 4:
+            c = np.array((22, 22, 26)) * (.6 + .9 * CLOTH[k]) if dist[y, x] > .86 * far or (y, x) not in dress else PETROL * CLOTH[k]
+        else:
+            c = SKIN * {9: 1.05, 10: 1, 12: .85, 13: .95}.get(k, .72)
+        out[y, x, :3] = np.clip(c, 0, 255)
+    for b in legs:
+        for p in b:
+            out[p][:3] = {14: (92, 74, 72), 17: (58, 46, 48), 18: (34, 28, 32)}.get(s[p], (112, 92, 88))
+    for p in head:
+        if s[p] in (11, 15, 14, 17, 18):
+            out[p][:3] = GOLD * {11: .72, 15: .88}.get(s[p], .55)
+        elif s[p] == 10:
+            out[p][:3] = (246, 206, 128)
+    return Image.fromarray(out)
+
+
+def scale2x(a):
+    p = np.pad(a, ((1, 1), (1, 1), (0, 0)), mode="edge")
+    c, up, dn, lf, rt = p[1:-1, 1:-1], p[:-2, 1:-1], p[2:, 1:-1], p[1:-1, :-2], p[1:-1, 2:]
+    eq = lambda u, v: (u == v).all(-1, keepdims=True)  # noqa: E731
+    out = np.repeat(np.repeat(a, 2, 0), 2, 1)
+    ok = ~eq(up, dn) & ~eq(lf, rt)
+    for dy, dx, v, h in ((0, 0, up, lf), (0, 1, up, rt), (1, 0, dn, lf), (1, 1, dn, rt)):
+        out[dy::2, dx::2] = np.where(ok & eq(v, h), v, c)
+    return out
+
+
+def smooth(im, scale):
+    a = np.array(im)
+    a[a[..., 3] == 0] = (*BG, 0)
+    for _ in range(3):
+        a = scale2x(a)
+    big = Image.fromarray(a)
+    flat = Image.new("RGB", (big.width + 64, big.height + 64), BG)
+    flat.paste(big, (32, 32), big)
+    flat = flat.filter(ImageFilter.ModeFilter(7)).filter(ImageFilter.GaussianBlur(3))
+    return flat.resize((round(flat.width * scale / 8), round(flat.height * scale / 8)), Image.LANCZOS)
 
 
 def main():
-    folder = Path(sys.argv[1])
-    sprites = ikemen_sff.read(folder / "cvsmature.sff", {k for f, _ in MOVES.values() for k in f}, (folder / "act004.act").read_bytes())
+    raw = slots(Path(sys.argv[1]), [k for f in MOVES.values() for k in f])
+    est = {k: recolour(s) for k, s in raw.items()}
     OUT.mkdir(parents=True, exist_ok=True)
-    concepts = {}
-    for move, (frames, seen) in MOVES.items():
-        ims = [sprites[k][0] for k in frames]
-        scale = min(3.6, *(480 / max(im.size) for im in ims))
-        sheet = Image.new("RGB", (1024, 1024), (200, 200, 200))
-        for i, im in enumerate(ims):
-            im = im.resize((im.width * 4, im.height * 4), Image.NEAREST).resize((round(im.width * scale), round(im.height * scale)), Image.LANCZOS)
-            x, y = i % 2 * 512, i // 2 * 512
-            sheet.paste(im, (x + (512 - im.width) // 2, y + 496 - im.height), im)
+    for move, frames in MOVES.items():
+        scale = min(4.2, *(470 / max(est[k].size) for k in frames))
+        sheet = Image.new("RGB", (1024, 1024), BG)
+        for i, k in enumerate(frames):
+            im = smooth(est[k], scale)
+            sheet.paste(im, (i % 2 * 512 + (512 - im.width) // 2, i // 2 * 512 + (512 - im.height) // 2))
         sheet.save(OUT / f"{move}.png")
-        for name, clothes in CLOTHES.items():
-            concepts[f"{move}-{name}"] = {"reference": f"studio/outputs/last-fare/mature-guides/{move}.png", "text": (
-                "This is an animation sheet: four frames of one fighter in one move. Redraw the fighter in all four frames as a severe, elegant "
-                f"blonde lady in her late forties, slim, with short set golden-blonde 1950s hair and red lips, wearing {clothes}. {seen} "
-                "Keep every frame in its place, with exactly the same pose, limbs, size and direction. Where the face is in profile or hidden, it stays so. "
-                "Smooth clean lines, no pixels. 1950s pulp poster illustration, a few flat tones, dark outline. Plain light grey background, no shadow, no text.")}
-    batch = {"name": "last-fare/estela-5-moves", "workflow": "studio/workflows/qwen-edit-2511.api.json",
-             "note": "Can Mature's moves become Estela, with no LoRA? In a split dress and in breeches.", "show_reference": True, "batches_per_cell": 1, "batch_size": 2, "steps": 4,
-             "sampler": "euler", "scheduler": "simple", "negative": "", "same_seeds": True, "prefix": "", "models": {"qwen": {"ckpt": "-", "cfg": 1.0}}, "concepts": concepts}
-    (ROOT / "studio/batches/estela-5-moves.json").write_text(json.dumps(batch, indent=1) + "\n", encoding="utf-8", newline="\n")
-    print(len(concepts), "jobs ->", OUT)
+        im = smooth(est[ONE[move]], 920 / max(est[ONE[move]].size))
+        one = Image.new("RGB", (1024, 1024), BG)
+        one.paste(im, ((1024 - im.width) // 2, (1024 - im.height) // 2))
+        one.save(OUT / f"{move}-one.png")
+    print("guides ->", OUT)
 
 
 if __name__ == "__main__":

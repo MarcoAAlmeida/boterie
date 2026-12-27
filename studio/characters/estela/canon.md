@@ -47,6 +47,9 @@ Started 2026-12-26. No master image yet: the four picks below show slightly diff
 
 ## Run 5 (2026-12-26): face settled, fighter test
 - One face, from `picks-3/typewriter.png`. Master for views: `master-day.png` (golden hair, silver temples, star earrings).
-- Mature's stance, slash, kick and fall survive the redraw in a split dress and in breeches, without a LoRA (`estela-5-moves`).
+- The first Mature test (`estela-5-moves`) was rejected: poses differ from hers, and it looks like a cartoon, not pulp.
 - Every drawing the fighter needs: `ikemen/poses.md` (382).
-- Next: Marco's marks on `estela-5.html`, then the LoRA (25 to 30 pictures, Dalva's recipe), then the 382 drawings.
+- Next: `estela-6-heads`, `-scenes`, `-moves`, then the LoRA (25 to 30 pictures, Dalva's recipe), then the 382 drawings.
+- Marco's marks: 13 kept in `picks-5/`. Her face is the one in the D pictures (expressions, typewriter). The A outfits show other
+  women: keep the clothes, replace the heads.
+- She fights in the split petrol-blue dress ("the dress is great"). Hair is short; the long hair of the riding skirt is wrong.

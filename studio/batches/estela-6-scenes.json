@@ -1,0 +1,61 @@
+{
+ "name": "last-fare/estela-6-scenes",
+ "workflow": "studio/workflows/qwen-edit-2511.api.json",
+ "batches_per_cell": 1,
+ "steps": 4,
+ "sampler": "euler",
+ "scheduler": "simple",
+ "negative": "",
+ "same_seeds": true,
+ "prefix": "",
+ "models": {
+  "qwen": {
+   "ckpt": "-",
+   "cfg": 1.0
+  }
+ },
+ "batch_size": 3,
+ "concepts": {
+  "front": {
+   "reference": "studio/characters/estela/picks-3/typewriter.png",
+   "text": "Show this same woman from the front, head and shoulders, in a petrol-blue high-collared dress, looking straight at us, calm and cold. Plain grey background. Keep her face, bone structure, age and short set golden-blonde hair exactly the same; a little silver at the temples; star-shaped diamond earrings. Do not make her younger. 1950s pulp gouache painting with loose visible brushstrokes, no signature, no text, one woman."
+  },
+  "right": {
+   "reference": "studio/characters/estela/picks-3/typewriter.png",
+   "text": "Show this same woman in three-quarter view turned to the right, head and shoulders, in a petrol-blue high-collared dress, looking away to the right, thoughtful. Plain grey background. Keep her face, bone structure, age and short set golden-blonde hair exactly the same; a little silver at the temples; star-shaped diamond earrings. Do not make her younger. 1950s pulp gouache painting with loose visible brushstrokes, no signature, no text, one woman."
+  },
+  "profile": {
+   "reference": "studio/characters/estela/picks-3/typewriter.png",
+   "text": "Show this same woman in true side profile facing right, head and shoulders, in a petrol-blue high-collared dress. Plain grey background. Keep her face, bone structure, age and short set golden-blonde hair exactly the same; a little silver at the temples; star-shaped diamond earrings. Do not make her younger. 1950s pulp gouache painting with loose visible brushstrokes, no signature, no text, one woman."
+  },
+  "laugh": {
+   "reference": "studio/characters/estela/picks-3/typewriter.png",
+   "text": "Show this same woman laughing at a cocktail party, waist up, in a black velvet evening gown with a petrol-blue satin stole, a glass in her hand, not looking at us. Keep her face, bone structure, age and short set golden-blonde hair exactly the same; a little silver at the temples; star-shaped diamond earrings. Do not make her younger. 1950s pulp gouache painting with loose visible brushstrokes, no signature, no text, one woman."
+  },
+  "telephone": {
+   "reference": "studio/characters/estela/picks-3/typewriter.png",
+   "text": "Show this same woman waist up at a telephone, in a petrol-blue high-collared dress, listening, eyes narrowed, looking down, an office at night. Keep her face, bone structure, age and short set golden-blonde hair exactly the same; a little silver at the temples; star-shaped diamond earrings. Do not make her younger. 1950s pulp gouache painting with loose visible brushstrokes, no signature, no text, one woman."
+  },
+  "smoke": {
+   "reference": "studio/characters/estela/picks-3/typewriter.png",
+   "text": "Show this same woman waist up, lighting a cigarette in a dark street, face lit from below by the match, in a petrol-blue coat with a wide collar. Keep her face, bone structure, age and short set golden-blonde hair exactly the same; a little silver at the temples; star-shaped diamond earrings. Do not make her younger. 1950s pulp gouache painting with loose visible brushstrokes, no signature, no text, one woman."
+  },
+  "above": {
+   "reference": "studio/characters/estela/picks-3/typewriter.png",
+   "text": "Show this same woman seen from above, waist up, reading a newspaper, looking down at it, in a petrol-blue high-collared dress. Keep her face, bone structure, age and short set golden-blonde hair exactly the same; a little silver at the temples; star-shaped diamond earrings. Do not make her younger. 1950s pulp gouache painting with loose visible brushstrokes, no signature, no text, one woman."
+  },
+  "riding": {
+   "reference": "studio/characters/estela/picks-3/typewriter.png",
+   "text": "Show this same woman waist up outside a stable by day, in a petrol-blue riding jacket and white neck scarf, holding a riding crop, looking to the left, proud. Keep her face, bone structure, age and short set golden-blonde hair exactly the same; a little silver at the temples; star-shaped diamond earrings. Do not make her younger. 1950s pulp gouache painting with loose visible brushstrokes, no signature, no text, one woman."
+  },
+  "walk": {
+   "reference": "studio/characters/estela/picks-3/typewriter.png",
+   "text": "Show this same woman full body, walking toward the left through a newspaper office in a petrol-blue high-collared dress with a black belt and black heels, looking ahead, not at us. Keep her face, bone structure, age and short set golden-blonde hair exactly the same; a little silver at the temples; star-shaped diamond earrings. Do not make her younger. 1950s pulp gouache painting with loose visible brushstrokes, no signature, no text, one woman."
+  },
+  "guard": {
+   "reference": "studio/characters/estela/picks-3/typewriter.png",
+   "text": "Show this same woman full body in a fighting stance, both fists raised, in a petrol-blue dress with long sleeves and a high collar, black belt, long skirt split at the front, dark stockings, black ankle boots. Plain grey background. Keep her face, bone structure, age and short set golden-blonde hair exactly the same; a little silver at the temples; star-shaped diamond earrings. Do not make her younger. 1950s pulp gouache painting with loose visible brushstrokes, no signature, no text, one woman."
+  }
+ },
+ "note": "New pictures of the settled face, for the LoRA."
+}
