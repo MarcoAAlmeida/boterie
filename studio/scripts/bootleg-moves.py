@@ -17,7 +17,8 @@ PICKS = {
     "1-stance": [[("3", "stance-1-one", v), ("3", "stance-2-one", v)] for v in (1, 2)],
     "2-kick": [[("2", "kick-1-face", 2), ("2b", "kick-2-face", 2)], [("2", "kick-1-outfit", 2), ("2b", "kick-2-outfit", 3)]],
     "3-knockdown": [[("2b", "fall-1-face", 1), ("2b", "fall-2-face", 2)], [("2b", "fall-1-outfit", 2), ("2b", "fall-2-outfit", 2)]],
-    "4-hadouken": [[("2c", "hadouken-1-guard", 1), ("2c", "hadouken-2-guard", 1)], [("2c", "hadouken-1-guard", 1), ("2c", "hadouken-2-guard", 5)]],
+    # drawn one frame at a time with the Bootleg LoRA: after 250 steps, two tries, then after 500
+    "4-hadouken": [[("4", f"hadouken-{h}-{s}", v) for h in (1, 2)] for s in ("step250", "step500") for v in (1, 2)],
     "5-entrance": [[("2c", "entrance-guard-cape", 2)], [("2c", "entrance-guard-cape", 5)]],
 }
 

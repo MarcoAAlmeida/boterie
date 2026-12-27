@@ -1,7 +1,7 @@
 {
  "name": "last-fare/bootleg-exam",
  "workflow": "studio/workflows/qwen-edit-2511-charlora.api.json",
- "note": "The Hadouken drawn one frame at a time with the Bootleg LoRA, after 750 and 1000 steps.",
+ "note": "The Hadouken drawn one frame at a time with the Bootleg LoRA, after 250 and 500 steps.",
  "show_reference": true,
  "batches_per_cell": 1,
  "steps": 4,
@@ -12,16 +12,16 @@
  "prefix": "",
  "batch_size": 2,
  "models": {
-  "step750": {
+  "step250": {
    "ckpt": "-",
    "cfg": 1.0,
-   "char_lora": "bootleg-v1-750.safetensors",
+   "char_lora": "bootleg-v1-250.safetensors",
    "char_lora_strength": 1.0
   },
-  "step1000": {
+  "step500": {
    "ckpt": "-",
    "cfg": 1.0,
-   "char_lora": "bootleg-v1-1000.safetensors",
+   "char_lora": "bootleg-v1-500.safetensors",
    "char_lora_strength": 1.0
   }
  },
