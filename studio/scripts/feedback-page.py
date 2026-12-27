@@ -1,0 +1,87 @@
+"""The review page Marco uses: accept or reject every image, write feedback, copy everything back into the chat.
+
+Usage: python -X utf8 studio/scripts/feedback-page.py <out.html> <batch.json | picks folder> [...]
+Keep <out.html> under studio/outputs/. Each batch is a section (A, B...), each concept a row (A1, A2...), each image
+a code (A1.1, A1.2...). Click an image to see it large; there the arrow keys move, A accepts, R rejects.
+A batch with "show_reference": true shows each concept's reference picture first. A concept's optional "title" is its heading.
+Marks and notes stay in the browser (localStorage, by page name): give a new round a new file name.
+"Copy all" gives one line per marked image or noted row, and says how many are still unmarked.
+"""
+import json
+import os
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+
+HTML = """<!doctype html><html lang="en"><meta charset="utf-8"><title>__TITLE__</title><style>
+body{background:#1e1e24;color:#eee;font:15px system-ui,sans-serif;margin:0 20px 80px}
+#bar{position:sticky;top:0;background:#1e1e24;padding:12px 0;border-bottom:1px solid #555;z-index:2;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+button{background:#33333d;color:#eee;border:1px solid #666;border-radius:5px;padding:6px 12px;font:inherit;cursor:pointer}
+#copy{background:#f2b705;color:#000;font-weight:700}
+h2{margin:34px 0 4px}h3{margin:22px 0 8px}.note{color:#bbb;margin:0;max-width:80ch}
+.row{display:flex;flex-wrap:wrap;gap:12px}.c{background:#28282f;border:3px solid #3a3a44;border-radius:8px;padding:6px;width:250px}
+.c img{width:100%;display:block;border-radius:4px;cursor:zoom-in}.c .b{display:flex;gap:6px;margin:6px 0}.c .b button{flex:1}
+.c.yes{border-color:#3fbf5f}.c.yes .y{background:#2c8a45}.c.no{border-color:#d05050}.c.no .n{background:#a83a3a}.c.no img{opacity:.5}
+input,textarea{background:#1a1a20;color:#eee;border:1px solid #666;border-radius:5px;padding:6px;font:inherit;width:100%;box-sizing:border-box}
+.r{max-width:780px;margin-top:8px}#out{height:180px;display:none;margin-top:10px}body.left .c.yes,body.left .c.no,body.left .ref{display:none}
+#big{position:fixed;inset:0;background:#000e;display:none;z-index:5;align-items:center;justify-content:center;flex-direction:column;gap:8px}
+#big.on{display:flex}#big img{max-width:96vw;max-height:88vh}</style>
+<div id="bar"><button id="copy">Copy all</button><button id="left">Show only unmarked</button><b id="count"></b>
+<span>Click an image to enlarge it. There: arrows move, A accepts, R rejects, Esc closes.</span></div>
+<textarea id="out" aria-label="Results"></textarea><h1>__TITLE__</h1><main></main>
+<div id="big"><img alt=""><div id="cap"></div></div><script>
+const S=__DATA__,K='feedback:'+location.pathname,M=JSON.parse(localStorage.getItem(K)||'{}'),main=document.querySelector('main'),all=[];
+const m=c=>M[c]=M[c]||{},big=document.getElementById('big');let at=0;
+const el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
+function results(){const o=[];let left=0;for(const s of S)for(const r of s.rows){for(const i of r.images){const v=M[i.code]||{};
+if(!v.v)left++;if(v.v||v.note)o.push(i.code+' ('+r.name+'): '+({yes:'ACCEPT',no:'REJECT'}[v.v]||'unmarked')+(v.note?' | '+v.note:''))}
+const n=(M[r.code]||{}).note;if(n)o.push(r.code+' ('+r.name+') whole row | '+n)}
+const g=(M.page||{}).note;if(g)o.push('General | '+g);return '__TITLE__\\n'+o.join('\\n')+'\\n'+left+' images not marked'}
+function paint(){localStorage.setItem(K,JSON.stringify(M));let y=0,n=0;for(const i of all){const v=(M[i.code]||{}).v;
+i.e.classList.toggle('yes',v==='yes');i.e.classList.toggle('no',v==='no');y+=v==='yes';n+=v==='no'}
+document.getElementById('count').textContent=y+' accepted, '+n+' rejected, '+(all.length-y-n)+' left'}
+function mark(c,v){m(c).v=m(c).v===v?'':v;paint()}
+function note(code,text){const q=el('input',{placeholder:text,value:(M[code]||{}).note||''});q.setAttribute('aria-label',text+' '+code);q.oninput=()=>{m(code).note=q.value;paint()};return q}
+function show(i){at=(i+all.length)%all.length;const a=all[at];big.querySelector('img').src=a.src;const v=(M[a.code]||{}).v;
+document.getElementById('cap').textContent=a.code+' '+a.name+(v?': '+({yes:'accepted',no:'rejected'}[v]):'');big.classList.add('on')}
+for(const s of S){main.append(el('h2',{textContent:s.code+': '+s.name}),el('p',{className:'note',textContent:s.note}));
+for(const r of s.rows){const row=el('div',{className:'row'});if(r.ref)row.append(el('div',{className:'c ref'},el('b',{textContent:'Reference'}),el('img',{src:r.ref,loading:'lazy',alt:'Reference'})));
+for(const i of r.images){const k=all.length,p=el('img',{src:i.src,loading:'lazy',alt:i.code+' '+r.name});p.onclick=()=>show(k);
+const y=el('button',{className:'y',textContent:'Accept'}),n=el('button',{className:'n',textContent:'Reject'});y.onclick=()=>mark(i.code,'yes');n.onclick=()=>mark(i.code,'no');
+const e=el('div',{className:'c'},el('b',{textContent:i.code}),p,el('div',{className:'b'},y,n),note(i.code,'Feedback on this image'));all.push({...i,name:r.name,e});row.append(e)}
+main.append(el('h3',{textContent:r.code+': '+r.name}),row,el('div',{className:'r'},note(r.code,'Feedback on the whole row')))}}
+main.append(el('h2',{textContent:'Anything else'}),el('div',{className:'r'},note('page','General feedback')));
+big.onclick=()=>big.classList.remove('on');
+onkeydown=e=>{if(!big.classList.contains('on'))return;const k=e.key.toLowerCase();if(k==='escape')big.classList.remove('on');else if(k==='arrowright')show(at+1);
+else if(k==='arrowleft')show(at-1);else if(k==='a'||k==='r'){mark(all[at].code,k==='a'?'yes':'no');show(at)}};
+document.getElementById('left').onclick=v=>{const on=document.body.classList.toggle('left');v.target.textContent=on?'Show all':'Show only unmarked'};
+document.getElementById('copy').onclick=async v=>{const o=document.getElementById('out');o.value=results();o.style.display='block';o.select();
+try{await navigator.clipboard.writeText(o.value)}catch(x){document.execCommand('copy')}v.target.textContent='Copied';setTimeout(()=>v.target.textContent='Copy all',1500)};
+paint();</script></html>"""
+
+
+def main():
+    out = Path(sys.argv[1]).resolve()
+    rel = lambda p: os.path.relpath(p, out.parent).replace(os.sep, "/")  # noqa: E731
+    data = []
+    for n, arg in enumerate(sys.argv[2:]):
+        letter = chr(65 + n)
+        if Path(arg).is_dir():
+            name, about = Path(arg).name, ""
+            rows = [(p.stem, None, [p]) for p in sorted(Path(arg).resolve().glob("*.png"))]
+        else:
+            b = json.loads(Path(arg).read_text(encoding="utf-8"))
+            name, about = b["name"].split("/")[-1], b.get("note", "")
+            rows = [(c.get("title", k), ROOT / c["reference"] if b.get("show_reference") else None,
+                     sorted((ROOT / "studio/outputs" / b["name"]).glob(f"*/{k}/*.png"))) for k, c in b["concepts"].items()]
+        rows = [r for r in rows if r[2]]
+        data.append({"code": letter, "name": name, "note": about, "rows": [
+            {"code": f"{letter}{i}", "name": t, "ref": rel(ref) if ref else "", "images": [{"code": f"{letter}{i}.{j}", "src": rel(p)} for j, p in enumerate(ps, 1)]}
+            for i, (t, ref, ps) in enumerate(rows, 1)]})
+    out.write_text(HTML.replace("__DATA__", json.dumps(data).replace("</", "<\\/")).replace("__TITLE__", out.stem), encoding="utf-8")
+    print(sum(len(r["images"]) for s in data for r in s["rows"]), "images ->", out)
+
+
+if __name__ == "__main__":
+    main()

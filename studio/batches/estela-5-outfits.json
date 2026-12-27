@@ -1,0 +1,46 @@
+{
+ "name": "last-fare/estela-5-outfits",
+ "workflow": "studio/workflows/qwen-edit-2511-2img.api.json",
+ "note": "Marco settled on one face (A3.6 of run 3): on all five outfits.",
+ "batches_per_cell": 1,
+ "steps": 4,
+ "sampler": "euler",
+ "scheduler": "simple",
+ "negative": "",
+ "same_seeds": true,
+ "prefix": "",
+ "models": {
+  "qwen": {
+   "ckpt": "-",
+   "cfg": 1.0
+  }
+ },
+ "batch_size": 4,
+ "concepts": {
+  "day": {
+   "reference": "studio/characters/estela/clothes/day.png",
+   "reference2": "studio/characters/estela/face-cold.png",
+   "text": "Replace the head of the woman in image 1 with the head of the woman in image 2: exactly the same face, bone structure, cheek creases, lines, age, cold, closed-mouth stare, and the same golden-blonde set 1950s hair, with a little silver at the temples only. Star-shaped diamond earrings. Do not make her younger, do not smooth her skin, and do not turn her hair grey. Keep the slim figure, the pose and the clothes of image 1: the petrol-blue dress with the high collar and black belt. Full body, both feet inside the picture. 1950s pulp gouache painting with loose visible brushstrokes, plain painted background, no photo-realism, no signature, only one woman."
+  },
+  "coat-dress": {
+   "reference": "studio/characters/estela/clothes/coat-dress.png",
+   "reference2": "studio/characters/estela/face-cold.png",
+   "text": "Replace the head of the woman in image 1 with the head of the woman in image 2: exactly the same face, bone structure, cheek creases, lines, age, cold, closed-mouth stare, and the same golden-blonde set 1950s hair, with a little silver at the temples only. Star-shaped diamond earrings. Do not make her younger, do not smooth her skin, and do not turn her hair grey. Keep the slim figure, the pose and the clothes of image 1: the petrol-blue coat dress with the wide collar, white gloves and black handbag. Full body, both feet inside the picture. 1950s pulp gouache painting with loose visible brushstrokes, plain painted background, no photo-realism, no signature, only one woman."
+  },
+  "evening": {
+   "reference": "studio/characters/estela/clothes/evening.png",
+   "reference2": "studio/characters/estela/face-cold.png",
+   "text": "Replace the head of the woman in image 1 with the head of the woman in image 2: exactly the same face, bone structure, cheek creases, lines, age, cold, closed-mouth stare, and the same golden-blonde set 1950s hair, with a little silver at the temples only. Star-shaped diamond earrings. Do not make her younger, do not smooth her skin, and do not turn her hair grey. Keep the slim figure, the pose and the clothes of image 1: the black velvet evening gown with long sleeves and the petrol-blue satin stole, a slim cigarette holder in her hand. Full body, both feet inside the picture. 1950s pulp gouache painting with loose visible brushstrokes, plain painted background, no photo-realism, no signature, only one woman."
+  },
+  "riding-breeches": {
+   "reference": "studio/characters/estela/clothes/riding-breeches.png",
+   "reference2": "studio/characters/estela/face-cold.png",
+   "text": "Replace the head of the woman in image 1 with the head of the woman in image 2: exactly the same face, bone structure, cheek creases, lines, age, cold, closed-mouth stare, and the same golden-blonde set 1950s hair, with a little silver at the temples only. Star-shaped diamond earrings. Do not make her younger, do not smooth her skin, and do not turn her hair grey. Keep the slim figure, the pose and the clothes of image 1: the petrol-blue riding jacket, white neck scarf, cream breeches, black gloves and tall black boots. Full body, both feet inside the picture. 1950s pulp gouache painting with loose visible brushstrokes, plain painted background, no photo-realism, no signature, only one woman."
+  },
+  "riding-skirt": {
+   "reference": "studio/characters/estela/clothes/riding-skirt.png",
+   "reference2": "studio/characters/estela/face-cold.png",
+   "text": "Replace the head of the woman in image 1 with the head of the woman in image 2: exactly the same face, bone structure, cheek creases, lines, age, cold, closed-mouth stare, and the same golden-blonde set 1950s hair, with a little silver at the temples only. Star-shaped diamond earrings. Do not make her younger, do not smooth her skin, and do not turn her hair grey. Keep the slim figure, the pose and the clothes of image 1: the petrol-blue riding jacket and skirt, white neck scarf and tall black boots. Full body, both feet inside the picture. 1950s pulp gouache painting with loose visible brushstrokes, plain painted background, no photo-realism, no signature, only one woman."
+  }
+ }
+}

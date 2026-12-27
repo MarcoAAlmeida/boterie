@@ -1,0 +1,37 @@
+{
+ "name": "last-fare/estela-5-views",
+ "workflow": "studio/workflows/qwen-edit-2511.api.json",
+ "batches_per_cell": 1,
+ "steps": 4,
+ "sampler": "euler",
+ "scheduler": "simple",
+ "negative": "",
+ "same_seeds": true,
+ "prefix": "",
+ "models": {
+  "qwen": {
+   "ckpt": "-",
+   "cfg": 1.0
+  }
+ },
+ "batch_size": 3,
+ "concepts": {
+  "34-left": {
+   "reference": "studio/characters/estela/master-day.png",
+   "text": "Turn this woman to a three-quarter view facing left, standing relaxed, arms at her sides. Keep her face, age, slim figure, golden-blonde set hair, star-shaped earrings, petrol-blue dress, black belt, black heels and the painted 1950s gouache style exactly the same. Full body, head to toe, plain light grey background, one woman, no signature."
+  },
+  "34-right": {
+   "reference": "studio/characters/estela/master-day.png",
+   "text": "Turn this woman to a three-quarter view facing right, standing relaxed, arms at her sides. Keep her face, age, slim figure, golden-blonde set hair, star-shaped earrings, petrol-blue dress, black belt, black heels and the painted 1950s gouache style exactly the same. Full body, head to toe, plain light grey background, one woman, no signature."
+  },
+  "profile": {
+   "reference": "studio/characters/estela/master-day.png",
+   "text": "Turn this woman to a true side profile facing left, standing, arms at her sides. We see only one side of her face. Keep her face, age, slim figure, golden-blonde set hair, star-shaped earrings, petrol-blue dress, black belt, black heels and the painted 1950s gouache style exactly the same. Full body, head to toe, plain light grey background, one woman, no signature."
+  },
+  "back": {
+   "reference": "studio/characters/estela/master-day.png",
+   "text": "Show this same woman from directly behind, standing, arms at her sides. Her face is hidden; we see the back of her hair and dress. Keep her face, age, slim figure, golden-blonde set hair, star-shaped earrings, petrol-blue dress, black belt, black heels and the painted 1950s gouache style exactly the same. Full body, head to toe, plain light grey background, one woman, no signature."
+  }
+ },
+ "note": "Views of the day dress, from the master chosen in estela-5-outfits."
+}

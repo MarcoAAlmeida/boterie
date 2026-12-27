@@ -1,0 +1,41 @@
+{
+ "name": "last-fare/estela-5-faces",
+ "workflow": "studio/workflows/qwen-edit-2511.api.json",
+ "batches_per_cell": 1,
+ "steps": 4,
+ "sampler": "euler",
+ "scheduler": "simple",
+ "negative": "",
+ "same_seeds": true,
+ "prefix": "",
+ "models": {
+  "qwen": {
+   "ckpt": "-",
+   "cfg": 1.0
+  }
+ },
+ "batch_size": 3,
+ "concepts": {
+  "sympathy": {
+   "reference": "studio/characters/estela/picks-3/typewriter.png",
+   "text": "Make her expression false sympathy: head tilted a little, brows raised in concern, a soft closed-mouth smile, but cold, watching eyes. Keep her face, bone structure, lines, age, golden-blonde set hair, earrings, blue suit, the background and the loose 1950s gouache painting style with visible brushstrokes exactly the same. Do not make her younger. Change only the expression. No signature."
+  },
+  "sly": {
+   "reference": "studio/characters/estela/picks-3/typewriter.png",
+   "text": "Make her expression sly: one eyebrow raised, a small crooked closed-mouth smile, eyes glancing sideways. Keep her face, bone structure, lines, age, golden-blonde set hair, earrings, blue suit, the background and the loose 1950s gouache painting style with visible brushstrokes exactly the same. Do not make her younger. Change only the expression. No signature."
+  },
+  "fury": {
+   "reference": "studio/characters/estela/picks-3/typewriter.png",
+   "text": "Make her expression cold fury: brows drawn down hard, nostrils flared, lips pressed tight, eyes glaring. Keep her face, bone structure, lines, age, golden-blonde set hair, earrings, blue suit, the background and the loose 1950s gouache painting style with visible brushstrokes exactly the same. Do not make her younger. Change only the expression. No signature."
+  },
+  "shaken": {
+   "reference": "studio/characters/estela/picks-3/typewriter.png",
+   "text": "Make her expression shaken: eyes wide, brows raised, lips parted, as if she has just been found out. Keep her face, bone structure, lines, age, golden-blonde set hair, earrings, blue suit, the background and the loose 1950s gouache painting style with visible brushstrokes exactly the same. Do not make her younger. Change only the expression. No signature."
+  },
+  "typewriter": {
+   "reference": "studio/characters/estela/picks-3/typewriter.png",
+   "text": "Show this same woman at her desk at night, typing on a black 1950s typewriter, a lit cigarette between her lips, looking down at the page with a small cold smile, one desk lamp, a dark newspaper office behind her. Keep her face, bone structure, lines, age, golden-blonde set hair, earrings and blue suit exactly the same. Do not make her younger. Loose 1950s gouache painting style with visible brushstrokes, no signature, no readable text."
+  }
+ },
+ "note": "Expressions and the typewriter pose, from the picked face."
+}

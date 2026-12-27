@@ -1,0 +1,8294 @@
+{
+ "fighter": "cvsmature",
+ "draw": [
+  {
+   "sprite": "0-0",
+   "size": [
+    59,
+    103
+   ],
+   "axis": [
+    29,
+    98
+   ],
+   "why": [
+    "code",
+    "engine"
+   ],
+   "animations": [
+    0
+   ]
+  },
+  {
+   "sprite": "0-1",
+   "size": [
+    59,
+    103
+   ],
+   "axis": [
+    29,
+    98
+   ],
+   "why": [
+    "code",
+    "engine"
+   ],
+   "animations": [
+    0
+   ]
+  },
+  {
+   "sprite": "0-2",
+   "size": [
+    59,
+    104
+   ],
+   "axis": [
+    29,
+    99
+   ],
+   "why": [
+    "code",
+    "engine"
+   ],
+   "animations": [
+    0
+   ]
+  },
+  {
+   "sprite": "0-3",
+   "size": [
+    59,
+    106
+   ],
+   "axis": [
+    29,
+    101
+   ],
+   "why": [
+    "code",
+    "engine"
+   ],
+   "animations": [
+    0
+   ]
+  },
+  {
+   "sprite": "0-4",
+   "size": [
+    59,
+    105
+   ],
+   "axis": [
+    29,
+    100
+   ],
+   "why": [
+    "code",
+    "engine"
+   ],
+   "animations": [
+    0
+   ]
+  },
+  {
+   "sprite": "0-5",
+   "size": [
+    59,
+    105
+   ],
+   "axis": [
+    29,
+    100
+   ],
+   "why": [
+    "code",
+    "engine"
+   ],
+   "animations": [
+    0
+   ]
+  },
+  {
+   "sprite": "0-6",
+   "size": [
+    59,
+    105
+   ],
+   "axis": [
+    29,
+    100
+   ],
+   "why": [
+    "code",
+    "engine"
+   ],
+   "animations": [
+    0
+   ]
+  },
+  {
+   "sprite": "0-7",
+   "size": [
+    59,
+    105
+   ],
+   "axis": [
+    29,
+    100
+   ],
+   "why": [
+    "code",
+    "engine"
+   ],
+   "animations": [
+    0
+   ]
+  },
+  {
+   "sprite": "0-8",
+   "size": [
+    59,
+    104
+   ],
+   "axis": [
+    29,
+    99
+   ],
+   "why": [
+    "code",
+    "engine"
+   ],
+   "animations": [
+    0
+   ]
+  },
+  {
+   "sprite": "5-0",
+   "size": [
+    59,
+    104
+   ],
+   "axis": [
+    29,
+    99
+   ],
+   "why": [
+    "code",
+    "engine"
+   ],
+   "animations": [
+    5
+   ]
+  },
+  {
+   "sprite": "5-1",
+   "size": [
+    59,
+    104
+   ],
+   "axis": [
+    28,
+    99
+   ],
+   "why": [
+    "code",
+    "engine"
+   ],
+   "animations": [
+    5
+   ]
+  },
+  {
+   "sprite": "5-2",
+   "size": [
+    59,
+    103
+   ],
+   "axis": [
+    28,
+    98
+   ],
+   "why": [
+    "code",
+    "engine"
+   ],
+   "animations": [
+    5
+   ]
+  },
+  {
+   "sprite": "6-0",
+   "size": [
+    70,
+    65
+   ],
+   "axis": [
+    35,
+    59
+   ],
+   "why": [
+    "engine"
+   ],
+   "animations": [
+    6
+   ]
+  },
+  {
+   "sprite": "6-1",
+   "size": [
+    72,
+    65
+   ],
+   "axis": [
+    36,
+    58
+   ],
+   "why": [
+    "engine"
+   ],
+   "animations": [
+    6
+   ]
+  },
+  {
+   "sprite": "6-2",
+   "size": [
+    70,
+    64
+   ],
+   "axis": [
+    37,
+    56
+   ],
+   "why": [
+    "code",
+    "engine"
+   ],
+   "animations": [
+    6,
+    430
+   ]
+  },
+  {
+   "sprite": "10-0",
+   "size": [
+    63,
+    91
+   ],
+   "axis": [
+    33,
+    86
+   ],
+   "why": [
+    "code",
+    "code, by calculation",
+    "engine"
+   ],
+   "animations": [
+    10,
+    12,
+    40,
+    47,
+    50,
+    57,
+    100,
+    101,
+    102,
+    105,
+    106,
+    107,
+    800,
+    1305,
+    5120
+   ]
+  },
+  {
+   "sprite": "10-1",
+   "size": [
+    64,
+    68
+   ],
+   "axis": [
+    37,
+    61
+   ],
+   "why": [
+    "code",
+    "engine"
+   ],
+   "animations": [
+    10,
+    12,
+    47,
+    50,
+    57,
+    5120
+   ]
+  },
+  {
+   "sprite": "11-0",
+   "size": [
+    70,
+    64
+   ],
+   "axis": [
+    38,
+    56
+   ],
+   "why": [
+    "code",
+    "engine"
+   ],
+   "animations": [
+    11,
+    5120
+   ]
+  },
+  {
+   "sprite": "11-2",
+   "size": [
+    71,
+    66
+   ],
+   "axis": [
+    39,
+    58
+   ],
+   "why": [
+    "engine"
+   ],
+   "animations": [
+    5120
+   ]
+  },
+  {
+   "sprite": "20-0",
+   "size": [
+    60,
+    92
+   ],
+   "axis": [
+    30,
+    87
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    800,
+    901,
+    1500,
+    1510,
+    1520,
+    3000,
+    3010,
+    3020,
+    3100,
+    3110,
+    3120
+   ]
+  },
+  {
+   "sprite": "21-0",
+   "size": [
+    58,
+    106
+   ],
+   "axis": [
+    31,
+    101
+   ],
+   "why": [
+    "code",
+    "engine"
+   ],
+   "animations": [
+    20,
+    21
+   ]
+  },
+  {
+   "sprite": "21-1",
+   "size": [
+    49,
+    106
+   ],
+   "axis": [
+    27,
+    101
+   ],
+   "why": [
+    "code",
+    "engine"
+   ],
+   "animations": [
+    20,
+    21
+   ]
+  },
+  {
+   "sprite": "21-2",
+   "size": [
+    49,
+    105
+   ],
+   "axis": [
+    27,
+    100
+   ],
+   "why": [
+    "code",
+    "engine"
+   ],
+   "animations": [
+    20,
+    21
+   ]
+  },
+  {
+   "sprite": "21-3",
+   "size": [
+    49,
+    106
+   ],
+   "axis": [
+    28,
+    101
+   ],
+   "why": [
+    "code",
+    "engine"
+   ],
+   "animations": [
+    20,
+    21
+   ]
+  },
+  {
+   "sprite": "21-4",
+   "size": [
+    50,
+    105
+   ],
+   "axis": [
+    30,
+    100
+   ],
+   "why": [
+    "code",
+    "engine"
+   ],
+   "animations": [
+    20,
+    21
+   ]
+  },
+  {
+   "sprite": "21-5",
+   "size": [
+    49,
+    106
+   ],
+   "axis": [
+    28,
+    101
+   ],
+   "why": [
+    "code",
+    "engine"
+   ],
+   "animations": [
+    20,
+    21
+   ]
+  },
+  {
+   "sprite": "21-6",
+   "size": [
+    51,
+    105
+   ],
+   "axis": [
+    27,
+    100
+   ],
+   "why": [
+    "code",
+    "engine"
+   ],
+   "animations": [
+    20,
+    21
+   ]
+  },
+  {
+   "sprite": "21-7",
+   "size": [
+    52,
+    105
+   ],
+   "axis": [
+    29,
+    101
+   ],
+   "why": [
+    "code",
+    "engine"
+   ],
+   "animations": [
+    20,
+    21
+   ]
+  },
+  {
+   "sprite": "21-8",
+   "size": [
+    51,
+    106
+   ],
+   "axis": [
+    27,
+    101
+   ],
+   "why": [
+    "code",
+    "engine"
+   ],
+   "animations": [
+    20,
+    21
+   ]
+  },
+  {
+   "sprite": "21-9",
+   "size": [
+    55,
+    110
+   ],
+   "axis": [
+    29,
+    105
+   ],
+   "why": [
+    "code",
+    "engine"
+   ],
+   "animations": [
+    20,
+    21
+   ]
+  },
+  {
+   "sprite": "21-10",
+   "size": [
+    59,
+    107
+   ],
+   "axis": [
+    33,
+    102
+   ],
+   "why": [
+    "code",
+    "engine"
+   ],
+   "animations": [
+    20,
+    21
+   ]
+  },
+  {
+   "sprite": "21-11",
+   "size": [
+    56,
+    106
+   ],
+   "axis": [
+    32,
+    101
+   ],
+   "why": [
+    "code",
+    "engine"
+   ],
+   "animations": [
+    20,
+    21
+   ]
+  },
+  {
+   "sprite": "41-0",
+   "size": [
+    42,
+    115
+   ],
+   "axis": [
+    21,
+    113
+   ],
+   "why": [
+    "code",
+    "engine"
+   ],
+   "animations": [
+    41,
+    42,
+    43,
+    51,
+    52,
+    53
+   ]
+  },
+  {
+   "sprite": "41-1",
+   "size": [
+    42,
+    115
+   ],
+   "axis": [
+    21,
+    114
+   ],
+   "why": [
+    "code",
+    "engine"
+   ],
+   "animations": [
+    41,
+    42,
+    43,
+    51,
+    52,
+    53
+   ]
+  },
+  {
+   "sprite": "41-2",
+   "size": [
+    68,
+    92
+   ],
+   "axis": [
+    28,
+    114
+   ],
+   "why": [
+    "code",
+    "engine"
+   ],
+   "animations": [
+    41,
+    42,
+    43,
+    51,
+    52,
+    53
+   ]
+  },
+  {
+   "sprite": "41-3",
+   "size": [
+    78,
+    74
+   ],
+   "axis": [
+    30,
+    109
+   ],
+   "why": [
+    "code",
+    "engine"
+   ],
+   "animations": [
+    41,
+    42,
+    43,
+    51,
+    52,
+    53
+   ]
+  },
+  {
+   "sprite": "41-4",
+   "size": [
+    78,
+    67
+   ],
+   "axis": [
+    30,
+    111
+   ],
+   "why": [
+    "code",
+    "engine"
+   ],
+   "animations": [
+    41,
+    42,
+    43,
+    51,
+    52,
+    53
+   ]
+  },
+  {
+   "sprite": "44-0",
+   "size": [
+    76,
+    79
+   ],
+   "axis": [
+    31,
+    120
+   ],
+   "why": [
+    "code",
+    "engine"
+   ],
+   "animations": [
+    44,
+    45,
+    46,
+    54,
+    55,
+    56
+   ]
+  },
+  {
+   "sprite": "44-1",
+   "size": [
+    68,
+    106
+   ],
+   "axis": [
+    28,
+    128
+   ],
+   "why": [
+    "code",
+    "engine"
+   ],
+   "animations": [
+    44,
+    45,
+    46,
+    54,
+    55,
+    56
+   ]
+  },
+  {
+   "sprite": "44-2",
+   "size": [
+    64,
+    141
+   ],
+   "axis": [
+    24,
+    140
+   ],
+   "why": [
+    "code",
+    "engine"
+   ],
+   "animations": [
+    44,
+    45,
+    46,
+    54,
+    55,
+    56
+   ]
+  },
+  {
+   "sprite": "44-3",
+   "size": [
+    51,
+    146
+   ],
+   "axis": [
+    24,
+    144
+   ],
+   "why": [
+    "code",
+    "engine"
+   ],
+   "animations": [
+    44,
+    45,
+    46,
+    54,
+    55,
+    56,
+    600,
+    610,
+    620,
+    630,
+    640,
+    650,
+    4030,
+    5040,
+    5210
+   ]
+  },
+  {
+   "sprite": "44-4",
+   "size": [
+    41,
+    146
+   ],
+   "axis": [
+    21,
+    144
+   ],
+   "why": [
+    "code",
+    "engine"
+   ],
+   "animations": [
+    44,
+    45,
+    46,
+    54,
+    55,
+    56,
+    600,
+    610,
+    620,
+    630,
+    640,
+    650,
+    4030,
+    5040,
+    5210
+   ]
+  },
+  {
+   "sprite": "100-0",
+   "size": [
+    93,
+    69
+   ],
+   "axis": [
+    50,
+    65
+   ],
+   "why": [
+    "code",
+    "engine"
+   ],
+   "animations": [
+    100,
+    3000,
+    3010,
+    3020
+   ]
+  },
+  {
+   "sprite": "100-1",
+   "size": [
+    99,
+    70
+   ],
+   "axis": [
+    57,
+    65
+   ],
+   "why": [
+    "code",
+    "engine"
+   ],
+   "animations": [
+    100,
+    3000,
+    3010,
+    3020
+   ]
+  },
+  {
+   "sprite": "100-2",
+   "size": [
+    95,
+    66
+   ],
+   "axis": [
+    52,
+    63
+   ],
+   "why": [
+    "code",
+    "engine"
+   ],
+   "animations": [
+    100,
+    3000,
+    3010,
+    3020
+   ]
+  },
+  {
+   "sprite": "100-3",
+   "size": [
+    88,
+    69
+   ],
+   "axis": [
+    46,
+    66
+   ],
+   "why": [
+    "code",
+    "engine"
+   ],
+   "animations": [
+    100,
+    3000,
+    3010,
+    3020
+   ]
+  },
+  {
+   "sprite": "100-4",
+   "size": [
+    98,
+    70
+   ],
+   "axis": [
+    55,
+    67
+   ],
+   "why": [
+    "code",
+    "engine"
+   ],
+   "animations": [
+    100,
+    3000,
+    3010,
+    3020
+   ]
+  },
+  {
+   "sprite": "100-5",
+   "size": [
+    96,
+    70
+   ],
+   "axis": [
+    53,
+    66
+   ],
+   "why": [
+    "code",
+    "engine"
+   ],
+   "animations": [
+    100,
+    3000,
+    3010,
+    3020
+   ]
+  },
+  {
+   "sprite": "102-0",
+   "size": [
+    99,
+    84
+   ],
+   "axis": [
+    51,
+    78
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    102
+   ]
+  },
+  {
+   "sprite": "102-1",
+   "size": [
+    100,
+    70
+   ],
+   "axis": [
+    58,
+    77
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    102
+   ]
+  },
+  {
+   "sprite": "102-2",
+   "size": [
+    100,
+    78
+   ],
+   "axis": [
+    58,
+    77
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    102
+   ]
+  },
+  {
+   "sprite": "102-3",
+   "size": [
+    90,
+    82
+   ],
+   "axis": [
+    46,
+    76
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    103
+   ]
+  },
+  {
+   "sprite": "102-4",
+   "size": [
+    64,
+    91
+   ],
+   "axis": [
+    32,
+    86
+   ],
+   "why": [
+    "code",
+    "engine"
+   ],
+   "animations": [
+    103,
+    106
+   ]
+  },
+  {
+   "sprite": "102-5",
+   "size": [
+    62,
+    105
+   ],
+   "axis": [
+    31,
+    100
+   ],
+   "why": [
+    "code",
+    "engine"
+   ],
+   "animations": [
+    103,
+    106,
+    180
+   ]
+  },
+  {
+   "sprite": "105-0",
+   "size": [
+    73,
+    101
+   ],
+   "axis": [
+    24,
+    99
+   ],
+   "why": [
+    "code",
+    "code, by calculation",
+    "engine"
+   ],
+   "animations": [
+    105,
+    107
+   ]
+  },
+  {
+   "sprite": "105-1",
+   "size": [
+    76,
+    101
+   ],
+   "axis": [
+    24,
+    99
+   ],
+   "why": [
+    "code",
+    "code, by calculation",
+    "engine"
+   ],
+   "animations": [
+    105,
+    107
+   ]
+  },
+  {
+   "sprite": "120-0",
+   "size": [
+    68,
+    99
+   ],
+   "axis": [
+    38,
+    94
+   ],
+   "why": [
+    "code",
+    "engine"
+   ],
+   "animations": [
+    120,
+    140
+   ]
+  },
+  {
+   "sprite": "120-1",
+   "size": [
+    69,
+    98
+   ],
+   "axis": [
+    39,
+    93
+   ],
+   "why": [
+    "code",
+    "engine"
+   ],
+   "animations": [
+    130,
+    150,
+    4100,
+    5940,
+    5945
+   ]
+  },
+  {
+   "sprite": "121-0",
+   "size": [
+    73,
+    69
+   ],
+   "axis": [
+    42,
+    62
+   ],
+   "why": [
+    "engine"
+   ],
+   "animations": [
+    121,
+    141
+   ]
+  },
+  {
+   "sprite": "121-1",
+   "size": [
+    75,
+    67
+   ],
+   "axis": [
+    41,
+    61
+   ],
+   "why": [
+    "code",
+    "engine"
+   ],
+   "animations": [
+    131,
+    151,
+    4110
+   ]
+  },
+  {
+   "sprite": "122-0",
+   "size": [
+    80,
+    72
+   ],
+   "axis": [
+    35,
+    113
+   ],
+   "why": [
+    "code",
+    "engine"
+   ],
+   "animations": [
+    122,
+    142,
+    4020
+   ]
+  },
+  {
+   "sprite": "122-1",
+   "size": [
+    63,
+    73
+   ],
+   "axis": [
+    26,
+    112
+   ],
+   "why": [
+    "code",
+    "engine"
+   ],
+   "animations": [
+    132,
+    152,
+    4020,
+    4120
+   ]
+  },
+  {
+   "sprite": "190-0",
+   "size": [
+    33,
+    110
+   ],
+   "axis": [
+    14,
+    101
+   ],
+   "why": [
+    "code",
+    "engine"
+   ],
+   "animations": [
+    181
+   ]
+  },
+  {
+   "sprite": "190-1",
+   "size": [
+    33,
+    110
+   ],
+   "axis": [
+    14,
+    101
+   ],
+   "why": [
+    "code",
+    "engine"
+   ],
+   "animations": [
+    181,
+    190,
+    195
+   ]
+  },
+  {
+   "sprite": "190-2",
+   "size": [
+    33,
+    110
+   ],
+   "axis": [
+    14,
+    101
+   ],
+   "why": [
+    "code",
+    "engine"
+   ],
+   "animations": [
+    181,
+    190,
+    195
+   ]
+  },
+  {
+   "sprite": "190-3",
+   "size": [
+    33,
+    110
+   ],
+   "axis": [
+    14,
+    101
+   ],
+   "why": [
+    "code",
+    "engine"
+   ],
+   "animations": [
+    181,
+    190,
+    195
+   ]
+  },
+  {
+   "sprite": "190-4",
+   "size": [
+    34,
+    110
+   ],
+   "axis": [
+    15,
+    101
+   ],
+   "why": [
+    "code",
+    "engine"
+   ],
+   "animations": [
+    181,
+    190,
+    195
+   ]
+  },
+  {
+   "sprite": "190-5",
+   "size": [
+    36,
+    110
+   ],
+   "axis": [
+    15,
+    101
+   ],
+   "why": [
+    "code",
+    "engine"
+   ],
+   "animations": [
+    180,
+    181,
+    190,
+    195
+   ]
+  },
+  {
+   "sprite": "190-6",
+   "size": [
+    49,
+    97
+   ],
+   "axis": [
+    24,
+    89
+   ],
+   "why": [
+    "code",
+    "engine"
+   ],
+   "animations": [
+    180,
+    190
+   ]
+  },
+  {
+   "sprite": "190-7",
+   "size": [
+    81,
+    83
+   ],
+   "axis": [
+    55,
+    75
+   ],
+   "why": [
+    "code",
+    "engine"
+   ],
+   "animations": [
+    180,
+    190
+   ]
+  },
+  {
+   "sprite": "190-8",
+   "size": [
+    79,
+    75
+   ],
+   "axis": [
+    55,
+    66
+   ],
+   "why": [
+    "code",
+    "engine"
+   ],
+   "animations": [
+    180,
+    190
+   ]
+  },
+  {
+   "sprite": "190-9",
+   "size": [
+    65,
+    74
+   ],
+   "axis": [
+    49,
+    64
+   ],
+   "why": [
+    "code",
+    "engine"
+   ],
+   "animations": [
+    180,
+    190
+   ]
+  },
+  {
+   "sprite": "190-10",
+   "size": [
+    63,
+    73
+   ],
+   "axis": [
+    49,
+    62
+   ],
+   "why": [
+    "code",
+    "engine"
+   ],
+   "animations": [
+    180,
+    190
+   ]
+  },
+  {
+   "sprite": "190-11",
+   "size": [
+    60,
+    73
+   ],
+   "axis": [
+    48,
+    61
+   ],
+   "why": [
+    "code",
+    "engine"
+   ],
+   "animations": [
+    180,
+    190,
+    1001
+   ]
+  },
+  {
+   "sprite": "190-12",
+   "size": [
+    58,
+    71
+   ],
+   "axis": [
+    47,
+    61
+   ],
+   "why": [
+    "code",
+    "engine"
+   ],
+   "animations": [
+    180
+   ]
+  },
+  {
+   "sprite": "191-0",
+   "size": [
+    50,
+    107
+   ],
+   "axis": [
+    -13,
+    100
+   ],
+   "why": [
+    "code, by calculation"
+   ],
+   "animations": [
+    191
+   ]
+  },
+  {
+   "sprite": "191-2",
+   "size": [
+    46,
+    107
+   ],
+   "axis": [
+    -13,
+    100
+   ],
+   "why": [
+    "code, by calculation"
+   ],
+   "animations": [
+    191
+   ]
+  },
+  {
+   "sprite": "191-3",
+   "size": [
+    54,
+    106
+   ],
+   "axis": [
+    -2,
+    100
+   ],
+   "why": [
+    "code, by calculation"
+   ],
+   "animations": [
+    191
+   ]
+  },
+  {
+   "sprite": "200-0",
+   "size": [
+    69,
+    107
+   ],
+   "axis": [
+    28,
+    102
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    200
+   ]
+  },
+  {
+   "sprite": "200-1",
+   "size": [
+    96,
+    104
+   ],
+   "axis": [
+    28,
+    99
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    200
+   ]
+  },
+  {
+   "sprite": "200-2",
+   "size": [
+    93,
+    104
+   ],
+   "axis": [
+    28,
+    99
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    200
+   ]
+  },
+  {
+   "sprite": "200-3",
+   "size": [
+    68,
+    104
+   ],
+   "axis": [
+    28,
+    99
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    200,
+    201,
+    850,
+    860,
+    870,
+    1001,
+    1700,
+    1710,
+    1720,
+    1750,
+    3100,
+    3110,
+    3120
+   ]
+  },
+  {
+   "sprite": "201-0",
+   "size": [
+    69,
+    104
+   ],
+   "axis": [
+    28,
+    99
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    201
+   ]
+  },
+  {
+   "sprite": "201-1",
+   "size": [
+    69,
+    104
+   ],
+   "axis": [
+    28,
+    99
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    201
+   ]
+  },
+  {
+   "sprite": "201-2",
+   "size": [
+    69,
+    104
+   ],
+   "axis": [
+    28,
+    99
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    201
+   ]
+  },
+  {
+   "sprite": "210-0",
+   "size": [
+    70,
+    100
+   ],
+   "axis": [
+    28,
+    97
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    210
+   ]
+  },
+  {
+   "sprite": "210-1",
+   "size": [
+    70,
+    100
+   ],
+   "axis": [
+    28,
+    97
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    210
+   ]
+  },
+  {
+   "sprite": "210-2",
+   "size": [
+    70,
+    101
+   ],
+   "axis": [
+    28,
+    98
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    210,
+    1201,
+    3004,
+    3014
+   ]
+  },
+  {
+   "sprite": "210-3",
+   "size": [
+    123,
+    97
+   ],
+   "axis": [
+    27,
+    94
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    210,
+    1201,
+    3004,
+    3014
+   ]
+  },
+  {
+   "sprite": "210-4",
+   "size": [
+    120,
+    97
+   ],
+   "axis": [
+    27,
+    94
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    210,
+    1201,
+    3004,
+    3014
+   ]
+  },
+  {
+   "sprite": "210-5",
+   "size": [
+    120,
+    97
+   ],
+   "axis": [
+    27,
+    94
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    210,
+    1201,
+    3004,
+    3014
+   ]
+  },
+  {
+   "sprite": "210-6",
+   "size": [
+    103,
+    96
+   ],
+   "axis": [
+    27,
+    93
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    210,
+    1201,
+    3004,
+    3014
+   ]
+  },
+  {
+   "sprite": "210-7",
+   "size": [
+    69,
+    99
+   ],
+   "axis": [
+    27,
+    96
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    210,
+    1201,
+    3004,
+    3014
+   ]
+  },
+  {
+   "sprite": "210-8",
+   "size": [
+    69,
+    104
+   ],
+   "axis": [
+    28,
+    99
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    210,
+    211,
+    221,
+    1101,
+    1201,
+    3004,
+    3014
+   ]
+  },
+  {
+   "sprite": "211-0",
+   "size": [
+    63,
+    101
+   ],
+   "axis": [
+    26,
+    98
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    211
+   ]
+  },
+  {
+   "sprite": "211-1",
+   "size": [
+    64,
+    101
+   ],
+   "axis": [
+    26,
+    98
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    211
+   ]
+  },
+  {
+   "sprite": "211-2",
+   "size": [
+    73,
+    100
+   ],
+   "axis": [
+    26,
+    97
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    211
+   ]
+  },
+  {
+   "sprite": "211-3",
+   "size": [
+    72,
+    100
+   ],
+   "axis": [
+    27,
+    97
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    211
+   ]
+  },
+  {
+   "sprite": "211-4",
+   "size": [
+    72,
+    100
+   ],
+   "axis": [
+    27,
+    97
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    211
+   ]
+  },
+  {
+   "sprite": "211-5",
+   "size": [
+    67,
+    100
+   ],
+   "axis": [
+    26,
+    97
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    211
+   ]
+  },
+  {
+   "sprite": "220-0",
+   "size": [
+    70,
+    101
+   ],
+   "axis": [
+    38,
+    98
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    220
+   ]
+  },
+  {
+   "sprite": "220-1",
+   "size": [
+    69,
+    105
+   ],
+   "axis": [
+    38,
+    102
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    220
+   ]
+  },
+  {
+   "sprite": "220-2",
+   "size": [
+    82,
+    112
+   ],
+   "axis": [
+    51,
+    107
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    220,
+    3014
+   ]
+  },
+  {
+   "sprite": "220-3",
+   "size": [
+    78,
+    95
+   ],
+   "axis": [
+    46,
+    90
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    220,
+    3014
+   ]
+  },
+  {
+   "sprite": "220-4",
+   "size": [
+    90,
+    84
+   ],
+   "axis": [
+    42,
+    80
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    220,
+    3014
+   ]
+  },
+  {
+   "sprite": "220-5",
+   "size": [
+    107,
+    87
+   ],
+   "axis": [
+    12,
+    84
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    220
+   ]
+  },
+  {
+   "sprite": "220-6",
+   "size": [
+    116,
+    87
+   ],
+   "axis": [
+    0,
+    82
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    220
+   ]
+  },
+  {
+   "sprite": "220-7",
+   "size": [
+    108,
+    87
+   ],
+   "axis": [
+    -2,
+    84
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    220
+   ]
+  },
+  {
+   "sprite": "220-8",
+   "size": [
+    103,
+    87
+   ],
+   "axis": [
+    -6,
+    84
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    220
+   ]
+  },
+  {
+   "sprite": "220-9",
+   "size": [
+    92,
+    87
+   ],
+   "axis": [
+    -6,
+    84
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    220
+   ]
+  },
+  {
+   "sprite": "220-10",
+   "size": [
+    61,
+    100
+   ],
+   "axis": [
+    -7,
+    97
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    220
+   ]
+  },
+  {
+   "sprite": "220-11",
+   "size": [
+    41,
+    103
+   ],
+   "axis": [
+    2,
+    98
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    220
+   ]
+  },
+  {
+   "sprite": "220-12",
+   "size": [
+    71,
+    104
+   ],
+   "axis": [
+    28,
+    99
+   ],
+   "why": [
+    "code",
+    "code, by calculation"
+   ],
+   "animations": [
+    191,
+    220,
+    240,
+    241,
+    250,
+    251,
+    900,
+    910,
+    911,
+    1100
+   ]
+  },
+  {
+   "sprite": "220-13",
+   "size": [
+    60,
+    105
+   ],
+   "axis": [
+    29,
+    100
+   ],
+   "why": [
+    "code",
+    "code, by calculation",
+    "engine"
+   ],
+   "animations": [
+    191,
+    211,
+    220,
+    830,
+    851,
+    860,
+    900,
+    901,
+    910,
+    911,
+    1001,
+    1101,
+    1201,
+    3100,
+    3110,
+    3120,
+    5200
+   ]
+  },
+  {
+   "sprite": "220-14",
+   "size": [
+    60,
+    105
+   ],
+   "axis": [
+    29,
+    99
+   ],
+   "why": [
+    "code",
+    "code, by calculation",
+    "engine"
+   ],
+   "animations": [
+    191,
+    211,
+    220,
+    230,
+    851,
+    900,
+    901,
+    910,
+    911,
+    1001,
+    1101,
+    1201,
+    1521,
+    1700,
+    1710,
+    1720,
+    1750,
+    3100,
+    3110,
+    3120,
+    5200
+   ]
+  },
+  {
+   "sprite": "221-0",
+   "size": [
+    77,
+    94
+   ],
+   "axis": [
+    31,
+    90
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    221
+   ]
+  },
+  {
+   "sprite": "221-1",
+   "size": [
+    79,
+    92
+   ],
+   "axis": [
+    30,
+    87
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    221
+   ]
+  },
+  {
+   "sprite": "221-2",
+   "size": [
+    78,
+    98
+   ],
+   "axis": [
+    27,
+    93
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    221
+   ]
+  },
+  {
+   "sprite": "221-3",
+   "size": [
+    78,
+    98
+   ],
+   "axis": [
+    28,
+    93
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    221
+   ]
+  },
+  {
+   "sprite": "221-4",
+   "size": [
+    88,
+    98
+   ],
+   "axis": [
+    28,
+    93
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    221
+   ]
+  },
+  {
+   "sprite": "221-5",
+   "size": [
+    87,
+    98
+   ],
+   "axis": [
+    28,
+    93
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    221
+   ]
+  },
+  {
+   "sprite": "221-6",
+   "size": [
+    84,
+    100
+   ],
+   "axis": [
+    28,
+    95
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    221
+   ]
+  },
+  {
+   "sprite": "230-0",
+   "size": [
+    67,
+    102
+   ],
+   "axis": [
+    45,
+    99
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    230
+   ]
+  },
+  {
+   "sprite": "230-1",
+   "size": [
+    87,
+    117
+   ],
+   "axis": [
+    47,
+    114
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    230
+   ]
+  },
+  {
+   "sprite": "230-2",
+   "size": [
+    81,
+    117
+   ],
+   "axis": [
+    44,
+    113
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    230
+   ]
+  },
+  {
+   "sprite": "230-3",
+   "size": [
+    73,
+    102
+   ],
+   "axis": [
+    50,
+    99
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    230
+   ]
+  },
+  {
+   "sprite": "230-4",
+   "size": [
+    74,
+    105
+   ],
+   "axis": [
+    56,
+    102
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    230
+   ]
+  },
+  {
+   "sprite": "230-5",
+   "size": [
+    114,
+    117
+   ],
+   "axis": [
+    56,
+    114
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    230
+   ]
+  },
+  {
+   "sprite": "230-6",
+   "size": [
+    111,
+    119
+   ],
+   "axis": [
+    56,
+    116
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    230
+   ]
+  },
+  {
+   "sprite": "230-7",
+   "size": [
+    89,
+    117
+   ],
+   "axis": [
+    62,
+    114
+   ],
+   "why": [
+    "code",
+    "code, by calculation"
+   ],
+   "animations": [
+    230,
+    1521
+   ]
+  },
+  {
+   "sprite": "230-8",
+   "size": [
+    80,
+    119
+   ],
+   "axis": [
+    53,
+    115
+   ],
+   "why": [
+    "code",
+    "code, by calculation"
+   ],
+   "animations": [
+    230,
+    1521
+   ]
+  },
+  {
+   "sprite": "230-9",
+   "size": [
+    61,
+    105
+   ],
+   "axis": [
+    36,
+    102
+   ],
+   "why": [
+    "code",
+    "code, by calculation"
+   ],
+   "animations": [
+    230,
+    1521
+   ]
+  },
+  {
+   "sprite": "230-10",
+   "size": [
+    61,
+    105
+   ],
+   "axis": [
+    31,
+    100
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    230
+   ]
+  },
+  {
+   "sprite": "240-0",
+   "size": [
+    59,
+    103
+   ],
+   "axis": [
+    25,
+    98
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    240
+   ]
+  },
+  {
+   "sprite": "240-1",
+   "size": [
+    62,
+    101
+   ],
+   "axis": [
+    5,
+    96
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    240
+   ]
+  },
+  {
+   "sprite": "240-2",
+   "size": [
+    109,
+    103
+   ],
+   "axis": [
+    -1,
+    98
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    240
+   ]
+  },
+  {
+   "sprite": "240-3",
+   "size": [
+    105,
+    103
+   ],
+   "axis": [
+    -2,
+    98
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    240
+   ]
+  },
+  {
+   "sprite": "240-4",
+   "size": [
+    98,
+    104
+   ],
+   "axis": [
+    -5,
+    99
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    240
+   ]
+  },
+  {
+   "sprite": "240-5",
+   "size": [
+    75,
+    105
+   ],
+   "axis": [
+    -6,
+    100
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    240
+   ]
+  },
+  {
+   "sprite": "240-6",
+   "size": [
+    42,
+    104
+   ],
+   "axis": [
+    0,
+    99
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    240,
+    241
+   ]
+  },
+  {
+   "sprite": "241-1",
+   "size": [
+    77,
+    110
+   ],
+   "axis": [
+    10,
+    105
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    241
+   ]
+  },
+  {
+   "sprite": "241-2",
+   "size": [
+    72,
+    107
+   ],
+   "axis": [
+    5,
+    102
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    241
+   ]
+  },
+  {
+   "sprite": "241-3",
+   "size": [
+    65,
+    105
+   ],
+   "axis": [
+    2,
+    100
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    241
+   ]
+  },
+  {
+   "sprite": "250-0",
+   "size": [
+    82,
+    104
+   ],
+   "axis": [
+    25,
+    99
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    250
+   ]
+  },
+  {
+   "sprite": "250-1",
+   "size": [
+    71,
+    104
+   ],
+   "axis": [
+    18,
+    99
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    250
+   ]
+  },
+  {
+   "sprite": "250-2",
+   "size": [
+    111,
+    106
+   ],
+   "axis": [
+    14,
+    101
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    250
+   ]
+  },
+  {
+   "sprite": "250-3",
+   "size": [
+    100,
+    106
+   ],
+   "axis": [
+    8,
+    101
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    250
+   ]
+  },
+  {
+   "sprite": "250-4",
+   "size": [
+    76,
+    105
+   ],
+   "axis": [
+    0,
+    100
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    250
+   ]
+  },
+  {
+   "sprite": "250-5",
+   "size": [
+    74,
+    105
+   ],
+   "axis": [
+    -5,
+    100
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    250
+   ]
+  },
+  {
+   "sprite": "250-6",
+   "size": [
+    67,
+    103
+   ],
+   "axis": [
+    4,
+    98
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    250
+   ]
+  },
+  {
+   "sprite": "251-0",
+   "size": [
+    68,
+    107
+   ],
+   "axis": [
+    25,
+    102
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    251
+   ]
+  },
+  {
+   "sprite": "251-2",
+   "size": [
+    64,
+    138
+   ],
+   "axis": [
+    3,
+    133
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    251
+   ]
+  },
+  {
+   "sprite": "251-3",
+   "size": [
+    83,
+    138
+   ],
+   "axis": [
+    4,
+    133
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    251
+   ]
+  },
+  {
+   "sprite": "251-4",
+   "size": [
+    74,
+    134
+   ],
+   "axis": [
+    -2,
+    129
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    251
+   ]
+  },
+  {
+   "sprite": "251-5",
+   "size": [
+    97,
+    101
+   ],
+   "axis": [
+    3,
+    96
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    251
+   ]
+  },
+  {
+   "sprite": "251-6",
+   "size": [
+    57,
+    104
+   ],
+   "axis": [
+    9,
+    99
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    251
+   ]
+  },
+  {
+   "sprite": "251-7",
+   "size": [
+    56,
+    103
+   ],
+   "axis": [
+    14,
+    98
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    251
+   ]
+  },
+  {
+   "sprite": "251-8",
+   "size": [
+    61,
+    104
+   ],
+   "axis": [
+    18,
+    99
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    251
+   ]
+  },
+  {
+   "sprite": "400-0",
+   "size": [
+    76,
+    76
+   ],
+   "axis": [
+    31,
+    73
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    400
+   ]
+  },
+  {
+   "sprite": "400-1",
+   "size": [
+    103,
+    73
+   ],
+   "axis": [
+    35,
+    70
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    400
+   ]
+  },
+  {
+   "sprite": "400-2",
+   "size": [
+    100,
+    73
+   ],
+   "axis": [
+    34,
+    70
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    400
+   ]
+  },
+  {
+   "sprite": "400-3",
+   "size": [
+    80,
+    73
+   ],
+   "axis": [
+    31,
+    70
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    400
+   ]
+  },
+  {
+   "sprite": "410-0",
+   "size": [
+    74,
+    66
+   ],
+   "axis": [
+    48,
+    61
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    410
+   ]
+  },
+  {
+   "sprite": "410-1",
+   "size": [
+    70,
+    66
+   ],
+   "axis": [
+    46,
+    60
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    410
+   ]
+  },
+  {
+   "sprite": "410-2",
+   "size": [
+    132,
+    52
+   ],
+   "axis": [
+    43,
+    45
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    410
+   ]
+  },
+  {
+   "sprite": "410-3",
+   "size": [
+    120,
+    51
+   ],
+   "axis": [
+    41,
+    42
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    410
+   ]
+  },
+  {
+   "sprite": "410-4",
+   "size": [
+    80,
+    48
+   ],
+   "axis": [
+    34,
+    37
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    410
+   ]
+  },
+  {
+   "sprite": "410-5",
+   "size": [
+    53,
+    52
+   ],
+   "axis": [
+    22,
+    46
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    410
+   ]
+  },
+  {
+   "sprite": "410-6",
+   "size": [
+    56,
+    60
+   ],
+   "axis": [
+    29,
+    52
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    410
+   ]
+  },
+  {
+   "sprite": "410-7",
+   "size": [
+    69,
+    65
+   ],
+   "axis": [
+    37,
+    58
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    410,
+    440
+   ]
+  },
+  {
+   "sprite": "420-0",
+   "size": [
+    77,
+    78
+   ],
+   "axis": [
+    33,
+    74
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    420
+   ]
+  },
+  {
+   "sprite": "420-1",
+   "size": [
+    79,
+    85
+   ],
+   "axis": [
+    31,
+    81
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    420
+   ]
+  },
+  {
+   "sprite": "420-2",
+   "size": [
+    79,
+    69
+   ],
+   "axis": [
+    30,
+    65
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    420
+   ]
+  },
+  {
+   "sprite": "420-3",
+   "size": [
+    86,
+    79
+   ],
+   "axis": [
+    25,
+    75
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    420
+   ]
+  },
+  {
+   "sprite": "420-4",
+   "size": [
+    45,
+    140
+   ],
+   "axis": [
+    -3,
+    134
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    420
+   ]
+  },
+  {
+   "sprite": "420-5",
+   "size": [
+    45,
+    137
+   ],
+   "axis": [
+    -5,
+    131
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    420
+   ]
+  },
+  {
+   "sprite": "420-6",
+   "size": [
+    47,
+    137
+   ],
+   "axis": [
+    -5,
+    131
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    420
+   ]
+  },
+  {
+   "sprite": "420-7",
+   "size": [
+    50,
+    130
+   ],
+   "axis": [
+    -4,
+    127
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    420
+   ]
+  },
+  {
+   "sprite": "420-8",
+   "size": [
+    65,
+    119
+   ],
+   "axis": [
+    6,
+    115
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    420
+   ]
+  },
+  {
+   "sprite": "420-9",
+   "size": [
+    69,
+    64
+   ],
+   "axis": [
+    19,
+    60
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    420
+   ]
+  },
+  {
+   "sprite": "430-0",
+   "size": [
+    78,
+    65
+   ],
+   "axis": [
+    44,
+    59
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    430
+   ]
+  },
+  {
+   "sprite": "430-1",
+   "size": [
+    106,
+    63
+   ],
+   "axis": [
+    44,
+    57
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    430
+   ]
+  },
+  {
+   "sprite": "430-2",
+   "size": [
+    104,
+    65
+   ],
+   "axis": [
+    44,
+    59
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    430
+   ]
+  },
+  {
+   "sprite": "430-3",
+   "size": [
+    81,
+    65
+   ],
+   "axis": [
+    44,
+    59
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    430
+   ]
+  },
+  {
+   "sprite": "430-4",
+   "size": [
+    72,
+    65
+   ],
+   "axis": [
+    37,
+    58
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    430
+   ]
+  },
+  {
+   "sprite": "440-0",
+   "size": [
+    69,
+    65
+   ],
+   "axis": [
+    38,
+    58
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    440
+   ]
+  },
+  {
+   "sprite": "440-1",
+   "size": [
+    71,
+    65
+   ],
+   "axis": [
+    37,
+    57
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    440
+   ]
+  },
+  {
+   "sprite": "440-2",
+   "size": [
+    114,
+    77
+   ],
+   "axis": [
+    35,
+    69
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    440
+   ]
+  },
+  {
+   "sprite": "440-3",
+   "size": [
+    110,
+    80
+   ],
+   "axis": [
+    36,
+    72
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    440
+   ]
+  },
+  {
+   "sprite": "440-4",
+   "size": [
+    110,
+    80
+   ],
+   "axis": [
+    36,
+    72
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    440
+   ]
+  },
+  {
+   "sprite": "440-5",
+   "size": [
+    88,
+    79
+   ],
+   "axis": [
+    31,
+    71
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    440
+   ]
+  },
+  {
+   "sprite": "440-6",
+   "size": [
+    73,
+    65
+   ],
+   "axis": [
+    36,
+    59
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    440
+   ]
+  },
+  {
+   "sprite": "450-0",
+   "size": [
+    71,
+    63
+   ],
+   "axis": [
+    35,
+    55
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    450
+   ]
+  },
+  {
+   "sprite": "450-1",
+   "size": [
+    72,
+    65
+   ],
+   "axis": [
+    28,
+    57
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    450
+   ]
+  },
+  {
+   "sprite": "450-2",
+   "size": [
+    117,
+    58
+   ],
+   "axis": [
+    22,
+    56
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    450
+   ]
+  },
+  {
+   "sprite": "450-3",
+   "size": [
+    105,
+    58
+   ],
+   "axis": [
+    21,
+    56
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    450
+   ]
+  },
+  {
+   "sprite": "450-4",
+   "size": [
+    91,
+    56
+   ],
+   "axis": [
+    37,
+    54
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    450
+   ]
+  },
+  {
+   "sprite": "450-5",
+   "size": [
+    88,
+    54
+   ],
+   "axis": [
+    49,
+    52
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    450
+   ]
+  },
+  {
+   "sprite": "450-6",
+   "size": [
+    72,
+    56
+   ],
+   "axis": [
+    43,
+    53
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    450
+   ]
+  },
+  {
+   "sprite": "450-7",
+   "size": [
+    76,
+    53
+   ],
+   "axis": [
+    46,
+    50
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    450
+   ]
+  },
+  {
+   "sprite": "450-8",
+   "size": [
+    77,
+    57
+   ],
+   "axis": [
+    47,
+    52
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    450
+   ]
+  },
+  {
+   "sprite": "600-0",
+   "size": [
+    66,
+    83
+   ],
+   "axis": [
+    34,
+    107
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    600,
+    610,
+    875
+   ]
+  },
+  {
+   "sprite": "600-1",
+   "size": [
+    99,
+    104
+   ],
+   "axis": [
+    32,
+    107
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    600,
+    610
+   ]
+  },
+  {
+   "sprite": "600-2",
+   "size": [
+    101,
+    101
+   ],
+   "axis": [
+    36,
+    106
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    600,
+    610
+   ]
+  },
+  {
+   "sprite": "600-3",
+   "size": [
+    102,
+    102
+   ],
+   "axis": [
+    37,
+    107
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    600,
+    610
+   ]
+  },
+  {
+   "sprite": "600-4",
+   "size": [
+    94,
+    105
+   ],
+   "axis": [
+    42,
+    106
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    600,
+    610
+   ]
+  },
+  {
+   "sprite": "620-0",
+   "size": [
+    70,
+    102
+   ],
+   "axis": [
+    29,
+    114
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    620
+   ]
+  },
+  {
+   "sprite": "620-1",
+   "size": [
+    65,
+    101
+   ],
+   "axis": [
+    34,
+    114
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    620
+   ]
+  },
+  {
+   "sprite": "620-2",
+   "size": [
+    107,
+    90
+   ],
+   "axis": [
+    51,
+    103
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    620
+   ]
+  },
+  {
+   "sprite": "620-3",
+   "size": [
+    107,
+    89
+   ],
+   "axis": [
+    49,
+    103
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    620
+   ]
+  },
+  {
+   "sprite": "620-4",
+   "size": [
+    103,
+    91
+   ],
+   "axis": [
+    47,
+    104
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    620
+   ]
+  },
+  {
+   "sprite": "620-5",
+   "size": [
+    96,
+    98
+   ],
+   "axis": [
+    46,
+    104
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    620
+   ]
+  },
+  {
+   "sprite": "630-0",
+   "size": [
+    62,
+    94
+   ],
+   "axis": [
+    29,
+    107
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    630
+   ]
+  },
+  {
+   "sprite": "630-1",
+   "size": [
+    88,
+    105
+   ],
+   "axis": [
+    34,
+    116
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    630
+   ]
+  },
+  {
+   "sprite": "630-2",
+   "size": [
+    88,
+    100
+   ],
+   "axis": [
+    35,
+    113
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    630
+   ]
+  },
+  {
+   "sprite": "630-3",
+   "size": [
+    86,
+    100
+   ],
+   "axis": [
+    33,
+    113
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    630
+   ]
+  },
+  {
+   "sprite": "630-4",
+   "size": [
+    73,
+    126
+   ],
+   "axis": [
+    29,
+    128
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    630,
+    640,
+    650
+   ]
+  },
+  {
+   "sprite": "640-0",
+   "size": [
+    64,
+    76
+   ],
+   "axis": [
+    30,
+    107
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    640,
+    650
+   ]
+  },
+  {
+   "sprite": "640-1",
+   "size": [
+    63,
+    81
+   ],
+   "axis": [
+    35,
+    111
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    640,
+    650
+   ]
+  },
+  {
+   "sprite": "640-2",
+   "size": [
+    111,
+    77
+   ],
+   "axis": [
+    35,
+    117
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    640
+   ]
+  },
+  {
+   "sprite": "640-3",
+   "size": [
+    103,
+    72
+   ],
+   "axis": [
+    39,
+    112
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    640
+   ]
+  },
+  {
+   "sprite": "640-4",
+   "size": [
+    94,
+    79
+   ],
+   "axis": [
+    44,
+    114
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    640
+   ]
+  },
+  {
+   "sprite": "640-5",
+   "size": [
+    77,
+    105
+   ],
+   "axis": [
+    28,
+    120
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    640,
+    650
+   ]
+  },
+  {
+   "sprite": "650-0",
+   "size": [
+    114,
+    99
+   ],
+   "axis": [
+    34,
+    120
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    650
+   ]
+  },
+  {
+   "sprite": "650-1",
+   "size": [
+    111,
+    99
+   ],
+   "axis": [
+    34,
+    120
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    650
+   ]
+  },
+  {
+   "sprite": "650-2",
+   "size": [
+    112,
+    96
+   ],
+   "axis": [
+    36,
+    118
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    650
+   ]
+  },
+  {
+   "sprite": "800-0",
+   "size": [
+    90,
+    66
+   ],
+   "axis": [
+    40,
+    61
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    800
+   ]
+  },
+  {
+   "sprite": "800-1",
+   "size": [
+    74,
+    73
+   ],
+   "axis": [
+    36,
+    68
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    800
+   ]
+  },
+  {
+   "sprite": "800-2",
+   "size": [
+    56,
+    74
+   ],
+   "axis": [
+    27,
+    68
+   ],
+   "why": [
+    "code",
+    "engine"
+   ],
+   "animations": [
+    800,
+    5200
+   ]
+  },
+  {
+   "sprite": "800-3",
+   "size": [
+    58,
+    64
+   ],
+   "axis": [
+    18,
+    58
+   ],
+   "why": [
+    "code",
+    "engine"
+   ],
+   "animations": [
+    800,
+    5200
+   ]
+  },
+  {
+   "sprite": "800-4",
+   "size": [
+    63,
+    46
+   ],
+   "axis": [
+    17,
+    40
+   ],
+   "why": [
+    "code",
+    "engine"
+   ],
+   "animations": [
+    800,
+    5200
+   ]
+  },
+  {
+   "sprite": "800-5",
+   "size": [
+    62,
+    55
+   ],
+   "axis": [
+    27,
+    46
+   ],
+   "why": [
+    "code",
+    "engine"
+   ],
+   "animations": [
+    800,
+    5200
+   ]
+  },
+  {
+   "sprite": "800-6",
+   "size": [
+    68,
+    67
+   ],
+   "axis": [
+    37,
+    60
+   ],
+   "why": [
+    "code",
+    "engine"
+   ],
+   "animations": [
+    800,
+    5200
+   ]
+  },
+  {
+   "sprite": "830-0",
+   "size": [
+    62,
+    102
+   ],
+   "axis": [
+    46,
+    99
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    830
+   ]
+  },
+  {
+   "sprite": "830-1",
+   "size": [
+    53,
+    104
+   ],
+   "axis": [
+    41,
+    101
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    830
+   ]
+  },
+  {
+   "sprite": "830-2",
+   "size": [
+    49,
+    104
+   ],
+   "axis": [
+    38,
+    101
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    830
+   ]
+  },
+  {
+   "sprite": "830-3",
+   "size": [
+    53,
+    103
+   ],
+   "axis": [
+    41,
+    100
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    830
+   ]
+  },
+  {
+   "sprite": "830-4",
+   "size": [
+    63,
+    104
+   ],
+   "axis": [
+    39,
+    99
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    830
+   ]
+  },
+  {
+   "sprite": "850-0",
+   "size": [
+    69,
+    97
+   ],
+   "axis": [
+    29,
+    92
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    850,
+    860,
+    870
+   ]
+  },
+  {
+   "sprite": "850-1",
+   "size": [
+    69,
+    93
+   ],
+   "axis": [
+    29,
+    88
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    850,
+    860,
+    870
+   ]
+  },
+  {
+   "sprite": "850-2",
+   "size": [
+    69,
+    92
+   ],
+   "axis": [
+    29,
+    87
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    850,
+    860,
+    870
+   ]
+  },
+  {
+   "sprite": "850-3",
+   "size": [
+    69,
+    97
+   ],
+   "axis": [
+    29,
+    92
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    851,
+    860
+   ]
+  },
+  {
+   "sprite": "900-0",
+   "size": [
+    59,
+    103
+   ],
+   "axis": [
+    28,
+    100
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    900,
+    910,
+    1500,
+    1510,
+    1520
+   ]
+  },
+  {
+   "sprite": "900-1",
+   "size": [
+    81,
+    97
+   ],
+   "axis": [
+    28,
+    94
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    900,
+    910,
+    1500,
+    1510,
+    1520
+   ]
+  },
+  {
+   "sprite": "900-2",
+   "size": [
+    83,
+    92
+   ],
+   "axis": [
+    29,
+    89
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    900,
+    910
+   ]
+  },
+  {
+   "sprite": "901-0",
+   "size": [
+    81,
+    105
+   ],
+   "axis": [
+    40,
+    99
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    901,
+    1500,
+    1510,
+    1520
+   ]
+  },
+  {
+   "sprite": "901-1",
+   "size": [
+    67,
+    105
+   ],
+   "axis": [
+    32,
+    103
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    901,
+    1500,
+    1510,
+    1520,
+    3100,
+    3110,
+    3120
+   ]
+  },
+  {
+   "sprite": "901-2",
+   "size": [
+    65,
+    106
+   ],
+   "axis": [
+    31,
+    104
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    901,
+    1500,
+    1510,
+    1520,
+    3100,
+    3110,
+    3120
+   ]
+  },
+  {
+   "sprite": "901-3",
+   "size": [
+    96,
+    93
+   ],
+   "axis": [
+    48,
+    90
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    901,
+    1500,
+    1510,
+    1520,
+    3100,
+    3110,
+    3120
+   ]
+  },
+  {
+   "sprite": "901-4",
+   "size": [
+    82,
+    61
+   ],
+   "axis": [
+    50,
+    58
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    901,
+    1500,
+    1510,
+    1520,
+    3100,
+    3110,
+    3120
+   ]
+  },
+  {
+   "sprite": "901-5",
+   "size": [
+    83,
+    93
+   ],
+   "axis": [
+    53,
+    90
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    901,
+    1500,
+    1510,
+    1520,
+    3100,
+    3110,
+    3120
+   ]
+  },
+  {
+   "sprite": "901-6",
+   "size": [
+    81,
+    88
+   ],
+   "axis": [
+    51,
+    85
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    901,
+    3100,
+    3110,
+    3120
+   ]
+  },
+  {
+   "sprite": "901-7",
+   "size": [
+    81,
+    87
+   ],
+   "axis": [
+    51,
+    85
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    901,
+    3100,
+    3110,
+    3120
+   ]
+  },
+  {
+   "sprite": "901-8",
+   "size": [
+    78,
+    76
+   ],
+   "axis": [
+    48,
+    73
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    901,
+    3100,
+    3110,
+    3120
+   ]
+  },
+  {
+   "sprite": "911-0",
+   "size": [
+    64,
+    99
+   ],
+   "axis": [
+    34,
+    96
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    911
+   ]
+  },
+  {
+   "sprite": "911-1",
+   "size": [
+    82,
+    122
+   ],
+   "axis": [
+    53,
+    119
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    911
+   ]
+  },
+  {
+   "sprite": "911-2",
+   "size": [
+    82,
+    120
+   ],
+   "axis": [
+    53,
+    117
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    911
+   ]
+  },
+  {
+   "sprite": "911-3",
+   "size": [
+    83,
+    114
+   ],
+   "axis": [
+    55,
+    110
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    911
+   ]
+  },
+  {
+   "sprite": "911-4",
+   "size": [
+    62,
+    100
+   ],
+   "axis": [
+    32,
+    96
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    911
+   ]
+  },
+  {
+   "sprite": "911-5",
+   "size": [
+    62,
+    102
+   ],
+   "axis": [
+    12,
+    99
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    911
+   ]
+  },
+  {
+   "sprite": "911-6",
+   "size": [
+    53,
+    104
+   ],
+   "axis": [
+    8,
+    101
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    911
+   ]
+  },
+  {
+   "sprite": "911-7",
+   "size": [
+    49,
+    104
+   ],
+   "axis": [
+    7,
+    101
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    911
+   ]
+  },
+  {
+   "sprite": "911-8",
+   "size": [
+    53,
+    103
+   ],
+   "axis": [
+    8,
+    100
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    911
+   ]
+  },
+  {
+   "sprite": "1000-0",
+   "size": [
+    82,
+    74
+   ],
+   "axis": [
+    35,
+    69
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    1000,
+    3110,
+    3120
+   ]
+  },
+  {
+   "sprite": "1000-1",
+   "size": [
+    100,
+    66
+   ],
+   "axis": [
+    49,
+    61
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    1000,
+    3110,
+    3120
+   ]
+  },
+  {
+   "sprite": "1000-2",
+   "size": [
+    106,
+    73
+   ],
+   "axis": [
+    42,
+    71
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    1000,
+    1202,
+    3110,
+    3120
+   ]
+  },
+  {
+   "sprite": "1000-3",
+   "size": [
+    86,
+    95
+   ],
+   "axis": [
+    23,
+    94
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    1000,
+    3110,
+    3120
+   ]
+  },
+  {
+   "sprite": "1000-4",
+   "size": [
+    67,
+    132
+   ],
+   "axis": [
+    19,
+    131
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    1000,
+    3110,
+    3120
+   ]
+  },
+  {
+   "sprite": "1000-5",
+   "size": [
+    61,
+    112
+   ],
+   "axis": [
+    24,
+    111
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    1000,
+    3110,
+    3120
+   ]
+  },
+  {
+   "sprite": "1000-6",
+   "size": [
+    62,
+    107
+   ],
+   "axis": [
+    29,
+    106
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    1000,
+    3110,
+    3120
+   ]
+  },
+  {
+   "sprite": "1000-7",
+   "size": [
+    63,
+    107
+   ],
+   "axis": [
+    42,
+    106
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    1000
+   ]
+  },
+  {
+   "sprite": "1000-8",
+   "size": [
+    47,
+    107
+   ],
+   "axis": [
+    27,
+    106
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    1000
+   ]
+  },
+  {
+   "sprite": "1010-0",
+   "size": [
+    70,
+    93
+   ],
+   "axis": [
+    42,
+    90
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    1001,
+    3110,
+    3120
+   ]
+  },
+  {
+   "sprite": "1010-1",
+   "size": [
+    92,
+    89
+   ],
+   "axis": [
+    45,
+    86
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    1001,
+    3110,
+    3120
+   ]
+  },
+  {
+   "sprite": "1010-2",
+   "size": [
+    92,
+    86
+   ],
+   "axis": [
+    43,
+    83
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    1001,
+    3110,
+    3120
+   ]
+  },
+  {
+   "sprite": "1010-3",
+   "size": [
+    110,
+    80
+   ],
+   "axis": [
+    34,
+    77
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    1001,
+    3110,
+    3120
+   ]
+  },
+  {
+   "sprite": "1010-4",
+   "size": [
+    86,
+    122
+   ],
+   "axis": [
+    28,
+    119
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    1001,
+    3110,
+    3120
+   ]
+  },
+  {
+   "sprite": "1010-5",
+   "size": [
+    80,
+    104
+   ],
+   "axis": [
+    28,
+    101
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    1001,
+    3110,
+    3120
+   ]
+  },
+  {
+   "sprite": "1010-6",
+   "size": [
+    85,
+    104
+   ],
+   "axis": [
+    28,
+    101
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    1001
+   ]
+  },
+  {
+   "sprite": "1010-7",
+   "size": [
+    86,
+    96
+   ],
+   "axis": [
+    28,
+    94
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    1001,
+    3110,
+    3120
+   ]
+  },
+  {
+   "sprite": "1010-8",
+   "size": [
+    60,
+    105
+   ],
+   "axis": [
+    29,
+    100
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    1001
+   ]
+  },
+  {
+   "sprite": "1020-0",
+   "size": [
+    57,
+    104
+   ],
+   "axis": [
+    24,
+    99
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    1002,
+    3110,
+    3120
+   ]
+  },
+  {
+   "sprite": "1020-1",
+   "size": [
+    51,
+    104
+   ],
+   "axis": [
+    9,
+    99
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    1002,
+    3110,
+    3120
+   ]
+  },
+  {
+   "sprite": "1020-2",
+   "size": [
+    68,
+    101
+   ],
+   "axis": [
+    -4,
+    96
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    1002,
+    3110,
+    3120
+   ]
+  },
+  {
+   "sprite": "1020-3",
+   "size": [
+    74,
+    102
+   ],
+   "axis": [
+    -5,
+    94
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    1002,
+    3110,
+    3120
+   ]
+  },
+  {
+   "sprite": "1020-4",
+   "size": [
+    77,
+    92
+   ],
+   "axis": [
+    -8,
+    84
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    1002,
+    3110,
+    3120
+   ]
+  },
+  {
+   "sprite": "1020-5",
+   "size": [
+    100,
+    87
+   ],
+   "axis": [
+    -15,
+    79
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    1002,
+    3110,
+    3120
+   ]
+  },
+  {
+   "sprite": "1020-6",
+   "size": [
+    141,
+    77
+   ],
+   "axis": [
+    -7,
+    69
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    1002,
+    3110,
+    3120
+   ]
+  },
+  {
+   "sprite": "1020-7",
+   "size": [
+    111,
+    89
+   ],
+   "axis": [
+    6,
+    82
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    1002,
+    3110,
+    3120
+   ]
+  },
+  {
+   "sprite": "1020-8",
+   "size": [
+    79,
+    91
+   ],
+   "axis": [
+    9,
+    85
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    1002,
+    3110,
+    3120
+   ]
+  },
+  {
+   "sprite": "1020-9",
+   "size": [
+    79,
+    91
+   ],
+   "axis": [
+    9,
+    85
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    1002,
+    3110,
+    3120
+   ]
+  },
+  {
+   "sprite": "1020-10",
+   "size": [
+    62,
+    93
+   ],
+   "axis": [
+    3,
+    88
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    1002,
+    3110,
+    3120
+   ]
+  },
+  {
+   "sprite": "1020-11",
+   "size": [
+    69,
+    104
+   ],
+   "axis": [
+    28,
+    99
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    1002
+   ]
+  },
+  {
+   "sprite": "1100-5",
+   "size": [
+    153,
+    87
+   ],
+   "axis": [
+    -15,
+    79
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    1100
+   ]
+  },
+  {
+   "sprite": "1100-6",
+   "size": [
+    163,
+    87
+   ],
+   "axis": [
+    -15,
+    79
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    1100
+   ]
+  },
+  {
+   "sprite": "1100-7",
+   "size": [
+    180,
+    85
+   ],
+   "axis": [
+    -16,
+    77
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    1100
+   ]
+  },
+  {
+   "sprite": "1100-8",
+   "size": [
+    186,
+    85
+   ],
+   "axis": [
+    -16,
+    77
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    1100
+   ]
+  },
+  {
+   "sprite": "1101-0",
+   "size": [
+    173,
+    91
+   ],
+   "axis": [
+    -16,
+    83
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    1101
+   ]
+  },
+  {
+   "sprite": "1101-1",
+   "size": [
+    125,
+    95
+   ],
+   "axis": [
+    -16,
+    88
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    1101
+   ]
+  },
+  {
+   "sprite": "1101-2",
+   "size": [
+    63,
+    115
+   ],
+   "axis": [
+    -5,
+    110
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    1101
+   ]
+  },
+  {
+   "sprite": "1101-3",
+   "size": [
+    116,
+    126
+   ],
+   "axis": [
+    68,
+    123
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    1101
+   ]
+  },
+  {
+   "sprite": "1101-4",
+   "size": [
+    104,
+    128
+   ],
+   "axis": [
+    68,
+    125
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    1101
+   ]
+  },
+  {
+   "sprite": "1101-5",
+   "size": [
+    96,
+    128
+   ],
+   "axis": [
+    68,
+    125
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    1101
+   ]
+  },
+  {
+   "sprite": "1101-6",
+   "size": [
+    96,
+    128
+   ],
+   "axis": [
+    68,
+    125
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    1101
+   ]
+  },
+  {
+   "sprite": "1101-7",
+   "size": [
+    96,
+    100
+   ],
+   "axis": [
+    68,
+    97
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    1101
+   ]
+  },
+  {
+   "sprite": "1101-8",
+   "size": [
+    94,
+    100
+   ],
+   "axis": [
+    66,
+    97
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    1101
+   ]
+  },
+  {
+   "sprite": "1101-9",
+   "size": [
+    87,
+    102
+   ],
+   "axis": [
+    58,
+    97
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    1101
+   ]
+  },
+  {
+   "sprite": "1200-3",
+   "size": [
+    86,
+    80
+   ],
+   "axis": [
+    34,
+    77
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    1700,
+    1710,
+    1720,
+    1750,
+    3100,
+    3110,
+    3120
+   ]
+  },
+  {
+   "sprite": "1200-4",
+   "size": [
+    110,
+    93
+   ],
+   "axis": [
+    27,
+    90
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    1700,
+    1710,
+    1720,
+    1750,
+    3100,
+    3110,
+    3120
+   ]
+  },
+  {
+   "sprite": "1300-0",
+   "size": [
+    85,
+    64
+   ],
+   "axis": [
+    38,
+    63
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    1300,
+    1310,
+    1320
+   ]
+  },
+  {
+   "sprite": "1300-1",
+   "size": [
+    85,
+    61
+   ],
+   "axis": [
+    39,
+    60
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    1300,
+    1310,
+    1320
+   ]
+  },
+  {
+   "sprite": "1300-2",
+   "size": [
+    80,
+    87
+   ],
+   "axis": [
+    43,
+    86
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    1300,
+    1310,
+    1320
+   ]
+  },
+  {
+   "sprite": "1300-3",
+   "size": [
+    47,
+    127
+   ],
+   "axis": [
+    24,
+    124
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    1300,
+    1310,
+    1320
+   ]
+  },
+  {
+   "sprite": "1300-4",
+   "size": [
+    70,
+    98
+   ],
+   "axis": [
+    34,
+    103
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    1300,
+    1310,
+    1320
+   ]
+  },
+  {
+   "sprite": "1300-5",
+   "size": [
+    133,
+    54
+   ],
+   "axis": [
+    64,
+    85
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    1300,
+    1310,
+    1320
+   ]
+  },
+  {
+   "sprite": "1300-6",
+   "size": [
+    119,
+    61
+   ],
+   "axis": [
+    64,
+    85
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    1300,
+    1310,
+    1320
+   ]
+  },
+  {
+   "sprite": "1300-7",
+   "size": [
+    133,
+    55
+   ],
+   "axis": [
+    61,
+    95
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    1300,
+    1310,
+    1320
+   ]
+  },
+  {
+   "sprite": "1300-8",
+   "size": [
+    119,
+    91
+   ],
+   "axis": [
+    71,
+    104
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    1300,
+    1310,
+    1320
+   ]
+  },
+  {
+   "sprite": "1300-9",
+   "size": [
+    100,
+    105
+   ],
+   "axis": [
+    64,
+    110
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    1300,
+    1310,
+    1320
+   ]
+  },
+  {
+   "sprite": "1300-10",
+   "size": [
+    117,
+    103
+   ],
+   "axis": [
+    61,
+    110
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    1300,
+    1310,
+    1320
+   ]
+  },
+  {
+   "sprite": "1300-11",
+   "size": [
+    104,
+    36
+   ],
+   "axis": [
+    30,
+    30
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    1305
+   ]
+  },
+  {
+   "sprite": "1300-12",
+   "size": [
+    100,
+    44
+   ],
+   "axis": [
+    30,
+    39
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    1305
+   ]
+  },
+  {
+   "sprite": "1300-13",
+   "size": [
+    55,
+    87
+   ],
+   "axis": [
+    15,
+    84
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    1305,
+    3000,
+    3010,
+    3020
+   ]
+  },
+  {
+   "sprite": "4000-0",
+   "size": [
+    68,
+    101
+   ],
+   "axis": [
+    38,
+    96
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    4000
+   ]
+  },
+  {
+   "sprite": "4000-1",
+   "size": [
+    71,
+    99
+   ],
+   "axis": [
+    41,
+    94
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    4000
+   ]
+  },
+  {
+   "sprite": "4010-0",
+   "size": [
+    73,
+    71
+   ],
+   "axis": [
+    42,
+    64
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    4010
+   ]
+  },
+  {
+   "sprite": "4010-1",
+   "size": [
+    75,
+    68
+   ],
+   "axis": [
+    41,
+    62
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    4010
+   ]
+  },
+  {
+   "sprite": "5000-0",
+   "size": [
+    59,
+    103
+   ],
+   "axis": [
+    29,
+    98
+   ],
+   "why": [
+    "code",
+    "engine",
+    "thrown"
+   ],
+   "animations": [
+    5000,
+    5005,
+    5006,
+    5007
+   ]
+  },
+  {
+   "sprite": "5000-10",
+   "size": [
+    64,
+    101
+   ],
+   "axis": [
+    36,
+    96
+   ],
+   "why": [
+    "code",
+    "engine",
+    "thrown"
+   ],
+   "animations": [
+    5000,
+    5001,
+    5006,
+    5007
+   ]
+  },
+  {
+   "sprite": "5000-20",
+   "size": [
+    76,
+    93
+   ],
+   "axis": [
+    46,
+    90
+   ],
+   "why": [
+    "code",
+    "engine",
+    "thrown"
+   ],
+   "animations": [
+    5001,
+    5002,
+    5007
+   ]
+  },
+  {
+   "sprite": "5000-30",
+   "size": [
+    85,
+    88
+   ],
+   "axis": [
+    54,
+    85
+   ],
+   "why": [
+    "engine"
+   ],
+   "animations": [
+    5002
+   ]
+  },
+  {
+   "sprite": "5010-0",
+   "size": [
+    59,
+    96
+   ],
+   "axis": [
+    31,
+    91
+   ],
+   "why": [
+    "code",
+    "engine",
+    "thrown"
+   ],
+   "animations": [
+    5010,
+    5015,
+    5016,
+    5017
+   ]
+  },
+  {
+   "sprite": "5010-10",
+   "size": [
+    56,
+    83
+   ],
+   "axis": [
+    38,
+    80
+   ],
+   "why": [
+    "code",
+    "code, by calculation",
+    "engine",
+    "thrown"
+   ],
+   "animations": [
+    1005,
+    5010,
+    5011,
+    5016,
+    5017
+   ]
+  },
+  {
+   "sprite": "5010-20",
+   "size": [
+    63,
+    74
+   ],
+   "axis": [
+    49,
+    72
+   ],
+   "why": [
+    "engine",
+    "thrown"
+   ],
+   "animations": [
+    5011,
+    5012,
+    5017,
+    5051
+   ]
+  },
+  {
+   "sprite": "5010-30",
+   "size": [
+    63,
+    75
+   ],
+   "axis": [
+    54,
+    74
+   ],
+   "why": [
+    "engine"
+   ],
+   "animations": [
+    5012
+   ]
+  },
+  {
+   "sprite": "5020-0",
+   "size": [
+    70,
+    67
+   ],
+   "axis": [
+    39,
+    59
+   ],
+   "why": [
+    "code",
+    "engine",
+    "thrown"
+   ],
+   "animations": [
+    5020,
+    5025,
+    5026,
+    5027
+   ]
+  },
+  {
+   "sprite": "5020-10",
+   "size": [
+    68,
+    72
+   ],
+   "axis": [
+    36,
+    64
+   ],
+   "why": [
+    "code",
+    "engine",
+    "thrown"
+   ],
+   "animations": [
+    5020,
+    5021,
+    5026,
+    5027
+   ]
+  },
+  {
+   "sprite": "5020-20",
+   "size": [
+    77,
+    66
+   ],
+   "axis": [
+    44,
+    58
+   ],
+   "why": [
+    "engine",
+    "thrown"
+   ],
+   "animations": [
+    5021,
+    5022,
+    5027
+   ]
+  },
+  {
+   "sprite": "5020-30",
+   "size": [
+    88,
+    60
+   ],
+   "axis": [
+    52,
+    53
+   ],
+   "why": [
+    "engine"
+   ],
+   "animations": [
+    5022
+   ]
+  },
+  {
+   "sprite": "5030-0",
+   "size": [
+    78,
+    95
+   ],
+   "axis": [
+    40,
+    93
+   ],
+   "why": [
+    "engine",
+    "thrown"
+   ],
+   "animations": [
+    5030,
+    5052,
+    5061
+   ]
+  },
+  {
+   "sprite": "5030-20",
+   "size": [
+    99,
+    62
+   ],
+   "axis": [
+    48,
+    76
+   ],
+   "why": [
+    "engine",
+    "thrown"
+   ],
+   "animations": [
+    5050,
+    5061
+   ]
+  },
+  {
+   "sprite": "5030-40",
+   "size": [
+    85,
+    78
+   ],
+   "axis": [
+    34,
+    102
+   ],
+   "why": [
+    "engine",
+    "thrown"
+   ],
+   "animations": [
+    5050,
+    5061
+   ]
+  },
+  {
+   "sprite": "5030-50",
+   "size": [
+    35,
+    118
+   ],
+   "axis": [
+    15,
+    132
+   ],
+   "why": [
+    "engine",
+    "thrown"
+   ],
+   "animations": [
+    5061
+   ]
+  },
+  {
+   "sprite": "5040-0",
+   "size": [
+    77,
+    83
+   ],
+   "axis": [
+    46,
+    82
+   ],
+   "why": [
+    "code, by calculation",
+    "engine",
+    "thrown"
+   ],
+   "animations": [
+    1005,
+    5090,
+    5100
+   ]
+  },
+  {
+   "sprite": "5040-1",
+   "size": [
+    102,
+    80
+   ],
+   "axis": [
+    55,
+    78
+   ],
+   "why": [
+    "engine"
+   ],
+   "animations": [
+    5100
+   ]
+  },
+  {
+   "sprite": "5040-10",
+   "size": [
+    115,
+    28
+   ],
+   "axis": [
+    53,
+    22
+   ],
+   "why": [
+    "code",
+    "engine",
+    "thrown"
+   ],
+   "animations": [
+    5080,
+    5110,
+    5950
+   ]
+  },
+  {
+   "sprite": "5040-11",
+   "size": [
+    117,
+    38
+   ],
+   "axis": [
+    55,
+    33
+   ],
+   "why": [
+    "code",
+    "engine"
+   ],
+   "animations": [
+    5080,
+    5170,
+    5950
+   ]
+  },
+  {
+   "sprite": "5040-12",
+   "size": [
+    115,
+    28
+   ],
+   "axis": [
+    53,
+    22
+   ],
+   "why": [
+    "code",
+    "engine"
+   ],
+   "animations": [
+    5080,
+    5170,
+    5950
+   ]
+  },
+  {
+   "sprite": "5040-20",
+   "size": [
+    117,
+    60
+   ],
+   "axis": [
+    56,
+    65
+   ],
+   "why": [
+    "code",
+    "engine",
+    "thrown"
+   ],
+   "animations": [
+    5090,
+    5160,
+    5950
+   ]
+  },
+  {
+   "sprite": "5040-30",
+   "size": [
+    83,
+    73
+   ],
+   "axis": [
+    43,
+    72
+   ],
+   "why": [
+    "engine"
+   ],
+   "animations": [
+    5080
+   ]
+  },
+  {
+   "sprite": "5040-60",
+   "size": [
+    79,
+    80
+   ],
+   "axis": [
+    45,
+    107
+   ],
+   "why": [
+    "engine"
+   ],
+   "animations": [
+    5040,
+    5210
+   ]
+  },
+  {
+   "sprite": "5040-61",
+   "size": [
+    83,
+    67
+   ],
+   "axis": [
+    37,
+    111
+   ],
+   "why": [
+    "engine"
+   ],
+   "animations": [
+    5040,
+    5210
+   ]
+  },
+  {
+   "sprite": "5040-62",
+   "size": [
+    64,
+    106
+   ],
+   "axis": [
+    24,
+    126
+   ],
+   "why": [
+    "engine"
+   ],
+   "animations": [
+    5040,
+    5210
+   ]
+  },
+  {
+   "sprite": "5052-0",
+   "size": [
+    95,
+    78
+   ],
+   "axis": [
+    34,
+    99
+   ],
+   "why": [
+    "engine"
+   ],
+   "animations": [
+    5052
+   ]
+  },
+  {
+   "sprite": "5052-1",
+   "size": [
+    85,
+    78
+   ],
+   "axis": [
+    32,
+    100
+   ],
+   "why": [
+    "engine"
+   ],
+   "animations": [
+    5052
+   ]
+  },
+  {
+   "sprite": "5052-2",
+   "size": [
+    78,
+    85
+   ],
+   "axis": [
+    41,
+    91
+   ],
+   "why": [
+    "engine"
+   ],
+   "animations": [
+    5052
+   ]
+  },
+  {
+   "sprite": "5060-0",
+   "size": [
+    47,
+    110
+   ],
+   "axis": [
+    26,
+    108
+   ],
+   "why": [
+    "thrown"
+   ],
+   "animations": []
+  },
+  {
+   "sprite": "5070-1",
+   "size": [
+    65,
+    102
+   ],
+   "axis": [
+    33,
+    98
+   ],
+   "why": [
+    "engine"
+   ],
+   "animations": [
+    5070
+   ]
+  },
+  {
+   "sprite": "5070-2",
+   "size": [
+    100,
+    93
+   ],
+   "axis": [
+    46,
+    87
+   ],
+   "why": [
+    "engine"
+   ],
+   "animations": [
+    5070
+   ]
+  },
+  {
+   "sprite": "5070-10",
+   "size": [
+    85,
+    64
+   ],
+   "axis": [
+    63,
+    76
+   ],
+   "why": [
+    "thrown"
+   ],
+   "animations": []
+  },
+  {
+   "sprite": "5120-0",
+   "size": [
+    95,
+    42
+   ],
+   "axis": [
+    44,
+    36
+   ],
+   "why": [
+    "engine"
+   ],
+   "animations": [
+    5120
+   ]
+  },
+  {
+   "sprite": "5120-1",
+   "size": [
+    83,
+    57
+   ],
+   "axis": [
+    44,
+    51
+   ],
+   "why": [
+    "engine"
+   ],
+   "animations": [
+    5120
+   ]
+  },
+  {
+   "sprite": "5120-2",
+   "size": [
+    75,
+    63
+   ],
+   "axis": [
+    41,
+    55
+   ],
+   "why": [
+    "thrown"
+   ],
+   "animations": []
+  },
+  {
+   "sprite": "5200-0",
+   "size": [
+    60,
+    92
+   ],
+   "axis": [
+    29,
+    86
+   ],
+   "why": [
+    "code",
+    "engine"
+   ],
+   "animations": [
+    5200
+   ]
+  },
+  {
+   "sprite": "5300-0",
+   "size": [
+    57,
+    89
+   ],
+   "axis": [
+    27,
+    83
+   ],
+   "why": [
+    "engine"
+   ],
+   "animations": [
+    5300
+   ]
+  },
+  {
+   "sprite": "5300-1",
+   "size": [
+    57,
+    89
+   ],
+   "axis": [
+    27,
+    83
+   ],
+   "why": [
+    "engine"
+   ],
+   "animations": [
+    5300
+   ]
+  },
+  {
+   "sprite": "5300-2",
+   "size": [
+    57,
+    88
+   ],
+   "axis": [
+    27,
+    82
+   ],
+   "why": [
+    "engine"
+   ],
+   "animations": [
+    5300
+   ]
+  },
+  {
+   "sprite": "5300-3",
+   "size": [
+    58,
+    89
+   ],
+   "axis": [
+    28,
+    83
+   ],
+   "why": [
+    "engine"
+   ],
+   "animations": [
+    5300
+   ]
+  },
+  {
+   "sprite": "5300-4",
+   "size": [
+    57,
+    89
+   ],
+   "axis": [
+    27,
+    83
+   ],
+   "why": [
+    "engine"
+   ],
+   "animations": [
+    5300
+   ]
+  },
+  {
+   "sprite": "5300-5",
+   "size": [
+    58,
+    89
+   ],
+   "axis": [
+    27,
+    83
+   ],
+   "why": [
+    "engine"
+   ],
+   "animations": [
+    5300
+   ]
+  },
+  {
+   "sprite": "5920-0",
+   "size": [
+    75,
+    103
+   ],
+   "axis": [
+    46,
+    98
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    5940,
+    5945
+   ]
+  },
+  {
+   "sprite": "5920-1",
+   "size": [
+    78,
+    102
+   ],
+   "axis": [
+    49,
+    97
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    5940,
+    5945
+   ]
+  },
+  {
+   "sprite": "5950-0",
+   "size": [
+    61,
+    103
+   ],
+   "axis": [
+    31,
+    98
+   ],
+   "why": [
+    "code",
+    "engine"
+   ],
+   "animations": [
+    170,
+    5950
+   ]
+  },
+  {
+   "sprite": "5950-1",
+   "size": [
+    64,
+    96
+   ],
+   "axis": [
+    33,
+    90
+   ],
+   "why": [
+    "code",
+    "engine"
+   ],
+   "animations": [
+    170,
+    5950
+   ]
+  },
+  {
+   "sprite": "5950-2",
+   "size": [
+    65,
+    98
+   ],
+   "axis": [
+    33,
+    92
+   ],
+   "why": [
+    "code",
+    "engine"
+   ],
+   "animations": [
+    170,
+    5950
+   ]
+  },
+  {
+   "sprite": "5950-3",
+   "size": [
+    63,
+    98
+   ],
+   "axis": [
+    31,
+    92
+   ],
+   "why": [
+    "code",
+    "engine"
+   ],
+   "animations": [
+    170,
+    5950
+   ]
+  },
+  {
+   "sprite": "5950-4",
+   "size": [
+    60,
+    98
+   ],
+   "axis": [
+    28,
+    92
+   ],
+   "why": [
+    "code",
+    "engine"
+   ],
+   "animations": [
+    170,
+    5950
+   ]
+  },
+  {
+   "sprite": "5950-5",
+   "size": [
+    60,
+    98
+   ],
+   "axis": [
+    28,
+    92
+   ],
+   "why": [
+    "code",
+    "engine"
+   ],
+   "animations": [
+    170,
+    5950
+   ]
+  },
+  {
+   "sprite": "5950-6",
+   "size": [
+    60,
+    98
+   ],
+   "axis": [
+    28,
+    92
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    5950
+   ]
+  },
+  {
+   "sprite": "5950-7",
+   "size": [
+    60,
+    97
+   ],
+   "axis": [
+    29,
+    91
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    5950
+   ]
+  },
+  {
+   "sprite": "5950-8",
+   "size": [
+    61,
+    92
+   ],
+   "axis": [
+    30,
+    86
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    5950
+   ]
+  },
+  {
+   "sprite": "5950-9",
+   "size": [
+    74,
+    70
+   ],
+   "axis": [
+    41,
+    61
+   ],
+   "why": [
+    "code"
+   ],
+   "animations": [
+    5950
+   ]
+  }
+ ],
+ "same": {
+  "102-6": "0-8",
+  "191-1": "191-0",
+  "241-0": "240-0",
+  "251-1": "241-1",
+  "620-6": "600-4",
+  "1100-0": "1020-0",
+  "1100-1": "1020-1",
+  "1100-2": "1020-2",
+  "1100-3": "1020-3",
+  "1100-4": "1020-4",
+  "1100-9": "1020-6",
+  "1100-10": "1020-7",
+  "1100-11": "1020-8",
+  "1100-12": "1020-10",
+  "1200-0": "1010-0",
+  "1200-1": "1010-1",
+  "1200-2": "1010-2",
+  "1200-5": "1010-4",
+  "1200-6": "1010-7",
+  "1200-8": "1010-8",
+  "5001-0": "5000-0",
+  "5001-20": "5000-20",
+  "5002-0": "5000-0",
+  "5002-10": "5000-10",
+  "5002-20": "5000-20",
+  "5011-0": "5010-0",
+  "5011-10": "5010-10",
+  "5011-20": "5010-20",
+  "5012-0": "5010-0",
+  "5012-10": "5010-10",
+  "5012-20": "5010-20",
+  "5030-10": "5030-0",
+  "5030-30": "5030-20",
+  "5031-0": "5030-0",
+  "5031-10": "5030-0",
+  "5031-20": "5030-20",
+  "5031-30": "5030-20",
+  "5031-40": "5030-40",
+  "5031-50": "5030-50",
+  "5032-0": "5030-0",
+  "5032-10": "5030-0",
+  "5032-20": "5030-20",
+  "5032-30": "5030-20",
+  "5032-40": "5030-40",
+  "5032-50": "5030-50",
+  "5041-0": "5040-0",
+  "5041-20": "5040-20",
+  "5060-10": "5030-50",
+  "5061-0": "5060-0",
+  "5062-0": "5060-0",
+  "5062-10": "5030-50",
+  "5070-0": "5010-10",
+  "5071-0": "5010-10",
+  "5071-10": "5070-10",
+  "5071-20": "5070-10",
+  "5072-10": "5070-10",
+  "5072-20": "5070-10"
+ },
+ "effects": [
+  "6000-0",
+  "6000-1",
+  "6000-2",
+  "6000-3",
+  "6050-0",
+  "6055-0",
+  "6100-0",
+  "6101-0",
+  "6102-0",
+  "6102-1",
+  "6102-2",
+  "6102-3",
+  "6102-4",
+  "6102-5",
+  "6102-6",
+  "6102-7",
+  "6102-8",
+  "6102-9",
+  "6102-10",
+  "6102-11",
+  "6102-12",
+  "6102-13",
+  "6102-14",
+  "6102-15",
+  "6102-16",
+  "6102-17",
+  "6102-18",
+  "6102-19",
+  "6102-20",
+  "6102-21",
+  "6102-22",
+  "6102-23",
+  "6102-24",
+  "6102-25",
+  "6102-26",
+  "6102-27",
+  "6102-28",
+  "6102-29",
+  "6102-30",
+  "6102-31",
+  "6102-32",
+  "6102-33",
+  "6102-34",
+  "6102-35",
+  "6102-36",
+  "6103-0",
+  "6103-1",
+  "6103-2",
+  "6110-0",
+  "6111-0",
+  "6112-0",
+  "6112-1",
+  "6112-2",
+  "6113-0",
+  "6120-0",
+  "6121-0",
+  "6122-0",
+  "6122-1",
+  "6122-2",
+  "6123-0",
+  "6123-1",
+  "6123-2",
+  "6123-3",
+  "6123-4",
+  "6123-5",
+  "6123-6",
+  "6123-7",
+  "6123-8",
+  "6123-9",
+  "6123-10",
+  "6123-11",
+  "6123-12",
+  "6123-13",
+  "6123-14",
+  "6123-15",
+  "6123-16",
+  "6123-17",
+  "6123-18",
+  "6123-19",
+  "6123-20",
+  "6123-21",
+  "6123-22",
+  "6123-23",
+  "6123-24",
+  "6123-25",
+  "6123-26",
+  "6123-27",
+  "6123-28",
+  "6123-29",
+  "6123-30",
+  "6123-31",
+  "6123-32",
+  "6123-33",
+  "6123-34",
+  "6123-35",
+  "6123-36",
+  "6123-37",
+  "6124-0",
+  "6130-0",
+  "6131-0",
+  "6132-0",
+  "6133-0",
+  "6140-0",
+  "6141-0",
+  "6142-0",
+  "6143-0",
+  "6144-0",
+  "6145-0",
+  "6145-1",
+  "6145-2",
+  "6145-3",
+  "6150-0",
+  "6151-0",
+  "6152-0",
+  "6153-0",
+  "6154-0",
+  "6154-1",
+  "6154-2",
+  "6154-3",
+  "6160-0",
+  "6170-0",
+  "6171-0",
+  "6172-0",
+  "6173-0",
+  "6200-0",
+  "6203-0",
+  "6203-1",
+  "6203-2",
+  "6210-0",
+  "6220-0",
+  "6230-0",
+  "6240-0",
+  "6250-0",
+  "6260-0",
+  "6270-0",
+  "6500-0",
+  "6500-1",
+  "6501-0",
+  "6501-1",
+  "6501-2",
+  "6501-3",
+  "6501-9",
+  "6501-10",
+  "6502-0",
+  "6502-1",
+  "6502-2",
+  "6502-3",
+  "6502-9",
+  "6505-1",
+  "6505-2",
+  "6505-3",
+  "6505-4",
+  "6505-5",
+  "6505-6",
+  "6505-7",
+  "6505-8",
+  "6600-0",
+  "6600-1",
+  "6600-2",
+  "6600-3",
+  "6600-4",
+  "6600-5",
+  "6600-10",
+  "6650-0",
+  "6650-1",
+  "6650-2",
+  "6650-3",
+  "6650-4",
+  "6650-5",
+  "6650-10",
+  "6700-0",
+  "6700-1",
+  "6700-2",
+  "6700-3",
+  "6700-4",
+  "6700-5",
+  "6700-6",
+  "6700-7",
+  "6700-8",
+  "6700-9",
+  "6700-10",
+  "6700-11",
+  "6700-12",
+  "6701-0",
+  "6701-1",
+  "6701-2",
+  "6701-3",
+  "6701-10",
+  "6750-0",
+  "6750-1",
+  "6750-2",
+  "6750-3",
+  "6750-4",
+  "6750-5",
+  "6750-6",
+  "6750-7",
+  "6750-8",
+  "6750-9",
+  "6750-10",
+  "6750-11",
+  "6750-12",
+  "7000-0",
+  "7000-1",
+  "7000-2",
+  "7000-3",
+  "7000-4",
+  "7000-5",
+  "7005-0",
+  "7005-1",
+  "7005-2",
+  "7005-3",
+  "7005-4",
+  "7005-5",
+  "7005-6",
+  "7005-7",
+  "7100-0",
+  "7100-1",
+  "7100-2",
+  "7100-3",
+  "7100-4",
+  "7100-5",
+  "7100-6",
+  "7100-7",
+  "7100-8",
+  "7100-9",
+  "7100-10",
+  "7100-11",
+  "7100-12",
+  "7100-13",
+  "7100-14",
+  "7100-15",
+  "7100-16",
+  "7100-17",
+  "7100-18",
+  "7100-19",
+  "7100-20",
+  "7200-0",
+  "7200-1",
+  "7200-3",
+  "7200-4",
+  "7200-5",
+  "7200-6",
+  "7200-7",
+  "7200-8",
+  "7200-9",
+  "7200-10",
+  "7200-11",
+  "7200-12",
+  "7200-13",
+  "7200-14",
+  "7200-15",
+  "7200-16",
+  "7200-17",
+  "7200-18",
+  "7200-19",
+  "7200-20",
+  "7300-0",
+  "7300-1",
+  "7300-2",
+  "7300-3",
+  "7300-4",
+  "7300-5",
+  "7301-0",
+  "7301-1",
+  "7301-2",
+  "7301-3",
+  "7301-4",
+  "7301-5",
+  "7302-0",
+  "7302-1",
+  "7302-2",
+  "7302-3",
+  "7302-4",
+  "7302-5",
+  "7400-0",
+  "7400-1",
+  "7400-2",
+  "7400-3",
+  "7400-4",
+  "7400-5",
+  "7500-0",
+  "7500-1",
+  "7500-2",
+  "7500-3",
+  "7500-4",
+  "7600-0",
+  "7600-1",
+  "7600-2",
+  "7600-3",
+  "7600-4",
+  "7600-5",
+  "7600-6",
+  "7600-7",
+  "7600-8",
+  "7600-9",
+  "7600-10",
+  "7600-11",
+  "8000-0",
+  "8001-0",
+  "8002-0",
+  "8003-0",
+  "8003-1",
+  "8003-2",
+  "8003-3",
+  "8010-0",
+  "8020-0",
+  "8020-1",
+  "8020-2",
+  "8020-3",
+  "8020-4",
+  "8020-5",
+  "8020-6",
+  "8020-7",
+  "8020-8",
+  "8020-9",
+  "8020-10",
+  "8020-11",
+  "8025-0",
+  "8025-1",
+  "8025-2",
+  "8025-3",
+  "8025-4",
+  "8025-5",
+  "8025-6",
+  "8030-0",
+  "8030-1",
+  "8030-2",
+  "8030-3",
+  "8030-4",
+  "8030-5",
+  "8030-6",
+  "8030-7",
+  "8030-8",
+  "8030-9",
+  "8030-10",
+  "8030-11",
+  "8030-12",
+  "8030-13",
+  "8030-14",
+  "8030-15",
+  "8040-0",
+  "8040-1",
+  "8040-2",
+  "8040-3",
+  "8040-4",
+  "8040-5",
+  "8040-6",
+  "8041-0",
+  "8041-1",
+  "8041-2",
+  "8041-3",
+  "8041-4",
+  "8041-5",
+  "8041-6",
+  "8041-7",
+  "8060-0",
+  "8060-1",
+  "8060-2",
+  "8060-3",
+  "8060-4",
+  "8060-5",
+  "8060-6",
+  "8060-7",
+  "8060-8",
+  "8060-9",
+  "8060-10",
+  "8060-11",
+  "8065-0",
+  "8065-1",
+  "8065-2",
+  "8065-3",
+  "8065-4",
+  "8065-5",
+  "8065-6",
+  "8065-7",
+  "8065-8",
+  "8065-9",
+  "8065-10",
+  "8065-11",
+  "8065-12",
+  "8065-13",
+  "8065-14",
+  "8065-15",
+  "8065-16",
+  "8065-17",
+  "8065-18",
+  "8065-19",
+  "8070-0",
+  "8080-0",
+  "8130-0",
+  "8310-0",
+  "8310-1",
+  "8310-2",
+  "8310-3",
+  "8310-4",
+  "8310-5",
+  "8320-0",
+  "8321-0",
+  "8321-1",
+  "8321-2",
+  "8321-3",
+  "8321-4",
+  "8321-5",
+  "8321-6",
+  "8321-7",
+  "8321-8",
+  "8321-9",
+  "8321-10",
+  "8321-11",
+  "8321-12",
+  "8321-13",
+  "8321-14",
+  "8415-0",
+  "8415-1",
+  "8415-2",
+  "8415-3",
+  "8415-4",
+  "8415-5",
+  "8415-6",
+  "8415-7",
+  "8415-8",
+  "8415-9",
+  "8415-10",
+  "8420-0",
+  "8420-1",
+  "8420-2",
+  "8420-3",
+  "8420-4",
+  "8420-5",
+  "8420-6",
+  "8420-7",
+  "8420-8",
+  "8420-9",
+  "8420-10",
+  "8420-11",
+  "8420-12",
+  "8420-13",
+  "8420-14",
+  "8420-15",
+  "8500-0",
+  "8500-1",
+  "8500-2",
+  "8500-3",
+  "8500-4",
+  "8500-5",
+  "8500-6",
+  "8500-7",
+  "8505-0",
+  "8505-1",
+  "8505-2",
+  "8505-3",
+  "8505-4",
+  "8505-5",
+  "8505-6",
+  "8505-7",
+  "8600-0",
+  "8600-1",
+  "8600-2",
+  "8600-3",
+  "8600-4",
+  "8600-5",
+  "8600-6",
+  "8600-7",
+  "8600-8",
+  "8600-9",
+  "8600-10",
+  "8600-11",
+  "8600-12",
+  "8600-13",
+  "8600-14",
+  "8650-0",
+  "8660-0",
+  "8660-1",
+  "8660-2",
+  "8660-3",
+  "8660-4",
+  "8660-5",
+  "8660-6",
+  "8660-7",
+  "8660-8",
+  "8660-9",
+  "8660-10",
+  "8660-11",
+  "8660-12",
+  "8660-13",
+  "8660-14",
+  "8660-15",
+  "8660-16",
+  "8660-17",
+  "8660-18",
+  "8660-19",
+  "8660-20",
+  "8660-21",
+  "8660-22",
+  "8660-23",
+  "8660-24",
+  "8660-25",
+  "8660-26",
+  "8660-27",
+  "8660-28",
+  "8660-29",
+  "8660-30",
+  "8660-31",
+  "8660-32",
+  "8660-33",
+  "8660-34",
+  "8660-35",
+  "8660-36",
+  "8660-37",
+  "8660-38",
+  "8660-39",
+  "8660-40",
+  "8660-41",
+  "8660-42",
+  "8660-43",
+  "8660-44",
+  "8660-45",
+  "8660-46",
+  "8660-47",
+  "8660-48",
+  "8660-49",
+  "8660-50",
+  "8660-51",
+  "8660-52",
+  "8660-53",
+  "8700-0",
+  "8700-1",
+  "8700-2",
+  "8700-3",
+  "8700-4",
+  "8700-5",
+  "8700-6",
+  "8700-7",
+  "8700-8",
+  "8700-9",
+  "8700-10",
+  "8700-11",
+  "8700-12",
+  "8700-13",
+  "8700-14",
+  "8701-0",
+  "8701-1",
+  "8701-2",
+  "8701-3",
+  "8701-4",
+  "8701-5",
+  "8701-6",
+  "8701-7",
+  "8701-8",
+  "8701-9",
+  "8701-10",
+  "8701-11",
+  "8701-12",
+  "8701-13",
+  "8701-14",
+  "8702-0",
+  "8702-1",
+  "8702-2",
+  "8702-3",
+  "8702-4",
+  "8702-5",
+  "8702-6",
+  "8702-7",
+  "8702-8",
+  "8702-9",
+  "8702-10",
+  "8702-11",
+  "8702-12",
+  "8702-13",
+  "8702-14",
+  "8703-0",
+  "8703-1",
+  "8703-2",
+  "8703-3",
+  "8703-4",
+  "8703-5",
+  "8703-6",
+  "8703-7",
+  "8703-8",
+  "8703-9",
+  "8703-10",
+  "8703-11",
+  "8703-12",
+  "8703-13",
+  "8703-14",
+  "8704-0",
+  "8704-1",
+  "8704-2",
+  "8704-3",
+  "8704-4",
+  "8704-5",
+  "8704-6",
+  "8705-0",
+  "8705-1",
+  "8705-2",
+  "8705-3",
+  "8705-4",
+  "8705-5",
+  "8705-6",
+  "8706-0",
+  "8706-1",
+  "8706-2",
+  "8706-3",
+  "8706-4",
+  "8706-5",
+  "8706-6",
+  "8707-0",
+  "8707-1",
+  "8707-2",
+  "8707-3",
+  "8707-4",
+  "8707-5",
+  "8707-6",
+  "8708-0",
+  "8708-1",
+  "8708-2",
+  "8708-3",
+  "8708-4",
+  "8708-5",
+  "8708-6",
+  "8709-0",
+  "8709-1",
+  "8709-2",
+  "8709-3",
+  "8709-4",
+  "8709-5",
+  "8709-6",
+  "8710-0",
+  "8710-1",
+  "8710-2",
+  "8710-3",
+  "8710-4",
+  "8710-5",
+  "8710-6",
+  "8711-0",
+  "8711-1",
+  "8711-2",
+  "8711-3",
+  "8711-4",
+  "8711-5",
+  "8711-6",
+  "8712-0",
+  "8712-1",
+  "8712-2",
+  "8712-3",
+  "8712-4",
+  "8712-5",
+  "8712-6",
+  "8713-0",
+  "8713-1",
+  "8713-2",
+  "8713-3",
+  "8713-4",
+  "8713-5",
+  "8713-6",
+  "8714-0",
+  "8714-1",
+  "8714-2",
+  "8714-3",
+  "8714-4",
+  "8714-5",
+  "8714-6",
+  "8715-0",
+  "8715-1",
+  "8715-2",
+  "8715-3",
+  "8715-4",
+  "8715-5",
+  "8715-6",
+  "8716-0",
+  "8716-1",
+  "8716-2",
+  "8716-3",
+  "8716-4",
+  "8716-5",
+  "8716-6",
+  "8717-0",
+  "8717-1",
+  "8717-2",
+  "8717-3",
+  "8717-4",
+  "8717-5",
+  "8717-6",
+  "8718-0",
+  "8718-1",
+  "8718-2",
+  "8718-3",
+  "8718-4",
+  "8718-5",
+  "8718-6",
+  "8719-0",
+  "8719-1",
+  "8719-2",
+  "8719-3",
+  "8719-4",
+  "8719-5",
+  "8719-6",
+  "8720-0",
+  "8720-1",
+  "8720-2",
+  "8720-3",
+  "8720-4",
+  "8720-5",
+  "8720-6",
+  "8721-0",
+  "8721-1",
+  "8721-2",
+  "8721-3",
+  "8721-4",
+  "8721-5",
+  "8721-6",
+  "8722-0",
+  "8722-1",
+  "8722-2",
+  "8722-3",
+  "8722-4",
+  "8722-5",
+  "8722-6",
+  "8723-0",
+  "8723-1",
+  "8723-2",
+  "8723-3",
+  "8723-4",
+  "8723-5",
+  "8723-6",
+  "8724-0",
+  "8724-1",
+  "8724-2",
+  "8724-3",
+  "8724-4",
+  "8724-5",
+  "8724-6",
+  "8725-0",
+  "8725-1",
+  "8725-2",
+  "8725-3",
+  "8725-4",
+  "8725-5",
+  "8725-6",
+  "8726-0",
+  "8726-1",
+  "8726-2",
+  "8726-3",
+  "8726-4",
+  "8726-5",
+  "8726-6",
+  "8727-0",
+  "8727-1",
+  "8727-2",
+  "8727-3",
+  "8727-4",
+  "8727-5",
+  "8727-6",
+  "8728-0",
+  "8728-1",
+  "8728-2",
+  "8728-3",
+  "8728-4",
+  "8728-5",
+  "8728-6",
+  "8729-0",
+  "8729-1",
+  "8729-2",
+  "8729-3",
+  "8729-4",
+  "8729-5",
+  "8729-6",
+  "8730-0",
+  "8730-1",
+  "8730-2",
+  "8730-3",
+  "8730-4",
+  "8730-5",
+  "8730-6",
+  "8731-0",
+  "8731-1",
+  "8731-2",
+  "8731-3",
+  "8731-4",
+  "8731-5",
+  "8731-6"
+ ],
+ "missing_in_file": [
+  "170-5",
+  "170-6",
+  "170-7",
+  "180-0",
+  "180-1",
+  "180-2",
+  "180-4",
+  "192-0",
+  "192-1",
+  "192-2",
+  "192-3",
+  "192-4",
+  "192-5",
+  "193-0",
+  "193-1",
+  "193-2",
+  "193-3",
+  "193-4",
+  "193-5",
+  "193-6",
+  "193-7",
+  "193-8",
+  "193-9",
+  "193-10",
+  "193-11",
+  "193-12",
+  "193-13",
+  "193-14",
+  "193-15",
+  "1001-0",
+  "1001-1",
+  "1001-2",
+  "1001-3",
+  "1001-4",
+  "1001-5",
+  "1001-6",
+  "1001-7",
+  "1001-8",
+  "1001-9",
+  "1001-10",
+  "1001-11",
+  "1001-12",
+  "1001-13",
+  "1001-14",
+  "1500-4",
+  "1500-5",
+  "1500-6",
+  "1500-7",
+  "1500-8",
+  "1520-3",
+  "1520-4",
+  "1520-5",
+  "1550-0",
+  "1550-1",
+  "1550-2",
+  "5040-31",
+  "6505-0",
+  "7200-2",
+  "7500-5",
+  "8300-0",
+  "8300-1",
+  "8300-2",
+  "8300-3",
+  "8300-4",
+  "8300-5",
+  "8300-6",
+  "8300-7",
+  "8300-8",
+  "8300-9",
+  "8300-10",
+  "8300-11",
+  "8300-12",
+  "8301-0",
+  "8301-1",
+  "8301-2",
+  "8301-3",
+  "8301-4",
+  "8301-5",
+  "8301-6",
+  "8301-7",
+  "8301-8",
+  "8301-9",
+  "8301-10",
+  "8301-11",
+  "8301-12",
+  "8305-0",
+  "8305-1",
+  "8305-2",
+  "8305-3",
+  "8305-4",
+  "8305-5",
+  "8305-6",
+  "8305-7",
+  "8306-0",
+  "8306-1",
+  "8306-2",
+  "8306-3",
+  "8306-4",
+  "8306-5",
+  "8306-6",
+  "8306-7",
+  "8307-0",
+  "8307-1",
+  "8307-2",
+  "8307-3",
+  "8307-4",
+  "8307-5",
+  "8307-6",
+  "8307-7",
+  "8315-0",
+  "8315-1",
+  "8315-2",
+  "8315-3",
+  "8315-4",
+  "8315-5"
+ ],
+ "thrown_but_missing": {},
+ "unused_animations": [
+  810,
+  905,
+  915,
+  1105,
+  1200,
+  1207,
+  1208,
+  1400,
+  1401,
+  1402,
+  1405,
+  1406,
+  1600,
+  1601,
+  1610,
+  1620,
+  3200,
+  3201,
+  3202,
+  3203,
+  3205,
+  3206,
+  3207,
+  3250,
+  5980,
+  6004,
+  6005,
+  6006,
+  6014,
+  6015,
+  6016,
+  6300,
+  6304,
+  6305,
+  6306,
+  6310,
+  6315,
+  6320,
+  6326,
+  6330,
+  6333,
+  6340,
+  6343,
+  6350,
+  6353,
+  6360,
+  6370,
+  6400,
+  6404,
+  6405,
+  6406,
+  6410,
+  6420,
+  6430,
+  6440,
+  6450,
+  6460,
+  6470,
+  6514,
+  6515,
+  6516,
+  6517,
+  6518,
+  6544,
+  6545,
+  6546,
+  6547,
+  6548,
+  6564,
+  6565,
+  6566,
+  6567,
+  6568,
+  6594,
+  6595,
+  6596,
+  6597,
+  6598,
+  6606,
+  6607,
+  6608,
+  6609,
+  6620,
+  6621,
+  6622,
+  6623,
+  6624,
+  6625,
+  6626,
+  6627,
+  6628,
+  6629,
+  6630,
+  6656,
+  6657,
+  6658,
+  6659,
+  6670,
+  6671,
+  6672,
+  6673,
+  6674,
+  6675,
+  6676,
+  6677,
+  6678,
+  6679,
+  6680,
+  6724,
+  6725,
+  6726,
+  6727,
+  6728,
+  6729,
+  6774,
+  6775,
+  6776,
+  6777,
+  6778,
+  6779,
+  7050,
+  8100,
+  8105,
+  8200,
+  8201,
+  8202,
+  8203,
+  8204,
+  8205,
+  8206,
+  8207,
+  8210,
+  8211,
+  8212,
+  8213,
+  8214,
+  8215,
+  8216,
+  8217,
+  8220,
+  8221,
+  8222,
+  8223,
+  8224,
+  8225,
+  8226,
+  8227,
+  8320,
+  8800,
+  8801,
+  8802,
+  8803,
+  8804,
+  8805,
+  8806,
+  8807,
+  8808,
+  8809,
+  8810,
+  8811,
+  8812,
+  8813,
+  8814,
+  8815,
+  8816,
+  8817,
+  8818,
+  8819,
+  8820,
+  8821,
+  8822,
+  8823,
+  8824,
+  8825,
+  8826,
+  8827,
+  8828,
+  8829,
+  8830,
+  8831,
+  8832,
+  8833,
+  8834,
+  8835,
+  8836,
+  8837,
+  8838,
+  8839,
+  8840,
+  8841,
+  8842,
+  8843,
+  8844,
+  8845,
+  8846,
+  8847,
+  8848,
+  8849,
+  8850,
+  8851,
+  8852,
+  8853,
+  8854,
+  8855,
+  8856,
+  8857,
+  8858,
+  8859,
+  8860,
+  8861,
+  8862,
+  8863
+ ],
+ "drawings_only_in_unused": [
+  "1200-7",
+  "1401-0",
+  "1401-1",
+  "1401-2",
+  "1401-3",
+  "1401-4",
+  "1401-5",
+  "1401-6",
+  "1401-7",
+  "1401-8",
+  "1401-9",
+  "1401-11",
+  "1401-12",
+  "5042-10",
+  "5042-20"
+ ],
+ "calculated": [
+  "120 + (statetype = C) + (statetype = A)*2",
+  "140 + (statetype = C) + (statetype = A)*2",
+  "6720+var(23)",
+  "6770+var(23)",
+  "Anim + 3",
+  "ifelse(!var(51)&&!var(52)&&!var(53),6902,ifelse(abs(root,var(50))>=9999999,6519,6510+var(53)))",
+  "ifelse(!var(51)&&!var(52)&&!var(53),6902,ifelse(abs(root,var(50))>=9999999,6569,6560+var(53)))",
+  "ifelse(!var(51)&&!var(52),6902,ifelse(abs(root,var(50))>=9999999,6519,6510+var(52)))",
+  "ifelse(!var(51)&&!var(52),6902,ifelse(abs(root,var(50))>=9999999,6569,6560+var(52)))",
+  "ifelse(!var(51),6902,ifelse(abs(root,var(50))>=9999999,6519,6510+var(51)))",
+  "ifelse(!var(51),6902,ifelse(abs(root,var(50))>=9999999,6569,6560+var(51)))",
+  "ifelse(abs(root,var(50))>=9999999,6519,6510+var(54))",
+  "ifelse(abs(root,var(50))>=9999999,6549,6540+var(55))",
+  "ifelse(abs(root,var(50))>=9999999,6549,6540+var(56))",
+  "ifelse(abs(root,var(50))>=9999999,6549,6540+var(57))",
+  "ifelse(abs(root,var(50))>=9999999,6569,6560+var(54))",
+  "ifelse(abs(root,var(50))>=9999999,6599,6590+var(55))",
+  "ifelse(abs(root,var(50))>=9999999,6599,6590+var(56))",
+  "ifelse(abs(root,var(50))>=9999999,6599,6590+var(57))",
+  "ifelse(var(21)=0&&var(22)=0,6730,6720+var(22))",
+  "ifelse(var(21)=0&&var(22)=0,6780,6770+var(22))",
+  "ifelse(var(21)=0&&var(22)=0,6900,ifelse(var(21)=0&&var(22)!=0,6730,6720+var(21)))",
+  "ifelse(var(21)=0&&var(22)=0,6900,ifelse(var(21)=0&&var(22)!=0,6780,6770+var(21)))"
+ ]
+}

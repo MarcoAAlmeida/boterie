@@ -84,6 +84,22 @@ def indexed(im, palette=None):
     return rgba
 
 
+def pcx(d):
+    """One 8-bit PCX picture. Pillow refuses some old files whose last run goes past the end of a line."""
+    x0, y0, x1, y1 = struct.unpack_from("<4H", d, 4)
+    w, h, line = x1 - x0 + 1, y1 - y0 + 1, struct.unpack_from("<H", d, 66)[0]
+    out, i = bytearray(), 128
+    while len(out) < line * h and i < len(d):
+        n, v = 1, d[i]
+        i += 1
+        if v >= 0xC0 and i < len(d):
+            n, v = v & 0x3F, d[i]
+            i += 1
+        out += bytes([v]) * n
+    out = out.ljust(line * h, b"\0")
+    return Image.frombytes("P", (w, h), b"".join(bytes(out[r * line:r * line + w]) for r in range(h)))
+
+
 def read_v1(b, only, act):
     """Old files: PCX pictures. Those that share the character's palette take it from act
     (the .act file of the chosen colour), as the game does."""
@@ -110,8 +126,7 @@ def read_v1(b, only, act):
     for g, it, ax, ay, data, pal in rows:
         if not data or (only is not None and (g, it) not in only) or (g, it) in out:
             continue
-        im = Image.open(io.BytesIO(data))
-        im = Image.frombytes("P", im.size, im.tobytes())
+        im = pcx(data)
         if act and pal is main:
             pal = b"".join(act[c:c + 3] for c in range(765, -1, -3))  # .act files are stored backwards
         out[g, it] = (indexed(im, pal or bytes(v for v in range(256) for _ in range(3))), (ax, ay))

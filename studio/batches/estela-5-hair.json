@@ -1,0 +1,29 @@
+{
+ "name": "last-fare/estela-5-hair",
+ "workflow": "studio/workflows/qwen-edit-2511.api.json",
+ "batches_per_cell": 1,
+ "steps": 4,
+ "sampler": "euler",
+ "scheduler": "simple",
+ "negative": "",
+ "same_seeds": true,
+ "prefix": "",
+ "models": {
+  "qwen": {
+   "ckpt": "-",
+   "cfg": 1.0
+  }
+ },
+ "batch_size": 3,
+ "concepts": {
+  "day": {
+   "reference": "studio/outputs/last-fare/estela-5-outfits/qwen/day/day_00004_.png",
+   "text": "Change only the colour of this woman's hair to warm golden blonde, with a little silver at the temples. Keep the same hairstyle, and keep her face, lines, age, star-shaped earrings, clothes, pose and the painted 1950s gouache style exactly the same. No signature."
+  },
+  "riding-skirt": {
+   "reference": "studio/outputs/last-fare/estela-5-outfits/qwen/riding-skirt/riding-skirt_00004_.png",
+   "text": "Change only the colour of this woman's hair to warm golden blonde, with a little silver at the temples. Keep the same hairstyle, and keep her face, lines, age, star-shaped earrings, clothes, pose and the painted 1950s gouache style exactly the same. No signature."
+  }
+ },
+ "note": "Golden hair again on the outfits that came out grey."
+}

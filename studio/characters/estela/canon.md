@@ -18,21 +18,35 @@ Started 2026-12-26. No master image yet: the four picks below show slightly diff
 - All from Dalva's recipe: SDXL 1.0 base + Pulp Cover Art 0.8, dpmpp_2m karras, CFG 7, 30 steps, 832x1216.
 - Krea 2 was rejected: too photo-realistic, and she looked too young. Keep the loose, visible brushwork.
 
+## Picks (Marco, 2026-12-26, run 3): these replace run 1's
+- `picks-3/portrait-a.png` (A1.4), `portrait-b.png` (A1.8), `day.png` (A2.8), `typewriter.png` (A3.6). Same recipe as Dalva's,
+  prompts in `studio/batches/estela-3-sdxl.json`.
+- The dress without the slit and the evening gown with sleeves and stole are approved (`clothes/`), but with the picked
+  face, not the grey-haired one.
+
 ## Proposed (not decided)
+- Two faces: the warm smile in public (A1.4, A1.8), the cold stare when she is alone (A3.6).
 - Colours: petrol blue, black, cream and silver. Never yellow, which is Dalva's.
 - Her everyday face is warm and sympathetic, because Dalva takes her for a friend.
 
 ## Outfits (as in the picks)
 | Outfit | What she wears |
 | --- | --- |
-| Day (default) | fitted petrol-blue dress, high collar, three-quarter sleeves, wide black belt, mid-calf, side slit, black heels |
+| Day (default) | fitted petrol-blue dress, high collar, three-quarter sleeves, wide black belt, mid-calf, no slit, black heels |
 | Riding (main, and for fighting) | petrol-blue riding jacket, white neck scarf, cream breeches, tall black boots |
 | Riding with skirt | the same jacket, scarf and boots, with a petrol-blue skirt |
-| Evening | strapless petrol-blue and black velvet gown |
+| Evening | black velvet gown with long sleeves, petrol-blue satin stole |
+| Coat dress | petrol-blue, wide collar, black belt, white gloves, black handbag |
 
 ## Prompt rules
 - Run 2 was rejected (Marco, 2026-12-26): too young, too fit, "not exactly a lady, this is a girl", no older than 30.
 - Ageing only her face, mildly, fails. The models make women young: ask for 55 to get 45, and describe the whole
   body, hair and posture, never a pin-up pose.
 - Batches: `studio/batches/estela-1-krea.json`, `estela-1-sdxl.json`.
-- Next: `estela-3-sdxl.json`, `estela-3-face.json`, `estela-3-body.json`.
+- Next: `estela-5-outfits.json`, `-faces`, `-views` and `-moves`.
+
+## Run 5 (2026-12-26): face settled, fighter test
+- One face, from `picks-3/typewriter.png`. Master for views: `master-day.png` (golden hair, silver temples, star earrings).
+- Mature's stance, slash, kick and fall survive the redraw in a split dress and in breeches, without a LoRA (`estela-5-moves`).
+- Every drawing the fighter needs: `ikemen/poses.md` (382).
+- Next: Marco's marks on `estela-5.html`, then the LoRA (25 to 30 pictures, Dalva's recipe), then the 382 drawings.

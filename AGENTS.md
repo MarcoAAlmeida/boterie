@@ -165,7 +165,8 @@ Each session follows these steps. Say which step we're on.
 4. Generate. You drive ComfyUI in a browser with the playwright-cli skill:
    load the workflow from `studio/workflows/` into the page
    (`app.loadApiJson`), queue it, follow `/history`, and download results
-   from `/view` into `studio/outputs/<session>/`. Show me a contact sheet and
+   from `/view` into `studio/outputs/<session>/`. Show me the
+   results on a feedback page (section 8, "Review pages") and
    explain what changed between runs. I can watch or take over at the
    ComfyUI link at any time. Ask before each new batch.
 5. Harvest. Before the pod goes away: download the kept images and the
@@ -212,6 +213,7 @@ studio/
   models.md                 checkpoint names, sources, URLs, sizes
   scripts/fetch-models.sh   bootstrap downloads (runs on the pod)
   scripts/archive-r2.py     archives weights, datasets and picks in R2 (runs locally)
+  scripts/feedback-page.py  the accept/reject review page (section 8)
   r2-manifest.json          what is in the R2 archive: key, size, SHA-256
   profiles/sfw.md           prefix + negative per model
   workflows/                <name>.json and <name>.api.json
@@ -305,6 +307,33 @@ Two older objects keep their flat keys, because docs point to them:
   source page before stating them, and say when you couldn't.
 - Number your questions so I can answer by number.
 - Keep markdown plain.
+
+### Review pages
+
+How I review images, films or sprites, every time there is something to pick (Marco, 2026-12-26):
+
+1. Build the page: `python -X utf8 studio/scripts/feedback-page.py
+   studio/outputs/<project>/<name>.html <batch.json>...`. Every image has a code, Accept and
+   Reject buttons and a feedback field; every row and the page have one too. "Copy all" copies
+   the lot.
+2. One page per round, with everything in it, and a new file name each round (marks are kept in
+   the browser by page name). For redrawn poses, put `"show_reference": true` in the batch, so
+   the original is beside the tries.
+3. Look at the images yourself first and test the page in a browser. Then serve it from a local
+   server (`python -m http.server 8765 --bind 127.0.0.1 --directory studio/outputs/<project>`)
+   and give me the `http://localhost:8765/...` link. Never a folder or a file path.
+4. I mark, press "Copy all" and paste it into the chat. Act on every line, notes included; ask
+   only about lines that are unclear. Unmarked means undecided, not rejected.
+5. Save what I accepted and why I rejected the rest in the character's folder or the session file.
+
+A page that needs more than still images (moving sprites, side-by-side play) gets its own script,
+with the same buttons, notes and "Copy all".
+
+### Before redrawing a fighter
+
+Count every drawing first with `studio/scripts/fighter-poses.py` and commit the list
+(`characters/<name>/ikemen/poses.md`). King's list was chosen by hand and missed 235 of 490
+drawings. Tell me the full number before the first GPU run.
 
 ## 9. The rest of this repo
 
