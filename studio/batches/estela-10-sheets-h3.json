@@ -1,0 +1,37 @@
+{
+ "workflow": "studio/workflows/minimax-h3-image-edit.api.json",
+ "same_seeds": true,
+ "steps": 6,
+ "sampler": "euler",
+ "scheduler": "simple",
+ "name": "last-fare/estela-10-sheets-h3",
+ "batches_per_cell": 6,
+ "batch_size": 1,
+ "width": 1792,
+ "height": 1024,
+ "seed_base": 20261228,
+ "prefix": "",
+ "negative": "",
+ "rows_by_model": true,
+ "show_reference": true,
+ "note": "H3-Image, looking at A3.6 while it draws. No LoRA.",
+ "models": {
+  "h3": {
+   "ckpt": "-",
+   "cfg": 1.0,
+   "label": "H3, no LoRA"
+  }
+ },
+ "concepts": {
+  "front-face-back": {
+   "title": "Layout 1: front, large face, back, details",
+   "reference": "studio/characters/estela/picks-3/typewriter.png",
+   "text": "Paint one character reference sheet of the woman in <Picture 1>. All of these views are mandatory, side by side in one picture: on the left, her full body from the front, head to boots; in the middle, a very large close-up of her face; on the right, her full body from behind, showing the back of her hairdo and dress. Along the bottom, four small detail pictures: the star earring, the belt buckle, an ankle boot, and the back of her hairdo. Keep her exact face, age and hairdo: about fifty, strong jaw, lined cheeks, hooded eyes, short ash-blonde waves swept back off the forehead with a little silver at the temples. Do not make her younger or smoother. She wears star-shaped diamond earrings, a petrol-blue long-sleeved wool dress with a high collar and a long skirt split at the front, a wide black belt with a square buckle, dark opaque stockings and black ankle boots. The same face, hairdo and clothes in every view. 1950s pulp magazine cover painting in gouache and oil with visible brushstrokes, like <Picture 1>. Plain light grey background, no text, no letters, no frame."
+  },
+  "turnaround": {
+   "title": "Layout 2: front, side, back, face, small heads, details",
+   "reference": "studio/characters/estela/picks-3/typewriter.png",
+   "text": "Paint one character turnaround sheet of the woman in <Picture 1>. All of these views are mandatory, side by side in one picture: her full body from the front, her full body from the side in profile, and her full body from behind, all standing straight, the same height, head to boots. Beside them, one large close-up of her face, and three small heads showing her hairdo from the front, the side and the back. Below, small detail pictures: the star earring, the belt buckle and an ankle boot. Keep her exact face, age and hairdo: about fifty, strong jaw, lined cheeks, hooded eyes, short ash-blonde waves swept back off the forehead with a little silver at the temples. Do not make her younger or smoother. She wears star-shaped diamond earrings, a petrol-blue long-sleeved wool dress with a high collar and a long skirt split at the front, a wide black belt with a square buckle, dark opaque stockings and black ankle boots. The same face, hairdo and clothes in every view. 1950s pulp magazine cover painting in gouache and oil with visible brushstrokes, like <Picture 1>. Plain light grey background, no text, no letters, no frame."
+  }
+ }
+}

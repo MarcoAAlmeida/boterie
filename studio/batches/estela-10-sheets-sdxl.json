@@ -1,0 +1,57 @@
+{
+ "workflow": "studio/workflows/sdxl-lora.api.json",
+ "same_seeds": true,
+ "steps": 30,
+ "sampler": "dpmpp_2m",
+ "scheduler": "karras",
+ "name": "last-fare/estela-10-sheets-sdxl",
+ "batches_per_cell": 3,
+ "batch_size": 4,
+ "width": 1344,
+ "height": 768,
+ "seed_base": 20261228,
+ "prefix": "",
+ "rows_by_model": true,
+ "note": "SDXL + Pulp Cover Art, from words only: every picture is another woman (a sister of A3.6). Same number = same seed at every LoRA strength. Nothing was filtered out.",
+ "negative": "nsfw, nudity, naked, cleavage, large breasts, lingerie, suggestive, gore, blood, anime, manga, cartoon, cel shading, chibi, 3d render, photograph, text, watermark, signature, logo, blurry, deformed, bad hands, young woman, girl, teenager, twenties, smooth skin, round cheeks, hourglass figure, curvy, fashion model, pin-up, bare shoulders, yellow clothes, (single figure:1.4), (only one view:1.4), (missing back view:1.2), portrait only, cropped legs, cut off feet, different women, different clothes, long hair, hair bun, ponytail, man, handbag, crowd",
+ "models": {
+  "lora-030": {
+   "ckpt": "sd_xl_base_1.0.safetensors",
+   "cfg": 7.0,
+   "lora": "Pulp_Cover_Art.safetensors",
+   "lora_strength": 0.3,
+   "label": "LoRA 0.30"
+  },
+  "lora-055": {
+   "ckpt": "sd_xl_base_1.0.safetensors",
+   "cfg": 7.0,
+   "lora": "Pulp_Cover_Art.safetensors",
+   "lora_strength": 0.55,
+   "label": "LoRA 0.55"
+  },
+  "lora-080": {
+   "ckpt": "sd_xl_base_1.0.safetensors",
+   "cfg": 7.0,
+   "lora": "Pulp_Cover_Art.safetensors",
+   "lora_strength": 0.8,
+   "label": "LoRA 0.80"
+  },
+  "lora-100": {
+   "ckpt": "sd_xl_base_1.0.safetensors",
+   "cfg": 7.0,
+   "lora": "Pulp_Cover_Art.safetensors",
+   "lora_strength": 1.0,
+   "label": "LoRA 1.00"
+  }
+ },
+ "concepts": {
+  "front-face-back": {
+   "title": "Layout 1: front, large face, back, details",
+   "text": "(character reference sheet:1.5), (three views of the same woman side by side:1.4), (full body front view on the left:1.4), (one very large close-up of her face in the middle:1.3), (full body back view seen from behind on the right:1.5), head to toe, boots visible, (small detail pictures along the bottom:1.3): her earring, her belt buckle, her ankle boot, the back of her hairdo, a tasteful, fully clothed, family-friendly illustration, pulp cover art, 1950s pulp magazine cover painting, gouache and oil paint, visible brushstrokes, realistic proportions, a stately, distinguished blonde lady of fifty-five, mature face with crow's feet, deep smile lines, hollow cheeks, sharp cheekbones, thin lips, a lined neck and hooded eyes, ash-blonde hair with silver at the temples in a short set 1950s matron hairstyle, dark red lipstick, (star-shaped diamond earrings:1.2), a thin, bony, angular older figure, severe and elegant, a petrol-blue long-sleeved wool dress with a high collar and a long skirt split at the front, wide black belt, dark opaque stockings, black ankle boots, the same woman, the same face, the same hairdo and the same dress in every view, standing straight, arms at her sides, plain light grey background"
+  },
+  "turnaround": {
+   "title": "Layout 2: front, side, back, face, small heads, details",
+   "text": "(character turnaround sheet:1.5), (three full body views of the same woman standing side by side:1.5), (front view:1.4), (side view in profile:1.4), (back view seen from behind:1.5), head to toe, boots visible, (one large close-up of her face:1.2), (three small heads showing her hairdo from the front, the side and the back:1.3), (small detail pictures:1.2): her earring, her belt buckle, her ankle boot, a tasteful, fully clothed, family-friendly illustration, pulp cover art, 1950s pulp magazine cover painting, gouache and oil paint, visible brushstrokes, realistic proportions, a stately, distinguished blonde lady of fifty-five, mature face with crow's feet, deep smile lines, hollow cheeks, sharp cheekbones, thin lips, a lined neck and hooded eyes, ash-blonde hair with silver at the temples in a short set 1950s matron hairstyle, dark red lipstick, (star-shaped diamond earrings:1.2), a thin, bony, angular older figure, severe and elegant, a petrol-blue long-sleeved wool dress with a high collar and a long skirt split at the front, wide black belt, dark opaque stockings, black ankle boots, the same woman, the same face, the same hairdo and the same dress in every view, standing straight, arms at her sides, plain light grey background"
+  }
+ }
+}

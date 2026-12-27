@@ -4,7 +4,8 @@ Usage: python -X utf8 studio/scripts/feedback-page.py <out.html> <batch.json | p
 Keep <out.html> under studio/outputs/. Each batch is a section (A, B...), each concept a row (A1, A2...), each image
 a code (A1.1, A1.2...). Click an image to see it large; there the arrow keys move, A accepts, R rejects.
 A batch with "show_reference": true shows each concept's reference picture first. A concept's optional "title" is its heading;
-its optional "skip" lists tries to leave out (1, 2...), for the ones that are plainly broken.
+a batch with "rows_by_model": true gets one row per model entry, labelled with the entry's "label" (a LoRA strength...).
+Its optional "skip" lists tries to leave out (1, 2...), for the ones that are plainly broken.
 If the reference has a <name>.anim.json beside it (see mature-guides.py), the row starts with the original: its
 sprites as stills, in the same layout as the tries, and moving below. Then come all the frames of the full move. Every try moves in
 step with the original, and has buttons 1 to 4 to mark the frames whose pose is wrong. Enlarged, a try has the original beside it.
@@ -75,7 +76,7 @@ row.append(el('div',{className:'c w ref'},el('b',{textContent:'Original'}),sheet
 if(r.anim.full)row.append(el('div',{className:'c w ref'},el('b',{textContent:'Original, every frame of the move'}),big1(r.anim.stills,'Every frame'),player(r.anim.full,r.anim,true)))}
 for(const i of r.images){const k=all.length,p=el('img',{src:i.src,loading:'lazy',alt:i.code+' '+r.name});p.onclick=()=>show(k);if(!r.anim)p.onload=()=>{if(p.naturalWidth>1.6*p.naturalHeight)e.style.width='760px'};
 const y=el('button',{className:'y',textContent:'Accept'}),n=el('button',{className:'n',textContent:'Reject'});y.onclick=()=>mark(i.code,'yes');n.onclick=()=>mark(i.code,'no');
-const e=el('div',{className:r.anim?'c w':'c'},el('b',{textContent:i.code}),sheet(p,four),...(four?[player(i.src,r.anim),wrong(i.code)]:[]),el('div',{className:'b'},y,n),note(i.code,'Feedback on this image'));all.push({...i,name:r.name,e,own:r.anim&&r.anim.own});row.append(e)}
+const e=el('div',{className:r.anim?'c w':'c'},el('b',{textContent:i.code+(i.tag?' · '+i.tag:'')}),sheet(p,four),...(four?[player(i.src,r.anim),wrong(i.code)]:[]),el('div',{className:'b'},y,n),note(i.code,'Feedback on this image'));all.push({...i,name:r.name,e,own:r.anim&&r.anim.own});row.append(e)}
 main.append(el('h3',{textContent:r.code+': '+r.name}),row,el('div',{className:'r'},note(r.code,'Feedback on the whole row')))}}
 main.append(el('h2',{textContent:'Anything else'}),el('div',{className:'r'},note('page','General feedback')));
 big.onclick=()=>big.classList.remove('on');
@@ -118,10 +119,14 @@ def main():
             name, about = b["name"].split("/")[-1], b.get("note", "")
             rows = [(c.get("title", k), ROOT / c["reference"] if b.get("show_reference") else None,
                      [p for i, p in enumerate(sorted((ROOT / "studio/outputs" / b["name"]).glob(f"*/{k}/*.png")), 1) if i not in c.get("skip", [])]) for k, c in b["concepts"].items()]
+            if b.get("rows_by_model"):  # one row per model entry, headed by its "label" (LoRA strength...), also on every picture
+                rows = [(f"{c.get('title', k)}, {m.get('label', mk)}", ROOT / c["reference"] if b.get("show_reference") else None,
+                         sorted((ROOT / "studio/outputs" / b["name"] / mk / k).glob("*.png")), m.get("label", mk))
+                        for k, c in b["concepts"].items() for mk, m in b["models"].items()]
         rows = [r for r in rows if r[2]]
         data.append({"code": letter, "name": name, "note": about, "rows": [
-            {"code": f"{letter}{i}", "name": t, "ref": rel(ref) if ref else "", "anim": anim(ref), "images": [{"code": f"{letter}{i}.{j}", "src": rel(p)} for j, p in enumerate(ps, 1)]}
-            for i, (t, ref, ps) in enumerate(rows, 1)]})
+            {"code": f"{letter}{i}", "name": t, "ref": rel(ref) if ref else "", "anim": anim(ref), "images": [{"code": f"{letter}{i}.{j}", "src": rel(p), "tag": tag[0] if tag else ""} for j, p in enumerate(ps, 1)]}
+            for i, (t, ref, ps, *tag) in enumerate(rows, 1)]})
     out.write_text(HTML.replace("__DATA__", json.dumps(data).replace("</", "<\\/")).replace("__TITLE__", out.stem), encoding="utf-8")
     print(sum(len(r["images"]) for s in data for r in s["rows"]), "images ->", out)
 

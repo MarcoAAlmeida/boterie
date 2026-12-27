@@ -41,6 +41,12 @@ Comfy-Org/Krea-2|text_encoders/qwen3vl_4b_fp8_scaled.safetensors|text_encoders
 Comfy-Org/Krea-2|vae/qwen_image_vae.safetensors|vae
 stabilityai/stable-diffusion-xl-base-1.0|sd_xl_base_1.0.safetensors|checkpoints
 " ;;
+  # MiniMax-H3-Image, int8 (6 steps, cfg 1; up to 16 reference pictures). About 38 GB. Workflow minimax-h3-image-edit.
+  h3-image) LIST="
+Comfy-Org/MiniMax-H3-Image|diffusion_models/minimax_h3_image_pruned_int8_convrot.safetensors|diffusion_models
+Comfy-Org/MiniMax-H3-Image|text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors|text_encoders
+Comfy-Org/MiniMax-H3-Image|vae/minimax_h3_image_vae_fp16.safetensors|vae
+" ;;
   *) echo "unknown SET $SET"; exit 1 ;;
 esac
 
