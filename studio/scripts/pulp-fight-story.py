@@ -424,7 +424,25 @@ write(p, text, "utf-8", nl)
 p = GAME / "chars/Dalva/Command.cmd"
 text, enc, nl = read(p)
 lock = "".join(f'triggerAll = GameMode != "{arc(i, l)}"\n' for i in ISSUES if not i["hadouken"] for l in LANGS)
-text, count = re.subn(r"(?m)^(\[State -1, Hadouken\]\ntype = ChangeState\nvalue = 1600\n)", lambda m: m[1] + block(lock), clean(text))
-assert count == 1, "Dalva's Hadouken command not found"
+text, count = re.subn(r"(?m)^(\[State -1, (?:Hadouken|(?:Ryukoku|Shinku) Hadoken(?: \(easy\))?)\]\ntype = ChangeState\nvalue = \d+\n)",
+                      lambda m: m[1] + block(lock), clean(text))
+assert count == 5, "Dalva's five Hadouken commands not found"
+
+# Ryukoku Hadoken for beginners: Down, Down + low kick (or any punch), with about half a second for each step
+KICK = " || NumExplod(90000230) || NumExplod(90000235)"
+a = text.index("[State -1, Ryukoku Hadoken (easy)]")
+b = text.index("[State -1, Shinku Hadoken (easy)]", a)
+rule = text[a:b].replace(KICK, "")
+rule, count = re.subn(r"(?m)^(triggerAll = NumExplod\(90000200\).*)$", lambda m: m[1] + KICK, rule)
+assert count == 1, "Ryukoku Hadoken's buttons not found"
+text = text[:a] + rule + text[b:]
+for step in ("2nd Down", "1st Down", "Neutral"):
+    a = text.index(f"[State -1, D, D: {step}]")
+    b = text.index("[State", a + 1)
+    text = text[:a] + re.sub(r"(?mi)^((?:remove|pauseMove|superMove)Time) = .*$", r"\1 = 32", text[a:b]) + text[b:]
 write(p, text, enc, nl)
+
+p = GAME / "chars/Dalva/DalvaMovelist.dat"
+text, enc, nl = read(p)
+write(p, re.sub(r"(?m)^(Ryukoku Hadoken\t).*$", r"\1_D_D^A/^P", text.replace("\r\n", "\n")), enc, nl)
 print("issues:", ", ".join(arc(i, l) for i in ISSUES for l in LANGS))
