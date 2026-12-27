@@ -1,0 +1,40 @@
+{
+ "name": "last-fare/estela-7-likeness",
+ "workflow": "studio/workflows/qwen-edit-2511-charlora.api.json",
+ "batches_per_cell": 1,
+ "steps": 4,
+ "sampler": "euler",
+ "scheduler": "simple",
+ "negative": "",
+ "same_seeds": true,
+ "prefix": "",
+ "models": {
+  "strong": {
+   "ckpt": "-",
+   "cfg": 1.0,
+   "char_lora": "estela-v1.safetensors",
+   "char_lora_strength": 0.8
+  }
+ },
+ "batch_size": 2,
+ "concepts": {
+  "front": {
+   "reference": "studio/characters/estela/face-cold.png",
+   "text": "Show estelavidal in a petrol-blue high-collared dress, head and shoulders, front view, looking straight at the viewer, calm and cold, plain grey background. Star-shaped diamond earrings. 1950s pulp gouache painting with loose visible brushstrokes, no signature, no text, one woman."
+  },
+  "evening": {
+   "reference": "studio/characters/estela/face-cold.png",
+   "text": "Show estelavidal in a black velvet evening gown with long sleeves and a petrol-blue satin stole, standing, full body, front view, holding a cigarette holder, looking to the left, plain grey background. Star-shaped diamond earrings. 1950s pulp gouache painting with loose visible brushstrokes, no signature, no text, one woman."
+  },
+  "red-coat": {
+   "reference": "studio/characters/estela/face-cold.png",
+   "text": "Show estelavidal in a red coat standing under a street lamp on a foggy night, full body, looking to the left, not at the viewer. Star-shaped diamond earrings. 1950s pulp gouache painting with loose visible brushstrokes, no signature, no text, one woman."
+  },
+  "old-lens": {
+   "reference": "studio/characters/estela/face-cold.png",
+   "text": "Show estelavidal in a petrol-blue high-collared dress, waist up, three-quarter view, reading a letter through reading glasses, looking down, an office by day. Star-shaped diamond earrings. 1950s pulp gouache painting with loose visible brushstrokes, no signature, no text, one woman."
+  }
+ },
+ "note": "Is it her, from the LoRA? The front view was the training set's weak spot.",
+ "show_reference": false
+}
