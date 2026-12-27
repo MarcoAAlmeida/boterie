@@ -451,6 +451,44 @@ for step in ("2nd Down", "1st Down", "Neutral"):
     text = text[:a] + re.sub(r"(?mi)^((?:remove|pauseMove|superMove)Time) = .*$", r"\1 = 32", text[a:b]) + text[b:]
 write(p, text, enc, nl)
 
+# Pub Dalva's own Hadouken: the ball takes 50% longer to cross the screen, and the throw takes half the time
+PUB_SLOWER, PUB_THROW = 1.5, 1620
+p = GAME / "chars/Dalva/Anim.air"
+text, enc, nl = read(p)
+text = clean(text)
+throw = re.search(r"(?ms)^\[Begin Action 1600\]\n.*?(?=^\[Begin Action|\Z)", text)[0].rstrip()
+at = [0, 0]  # rounding the running total keeps the whole throw at exactly half
+
+
+def quick(m):
+    at[0] += int(m[2])
+    new = max(1, (at[0] + 1) // 2 - at[1])
+    at[1] += new
+    return m[1] + str(new)
+
+
+fast = re.sub(r"(?m)^(\d+,\d+,-?\d+,-?\d+,)(\d+)", quick, throw).replace("Action 1600]", f"Action {PUB_THROW}]")
+assert f"Action {PUB_THROW}]" not in text and at[0] == 45
+write(p, text.rstrip() + "\n" + block(fast), enc, nl)
+
+p = GAME / "chars/Dalva/States/Special.st"
+text, enc, nl = read(p)
+text, count = re.subn(r"(?ms)^\[StateDef 1600\]\n.*?\n(?=\n)", lambda m: m[0] + block(f"""[State 1600, Pub Dalva throws faster]
+type = ChangeAnim
+trigger1 = !Time && Name = "Pub Dalva"
+value = {PUB_THROW}"""), clean(text))
+assert count == 1, "Hadouken's throw not found"
+write(p, text, enc, nl)
+
+p = GAME / "chars/Dalva/States/Helpers.st"
+text, enc, nl = read(p)
+text, count = re.subn(r"(?ms)^\[State (1605|1615), VelSet\]\n.*?\n(?=\n)", lambda m: m[0] + block(f"""[State {m[1]}, Pub Dalva's balls are slower]
+type = VelSet
+trigger1 = Root, Name = "Pub Dalva"
+x = Vel X / {PUB_SLOWER}"""), clean(text))
+assert count == 2, "Hadouken's ball not found"
+write(p, text, enc, nl)
+
 p = GAME / "chars/Dalva/DalvaMovelist.dat"
 text, enc, nl = read(p)
 text = re.sub(r"(?m)^(Ryukoku Hadoken\t).*$", r"\1_D_D^A", text.replace("\r\n", "\n"))
