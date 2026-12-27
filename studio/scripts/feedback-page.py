@@ -5,6 +5,8 @@ Keep <out.html> under studio/outputs/. Each batch is a section (A, B...), each c
 a code (A1.1, A1.2...). Click an image to see it large; there the arrow keys move, A accepts, R rejects.
 A batch with "show_reference": true shows each concept's reference picture first. A concept's optional "title" is its heading;
 its optional "skip" lists tries to leave out (1, 2...), for the ones that are plainly broken.
+If the reference has a <name>.anim.json beside it (see mature-guides.py), the row also shows the original moving, and every
+image moving in step with it; the speed is set in the bar.
 Marks and notes stay in the browser (localStorage, by page name): give a new round a new file name.
 "Copy all" gives one line per marked image or noted row, and says how many are still unmarked.
 """
@@ -25,10 +27,12 @@ h2{margin:34px 0 4px}h3{margin:22px 0 8px}.note{color:#bbb;margin:0;max-width:80
 .c img{width:100%;display:block;border-radius:4px;cursor:zoom-in}.c .b{display:flex;gap:6px;margin:6px 0}.c .b button{flex:1}
 .c.yes{border-color:#3fbf5f}.c.yes .y{background:#2c8a45}.c.no{border-color:#d05050}.c.no .n{background:#a83a3a}.c.no img{opacity:.5}
 input,textarea{background:#1a1a20;color:#eee;border:1px solid #666;border-radius:5px;padding:6px;font:inherit;width:100%;box-sizing:border-box}
+canvas{width:100%;display:block;border-radius:4px;margin-top:6px;background:#c8c8c8}#speed .on{background:#f2b705;color:#000}
 .r{max-width:780px;margin-top:8px}#out{height:180px;display:none;margin-top:10px}body.left .c.yes,body.left .c.no,body.left .ref{display:none}
 #big{position:fixed;inset:0;background:#000e;display:none;z-index:5;align-items:center;justify-content:center;flex-direction:column;gap:8px}
 #big.on{display:flex}#big img{max-width:96vw;max-height:88vh}</style>
 <div id="bar"><button id="copy">Copy all</button><button id="left">Show only unmarked</button><b id="count"></b>
+<span id="speed" hidden>Speed: <button data-v="1">Game</button> <button data-v="0.5">Half</button> <button data-v="0.2">Slow</button> <button data-v="0">Pause</button></span>
 <span>Click an image to enlarge it. There: arrows move, A accepts, R rejects, Esc closes.</span></div>
 <textarea id="out" aria-label="Results"></textarea><h1>__TITLE__</h1><main></main>
 <div id="big"><img alt=""><div id="cap"></div></div><script>
@@ -44,13 +48,26 @@ i.e.classList.toggle('yes',v==='yes');i.e.classList.toggle('no',v==='no');y+=v==
 document.getElementById('count').textContent=y+' accepted, '+n+' rejected, '+(all.length-y-n)+' left'}
 function mark(c,v){m(c).v=m(c).v===v?'':v;paint()}
 function note(code,text){const q=el('input',{placeholder:text,value:(M[code]||{}).note||''});q.setAttribute('aria-label',text+' '+code);q.oninput=()=>{m(code).note=q.value;paint()};return q}
+const P=[];let speed=.5,clock=0,last=0;
+function player(src,an,full){const c=el('canvas',{width:an.w,height:an.h}),im=new Image();c.setAttribute('role','img');c.setAttribute('aria-label',full?'The full move':'The four frames moving');
+const t=full?an.fullTicks:an.cells.map(x=>x.ticks);im.src=src;im.onload=()=>P.push({c,im,an,full,t,sum:t.reduce((a,b)=>a+b),i:-1});return c}
+function draw(p){let t=clock%p.sum,i=0;while(t>=p.t[i])t-=p.t[i++];if(i===p.i)return;p.i=i;const g=p.c.getContext('2d'),a=p.an;
+if(p.full){g.drawImage(p.im,i*a.w,0,a.w,a.h,0,0,a.w,a.h);return}
+const s=p.im.width/1024,k=a.cells[i],m=6;if(!p.bg){g.drawImage(p.im,2,2,1,1,0,0,1,1);const d=g.getImageData(0,0,1,1).data;p.bg='rgb('+d[0]+','+d[1]+','+d[2]+')'}
+g.fillStyle=p.bg;g.fillRect(0,0,a.w,a.h);g.drawImage(p.im,(i%2*512+m)*s,((i>>1)*512+m)*s,(512-2*m)*s,(512-2*m)*s,k.dx+m,k.dy+m,512-2*m,512-2*m)}
+function tick(now){clock+=Math.min(100,now-last)*.06*speed;last=now;P.forEach(draw);requestAnimationFrame(tick)}
+function setSpeed(v){speed=v;document.querySelectorAll('#speed button').forEach(b=>b.classList.toggle('on',+b.dataset.v===v))}
+document.querySelectorAll('#speed button').forEach(b=>b.onclick=()=>setSpeed(+b.dataset.v));
 function show(i){at=(i+all.length)%all.length;const a=all[at];big.querySelector('img').src=a.src;const v=(M[a.code]||{}).v;
 document.getElementById('cap').textContent=a.code+' '+a.name+(v?': '+({yes:'accepted',no:'rejected'}[v]):'');big.classList.add('on')}
 for(const s of S){main.append(el('h2',{textContent:s.code+': '+s.name}),el('p',{className:'note',textContent:s.note}));
 for(const r of s.rows){const row=el('div',{className:'row'});if(r.ref)row.append(el('div',{className:'c ref'},el('b',{textContent:'Reference'}),el('img',{src:r.ref,loading:'lazy',alt:'Reference'})));
+if(r.anim){document.getElementById('speed').hidden=false;
+if(r.anim.full)row.append(el('div',{className:'c ref'},el('b',{textContent:'Original, full move'}),player(r.anim.full,r.anim,true)));
+row.append(el('div',{className:'c ref'},el('b',{textContent:'Original, same four frames'}),player(r.anim.own,r.anim)))}
 for(const i of r.images){const k=all.length,p=el('img',{src:i.src,loading:'lazy',alt:i.code+' '+r.name});p.onclick=()=>show(k);
 const y=el('button',{className:'y',textContent:'Accept'}),n=el('button',{className:'n',textContent:'Reject'});y.onclick=()=>mark(i.code,'yes');n.onclick=()=>mark(i.code,'no');
-const e=el('div',{className:'c'},el('b',{textContent:i.code}),p,el('div',{className:'b'},y,n),note(i.code,'Feedback on this image'));all.push({...i,name:r.name,e});row.append(e)}
+const e=el('div',{className:'c'},el('b',{textContent:i.code}),p,...(r.anim?[player(i.src,r.anim)]:[]),el('div',{className:'b'},y,n),note(i.code,'Feedback on this image'));all.push({...i,name:r.name,e});row.append(e)}
 main.append(el('h3',{textContent:r.code+': '+r.name}),row,el('div',{className:'r'},note(r.code,'Feedback on the whole row')))}}
 main.append(el('h2',{textContent:'Anything else'}),el('div',{className:'r'},note('page','General feedback')));
 big.onclick=()=>big.classList.remove('on');
@@ -59,13 +76,21 @@ else if(k==='arrowleft')show(at-1);else if(k==='a'||k==='r'){mark(all[at].code,k
 document.getElementById('left').onclick=v=>{const on=document.body.classList.toggle('left');v.target.textContent=on?'Show all':'Show only unmarked'};
 document.getElementById('copy').onclick=async v=>{const o=document.getElementById('out');o.value=results();o.style.display='block';o.select();
 try{await navigator.clipboard.writeText(o.value)}catch(x){document.execCommand('copy')}v.target.textContent='Copied';setTimeout(()=>v.target.textContent='Copy all',1500)};
-paint();</script></html>"""
+setSpeed(.5);requestAnimationFrame(tick);paint();</script></html>"""
 
 
 def main():
     out = Path(sys.argv[1]).resolve()
     rel = lambda p: os.path.relpath(p, out.parent).replace(os.sep, "/")  # noqa: E731
     data = []
+
+    def anim(ref):
+        f = ref and ref.with_suffix(".anim.json")
+        if not f or not f.is_file():
+            return None
+        a = json.loads(f.read_text(encoding="utf-8"))
+        return {**a, "own": rel(f.parent / a["own"]), "full": a["full"] and rel(f.parent / a["full"])}
+
     for n, arg in enumerate(sys.argv[2:]):
         letter = chr(65 + n)
         if Path(arg).is_dir():
@@ -78,7 +103,7 @@ def main():
                      [p for i, p in enumerate(sorted((ROOT / "studio/outputs" / b["name"]).glob(f"*/{k}/*.png")), 1) if i not in c.get("skip", [])]) for k, c in b["concepts"].items()]
         rows = [r for r in rows if r[2]]
         data.append({"code": letter, "name": name, "note": about, "rows": [
-            {"code": f"{letter}{i}", "name": t, "ref": rel(ref) if ref else "", "images": [{"code": f"{letter}{i}.{j}", "src": rel(p)} for j, p in enumerate(ps, 1)]}
+            {"code": f"{letter}{i}", "name": t, "ref": rel(ref) if ref else "", "anim": anim(ref), "images": [{"code": f"{letter}{i}.{j}", "src": rel(p)} for j, p in enumerate(ps, 1)]}
             for i, (t, ref, ps) in enumerate(rows, 1)]})
     out.write_text(HTML.replace("__DATA__", json.dumps(data).replace("</", "<\\/")).replace("__TITLE__", out.stem), encoding="utf-8")
     print(sum(len(r["images"]) for s in data for r in s["rows"]), "images ->", out)

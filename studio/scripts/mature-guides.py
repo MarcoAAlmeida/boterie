@@ -2,9 +2,12 @@
 
 Usage: python studio/scripts/mature-guides.py C:/Games/Pulp-Fight/chars/cvsmature
 Writes studio/outputs/last-fare/mature-guides-2/<move>.png (2x2 sheets) and <move>-one.png (one frame, large).
+Also, for the players on the review page (feedback-page.py): <move>-mature.png (her own pixels, same layout),
+<move>-full.png (every frame of the move, in a strip) and <move>.anim.json (where each frame goes, and for how long).
 Her palette keeps the body parts in separate slots (seen by painting each slot its own colour): 14, 17, 18 legs;
 4 skirt lining; 1, 2, 20, 21 waistcoat; 3, 5, 6, 7, 23, 24 sleeves, skirt and boots; 9 to 16 head and hands.
 """
+import json
 import sys
 from collections import deque
 from pathlib import Path
@@ -12,13 +15,16 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageFilter
 
-import ikemen_sff
-
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT.parent / "jaime/research/ikemen"))
+import ikemen_sff  # noqa: E402
+from character import Character  # noqa: E402
+
 OUT = ROOT / "studio/outputs/last-fare/mature-guides-2"
 BG = (200, 200, 200)
 MOVES = {"stand": [(0, 5), (0, 0), (0, 2), (0, 4)], "slash": [(210, 1), (210, 2), (210, 4), (210, 6)],
          "kick": [(250, 1), (250, 2), (250, 3), (250, 4)], "fall": [(5030, 10), (5030, 20), (5030, 40), (5040, 10)]}
+ACTION = {"stand": 0, "slash": 210, "kick": 250}  # the fall is made of several animations: no full move for it
 ONE = {"stand": (0, 5), "slash": (210, 4), "kick": (250, 3), "fall": (5030, 40)}
 SLOTS = b"".join(bytes((255 - i, i, 0)) for i in range(256))  # every slot its own colour: green = the slot number
 CLOTH = {4: .3, 5: .42, 24: .42, 23: .55, 6: .62, 3: .8, 7: 1.0, 22: .8, 1: .7, 2: .85, 21: .92, 20: 1.1}
@@ -117,12 +123,53 @@ def smooth(im, scale):
     return flat.resize((round(flat.width * scale / 8), round(flat.height * scale / 8)), Image.LANCZOS)
 
 
+def players(folder, move, frames, scale):
+    """Her own frames in the sheet's layout, the full move, and the data that lines them all up on her axis"""
+    c = Character(folder)
+    full = c.actions[ACTION[move]] if move in ACTION else []
+    sprites = ikemen_sff.read(folder / "cvsmature.sff", {*frames, *(f["sprite"] for f in full)}, (folder / "act004.act").read_bytes())
+    big = lambda im: im.resize((im.width * 4, im.height * 4), Image.NEAREST).resize(  # noqa: E731
+        (max(1, round(im.width * scale)), max(1, round(im.height * scale))), Image.LANCZOS)
+    boxes = []  # each frame around her axis
+    for k, off in [(k, (0, 0)) for k in frames] + [(f["sprite"], f["offset"]) for f in full]:
+        im, (ax, ay) = sprites[k]
+        boxes.append((off[0] - ax, off[1] - ay, off[0] - ax + im.width, off[1] - ay + im.height))
+    left, top = min(b[0] for b in boxes) - 4, min(b[1] for b in boxes) - 4
+    w, h = (round(v * scale) for v in (max(b[2] for b in boxes) + 4 - left, max(b[3] for b in boxes) + 4 - top))
+    sheet, cells = Image.new("RGB", (1024, 1024), BG), []
+    ticks = [12] * len(frames)
+    if full:  # each of the four stays until the next one starts
+        starts, t = {}, 0
+        for f in full:
+            starts.setdefault(f["sprite"], t)
+            t += max(1, f["ticks"])
+        begin = [starts[k] for k in frames]
+        ticks = [b - a for a, b in zip(begin, [*begin[1:], t])]
+        ticks[0] += begin[0]  # as long as the full move, so both loop together
+    for i, k in enumerate(frames):
+        im = sprites[k][0]
+        pic = big(im)
+        x, y = 256 - pic.width // 2, 256 - pic.height // 2
+        sheet.paste(pic, (i % 2 * 512 + x, i // 2 * 512 + y), pic)
+        cells.append({"dx": round((boxes[i][0] - left) * scale) - x, "dy": round((boxes[i][1] - top) * scale) - y, "ticks": ticks[i]})
+    sheet.save(OUT / f"{move}-mature.png")
+    if full:
+        strip = Image.new("RGB", (w * len(full), h), BG)
+        for i, (f, b) in enumerate(zip(full, boxes[len(frames):])):
+            pic = big(sprites[f["sprite"]][0])
+            strip.paste(pic, (i * w + round((b[0] - left) * scale), round((b[1] - top) * scale)), pic)
+        strip.save(OUT / f"{move}-full.png")
+    (OUT / f"{move}.anim.json").write_text(json.dumps({"w": w, "h": h, "cells": cells, "own": f"{move}-mature.png",
+        "full": f"{move}-full.png" if full else "", "fullTicks": [max(1, f["ticks"]) for f in full]}) + "\n", encoding="utf-8")
+
+
 def main():
     raw = slots(Path(sys.argv[1]), [k for f in MOVES.values() for k in f])
     est = {k: recolour(s) for k, s in raw.items()}
     OUT.mkdir(parents=True, exist_ok=True)
     for move, frames in MOVES.items():
         scale = min(4.2, *(470 / max(est[k].size) for k in frames))
+        players(Path(sys.argv[1]), move, frames, scale)
         sheet = Image.new("RGB", (1024, 1024), BG)
         for i, k in enumerate(frames):
             im = smooth(est[k], scale)

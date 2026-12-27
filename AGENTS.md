@@ -319,6 +319,9 @@ How I review images, films or sprites, every time there is something to pick (Ma
 2. One page per round, with everything in it, and a new file name each round (marks are kept in
    the browser by page name). For redrawn poses, put `"show_reference": true` in the batch, so
    the original is beside the tries.
+   Moves must also be shown moving: the original's full move, its same frames, and every try, in
+   step, with a speed control. The page does it when the guide has a `.anim.json` beside it
+   (written by the guide script, see `mature-guides.py`).
 3. Look at the images yourself first and test the page in a browser. Then serve it from a local
    server (`python -m http.server 8765 --bind 127.0.0.1 --directory studio/outputs/<project>`)
    and give me the `http://localhost:8765/...` link. Never a folder or a file path.
