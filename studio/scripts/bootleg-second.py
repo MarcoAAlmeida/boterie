@@ -78,6 +78,7 @@ TRACE = {
     388: (BACK + SIDE, " She is in the air, one leg raised to the upper left behind her arm, the other folded under her."),
     407: (BACK + SIDE, " She stands on one leg, the other kicks low to the right."),
     451: (FRONT, "She is upside down in the air, rolling: head at the bottom, knees folded to her chest."),
+    427: (FRONT, "She falls backwards."), 428: (BACK + AWAY, " She falls."), 429: (BACK + AWAY, " She falls."), 430: (FRONT, "She falls."), 438: (BACK + AWAY, " She falls."),  # texts: bootleg-third.py
     365: (BACK + AWAY, " She is turning; one leg is raised to the left, knee bent."),
 }
 ENTRANCE = {
