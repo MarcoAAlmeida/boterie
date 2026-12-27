@@ -5,8 +5,9 @@ Keep <out.html> under studio/outputs/. Each batch is a section (A, B...), each c
 a code (A1.1, A1.2...). Click an image to see it large; there the arrow keys move, A accepts, R rejects.
 A batch with "show_reference": true shows each concept's reference picture first. A concept's optional "title" is its heading;
 its optional "skip" lists tries to leave out (1, 2...), for the ones that are plainly broken.
-If the reference has a <name>.anim.json beside it (see mature-guides.py), the row also shows the original moving, and every
-image moving in step with it; the speed is set in the bar.
+If the reference has a <name>.anim.json beside it (see mature-guides.py), the row starts with the original: its
+sprites as stills, in the same layout as the tries, and moving below. Then come all the frames of the full move. Every try moves in
+step with the original, and has buttons 1 to 4 to mark the frames whose pose is wrong. Enlarged, a try has the original beside it.
 Marks and notes stay in the browser (localStorage, by page name): give a new round a new file name.
 "Copy all" gives one line per marked image or noted row, and says how many are still unmarked.
 """
@@ -25,6 +26,9 @@ button{background:#33333d;color:#eee;border:1px solid #666;border-radius:5px;pad
 h2{margin:34px 0 4px}h3{margin:22px 0 8px}.note{color:#bbb;margin:0;max-width:80ch}
 .row{display:flex;flex-wrap:wrap;gap:12px}.c{background:#28282f;border:3px solid #3a3a44;border-radius:8px;padding:6px;width:250px}
 .c img{width:100%;display:block;border-radius:4px;cursor:zoom-in}.c .b{display:flex;gap:6px;margin:6px 0}.c .b button{flex:1}
+.c.w{width:400px}.s{position:relative}.s i{position:absolute;font:700 15px system-ui;background:#000b;color:#fff;padding:1px 7px;border-radius:4px;pointer-events:none}
+.f{display:flex;gap:6px;align-items:center;margin-top:6px}.f button{padding:3px 12px}.f .bad{background:#d05050;color:#fff}
+#big div.p{display:flex;gap:10px;justify-content:center}#big.two img{max-width:47vw}#big img[src=""]{display:none}
 .c.yes{border-color:#3fbf5f}.c.yes .y{background:#2c8a45}.c.no{border-color:#d05050}.c.no .n{background:#a83a3a}.c.no img{opacity:.5}
 input,textarea{background:#1a1a20;color:#eee;border:1px solid #666;border-radius:5px;padding:6px;font:inherit;width:100%;box-sizing:border-box}
 canvas{width:100%;display:block;border-radius:4px;margin-top:6px;background:#c8c8c8}#speed .on{background:#f2b705;color:#000}
@@ -35,19 +39,21 @@ canvas{width:100%;display:block;border-radius:4px;margin-top:6px;background:#c8c
 <span id="speed" hidden>Speed: <button data-v="1">Game</button> <button data-v="0.5">Half</button> <button data-v="0.2">Slow</button> <button data-v="0">Pause</button></span>
 <span>Click an image to enlarge it. There: arrows move, A accepts, R rejects, Esc closes.</span></div>
 <textarea id="out" aria-label="Results"></textarea><h1>__TITLE__</h1><main></main>
-<div id="big"><img alt=""><div id="cap"></div></div><script>
+<div id="big"><div class="p"><img id="orig" src="" alt="Original"><img id="pic" src="" alt=""></div><div id="cap"></div></div><script>
 const S=__DATA__,K='feedback:'+location.pathname,M=JSON.parse(localStorage.getItem(K)||'{}'),main=document.querySelector('main'),all=[];
 const m=c=>M[c]=M[c]||{},big=document.getElementById('big');let at=0;
 const el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
 function results(){const o=[];let left=0;for(const s of S)for(const r of s.rows){for(const i of r.images){const v=M[i.code]||{};
-if(!v.v)left++;if(v.v||v.note)o.push(i.code+' ('+r.name+'): '+({yes:'ACCEPT',no:'REJECT'}[v.v]||'unmarked')+(v.note?' | '+v.note:''))}
+const bad=(v.bad||[]).slice().sort().join(', ');if(!v.v)left++;if(v.v||v.note||bad)o.push(i.code+' ('+r.name+'): '+({yes:'ACCEPT',no:'REJECT'}[v.v]||'unmarked')+(bad?' | wrong pose in frame '+bad:'')+(v.note?' | '+v.note:''))}
 const n=(M[r.code]||{}).note;if(n)o.push(r.code+' ('+r.name+') whole row | '+n)}
 const g=(M.page||{}).note;if(g)o.push('General | '+g);return '__TITLE__\\n'+o.join('\\n')+'\\n'+left+' images not marked'}
 function paint(){localStorage.setItem(K,JSON.stringify(M));let y=0,n=0;for(const i of all){const v=(M[i.code]||{}).v;
-i.e.classList.toggle('yes',v==='yes');i.e.classList.toggle('no',v==='no');y+=v==='yes';n+=v==='no'}
+i.e.classList.toggle('yes',v==='yes');i.e.classList.toggle('no',v==='no');i.e.querySelectorAll('.f button').forEach((b,n)=>b.classList.toggle('bad',((M[i.code]||{}).bad||[]).includes(n+1)));y+=v==='yes';n+=v==='no'}
 document.getElementById('count').textContent=y+' accepted, '+n+' rejected, '+(all.length-y-n)+' left'}
 function mark(c,v){m(c).v=m(c).v===v?'':v;paint()}
 function note(code,text){const q=el('input',{placeholder:text,value:(M[code]||{}).note||''});q.setAttribute('aria-label',text+' '+code);q.oninput=()=>{m(code).note=q.value;paint()};return q}
+function sheet(img,four){const d=el('div',{className:'s'},img);if(four)[[0,0],[50,0],[0,50],[50,50]].forEach(([x,y],n)=>{const i=el('i',{textContent:n+1});i.style.left='calc('+x+'% + 5px)';i.style.top='calc('+y+'% + 5px)';d.append(i)});return d}
+function wrong(code){const d=el('div',{className:'f'},'Wrong pose in frame:');for(let n=1;n<5;n++){const b=el('button',{textContent:n});b.onclick=()=>{const v=m(code),a=v.bad||[];v.bad=a.includes(n)?a.filter(x=>x!==n):[...a,n];paint()};d.append(b)}return d}
 const P=[];let speed=.5,clock=0,last=0;
 function player(src,an,full){const c=el('canvas',{width:an.w,height:an.h}),im=new Image();c.setAttribute('role','img');c.setAttribute('aria-label',full?'The full move':'The four frames moving');
 const t=full?an.fullTicks:an.cells.map(x=>x.ticks);im.src=src;im.onload=()=>P.push({c,im,an,full,t,sum:t.reduce((a,b)=>a+b),i:-1});return c}
@@ -58,16 +64,17 @@ g.fillStyle=p.bg;g.fillRect(0,0,a.w,a.h);g.drawImage(p.im,(i%2*512+m)*s,((i>>1)*
 function tick(now){clock+=Math.min(100,now-last)*.06*speed;last=now;P.forEach(draw);requestAnimationFrame(tick)}
 function setSpeed(v){speed=v;document.querySelectorAll('#speed button').forEach(b=>b.classList.toggle('on',+b.dataset.v===v))}
 document.querySelectorAll('#speed button').forEach(b=>b.onclick=()=>setSpeed(+b.dataset.v));
-function show(i){at=(i+all.length)%all.length;const a=all[at];big.querySelector('img').src=a.src;const v=(M[a.code]||{}).v;
+function show(i){at=(i+all.length)%all.length;const a=all[at];document.getElementById('pic').src=a.src;document.getElementById('orig').src=a.own||'';big.classList.toggle('two',!!a.own);const v=(M[a.code]||{}).v;
 document.getElementById('cap').textContent=a.code+' '+a.name+(v?': '+({yes:'accepted',no:'rejected'}[v]):'');big.classList.add('on')}
 for(const s of S){main.append(el('h2',{textContent:s.code+': '+s.name}),el('p',{className:'note',textContent:s.note}));
-for(const r of s.rows){const row=el('div',{className:'row'});if(r.ref)row.append(el('div',{className:'c ref'},el('b',{textContent:'Reference'}),el('img',{src:r.ref,loading:'lazy',alt:'Reference'})));
-if(r.anim){document.getElementById('speed').hidden=false;
-if(r.anim.full)row.append(el('div',{className:'c ref'},el('b',{textContent:'Original, full move'}),player(r.anim.full,r.anim,true)));
-row.append(el('div',{className:'c ref'},el('b',{textContent:'Original, same four frames'}),player(r.anim.own,r.anim)))}
+for(const r of s.rows){const row=el('div',{className:'row'});if(r.ref&&!r.anim)row.append(el('div',{className:'c ref'},el('b',{textContent:'Reference'}),el('img',{src:r.ref,loading:'lazy',alt:'Reference'})));
+const four=!!(r.anim&&r.anim.cells.length);if(r.anim){if(four)document.getElementById('speed').hidden=false;
+const big1=(src,alt)=>{const g=el('img',{src,alt,loading:'lazy'});g.onclick=()=>open(src);return g};
+row.append(el('div',{className:'c w ref'},el('b',{textContent:'Original'}),sheet(big1(r.anim.own,'Original sprites'),four),...(four?[player(r.anim.own,r.anim)]:[])));
+if(r.anim.full)row.append(el('div',{className:'c w ref'},el('b',{textContent:'Original, every frame of the move'}),big1(r.anim.stills,'Every frame'),player(r.anim.full,r.anim,true)))}
 for(const i of r.images){const k=all.length,p=el('img',{src:i.src,loading:'lazy',alt:i.code+' '+r.name});p.onclick=()=>show(k);
 const y=el('button',{className:'y',textContent:'Accept'}),n=el('button',{className:'n',textContent:'Reject'});y.onclick=()=>mark(i.code,'yes');n.onclick=()=>mark(i.code,'no');
-const e=el('div',{className:'c'},el('b',{textContent:i.code}),p,...(r.anim?[player(i.src,r.anim)]:[]),el('div',{className:'b'},y,n),note(i.code,'Feedback on this image'));all.push({...i,name:r.name,e});row.append(e)}
+const e=el('div',{className:r.anim?'c w':'c'},el('b',{textContent:i.code}),sheet(p,four),...(four?[player(i.src,r.anim),wrong(i.code)]:[]),el('div',{className:'b'},y,n),note(i.code,'Feedback on this image'));all.push({...i,name:r.name,e,own:r.anim&&r.anim.own});row.append(e)}
 main.append(el('h3',{textContent:r.code+': '+r.name}),row,el('div',{className:'r'},note(r.code,'Feedback on the whole row')))}}
 main.append(el('h2',{textContent:'Anything else'}),el('div',{className:'r'},note('page','General feedback')));
 big.onclick=()=>big.classList.remove('on');
@@ -89,7 +96,8 @@ def main():
         if not f or not f.is_file():
             return None
         a = json.loads(f.read_text(encoding="utf-8"))
-        return {**a, "own": rel(f.parent / a["own"]), "full": a["full"] and rel(f.parent / a["full"])}
+        return {**a, "own": rel(f.parent / a["own"]), "full": a["full"] and rel(f.parent / a["full"]),
+                "stills": a["stills"] and rel(f.parent / a["stills"])}
 
     for n, arg in enumerate(sys.argv[2:]):
         letter = chr(65 + n)

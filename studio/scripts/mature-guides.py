@@ -3,7 +3,8 @@
 Usage: python studio/scripts/mature-guides.py C:/Games/Pulp-Fight/chars/cvsmature
 Writes studio/outputs/last-fare/mature-guides-2/<move>.png (2x2 sheets) and <move>-one.png (one frame, large).
 Also, for the players on the review page (feedback-page.py): <move>-mature.png (her own pixels, same layout),
-<move>-full.png (every frame of the move, in a strip) and <move>.anim.json (where each frame goes, and for how long).
+<move>-full.png (every frame of the move, in a strip),
+<move>-frames.png (the same frames as numbered stills) and <move>.anim.json (where each frame goes, and for how long).
 Her palette keeps the body parts in separate slots (seen by painting each slot its own colour): 14, 17, 18 legs;
 4 skirt lining; 1, 2, 20, 21 waistcoat; 3, 5, 6, 7, 23, 24 sleeves, skirt and boots; 9 to 16 head and hands.
 """
@@ -13,7 +14,7 @@ from collections import deque
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageFilter
+from PIL import Image, ImageDraw, ImageFilter
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT.parent / "jaime/research/ikemen"))
@@ -23,8 +24,9 @@ from character import Character  # noqa: E402
 OUT = ROOT / "studio/outputs/last-fare/mature-guides-2"
 BG = (200, 200, 200)
 MOVES = {"stand": [(0, 5), (0, 0), (0, 2), (0, 4)], "slash": [(210, 1), (210, 2), (210, 4), (210, 6)],
-         "kick": [(250, 1), (250, 2), (250, 3), (250, 4)], "fall": [(5030, 10), (5030, 20), (5030, 40), (5040, 10)]}
-ACTION = {"stand": 0, "slash": 210, "kick": 250}  # the fall is made of several animations: no full move for it
+         "kick": [(250, 1), (250, 2), (250, 3), (250, 4)], "kick-a": [(250, 0), (250, 1), (250, 2), (250, 3)],
+         "kick-b": [(250, 4), (250, 5), (250, 6), (220, 12)], "fall": [(5030, 10), (5030, 20), (5030, 40), (5040, 10)]}
+ACTION = {"stand": 0, "slash": 210, "kick": 250, "kick-a": 250, "kick-b": 250}  # the fall is made of several animations: no full move for it
 ONE = {"stand": (0, 5), "slash": (210, 4), "kick": (250, 3), "fall": (5030, 40)}
 SLOTS = b"".join(bytes((255 - i, i, 0)) for i in range(256))  # every slot its own colour: green = the slot number
 CLOTH = {4: .3, 5: .42, 24: .42, 23: .55, 6: .62, 3: .8, 7: 1.0, 22: .8, 1: .7, 2: .85, 21: .92, 20: 1.1}
@@ -159,8 +161,17 @@ def players(folder, move, frames, scale):
             pic = big(sprites[f["sprite"]][0])
             strip.paste(pic, (i * w + round((b[0] - left) * scale), round((b[1] - top) * scale)), pic)
         strip.save(OUT / f"{move}-full.png")
+        cols = 3
+        still = Image.new("RGB", (cols * w, -(-len(full) // cols) * h), BG)
+        for i, f in enumerate(full):
+            x, y = i % cols * w, i // cols * h
+            still.paste(strip.crop((i * w, 0, (i + 1) * w, h)), (x, y))
+            used = f["sprite"] in frames  # one of the four on the sheet: say which
+            ImageDraw.Draw(still).text((x + 12, y + 8), f"{i + 1}" + (f"  = frame {frames.index(f['sprite']) + 1}" if used else ""),
+                                       fill=(170, 0, 0) if used else (90, 90, 90), font_size=34)
+        still.save(OUT / f"{move}-frames.png")
     (OUT / f"{move}.anim.json").write_text(json.dumps({"w": w, "h": h, "cells": cells, "own": f"{move}-mature.png",
-        "full": f"{move}-full.png" if full else "", "fullTicks": [max(1, f["ticks"]) for f in full]}) + "\n", encoding="utf-8")
+        "full": f"{move}-full.png" if full else "", "stills": f"{move}-frames.png" if full else "", "fullTicks": [max(1, f["ticks"]) for f in full]}) + "\n", encoding="utf-8")
 
 
 def main():
@@ -175,10 +186,19 @@ def main():
             im = smooth(est[k], scale)
             sheet.paste(im, (i % 2 * 512 + (512 - im.width) // 2, i // 2 * 512 + (512 - im.height) // 2))
         sheet.save(OUT / f"{move}.png")
+        if move not in ONE:
+            continue
         im = smooth(est[ONE[move]], 920 / max(est[ONE[move]].size))
         one = Image.new("RGB", (1024, 1024), BG)
         one.paste(im, ((1024 - im.width) // 2, (1024 - im.height) // 2))
         one.save(OUT / f"{move}-one.png")
+        im = ikemen_sff.read(Path(sys.argv[1]) / "cvsmature.sff", {ONE[move]}, (Path(sys.argv[1]) / "act004.act").read_bytes())[ONE[move]][0]
+        k = 920 / max(im.size)
+        im = im.resize((im.width * 6, im.height * 6), Image.NEAREST).resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)
+        own = Image.new("RGB", (1024, 1024), BG)
+        own.paste(im, ((1024 - im.width) // 2, (1024 - im.height) // 2), im)
+        own.save(OUT / f"{move}-one-mature.png")
+        (OUT / f"{move}-one.anim.json").write_text(json.dumps({"cells": [], "own": f"{move}-one-mature.png", "full": "", "stills": ""}) + "\n", encoding="utf-8")
     print("guides ->", OUT)
 
 

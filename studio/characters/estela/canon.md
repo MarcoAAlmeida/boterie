@@ -53,3 +53,9 @@ Started 2026-12-26. No master image yet: the four picks below show slightly diff
 - Marco's marks: 13 kept in `picks-5/`. Her face is the one in the D pictures (expressions, typewriter). The A outfits show other
   women: keep the clothes, replace the heads.
 - She fights in the split petrol-blue dress ("the dress is great"). Hair is short; the long hair of the riding skirt is wrong.
+
+## Run 6 (2026-12-26): picks and training set
+- 15 kept in `picks-6/`. The front close-ups were all too young; the day dress and the evening gown had badly placed heads.
+- Moves accepted: slash (C2.2), fall (C6.1), stance (D1.2), all four-frame sheets with recoloured guides. Rejected: every large
+  single figure but the stance; the kick ("almost there, movement lacks the breadth of original": in frame 4 her leg stays up).
+- LoRA v1: trigger `estelavidal`, 27 targets (`scripts/make-dataset-estela.py`, `training/estela-v1.yaml`). Then `estela-7-moves`.

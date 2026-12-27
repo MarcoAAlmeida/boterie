@@ -1,0 +1,55 @@
+{
+ "name": "last-fare/estela-7-moves",
+ "workflow": "studio/workflows/qwen-edit-2511-charlora.api.json",
+ "batches_per_cell": 1,
+ "steps": 4,
+ "sampler": "euler",
+ "scheduler": "simple",
+ "negative": "",
+ "same_seeds": true,
+ "prefix": "",
+ "models": {
+  "half": {
+   "ckpt": "-",
+   "cfg": 1.0,
+   "char_lora": "estela-v1.safetensors",
+   "char_lora_strength": 0.5
+  },
+  "strong": {
+   "ckpt": "-",
+   "cfg": 1.0,
+   "char_lora": "estela-v1.safetensors",
+   "char_lora_strength": 0.8
+  }
+ },
+ "batch_size": 3,
+ "concepts": {
+  "stand": {
+   "reference": "studio/outputs/last-fare/mature-guides-2/stand.png",
+   "text": "Repaint this rough animation sheet as a finished painting. It has exactly four small separate figures of the same woman, two above and two below, in four equal quarters with empty grey between them. Keep all four, at the same small size, and add no other figure. She stands on guard, turned to the right: one forearm raised across her chin, the other folded across her waist, hands close to her body. Do not change any pose: every arm, hand, leg, fold of the skirt, size and direction stays exactly where it is. She is estelavidal, in a petrol-blue dress with long sleeves and a high collar, a black belt, a long skirt split at the front, dark stockings and black ankle boots. Oil and gouache pulp magazine cover painting, soft modelled light and shadow, visible brushstrokes, no outlines, no pixels, no cartoon. Plain light grey background, no text.",
+   "title": "Stance, four frames"
+  },
+  "slash": {
+   "reference": "studio/outputs/last-fare/mature-guides-2/slash.png",
+   "text": "Repaint this rough animation sheet of four frames as a finished painting. She lunges to the right. In the last two frames she strikes with a closed fist at the end of a straight arm; in the third we see her back and the back of her head. Do not change any pose: every arm, hand, leg, fold of the skirt, size and direction stays exactly where it is. She is estelavidal, in a petrol-blue dress with long sleeves and a high collar, a black belt, a long skirt split at the front, dark stockings and black ankle boots. Oil and gouache pulp magazine cover painting, soft modelled light and shadow, visible brushstrokes, no outlines, no pixels, no cartoon. Plain light grey background, no text.",
+   "title": "Slash, four frames"
+  },
+  "fall": {
+   "reference": "studio/outputs/last-fare/mature-guides-2/fall.png",
+   "text": "Repaint this rough animation sheet of four frames as a finished painting. She is thrown backwards, her head at the left. In the third frame she is upside down. In the last she lies on the ground. Do not change any pose: every arm, hand, leg, fold of the skirt, size and direction stays exactly where it is. She is estelavidal, in a petrol-blue dress with long sleeves and a high collar, a black belt, a long skirt split at the front, dark stockings and black ankle boots. Oil and gouache pulp magazine cover painting, soft modelled light and shadow, visible brushstrokes, no outlines, no pixels, no cartoon. Plain light grey background, no text.",
+   "title": "Fall, four frames"
+  },
+  "kick-a": {
+   "reference": "studio/outputs/last-fare/mature-guides-2/kick-a.png",
+   "text": "Repaint this rough animation sheet of four frames as a finished painting. She steps in, lifts her knee and kicks high to the right; from the second frame on we see her back, and her head is turned away from us. Do not change any pose: every arm, hand, leg, fold of the skirt, size and direction stays exactly where it is. She is estelavidal, in a petrol-blue dress with long sleeves and a high collar, a black belt, a long skirt split at the front, dark stockings and black ankle boots. Oil and gouache pulp magazine cover painting, soft modelled light and shadow, visible brushstrokes, no outlines, no pixels, no cartoon. Plain light grey background, no text.",
+   "title": "High kick, frames 1 to 4"
+  },
+  "kick-b": {
+   "reference": "studio/outputs/last-fare/mature-guides-2/kick-b.png",
+   "text": "Repaint this rough animation sheet of four frames as a finished painting. The kick ends: in the first frame her leg is already coming down, half hidden by the open skirt, and we see her back. In the second her knee is bent and her head turned away. In the third and fourth she faces us again, back on guard. Do not change any pose: every arm, hand, leg, fold of the skirt, size and direction stays exactly where it is. She is estelavidal, in a petrol-blue dress with long sleeves and a high collar, a black belt, a long skirt split at the front, dark stockings and black ankle boots. Oil and gouache pulp magazine cover painting, soft modelled light and shadow, visible brushstrokes, no outlines, no pixels, no cartoon. Plain light grey background, no text.",
+   "title": "High kick, frames 5 to 8"
+  }
+ },
+ "note": "With her LoRA, at two strengths: the same moves, and the whole kick.",
+ "show_reference": true
+}

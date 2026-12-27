@@ -320,7 +320,9 @@ How I review images, films or sprites, every time there is something to pick (Ma
    the browser by page name). For redrawn poses, put `"show_reference": true` in the batch, so
    the original is beside the tries.
    Moves must also be shown moving: the original's full move, its same frames, and every try, in
-   step, with a speed control. The page does it when the guide has a `.anim.json` beside it
+   step, with a speed control. The original's own sprites must also be there as stills, in the
+   same layout as the tries (not my recoloured guide), so a wrong pose can be spotted frame by
+   frame and marked with the frame buttons. The page does it when the guide has a `.anim.json` beside it
    (written by the guide script, see `mature-guides.py`).
 3. Look at the images yourself first and test the page in a browser. Then serve it from a local
    server (`python -m http.server 8765 --bind 127.0.0.1 --directory studio/outputs/<project>`)
