@@ -1,0 +1,64 @@
+# Bootleg Dalva LoRA v1 for Qwen-Image-Edit-2511, ostris/ai-toolkit (runs on the pod). Settings of dalva-v2.yaml, but each target has
+# its own control picture, Dalva's drawing in the same pose: it learns the change of clothes, not a face. Dataset: make-dataset-bootleg.py.
+# Samples: the Hadouken's push and a crouch, two poses that are not in the set.
+job: extension
+config:
+  name: bootleg-v1
+  process:
+    - type: diffusion_trainer
+      training_folder: /workspace/lora-out
+      device: cuda:0
+      trigger_word: bootlegdalva
+      network:
+        type: lora
+        linear: 16
+        linear_alpha: 16
+      save:
+        dtype: float16
+        save_every: 250
+        max_step_saves_to_keep: 6
+      datasets:
+        - folder_path: /workspace/lora-bootleg-v1/targets
+          control_path:
+            - /workspace/lora-bootleg-v1/control
+          caption_ext: txt
+          caption_dropout_rate: 0.05
+          resolution: [512, 768]   # 1024 was ~23 s/step on an A40
+      train:
+        batch_size: 1
+        cache_text_embeddings: true
+        steps: 1000
+        gradient_accumulation: 1
+        timestep_type: weighted
+        train_unet: true
+        train_text_encoder: false
+        gradient_checkpointing: true
+        noise_scheduler: flowmatch
+        optimizer: adamw8bit
+        lr: 1e-4
+        dtype: bf16
+      model:
+        name_or_path: /workspace/qwen-edit-2511   # local copy of Qwen/Qwen-Image-Edit-2511 (hf download)
+        arch: qwen_image_edit_plus
+        quantize: true
+        qtype: qfloat8
+        quantize_te: false   # fp8 text encoder fails to load in ai-toolkit 8aec173; bf16 fits on 48 GB
+        low_vram: false   # 48 GB is enough; low_vram swapped layers on every step
+      sample:
+        sampler: flowmatch
+        sample_every: 500
+        width: 768
+        height: 768
+        samples:
+          - prompt: "Redraw the fighter as bootlegdalva, lunging, both arms stretched to the right, both palms open, same pose, plain grey background."
+            ctrl_img_1: /workspace/lora-bootleg-v1/exam/push.png
+          - prompt: "Redraw the fighter as bootlegdalva, winding up, both hands cupped at her hip, same pose, plain grey background."
+            ctrl_img_1: /workspace/lora-bootleg-v1/exam/windup.png
+        neg: ""
+        seed: 42
+        walk_seed: true
+        guidance_scale: 3
+        sample_steps: 25
+meta:
+  name: bootleg-v1
+  version: "1.0"

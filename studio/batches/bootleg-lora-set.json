@@ -1,0 +1,30 @@
+{
+ "name": "last-fare/bootleg-lora-set",
+ "concepts": {
+  "a-guard": {
+   "title": "On guard",
+   "text": ""
+  },
+  "b-kick": {
+   "title": "Kick",
+   "text": ""
+  },
+  "c-windup": {
+   "title": "Winding up",
+   "text": ""
+  },
+  "d-down": {
+   "title": "On the ground",
+   "text": ""
+  },
+  "e-entrance": {
+   "title": "Entrance",
+   "text": ""
+  },
+  "f-close": {
+   "title": "Close-ups",
+   "text": ""
+  }
+ },
+ "note": "The pictures the LoRA would learn from: Dalva at the left, Bootleg in the same pose at the right. Reject any with the wrong hair, gloves, mask, trousers or boots."
+}
