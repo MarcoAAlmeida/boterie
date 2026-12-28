@@ -5,11 +5,15 @@ Usage: python -X utf8 studio/scripts/king-scene.py watch            two takes of
            clip and ends on the first 22 of the strong punches (bootleg-film/take/intro/s1.mp4), so all three run on without a cut
        python -X utf8 studio/scripts/king-scene.py kick             two takes of the last one, 10 s: from the last 22 frames of the punches, a
            roundhouse splits the bag and sand pours out
+       python -X utf8 studio/scripts/king-scene.py last             two takes of the punchline, 10 s: from the last 22 frames of the kick; King's voice
+           is the one of the taunt, given as a reference sound
+       python -X utf8 studio/scripts/king-scene.py left             no GPU: taunt take 1 with King's hair at the left border only, as take/taunt/s1-left.mp4
 Writes outputs/last-fare/king-scene/<clip>-s<n>.json and in/. Join: film-join.py out.mp4 watch.mp4 taunt.mp4:22 intro/s1.mp4:22
 """
 import json
 import shutil
 import sys
+import wave
 from fractions import Fraction
 from importlib import import_module
 from pathlib import Path
@@ -89,6 +93,35 @@ non_diegetic_music:
 No music.
 """
 
+PUNCHLINE = "O saco não soca de volta."
+LAST = WHO.replace("<Picture 8>", "<Picture 7>") + f"""<Audio 1> is the voice of <Subject 2>: low, husky, amused, speaking Brazilian Portuguese.
+
+summary:
+[video continuation + reference generation] A comic ending in three shots: <Subject 1> is proud of the bag she has just torn open in <Subject 3>; from the ring behind her <Subject 2> spoils it with one dry remark in Portuguese, and <Subject 1> groans in despair and throws her fists down.
+""" + KEEP + "<Audio 1>: fully_preserved - <Subject 2> speaks with exactly this voice.\n" + STYLE + f"""
+[Shot 1] It continues from the opening frames: the last of the sand runs out of the torn bag onto the heap in the light, and <Subject 1> looks at it, proud, while <Subject 2> stands by the ring post in the background. Until 00:02.000 nobody speaks.
+[Shot 2] At 00:02.000, the shot cuts to the two of them, waist up: <Subject 1> in the foreground at the left, turned towards us, with a proud closed-mouth half smile, the torn, empty bag beside her; behind her at the right, sharp and well lit, <Subject 2> leans on the ring post with folded arms. <Subject 2> (S1) lifts one eyebrow and says, dry and calm, with her own lips moving, in the voice of <Audio 1>: <d>[Portuguese] {PUNCHLINE}</d> The lips of <Subject 1> stay closed; as she hears it her half smile freezes and her eyes slide sideways towards the voice.
+[Shot 3] At 00:05.500, the shot cuts to the front of <Subject 1>, from the knees up, with <Subject 2> small and smirking behind her. Her smile collapses. She squeezes her eyes shut, throws her head back towards the skylights and lets out one long, loud, wordless groan of despair, mouth wide open; at 00:06.500 she flings both red fists down hard to her sides, her whole body jerking with it, black hair bouncing, one boot stamping on the concrete. Then her shoulders drop, her head hangs, her arms dangle, and she stays like that, beaten, until the end. """ + film.BODY.replace("Every punch starts from her hips and feet. ", "") + """
+
+overall_soundscape:
+A large empty hall with a long echo. The soft hiss of the last sand; silence; the voice of <Subject 2>, clear and close; a short pause; then the loud groan of <Subject 1>, a boot stamping on concrete, the creak of leather, and quiet again, with the chain creaking.
+
+non_diegetic_music:
+No music.
+"""
+
+
+def voice():
+    """King's line in the taunt, without the steps before it and the sigh after it, as a WAV file"""
+    with av.open(str(OUT / "take/taunt/s1.mp4")) as c:
+        a = np.concatenate([f.to_ndarray() for f in c.decode(audio=0)], 1)
+        rate = c.streams.audio[0].rate
+    a = a[:, round(2.4 * rate):round(8.7 * rate)]
+    a = (a / abs(a).max() * .9 * 32767).astype(np.int16)
+    with wave.open(str(OUT / "in/king-voice.wav"), "wb") as w:
+        w.setnchannels(a.shape[0]), w.setsampwidth(2), w.setframerate(rate)
+        w.writeframes(a.T.tobytes())
+
 
 def king():
     """Her portrait from the game, with the blond hair made white"""
@@ -135,9 +168,12 @@ def piece(src, name, last):
 
 
 def job(clip, seed, prompt, length, guides):
-    refs = REFS[:-1] + ["kick-spin", "kick-impact"] if clip.startswith("kick") else REFS
+    refs = REFS[:-1] + ["kick-spin", "kick-impact"] if clip.startswith("kick") else REFS[:-1] if clip.startswith("last") else REFS
     g = film.job("behind", seed, [f"{s}.png" for s in refs] + ["king.png"])
     g["104"]["inputs"] |= {"prompt": prompt, "length": length}
+    if clip.startswith("last"):
+        g["VO"] = {"class_type": "LoadAudio", "inputs": {"audio": "king-voice.wav"}}
+        g["104"]["inputs"]["ref_audios.ref_audio_0"] = ["VO", 0]
     last = ["104", 0]
     for i, (name, at) in enumerate(guides):
         g[f"V{i}"] = {"class_type": "LoadVideo", "inputs": {"file": name}}
@@ -149,7 +185,31 @@ def job(clip, seed, prompt, length, guides):
     return g
 
 
+def left_only():
+    """Marco: King's head came from the left, so hair on the right is wrong. It hangs still in the outer 15%: push in, held at the top left
+    corner, while she starts to walk, and back out while Dalva whips round and that hair leaves by itself."""
+    src, out = OUT / "take/taunt/s1.mp4", OUT / "take/taunt/s1-left.mp4"
+    ease = lambda t: (lambda x: x * x * (3 - 2 * x))(min(1, max(0, t)))
+    with av.open(str(src)) as a, av.open(str(src)) as b, av.open(str(out), "w") as c:
+        v = c.add_stream("libx264", rate=24, options={"crf": "10", "preset": "slow"})
+        v.width, v.height, v.pix_fmt = film.W, film.H, "yuv420p"
+        s = c.add_stream_from_template(b.streams.audio[0])
+        for i, f in enumerate(a.decode(video=0)):
+            k = 1 - .175 * ease((i - 24) / 38) * (1 - ease((i - 270) / 16))
+            f = av.VideoFrame.from_image(f.to_image().resize((film.W, film.H), Image.LANCZOS, box=(0, 0, film.W * k, film.H * k)))
+            f.pts, f.time_base = i, Fraction(1, 24)
+            c.mux(v.encode(f))
+        c.mux(v.encode())
+        for p in b.demux(audio=0):
+            if p.dts is not None:
+                p.stream = s
+                c.mux(p)
+    print(out)
+
+
 if __name__ == "__main__":
+    if sys.argv[1] == "left":
+        sys.exit(left_only())
     clip = sys.argv[1]
     (OUT / "in").mkdir(parents=True, exist_ok=True)
     for s in REFS:
@@ -164,7 +224,11 @@ if __name__ == "__main__":
         own_kick()
         piece(PUNCHES, "kick-first.mp4", True)
         guides = [("kick-first.mp4", 0)]
-    prompt, length = {"watch": (WATCH, 362), "taunt": (TAUNT, 311), "kick": (KICK, 243)}[clip]
+    if clip == "last":
+        voice()
+        piece(OUT / "take/kick/s1.mp4", "last-first.mp4", True)
+        guides = [("last-first.mp4", 0)]
+    prompt, length = {"watch": (WATCH, 362), "taunt": (TAUNT, 311), "kick": (KICK, 243), "last": (LAST, 243)}[clip]
     for k, seed in enumerate(film.SEEDS, 1):
         g = job(f"{clip}-s{k}", seed, prompt, length, guides)
         (OUT / f"{clip}-s{k}.json").write_text(json.dumps({"prompt": g}, indent=1, ensure_ascii=False), "utf-8", newline="\n")
