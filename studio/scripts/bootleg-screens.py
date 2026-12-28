@@ -22,12 +22,12 @@ GAME = Path(sys.argv[1])
 W, H = 1280, 720
 ENERGY = (3400, 3450)  # the super moves that throw energy
 # scene: ticks, and whether the picture pans up (+1) or down (-1)
-INTRO = [("mask", 200, 1), ("taxi", 200, -1), ("guard-door", 200, 1), ("knee-rooftop", 200, 1), ("kick-alley", 160, -1)]
+INTRO = [("mask", 200, 1), ("taxi", 200, -1), ("guard-door", 200, 1), ("knee-rooftop", 200, 1), ("windup-docks", 200, -1)]
 ENDING = [("guard-ring", 200, 1), ("kick-bar", 200, -1), ("spin-stairs", 200, 1), ("ending-bar", 260, 1), ("ending-door", 300, 1)]
 
 # the start menu's slideshow: picture, its width on the screen, how far it is moved left and up
 SLIDES = [("title", 1000, 0, 70), ("TAXI", 1500, 500, 60), ("windup-docks", 960, 140, 30), ("knee-rooftop", 900, 60, 10), ("taxi", 960, 170, 20),
-          ("blast-street", 960, 0, 30), ("kick-alley", 900, 60, 30), ("guard-door", 960, 130, 40), ("ending-door", 960, 150, 40), ("guard-ring", 900, 60, 10)]
+          ("blast-street", 960, 0, 30), ("guard-door", 960, 130, 40), ("ending-door", 960, 150, 40), ("guard-ring", 900, 60, 10)]
 HOLD, FADE = 270, 45  # ticks, 60 a second
 
 
