@@ -1,0 +1,133 @@
+"""The training film with King in it (Marco, 2026-12-28): King watches from the back of the gym, walks up and mocks Dalva. MiniMax H3.
+
+Usage: python -X utf8 studio/scripts/king-scene.py watch            two takes of the first clip, 15 s, with King in the background
+       python -X utf8 studio/scripts/king-scene.py taunt <watch.mp4>  two takes of the second, 13 s: starts on the last 22 frames of that
+           clip and ends on the first 22 of the strong punches (bootleg-film/take/intro/s1.mp4), so all three run on without a cut
+Writes outputs/last-fare/king-scene/<clip>-s<n>.json and in/. Join: film-join.py out.mp4 watch.mp4 taunt.mp4:22 intro/s1.mp4:22
+"""
+import json
+import shutil
+import sys
+from fractions import Fraction
+from importlib import import_module
+from pathlib import Path
+
+import av
+import numpy as np
+from PIL import Image
+
+film = import_module("bootleg-film")
+OUT = film.ROOT / "studio/outputs/last-fare/king-scene"
+PUNCHES = film.ROOT / "studio/outputs/last-fare/bootleg-film/take/intro/s1.mp4"
+LAP = 22
+LINE = "Hummm... você chuta como uma garota. Problema é... soca como uma garota."
+REFS = ["gym-1-face", "gym-2-her-front", "gym-3-her-side", "gym-4-her-three-quarter-back", "gym-5-her-back", "gym-0-open-gloves", "gym-8-open-kick"]
+
+WHO = """subject_definitions:
+<Subject 1> is Dalva, the woman whose face comes from <Picture 1> and whose clothes and hair come from <Picture 2>, <Picture 3>, <Picture 4> and <Picture 5>: jet-black 1950s waves to the shoulder, a plain matte black mask band with almond eyeholes, a belted black leather jacket over a charcoal turtleneck, thin fitted dark oxblood-red leather gloves, slim charcoal trousers, tall shiny black boots.
+<Subject 2> is King, the woman in <Picture 8>: tall and lean, short straight snow-white hair with a side parting that falls to the cheekbones, no mask, a white shirt with full sleeves, a black bow tie, a burgundy waistcoat and burgundy trousers. She is drawn in the same inked comic style as <Subject 1>.
+<Subject 3> is the abandoned warehouse gym in <Picture 6>: one heavy leather punching bag on a chain, an old boxing ring, crates, cracked concrete, tall broken skylights with shafts of pale yellow light and dust.
+"""
+KEEP = """
+retention_analysis:
+<Subject 1>: fully_preserved - the same face, mask, hair, jacket, gloves, trousers and boots in every frame.
+<Subject 2>: fully_preserved - the same short white hair, white shirt, bow tie and burgundy waistcoat. She never wears a mask or leather.
+<Subject 3>: fully_preserved - the same single bag, ring, crates and skylights.
+The drawing style of the pictures of <Subject 1>: fully_preserved for everything - a moving comic drawing with ink outlines, flat colours and solid blacks; never a photograph, never 3D.
+"""
+STYLE = """
+detailed_description:
+The whole video is a hand-inked 1950s pulp crime comic in motion: bold black outlines, flat blue-grey and pale yellow colours, deep solid black shadows. It is fluid traditional animation, with no text. Only these two women are in it. """
+WATCH = WHO + """<Picture 7> shows the pose of the kick in [Shot 4].
+
+summary:
+[reference generation] A 15-second scene in five shots: <Subject 1> trains half-heartedly at the heavy bag in <Subject 3> while <Subject 2> watches her from the shadows at the back of the hall; a fine high kick at the end, and then she turns back to the bag, seen from behind the white hair of <Subject 2>.
+""" + KEEP + STYLE + """Nobody speaks in this scene; all mouths stay closed.
+[Shot 1] A wide view of <Subject 3>. <Subject 1> stands by the bag in the foreground, pulling her red gloves tight, not noticing anyone. The camera pans slowly sideways past her, and the pan uncovers <Subject 2> in the background, far behind her: leaning against the corner post of the ring at the edge of a shaft of light, arms folded, ankles crossed, quietly watching her from a distance. Her white hair stands out against the shadow.
+[Shot 2] At 00:04.000, the shot cuts to the side of <Subject 1> at the bag. She throws a few lazy, half-hearted punches: loose arms, no weight behind them, slow light taps that barely move the bag, her shoulders slack. Deep in the background, small between her and the bag, <Subject 2> still leans on the ring post and watches.
+[Shot 3] At 00:07.500, the shot cuts to a close view of <Subject 2>, arms folded, half her face in shadow under the white hair: unimpressed, one eyebrow rises, a thin closed-mouth smile.
+[Shot 4] At 00:09.000, the shot cuts to a low view from the floor, looking up at <Subject 1>. This time she means it: she pivots on her left boot and drives a beautiful, powerful high side kick into the bag, her leg fully extended as in <Picture 7>; the bag flies away on its chain, dust pouring through the light.
+[Shot 5] At 00:11.500, the shot cuts to the view from directly behind the head of <Subject 2>, at the back of the hall: the dark edge of her short white hair fills the left border of the picture, close and out of the way, and far beyond it, small in the pool of light, <Subject 1> lowers her leg. She turns her back to us, faces the bag and rests one red glove on it to still it. The view holds quietly on her back until the end. """ + film.BODY + """
+
+overall_soundscape:
+A large empty hall with a long echo. Leather creaks, a few weak, dull pats on the bag, boots shifting on concrete, then one huge clean impact for the kick and the chain rattling to rest. No voices.
+
+non_diegetic_music:
+No music.
+"""
+TAUNT = WHO + """
+summary:
+[keyframe completion + reference generation] One continuous first-person shot through the eyes of <Subject 2>: from the back of the hall she walks up behind <Subject 1>, strands of her own white hair at the borders of the picture, and mocks her in Portuguese; <Subject 1> sighs angrily, turns round to glare, then turns back to the bag, ready to hit it. It ends exactly on the last guide frames, close behind the head of <Subject 1>.
+""" + KEEP + STYLE + f"""It is one unbroken shot with no cuts, seen through the eyes of <Subject 2>. Her face is never in the picture: of her we only see loose strands of white hair hanging at the left and right borders, very close to the eye, swaying as she walks.
+[Shot 1] It continues from the opening frames, seen past the white hair of <Subject 2>: far away in the pool of light <Subject 1> stands with her back to us, one red glove on the bag. In the first second the view glides forward into the eyes of <Subject 2>: her head and shoulder slip out of the picture at the left, and only thin loose strands of her white hair stay hanging at the left and right borders. The view moves forward in slow, confident steps across the concrete, swaying gently, the white strands of hair swinging at the borders, and <Subject 1> grows larger.
+From 00:02.000 to 00:07.500 <Subject 2> (S1), the only person who speaks, says off screen, close to us, low, husky and amused: <d>[Portuguese] {LINE}</d> <Subject 1> keeps her back to us all this time; her face is not visible. She does not move until the last words.
+At 00:07.500, at the words "soca como uma garota", <Subject 1> stiffens. She lets out a loud, angry sigh through her nose: her shoulders rise high and drop hard, her glove closes into a fist. At 00:08.500 she turns round sharply and glares straight into our eyes, mouth shut tight, brow furrowed over the mask, furious.
+At 00:10.000 she swings back round to the bag, lifting both fists, while the view swings to her left and closes in right behind her head, so that the bag now hangs on the right, the white strands leave the picture, and it arrives at the closing frames: the back of her head, the knot of the mask, the black waves and the leather shoulders filling the foreground, the heavy bag waiting beyond her in the pale yellow light. """ + film.BODY + """
+
+overall_soundscape:
+A large empty hall with a long echo. Slow heels on concrete, close to us; the chain creaking; the voice of <Subject 2>, near, clear and loud; then a loud angry sigh, the creak of leather, boots turning on concrete.
+
+non_diegetic_music:
+No music.
+"""
+
+
+def king():
+    """Her portrait from the game, with the blond hair made white"""
+    sff = import_module("ikemen_sff").read(Path("C:/Games/Pulp-Fight/chars/King/Sprite.sff"), {(9000, 2)})
+    im = sff[9000, 2][0].convert("RGBA").crop((0, 0, 130, 177))
+    im = im.resize((im.width * 5, im.height * 5), Image.LANCZOS)
+    flat = Image.new("RGBA", im.size, (112, 128, 150, 255))
+    flat.alpha_composite(im)
+    hsv = np.array(flat.convert("RGB").convert("HSV")).astype(float)
+    yy, xx = np.mgrid[:im.height, :im.width]
+    face = ((xx - 345) / 88) ** 2 + ((yy - 195) / 122) ** 2 < 1
+    ear = ((xx - 462) / 20) ** 2 + ((yy - 200) / 45) ** 2 < 1
+    hair = (hsv[..., 0] > 8) & (hsv[..., 0] < 50) & (hsv[..., 1] > 20) & (yy < 275) & ((~face & ~ear) | ((hsv[..., 0] > 26) & (yy < 215)))
+    hsv[hair, 1] *= .08
+    hsv[hair, 2] = (hsv[hair, 2] * 1.06).clip(0, 255)
+    Image.fromarray(hsv.astype(np.uint8), "HSV").convert("RGB").save(OUT / "in/king.png")
+
+
+def piece(src, name, last):
+    frames = [f.to_image() for f in av.open(str(src)).decode(video=0)]
+    frames = frames[-LAP:] if last else frames[:LAP]
+    with av.open(str(OUT / "in" / name), "w") as c:
+        v = c.add_stream("libx264", rate=24, options={"crf": "8"})
+        v.width, v.height, v.pix_fmt = film.W, film.H, "yuv420p"
+        for i, im in enumerate(frames):
+            f = av.VideoFrame.from_image(im)
+            f.pts, f.time_base = i, Fraction(1, 24)
+            c.mux(v.encode(f))
+        c.mux(v.encode())
+
+
+def job(clip, seed, prompt, length, guides):
+    g = film.job("behind", seed, [f"{s}.png" for s in REFS] + ["king.png"])
+    g["104"]["inputs"] |= {"prompt": prompt, "length": length}
+    last = ["104", 0]
+    for i, (name, at) in enumerate(guides):
+        g[f"V{i}"] = {"class_type": "LoadVideo", "inputs": {"file": name}}
+        g[f"C{i}"] = {"class_type": "GetVideoComponents", "inputs": {"video": [f"V{i}", 0]}}
+        g[f"G{i}"] = {"class_type": "MiniMaxH3AddGuide", "inputs": {"positive": last, "latent": ["104", 1], "vae": ["11", 0], "image": [f"C{i}", 0], "frame_idx": at}}
+        last = [f"G{i}", 0]
+    g["16"]["inputs"]["conditioning"] = last
+    g["92"]["inputs"]["filename_prefix"] = f"video/{clip}"
+    return g
+
+
+if __name__ == "__main__":
+    clip = sys.argv[1]
+    (OUT / "in").mkdir(parents=True, exist_ok=True)
+    for s in REFS:
+        shutil.copy(film.OUT / "in" / f"{s}.png", OUT / "in")
+    king()
+    guides = []
+    if clip == "taunt":
+        piece(sys.argv[2], "taunt-first.mp4", True)
+        piece(PUNCHES, "taunt-last.mp4", False)
+        guides = [("taunt-first.mp4", 0), ("taunt-last.mp4", -LAP)]
+    for k, seed in enumerate(film.SEEDS, 1):
+        g = job(f"{clip}-s{k}", seed, WATCH if clip == "watch" else TAUNT, 362 if clip == "watch" else 311, guides)
+        (OUT / f"{clip}-s{k}.json").write_text(json.dumps({"prompt": g}, indent=1, ensure_ascii=False), "utf-8", newline="\n")
+    print("2 takes ->", OUT)

@@ -23,7 +23,7 @@ for t in "$@"; do
     st=$(curl -s -m 20 $C/history/$id | python3 -c 'import json,sys
 h=json.load(sys.stdin)
 for r in h.values():
-    s=r["status"]["status_str"]; f=[x for o in r["outputs"].values() for k in o.values() if isinstance(k,list) for x in k if isinstance(x,dict) and str(x.get("filename","")).endswith(".mp4")]
+    s=r["status"]["status_str"]; f=[x for o in r["outputs"].values() for k in o.values() if isinstance(k,list) for x in k if isinstance(x,dict) and x.get("type")=="output" and str(x.get("filename","")).endswith(".mp4")]
     print(s, (f[0]["subfolder"]+"/"+f[0]["filename"]) if f else "-")' 2>/dev/null)
     [ -n "$st" ] && break
     pgrep -f "main.py --listen" > /dev/null || { say "FAILED: ComfyUI died during $t"; tail -5 comfy.log; exit 1; }

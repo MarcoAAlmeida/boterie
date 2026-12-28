@@ -1,0 +1,32 @@
+{
+ "name": "last-fare/king-film",
+ "note": "King watches, seen through King's eyes. 864x480, with sound. The first second repeats the end of the comic page.",
+ "models": {
+  "take": {
+   "label": "Take"
+  },
+  "film": {
+   "label": "Whole film"
+  }
+ },
+ "concepts": {
+  "whole-2": {
+   "title": "The whole film, with King watching"
+  },
+  "watch": {
+   "title": "Clip 1: King watches from the ring"
+  },
+  "taunt": {
+   "title": "Clip 2: King's taunt, through King's eyes"
+  },
+  "whole": {
+   "title": "Earlier: the whole film, first version"
+  },
+  "after1": {
+   "title": "King's scene, after comic page take 1"
+  },
+  "after2": {
+   "title": "King's scene, after comic page take 2"
+  }
+ }
+}
