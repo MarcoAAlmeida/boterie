@@ -1,0 +1,80 @@
+{
+ "name": "last-fare/estela-16-body",
+ "workflow": "studio/workflows/minimax-h3-character-swap.api.json",
+ "note": "Steady stance, way 2.",
+ "batches_per_cell": 2,
+ "batch_size": 1,
+ "steps": 6,
+ "sampler": "euler",
+ "scheduler": "simple",
+ "width": 1024,
+ "height": 1024,
+ "seed_base": 20270101,
+ "same_seeds": true,
+ "prefix": "",
+ "negative": "",
+ "models": {
+  "body": {
+   "ckpt": "-",
+   "cfg": 1.0,
+   "label": "Estela's drawing first",
+   "char_lora_strength": 0.0
+  }
+ },
+ "concepts": {
+  "frame-1": {
+   "title": "stance 1",
+   "reference": "studio/outputs/last-fare/estela-16-guides/accepted.png",
+   "reference2": "studio/outputs/last-fare/estela-16-guides/stance-1.png",
+   "text": "A tasteful, fully clothed, family-friendly illustration. Edit <Picture 1>: keep the same woman, face, hair, dress, skirt, legs, shoes, feet, size, place and background exactly as they are. Change only her arms, hands and the tilt of her head and shoulders, so that they match the pose of the fighter in <Picture 2>. Take nothing else from <Picture 2>: not her hair, clothes or colours. Same painted style. Draw only one figure, on the same plain grey background."
+  },
+  "frame-2": {
+   "title": "stance 2",
+   "reference": "studio/outputs/last-fare/estela-16-guides/accepted.png",
+   "reference2": "studio/outputs/last-fare/estela-16-guides/stance-2.png",
+   "text": "A tasteful, fully clothed, family-friendly illustration. Edit <Picture 1>: keep the same woman, face, hair, dress, skirt, legs, shoes, feet, size, place and background exactly as they are. Change only her arms, hands and the tilt of her head and shoulders, so that they match the pose of the fighter in <Picture 2>. Take nothing else from <Picture 2>: not her hair, clothes or colours. Same painted style. Draw only one figure, on the same plain grey background."
+  },
+  "frame-3": {
+   "title": "stance 3",
+   "reference": "studio/outputs/last-fare/estela-16-guides/accepted.png",
+   "reference2": "studio/outputs/last-fare/estela-16-guides/stance-3.png",
+   "text": "A tasteful, fully clothed, family-friendly illustration. Edit <Picture 1>: keep the same woman, face, hair, dress, skirt, legs, shoes, feet, size, place and background exactly as they are. Change only her arms, hands and the tilt of her head and shoulders, so that they match the pose of the fighter in <Picture 2>. Take nothing else from <Picture 2>: not her hair, clothes or colours. Same painted style. Draw only one figure, on the same plain grey background."
+  },
+  "frame-4": {
+   "title": "stance 4",
+   "reference": "studio/outputs/last-fare/estela-16-guides/accepted.png",
+   "reference2": "studio/outputs/last-fare/estela-16-guides/stance-4.png",
+   "text": "A tasteful, fully clothed, family-friendly illustration. Edit <Picture 1>: keep the same woman, face, hair, dress, skirt, legs, shoes, feet, size, place and background exactly as they are. Change only her arms, hands and the tilt of her head and shoulders, so that they match the pose of the fighter in <Picture 2>. Take nothing else from <Picture 2>: not her hair, clothes or colours. Same painted style. Draw only one figure, on the same plain grey background."
+  },
+  "frame-5": {
+   "title": "stance 5",
+   "reference": "studio/outputs/last-fare/estela-16-guides/accepted.png",
+   "reference2": "studio/outputs/last-fare/estela-16-guides/stance-5.png",
+   "text": "A tasteful, fully clothed, family-friendly illustration. Edit <Picture 1>: keep the same woman, face, hair, dress, skirt, legs, shoes, feet, size, place and background exactly as they are. Change only her arms, hands and the tilt of her head and shoulders, so that they match the pose of the fighter in <Picture 2>. Take nothing else from <Picture 2>: not her hair, clothes or colours. Same painted style. Draw only one figure, on the same plain grey background."
+  },
+  "frame-6": {
+   "title": "stance 6",
+   "reference": "studio/outputs/last-fare/estela-16-guides/accepted.png",
+   "reference2": "studio/outputs/last-fare/estela-16-guides/stance-6.png",
+   "text": "A tasteful, fully clothed, family-friendly illustration. Edit <Picture 1>: keep the same woman, face, hair, dress, skirt, legs, shoes, feet, size, place and background exactly as they are. Change only her arms, hands and the tilt of her head and shoulders, so that they match the pose of the fighter in <Picture 2>. Take nothing else from <Picture 2>: not her hair, clothes or colours. Same painted style. Draw only one figure, on the same plain grey background."
+  },
+  "frame-7": {
+   "title": "stance 7",
+   "reference": "studio/outputs/last-fare/estela-16-guides/accepted.png",
+   "reference2": "studio/outputs/last-fare/estela-16-guides/stance-7.png",
+   "text": "A tasteful, fully clothed, family-friendly illustration. Edit <Picture 1>: keep the same woman, face, hair, dress, skirt, legs, shoes, feet, size, place and background exactly as they are. Change only her arms, hands and the tilt of her head and shoulders, so that they match the pose of the fighter in <Picture 2>. Take nothing else from <Picture 2>: not her hair, clothes or colours. Same painted style. Draw only one figure, on the same plain grey background."
+  },
+  "frame-8": {
+   "title": "stance 8",
+   "reference": "studio/outputs/last-fare/estela-16-guides/accepted.png",
+   "reference2": "studio/outputs/last-fare/estela-16-guides/stance-8.png",
+   "text": "A tasteful, fully clothed, family-friendly illustration. Edit <Picture 1>: keep the same woman, face, hair, dress, skirt, legs, shoes, feet, size, place and background exactly as they are. Change only her arms, hands and the tilt of her head and shoulders, so that they match the pose of the fighter in <Picture 2>. Take nothing else from <Picture 2>: not her hair, clothes or colours. Same painted style. Draw only one figure, on the same plain grey background."
+  },
+  "frame-9": {
+   "title": "stance 9",
+   "reference": "studio/outputs/last-fare/estela-16-guides/accepted.png",
+   "reference2": "studio/outputs/last-fare/estela-16-guides/stance-9.png",
+   "text": "A tasteful, fully clothed, family-friendly illustration. Edit <Picture 1>: keep the same woman, face, hair, dress, skirt, legs, shoes, feet, size, place and background exactly as they are. Change only her arms, hands and the tilt of her head and shoulders, so that they match the pose of the fighter in <Picture 2>. Take nothing else from <Picture 2>: not her hair, clothes or colours. Same painted style. Draw only one figure, on the same plain grey background."
+  }
+ }
+}

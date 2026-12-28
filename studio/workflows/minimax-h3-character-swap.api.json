@@ -9,5 +9,5 @@
   "8": {"class_type": "VAEDecode", "inputs": {"samples": ["7", 0], "vae": ["3", 0]}},
   "9": {"class_type": "SaveImage", "inputs": {"images": ["8", 0], "filename_prefix": "h3"}},
   "10": {"class_type": "LoadImage", "_meta": {"title": "Image 2"}, "inputs": {"image": "sheet.png"}},
-  "11": {"class_type": "LoraLoaderModelOnly", "inputs": {"model": ["1", 0], "lora_name": "h3_image_character_swap_v1.safetensors", "strength_model": 1.0}}
+  "11": {"class_type": "LoraLoaderModelOnly", "_meta": {"title": "Character LoRA"}, "inputs": {"model": ["1", 0], "lora_name": "h3_image_character_swap_v1.safetensors", "strength_model": 1.0}}
 }

@@ -1,0 +1,32 @@
+{
+ "name": "last-fare/estela-16-kick",
+ "workflow": "studio/workflows/minimax-h3-character-swap.api.json",
+ "note": "The kick drawing that turned the wrong way.",
+ "batches_per_cell": 4,
+ "batch_size": 1,
+ "steps": 6,
+ "sampler": "euler",
+ "scheduler": "simple",
+ "width": 1024,
+ "height": 1024,
+ "seed_base": 20270101,
+ "same_seeds": true,
+ "prefix": "",
+ "negative": "",
+ "models": {
+  "kick": {
+   "ckpt": "-",
+   "cfg": 1.0,
+   "label": "Seen from behind",
+   "char_lora_strength": 1.0
+  }
+ },
+ "concepts": {
+  "frame-14": {
+   "title": "250,4",
+   "reference": "studio/outputs/last-fare/estela-15-guides/14.png",
+   "reference2": "studio/outputs/last-fare/estela-16-guides/behind.png",
+   "text": "A tasteful, fully clothed, family-friendly illustration. Replace the woman in <Picture 1> with the woman of <Picture 2>, who is seen from behind. Keep the exact pose, position, size and direction of <Picture 1>. She is a mature woman of about forty-five, with lines around her eyes and mouth, a strong jaw and a raised eyebrow, as in the large face. Her short wavy blonde hair is loose and ends above her collar, never pinned up. She wears diamond earrings and one light petrol-blue dress: V-neck with dark blue trim, long sleeves to the wrists, closed back, black belt, calf-length skirt with a plain hem, no cape. Bare legs, black pumps. We see only her back: the closed back of the dress, no neckline and no chest. The back of her blonde head is towards us and her face is hidden. The belt is plain black, with no buckle. Her kicking leg comes down at the right, half hidden by the open skirt, one arm stretched down to the left. Same painted style. Draw only one figure, on the same plain grey background."
+  }
+ }
+}

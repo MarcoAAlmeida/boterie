@@ -1,0 +1,32 @@
+{
+ "name": "last-fare/estela-16-grid",
+ "workflow": "studio/workflows/minimax-h3-character-swap.api.json",
+ "note": "Steady stance, way 3.",
+ "batches_per_cell": 4,
+ "batch_size": 1,
+ "steps": 6,
+ "sampler": "euler",
+ "scheduler": "simple",
+ "width": 1536,
+ "height": 1536,
+ "seed_base": 20270101,
+ "same_seeds": true,
+ "prefix": "",
+ "negative": "",
+ "models": {
+  "grid": {
+   "ckpt": "-",
+   "cfg": 1.0,
+   "label": "Nine in one picture",
+   "char_lora_strength": 1.0
+  }
+ },
+ "concepts": {
+  "stance": {
+   "title": "Stance, nine in one",
+   "reference": "studio/outputs/last-fare/estela-16-guides/grid.png",
+   "reference2": "studio/outputs/last-fare/estela-16-guides/accepted.png",
+   "text": "A tasteful, fully clothed, family-friendly illustration. Replace the woman in all nine figures of <Picture 1> with the woman of <Picture 2>. Keep exactly nine separate figures, in three rows of three, each in its own place, with the same size and the same pose of arms, hands and head as in <Picture 1>. It is one animation: her face, hair, dress, skirt, legs and feet are identical in all nine, only the arms and head move slightly. She is a mature woman of about forty-five, with lines around her eyes and mouth, a strong jaw and a raised eyebrow, as in the large face. Her short wavy blonde hair is loose and ends above her collar, never pinned up. She wears diamond earrings and one light petrol-blue dress: V-neck with dark blue trim, long sleeves to the wrists, closed back, black belt, calf-length skirt with a plain hem, no cape. Bare legs, black pumps. The star buckle is at the front of the belt. Same painted style, on one plain grey background, no lines or borders between the figures."
+  }
+ }
+}
