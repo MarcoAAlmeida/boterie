@@ -1,0 +1,50 @@
+{
+ "name": "last-fare/estela-14-poses",
+ "workflow": "studio/workflows/minimax-h3-character-swap.api.json",
+ "steps": 6,
+ "sampler": "euler",
+ "scheduler": "simple",
+ "batches_per_cell": 3,
+ "batch_size": 1,
+ "width": 1024,
+ "height": 1024,
+ "seed_base": 20261231,
+ "same_seeds": true,
+ "prefix": "",
+ "negative": "",
+ "rows_by_model": true,
+ "note": "Mature's pose, and the woman of sheet 12.",
+ "models": {
+  "sheet12": {
+   "ckpt": "-",
+   "cfg": 1.0,
+   "label": "From sheet 12"
+  }
+ },
+ "concepts": {
+  "stance": {
+   "title": "Stance",
+   "reference": "studio/outputs/last-fare/estela-13/pose-0-5.png",
+   "reference2": "studio/outputs/last-fare/estela-13-look/look-35/sheets/sheets_00004_.png",
+   "text": "A tasteful, fully clothed, family-friendly illustration. Replace the woman in <Picture 1> with the woman from the character sheet in <Picture 2>. Keep the exact pose, position, size and direction of <Picture 1>: head, arms, hands, legs and the swing of the skirt. She is a mature woman of about forty-five, with lines around her eyes and mouth, a strong jaw and a raised eyebrow, as in the large face of <Picture 2>. Her short wavy blonde hair is loose and ends above her collar, never pinned up. She wears diamond earrings and one light petrol-blue dress: V-neck with dark blue trim, long sleeves to the wrists, closed back, black belt with a star buckle, calf-length skirt with a plain hem, no cape. Bare legs, black pumps. Painted style of <Picture 2>. Draw only one figure, on the same plain grey background. She stands on guard, her arms raised in front of her chest."
+  },
+  "kick-1": {
+   "title": "High kick, start",
+   "reference": "studio/outputs/last-fare/estela-13/pose-250-1.png",
+   "reference2": "studio/outputs/last-fare/estela-13-look/look-35/sheets/sheets_00004_.png",
+   "text": "A tasteful, fully clothed, family-friendly illustration. Replace the woman in <Picture 1> with the woman from the character sheet in <Picture 2>. Keep the exact pose, position, size and direction of <Picture 1>: head, arms, hands, legs and the swing of the skirt. She is a mature woman of about forty-five, with lines around her eyes and mouth, a strong jaw and a raised eyebrow, as in the large face of <Picture 2>. Her short wavy blonde hair is loose and ends above her collar, never pinned up. She wears diamond earrings and one light petrol-blue dress: V-neck with dark blue trim, long sleeves to the wrists, closed back, black belt with a star buckle, calf-length skirt with a plain hem, no cape. Bare legs, black pumps. Painted style of <Picture 2>. Draw only one figure, on the same plain grey background. She stands on one leg, seen from behind, her other knee lifted to the right."
+  },
+  "kick-2": {
+   "title": "High kick, highest point",
+   "reference": "studio/outputs/last-fare/estela-13/pose-250-3.png",
+   "reference2": "studio/outputs/last-fare/estela-13-look/look-35/sheets/sheets_00004_.png",
+   "text": "A tasteful, fully clothed, family-friendly illustration. Replace the woman in <Picture 1> with the woman from the character sheet in <Picture 2>. Keep the exact pose, position, size and direction of <Picture 1>: head, arms, hands, legs and the swing of the skirt. She is a mature woman of about forty-five, with lines around her eyes and mouth, a strong jaw and a raised eyebrow, as in the large face of <Picture 2>. Her short wavy blonde hair is loose and ends above her collar, never pinned up. She wears diamond earrings and one light petrol-blue dress: V-neck with dark blue trim, long sleeves to the wrists, closed back, black belt with a star buckle, calf-length skirt with a plain hem, no cape. Bare legs, black pumps. Painted style of <Picture 2>. Draw only one figure, on the same plain grey background. Seen from behind, she kicks high to the right with one leg straight."
+  },
+  "kick-3": {
+   "title": "High kick, end",
+   "reference": "studio/outputs/last-fare/estela-13/pose-250-5.png",
+   "reference2": "studio/outputs/last-fare/estela-13-look/look-35/sheets/sheets_00004_.png",
+   "text": "A tasteful, fully clothed, family-friendly illustration. Replace the woman in <Picture 1> with the woman from the character sheet in <Picture 2>. Keep the exact pose, position, size and direction of <Picture 1>: head, arms, hands, legs and the swing of the skirt. She is a mature woman of about forty-five, with lines around her eyes and mouth, a strong jaw and a raised eyebrow, as in the large face of <Picture 2>. Her short wavy blonde hair is loose and ends above her collar, never pinned up. She wears diamond earrings and one light petrol-blue dress: V-neck with dark blue trim, long sleeves to the wrists, closed back, black belt with a star buckle, calf-length skirt with a plain hem, no cape. Bare legs, black pumps. Painted style of <Picture 2>. Draw only one figure, on the same plain grey background. Seen from behind, she stands on one leg, the other knee bent, the skirt swinging to the right."
+  }
+ }
+}
