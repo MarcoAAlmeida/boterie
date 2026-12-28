@@ -25,6 +25,24 @@
       "source": "dataset.zip",
       "verified": "2026-12-27"
     },
+    "images/last-fare/bootleg-accepted/bootleg-drawings-1.zip": {
+      "bytes": 161782096,
+      "sha256": "be81a99e3a247271f002811d04351f561a014dcfe1986511c0d7a60b70790739",
+      "source": "bootleg-drawings-1.zip",
+      "verified": "2026-12-27"
+    },
+    "images/last-fare/bootleg-accepted/bootleg-drawings-2.zip": {
+      "bytes": 159932404,
+      "sha256": "93cae153f2fae23dbc748c0e6356fa0c95c74ad771b6e1468ceeaee1d04c49a5",
+      "source": "bootleg-drawings-2.zip",
+      "verified": "2026-12-27"
+    },
+    "images/last-fare/bootleg-accepted/bootleg-pictures.zip": {
+      "bytes": 26999457,
+      "sha256": "963cfcb9ec0e08d9fa71a41bbcf0389c7ce3ad58f3bdeebefc7363b022597f6f",
+      "source": "bootleg-pictures.zip",
+      "verified": "2026-12-27"
+    },
     "loras/attrition/a2-spanish-comic-QComic-01_000008000.safetensors": {
       "bytes": 295146168,
       "sha256": "c4e1ce8d8450bdc7c96cfcbeae0c5fa14727082391250fb531debe1173e72344",
