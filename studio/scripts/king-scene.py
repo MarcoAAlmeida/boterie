@@ -9,6 +9,8 @@ Usage: python -X utf8 studio/scripts/king-scene.py watch            two takes of
            is the one of the taunt, given as a reference sound
        python -X utf8 studio/scripts/king-scene.py kick2 react      remakes, 7 s each: the roundhouse with a sound body (the game's own drawing 240,3
            has the chest on her back, so the impact pose is gym-8), and Dalva's contained answer, going on from King's line
+       python -X utf8 studio/scripts/king-scene.py answer <react.mp4>       no GPU: King's line from last/s1, then Dalva's answer, the smirk held, as take/last/answer.mp4
+       python -X utf8 studio/scripts/king-scene.py sand <kick2.mp4> <frame> no GPU: the new kick up to that frame, then the sand from kick/s1, as take/kick2/sand.mp4
        python -X utf8 studio/scripts/king-scene.py mix              no GPU: the punchline cut from both takes, as take/last/mix.mp4
        python -X utf8 studio/scripts/king-scene.py left             no GPU: taunt take 1 with King's hair at the left border only, as take/taunt/s1-left.mp4
 Writes outputs/last-fare/king-scene/<clip>-s<n>.json and in/. Join: film-join.py out.mp4 watch.mp4 taunt.mp4:22 intro/s1.mp4:22
@@ -23,7 +25,7 @@ from pathlib import Path
 
 import av
 import numpy as np
-from PIL import Image, ImageFilter
+from PIL import Image, ImageDraw, ImageFilter
 
 film = import_module("bootleg-film")
 OUT = film.ROOT / "studio/outputs/last-fare/king-scene"
@@ -97,7 +99,7 @@ No music.
 """
 
 a = KICK.index("\n[Shot 2]") + 1
-KICK2 = (KICK[:a] + """[Shot 2] At 00:02.000, the shot cuts to a low, wide side view of the whole of her, head to boots, and the bag hanging at the right. She does her own signature spinning roundhouse: she turns her back to us and to the bag, as in <Picture 7>, and whips on round until the front of her body is turned to us; at 00:03.500 the leg lands at full stretch, straight and horizontal at chest height, exactly as in <Picture 8>. At the impact her body is sound and natural: the open lapels, the buttons, the chest and the belt buckle are all on the front of her torso, which is turned to us and towards the bag, the same way as her face; her back is hidden from us, straight and smooth; shoulders, waist and hips face one way, without any twist. The shiny black boot crashes into the side of the bag. Bold black impact lines flash; the bag folds in the middle round her boot, the leather splits open in a long tear, and a burst of pale yellow sand sprays through the light. At 00:05.000 she draws the leg back and lands in her guard, facing the bag, both boots firm on the floor, sand pouring from the tear, and holds her guard until the end. Far in the background <Subject 2> stands by the ring post, small, arms folded, watching. """ + KICK[KICK.index(film.BODY):]).replace("in three shots", "in two shots").replace(", then the soft, steady hiss of running sand", ", the hiss of running sand")
+KICK2 = (KICK[:a] + """[Shot 2] At 00:02.000, the shot cuts to a low, wide side view of the whole of her, head to boots, and the bag hanging at the right. She does her own signature spinning roundhouse: she turns her back to us and to the bag, as in <Picture 7>, and whips on round until the front of her body is turned to us. It is one single turn and one single kick: her boot stays away from the bag during the turn and touches it only once. At 00:03.500 the leg lands at full stretch, straight and horizontal at chest height, exactly as in <Picture 8>. At the impact her body is sound and natural: the open lapels, the buttons, the chest and the belt buckle are all on the front of her torso, which is turned to us and towards the bag, the same way as her face; her back is hidden from us, straight and smooth; shoulders, waist and hips face one way, without any twist. The shiny black boot crashes into the side of the bag. Bold black impact lines flash; the bag folds in the middle round her boot, the leather splits open in a long tear, and a burst of pale yellow sand sprays through the light. At 00:05.000 she draws the leg back and lands in her guard, facing the bag, both boots firm on the floor, sand pouring from the tear, and holds her guard until the end. The gym is the one in <Picture 6>, seen from the same side. Far in the background at the left <Subject 2> stands by the ring post, small, arms folded, watching. """ + KICK[KICK.index(film.BODY):]).replace("in three shots", "in two shots").replace(", then the soft, steady hiss of running sand", ", the hiss of running sand")
 
 PUNCHLINE = "O saco não soca de volta."
 LAST = WHO.replace("<Picture 8>", "<Picture 7>") + f"""<Audio 1> is the voice of <Subject 2>: low, husky, amused, speaking Brazilian Portuguese.
@@ -173,6 +175,21 @@ def own_kick():
         flat.convert("RGB").save(OUT / f"in/{name}.png")
 
 
+def sound_kick():
+    """gym-8's figure alone on a flat ground: with its background the clip took over that other gym"""
+    im = Image.open(OUT / "in/gym-8-open-kick.png").convert("RGB")
+    k = 1.0766
+    line = [(1684, 95), (1740, 85), (1790, 70), (1840, 72), (1853, 100), (1850, 135), (1874, 140), (1905, 135), (1928, 150), (1932, 218), (1905, 224),
+            (1845, 205), (1836, 255), (1868, 262), (1990, 264), (2120, 262), (2162, 224), (2176, 232), (2168, 312), (2130, 318), (1990, 318), (1880, 345),
+            (1880, 470), (1845, 505), (1735, 625), (1700, 600), (1698, 540), (1735, 530), (1820, 470), (1818, 350), (1765, 345), (1755, 240), (1740, 218),
+            (1640, 212), (1640, 180), (1700, 160)]
+    mask = Image.new("L", im.size, 0)
+    ImageDraw.Draw(mask).polygon([((x - 1605) * k, y * k) for x, y in line], fill=255)
+    flat = Image.new("RGB", im.size, (112, 128, 150))
+    flat.paste(im, (0, 0), mask)
+    flat.crop((0, 40, 680, 720)).resize((1024, 1024), Image.LANCZOS).save(OUT / "in/kick-sound.png")
+
+
 def piece(src, name, last, end=None):
     frames = [f.to_image() for f in av.open(str(src)).decode(video=0)]
     frames = frames[:end]
@@ -188,7 +205,7 @@ def piece(src, name, last, end=None):
 
 
 def job(clip, seed, prompt, length, guides):
-    refs = REFS[:-1] + ["kick-spin", "gym-8-open-kick" if clip.startswith("kick2") else "kick-impact"] if clip.startswith("kick") else REFS[:-1] if clip.startswith(("last", "react")) else REFS
+    refs = REFS[:-1] + ["kick-spin", "kick-sound" if clip.startswith("kick2") else "kick-impact"] if clip.startswith("kick") else REFS[:-1] if clip.startswith(("last", "react")) else REFS
     g = film.job("behind", seed, [f"{s}.png" for s in refs] + ["king.png"])
     g["104"]["inputs"] |= {"prompt": prompt, "length": length}
     if clip.startswith("last"):
@@ -252,7 +269,36 @@ def mix():
     join.write(str(OUT / "take/last/mix.mp4"), f1[:c1] + close + f1[slump:], np.concatenate(parts, 1), fade=False)
 
 
+def splice(out, parts, hold=0, melt=0):
+    """Join (clip, first frame, last frame) with their sound; `melt` frames of a clip that repeats the end of the one before are blended in; the last picture can be held, still moving in slowly"""
+    join = import_module("film-join")
+    at = lambda i: i * join.RATE // join.FPS
+    frames, sound = [], []
+    for src, a, b in parts:
+        f, s = join.read(str(src), 0)
+        b = b or len(f)
+        for i in range(1, melt + 1 if frames else 1):
+            k = i / (melt + 1)
+            frames[i - melt - 1] = (frames[i - melt - 1] * (1 - k) + f[a - melt - 1 + i] * k).astype(np.uint8)
+        frames += f[a:b]
+        s = s[:, at(a):at(b)].copy()
+        n = round(join.SOFT * join.RATE)
+        s[:, :n] *= np.linspace(0, 1, n)
+        s[:, -n:] *= np.linspace(1, 0, n)
+        sound.append(s)
+    last = Image.fromarray(frames[-1])
+    for i in range(1, hold + 1):
+        d = .0003 * i * min(1, i / 24)
+        frames.append(np.asarray(last.resize(last.size, Image.LANCZOS, box=(film.W * d, film.H * d, film.W * (1 - d), film.H * (1 - d)))))
+    sound.append(np.zeros((sound[0].shape[0], at(hold)), sound[0].dtype))
+    join.write(str(out), frames, np.concatenate(sound, 1), fade=False)
+
+
 if __name__ == "__main__":
+    if sys.argv[1] == "answer":
+        sys.exit(splice(OUT / "take/last/answer.mp4", [(OUT / "take/last/s1.mp4", 0, 122), (sys.argv[2], LAP, None)], 44, 14))
+    if sys.argv[1] == "sand":
+        sys.exit(splice(OUT / "take/kick2/sand.mp4", [(sys.argv[2], 0, int(sys.argv[3])), (OUT / "take/kick/s1.mp4", 162, None)]))
     if sys.argv[1] == "mix":
         sys.exit(mix())
     if sys.argv[1] == "left":
@@ -269,6 +315,7 @@ if __name__ == "__main__":
         guides = [("taunt-first.mp4", 0), ("taunt-last.mp4", -LAP)]
     if clip in ("kick", "kick2"):
         own_kick()
+        sound_kick()
         piece(PUNCHES, "kick-first.mp4", True)
         guides = [("kick-first.mp4", 0)]
     if clip == "last":

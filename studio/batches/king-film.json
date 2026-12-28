@@ -10,6 +10,9 @@
   }
  },
  "concepts": {
+  "whole-5": {
+   "title": "The whole film: new kick, new answer"
+  },
   "whole-4": {
    "title": "The whole film, with King's last word"
   },
@@ -39,6 +42,12 @@
   },
   "after2": {
    "title": "King's scene, after comic page take 2"
+  },
+  "kick2": {
+   "title": "Clip 4 again: the kick with a sound body"
+  },
+  "react": {
+   "title": "Clip 5 again: Dalva's answer on its own"
   }
  }
 }
