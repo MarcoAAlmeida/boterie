@@ -1,4 +1,4 @@
-"""Puts Bootleg Dalva's accepted pictures on Pulp Fight's screens: her own stage, her arcade intro and ending, and the title,
+"""Puts Bootleg Dalva's accepted pictures on Pulp Fight's screens: her own stage, her arcade intro and ending, and the start menu's slideshow,
 continue and game over screens. Runs locally. Run bootleg-build.py first.
 
 Usage: python -X utf8 studio/scripts/bootleg-screens.py <game folder>
@@ -25,6 +25,11 @@ ENERGY = (3400, 3450)  # the super moves that throw energy
 INTRO = [("mask", 200, 1), ("taxi", 200, -1), ("guard-door", 200, 1), ("knee-rooftop", 200, 1), ("kick-alley", 160, -1)]
 ENDING = [("guard-ring", 200, 1), ("kick-bar", 200, -1), ("spin-stairs", 200, 1), ("ending-bar", 260, 1), ("ending-door", 300, 1)]
 
+# the start menu's slideshow: picture, its width on the screen, how far it is moved left and up
+SLIDES = [("title", 1000, 0, 70), ("TAXI", 1500, 500, 60), ("windup-docks", 960, 140, 30), ("knee-rooftop", 900, 60, 10), ("taxi", 960, 170, 20),
+          ("blast-street", 960, 0, 30), ("kick-alley", 900, 60, 30), ("guard-door", 960, 130, 40), ("ending-door", 960, 150, 40), ("guard-ring", 900, 60, 10)]
+HOLD, FADE = 270, 45  # ticks, 60 a second
+
 
 def load(p):
     return p.read_bytes().decode("utf-8")
@@ -40,6 +45,30 @@ def wide(name, top):
     h = round(im.width * H / W)
     y = round((im.height - h) * top)
     return im.crop((0, y, im.width, y + h)).resize((W, H), Image.LANCZOS)
+
+
+def slide(name, width, left, up):
+    """A picture on the left of the screen that fades to black on the right, under the menu"""
+    im = Image.open(skin.ART["taxi"]).convert("RGB") if name == "TAXI" else bootleg.picture(name)
+    im = im.resize((width, round(im.height * width / im.width)), Image.LANCZOS)
+    out = Image.new("RGB", (W, H), (10, 8, 14))
+    out.paste(im, (-left, -up))
+    end = min(W, width - left)
+    fade = Image.new("L", (W, 1))
+    fade.putdata([round(255 * min(1, max(0, (end - 4 - x) / 330))) for x in range(W)])
+    return Image.composite(out, Image.new("RGB", (W, H), (10, 8, 14)), fade.resize((W, H))).convert("RGBA")
+
+
+def show():
+    """Two layers: the picture that stays, and the next one fading in over it"""
+    n = len(SLIDES)
+    under = "".join(f"100,{i}, 0,0, {HOLD + FADE + 1}\n" for i in range(n))
+    over = ""
+    for i in range(n):
+        k = (i + 1) % n
+        over += f"100,{k}, 0,0, {HOLD}, , AS0D256\n100,{k}, 0,0, {FADE}, , AS0D256\nInterpolate Blend\n100,{k}, 0,0, 1, , AS256D0\n"
+    layer = "[TitleBG Slides {0}]\ntype = anim\nactionno = {0}\nlayerno = 0\nstart = -640,0\n\n"
+    return f"[Begin Action 9100]\n{under}\n[Begin Action 9101]\n{over}\n" + layer.format(9100) + layer.format(9101)
 
 
 def story(path, scenes):
@@ -156,16 +185,20 @@ def main():
     s = load(system.with_name("system.before-bootleg.def")).replace("\r\n", "\n")
     # title: the poster in place of the sky and clouds; its own picture file
     logos = {k: old[k][0] for k in [(98, 0)]}
-    sheet = {(100, 0): (wide("title", .12).convert("RGBA"), (0, 0))} | {(0, 0): (logo(), (0, 0))} | {k: (im.convert("RGBA"), old[k][1]) for k, im in logos.items()}
+    sheet = {(100, i): (slide(*x), (0, 0)) for i, x in enumerate(SLIDES)} | {(0, 0): (logo(), (0, 0))} | {k: (im.convert("RGBA"), old[k][1]) for k, im in logos.items()}
     import_module("ikemen-build").write_sff(GAME / "data/ikemen1/bootleg-title.sff", sheet)
     a, b = section(s, "TitleBGdef"), section(s, "Infobox")
     t = s[a:b]
     t = t.replace("[TitleBGdef]\n", "[TitleBGdef]\nspr = ikemen1/bootleg-title.sff\n", 1)
-    for name in ("Background Clouds Top", "Background Clouds Bottom", "Background Black Bars", "Title LogoShadow", "Title Logo 2"):
+    for name in ("Background Sky", "Background Clouds Top", "Background Clouds Bottom", "Background Black Bars", "Title LogoShadow", "Title Logo 2"):
         t = re.sub(rf"\[TitleBG {name}\]\n(?:(?!\n\[).)*?(?=\n\[)", "", t, flags=re.S)
     t, n = re.subn(r"(\[TitleBG Title Logo\]\n(?:(?!\n\[).)*?start = )-250,155", r"\g<1>10,70", t, flags=re.S)
     assert n == 1
+    t = t.replace("[TitleBG Background Black Menu Bars]", show() + "[TitleBG Background Black Menu Bars]", 1)
     s = s[:a] + t + s[b:]
+    # the engine's demo fight starts when the whole show has played once
+    s, n = re.subn(r"(?m)^title\.waittime = \d+", f"title.waittime = {len(SLIDES) * (HOLD + FADE + 1)}", s)
+    assert n == 1, "title.waittime"
     # continue: her picture behind the count
     (GAME / "data/ikemen1/bootleg-continue.sff").write_bytes(sff({(0, 0): wide("continue", .35)}))
     a, b = section(s, "Continuebgdef"), section(s, "Game Over Screen")
