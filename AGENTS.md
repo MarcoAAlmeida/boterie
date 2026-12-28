@@ -213,7 +213,7 @@ studio/
   models.md                 checkpoint names, sources, URLs, sizes
   scripts/fetch-models.sh   bootstrap downloads (runs on the pod)
   scripts/archive-r2.py     archives weights, datasets and picks in R2 (runs locally)
-  scripts/feedback-page.py  local review page, only for what the studio page can't show (section 8)
+  scripts/feedback-page.py  local review page, only for sound (section 8)
   scripts/studio-run.py     puts a run on jaime.stream/studio and reads Marco's marks back (runs locally)
   scripts/studio-send.sh    sends each picture there as it is drawn (runs on the pod, with a token that can only add)
   r2-manifest.json          what is in the R2 archive: key, size, SHA-256
@@ -329,7 +329,8 @@ pictures. The code is in jaime (its AGENTS.md, "Studio").
 - Once I have finished a run, archive what I accepted: `studio-run.py archive <run>`, then commit `r2-manifest.json`. I clear
   rejected pictures and old sessions myself on https://jaime.stream/studio; it warns me about accepted pictures not archived this way.
 - Save what I accepted and why I rejected the rest in the character's folder or the session file.
-- The studio can't show films or sound yet. Only for those, use a page of `feedback-page.py`'s kind
+- Films go there too, as pictures of a `pictures` run: mp4 (H.264) or webm, up to 40 MB each, sent with
+  `studio-run.py send`. Only sound on its own isn't possible yet: use a page of `feedback-page.py`'s kind
   on a local server, and say that the link opens only on this computer.
 
 ### A fighter's frames on the studio page
