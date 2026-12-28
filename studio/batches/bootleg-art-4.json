@@ -1,0 +1,28 @@
+{
+ "name": "last-fare/bootleg-art-4",
+ "workflow": "studio/workflows/qwen-edit-2511-charlora.api.json",
+ "note": "Action pictures and portraits of Bootleg Dalva.",
+ "batches_per_cell": 1,
+ "steps": 4,
+ "sampler": "euler",
+ "scheduler": "simple",
+ "negative": "",
+ "seed": 918981675,
+ "prefix": "",
+ "batch_size": 4,
+ "models": {
+  "s3": {
+   "ckpt": "-",
+   "cfg": 1.0,
+   "char_lora": "bootleg-v1-250.safetensors",
+   "char_lora_strength": 0.3
+  }
+ },
+ "concepts": {
+  "ending-bar": {
+   "title": "ending-bar",
+   "reference": "studio/outputs/last-fare/bootleg-art-references/ending-bar-masked.png",
+   "text": "Remove the black mask from the face of the woman, so that her whole face, both eyes and eyebrows are uncovered. The mask lying on the bar counter stays. Remove the letters from the signs. Change nothing else: the same pose, clothes, bar, light and comic style."
+  }
+ }
+}

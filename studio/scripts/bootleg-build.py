@@ -6,6 +6,7 @@ studio/characters/nina/bootleg/picks.json. The portraits folder has face.png, bi
 """
 import hashlib
 import json
+import re
 import shutil
 import sys
 from concurrent.futures import ProcessPoolExecutor
@@ -94,6 +95,21 @@ def main():
             (tx, ty), (pic, (ax, ay)) = sprites[t][1], new[t]
             new[k] = (pic, (ax + x - tx, ay + y - ty))
             twins += 1
+    # nothing of the old Dalva may be left: every other picture in her clothes' colours stops the build
+    hers = {c[:3] for k in old.values() for _, c in sprites[k][0].getcolors(1 << 24) if c[3]}
+    shown = {tuple(map(int, m)) for m in re.findall(r"^[ \t]*(\d+)[ \t]*,[ \t]*(\d+)[ \t]*,", (src / "Anim.air").read_bytes().decode("latin-1"), re.M)}
+    left = []
+    for k, (im, _) in sprites.items():
+        few = im.getcolors(64)
+        body = few and im.height > 60 and sum(n for n, c in few if c[3] and c[:3] in hers) > .9 * sum(n for n, c in few if c[3])
+        if k not in new and (body or k in ((190, 7), (190, 8), (190, 9))):
+            if k in shown:
+                left.append(k)
+            else:
+                new[k] = new[0, 0]  # in no animation: her stance, so that the old drawing cannot turn up
+    if left and "--unfinished" not in sys.argv:
+        sys.exit(f"the old Dalva still shows in {left}; nothing written")
+    print("still the old Dalva:", left or "nowhere")
     sprites.update(new)
     if len(sys.argv) > 3:
         for i, name in enumerate(("face", "big", "win")):

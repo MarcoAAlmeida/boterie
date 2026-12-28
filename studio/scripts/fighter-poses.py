@@ -6,7 +6,9 @@ King's first list (ikemen-shots.py) was chosen by hand and missed 235 drawings. 
   2. engine:   it is in an animation the engine starts by itself (standing, walking, guarding, being hit...);
   3. thrown:   another fighter in the folder shows it when throwing her (ChangeAnim2 plays the thrower's animation
                with the victim's drawings).
-Animations that nothing starts are listed apart ("unused"), so nothing disappears silently. Drawings with the
+  4. unclear:  it is in any other animation of hers. Nothing seems to start those, but King's guard crush (5920, 5930)
+               was missed that way twice, so they are drawn too, marked "unclear".
+Animations that nothing starts are also listed apart ("unused"). Drawings with the
 fighter's own colours are the body; those with their own colours are effects and are kept as they are.
 """
 import json
@@ -111,6 +113,10 @@ def main():
     body = body_v1(c.file("sprite"))
     if body is None:
         body = set(images)
+    for a in acts - set(why):
+        for f in c.actions[a]:
+            if f["sprite"] in body and f["sprite"] in images and f["sprite"] not in need:
+                need[f["sprite"]].add("unclear")
     absent = sorted(s for s in need if s not in images)
     wanted_absent = sorted(s for s in thrown if s not in images)
     draw = sorted(s for s in need if s in images and s in body)
@@ -123,7 +129,7 @@ def main():
         else: seen[key] = s
     unique = [s for s in draw if s not in same]
     unused = sorted(acts - set(why))
-    only_unused = sorted({f["sprite"] for a in unused for f in c.actions[a] if f["sprite"] in body and f["sprite"] in images} - set(need))
+    only_unused = sorted({f["sprite"] for a in unused for f in c.actions[a] if need.get(f["sprite"]) == {"unclear"}})
     t = lambda s: f"{s[0]}-{s[1]}"  # noqa: E731
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(json.dumps({"fighter": who, "draw": [{"sprite": t(s), "size": list(images[s][0].size), "axis": list(images[s][1]), "why": sorted(need[s]),
@@ -133,10 +139,10 @@ def main():
         "unused_animations": unused, "drawings_only_in_unused": [t(s) for s in only_unused], "calculated": sorted(set(loose))}, indent=1) + "\n", encoding="utf-8", newline="\n")
     if len(sys.argv) > 4:
         out = Path(sys.argv[4]); out.mkdir(parents=True, exist_ok=True)
-        for s in [*unique, *only_unused, *effects]: images[s][0].save(out / f"{t(s)}.png")
+        for s in [*unique, *effects]: images[s][0].save(out / f"{t(s)}.png")
     print(f"{len(acts)} animations: {len(why)} used, {len(unused)} started by nothing")
     print(f"DRAW {len(unique)} | identical copies {len(same)} | effects kept {len(effects)} | missing in her file {len(absent)}")
-    print("only in unused animations:", len(only_unused), "| other fighters' throws ask for", len(thrown), "drawings,", len(wanted_absent), "of them missing")
+    print("of these, only in animations nothing seems to start (drawn too):", len(only_unused), "| other fighters' throws ask for", len(thrown), "drawings,", len(wanted_absent), "of them missing")
     print("calculated:", sorted(set(loose)))
 
 
