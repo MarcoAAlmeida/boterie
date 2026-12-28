@@ -7,6 +7,7 @@ Usage: python -X utf8 studio/scripts/king-scene.py watch            two takes of
            roundhouse splits the bag and sand pours out
        python -X utf8 studio/scripts/king-scene.py last             two takes of the punchline, 10 s: from the last 22 frames of the kick; King's voice
            is the one of the taunt, given as a reference sound
+       python -X utf8 studio/scripts/king-scene.py mix              no GPU: the punchline cut from both takes, as take/last/mix.mp4
        python -X utf8 studio/scripts/king-scene.py left             no GPU: taunt take 1 with King's hair at the left border only, as take/taunt/s1-left.mp4
 Writes outputs/last-fare/king-scene/<clip>-s<n>.json and in/. Join: film-join.py out.mp4 watch.mp4 taunt.mp4:22 intro/s1.mp4:22
 """
@@ -20,7 +21,7 @@ from pathlib import Path
 
 import av
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageFilter
 
 film = import_module("bootleg-film")
 OUT = film.ROOT / "studio/outputs/last-fare/king-scene"
@@ -207,7 +208,34 @@ def left_only():
     print(out)
 
 
+def mix():
+    """King's line and the slump by the sand from take 1; the outburst from take 2, where it is one movement. In take 2 the sand is
+    gone, so the floor stays out of the picture: Dalva in the middle, King watching behind, and the frame sinks with her."""
+    join = import_module("film-join")
+    f1, s1 = join.read(str(OUT / "take/last/s1.mp4"), 0)
+    f2, s2 = join.read(str(OUT / "take/last/s2.mp4"), 0)
+    cut = lambda f, a, b: max(range(a, b), key=lambda i: np.abs(f[i].astype(int) - f[i - 1]).mean())
+    c1, c2, c3 = cut(f1, 110, 130), cut(f2, 110, 130), cut(f1, 135, 160)
+    end2, w, h = c2 + 58, 640, 356
+    close = []
+    for i in range(c2, end2):
+        t = min(1, max(0, (i - 148) / 10))
+        y = 8 + 62 * t * t * (3 - 2 * t)
+        im = Image.fromarray(f2[i]).resize((film.W, film.H), Image.LANCZOS, box=(84, y, 84 + w, y + h))
+        close.append(np.asarray(im.filter(ImageFilter.UnsharpMask(2, 70, 2))))
+    slump = c3 + 14
+    at = lambda i: i * join.RATE // join.FPS
+    parts = [s1[:, :at(c1)], s2[:, at(c2):at(end2)], s1[:, at(slump):]]
+    n = round(join.SOFT * join.RATE)
+    for q in parts[:2]:
+        q[:, -n:] *= np.linspace(1, 0, n)
+    print("cuts", c1, c2, c3)
+    join.write(str(OUT / "take/last/mix.mp4"), f1[:c1] + close + f1[slump:], np.concatenate(parts, 1), fade=False)
+
+
 if __name__ == "__main__":
+    if sys.argv[1] == "mix":
+        sys.exit(mix())
     if sys.argv[1] == "left":
         sys.exit(left_only())
     clip = sys.argv[1]

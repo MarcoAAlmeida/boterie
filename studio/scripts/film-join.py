@@ -39,10 +39,14 @@ def main(out, *takes):
         frames += f
         sounds.append(s)
     sound = np.concatenate(sounds, 1)
+    write(out, frames, sound)
+
+
+def write(out, frames, sound, fade=True):
     a, b, n = round(FADE_IN * FPS), round(FADE_OUT * FPS), len(frames)
-    level = lambda i: min(1, i / a, (n - 1 - i) / b)
+    level = lambda i: min(1, i / a, (n - 1 - i) / b) if fade else 1
     t = np.arange(sound.shape[1]) / RATE
-    sound = (sound * np.clip(np.minimum(t / FADE_IN, (t[-1] - t) / FADE_OUT), 0, 1)).astype(np.float32).clip(-1, 1)
+    sound = (sound * (np.clip(np.minimum(t / FADE_IN, (t[-1] - t) / FADE_OUT), 0, 1) if fade else 1)).astype(np.float32).clip(-1, 1)
     h, w = frames[0].shape[:2]
     Path(out).parent.mkdir(parents=True, exist_ok=True)
     with av.open(out, "w", options={"movflags": "faststart"}) as c:
