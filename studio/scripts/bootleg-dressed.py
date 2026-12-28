@@ -70,5 +70,38 @@ def main():
         print(name, len(concepts), "frames,", len(concepts) * len(models) * 4, "pictures")
 
 
+def last(try_214, try_211, boot_213):
+    """Round e, the last two: guides put together from her own tries. 255,9 gets the boot of 255,8; 255,6 gets its shin folded back."""
+    folder = OUT / "bootleg-third-e-guides"
+    folder.mkdir(exist_ok=True)
+    k = 1024 / 784  # the points below were read on a 784-pixel view
+    donor = Image.open(boot_213).convert("RGB")
+    ink = np.array(donor).astype(int)
+    mask = Image.fromarray((((ink.max(-1) < 165) | (ink.max(-1) - ink.min(-1) > 40)) * 255).astype("uint8"))
+    keep = Image.new("L", donor.size, 0)
+    ImageDraw.Draw(keep).polygon([(round(x * k), round(y * k)) for x, y in ((484, 140), (600, 60), (720, 60), (720, 170), (505, 192))], fill=255)
+    mask = Image.composite(mask, Image.new("L", donor.size, 0), keep)
+    top, to = (500 * k, 166 * k), (514 * k, 245 * k)
+    turn = lambda im, back: im.rotate(-11, Image.BICUBIC, center=top, translate=(to[0] - top[0], to[1] - top[1]), fillcolor=back)
+    im = Image.open(try_214).convert("RGB")
+    ground = im.getpixel((6, 6))
+    ImageDraw.Draw(im).rectangle((round(512 * k), round(120 * k), 1023, round(300 * k)), fill=ground)
+    im.paste(turn(donor, ground), (0, 0), turn(mask, 0))
+    im.save(folder / "214.png")
+    im = Image.open(try_211).convert("RGB")
+    d = ImageDraw.Draw(im)
+    p = lambda *points: [(round(x * k), round(y * k)) for x, y in points]
+    d.polygon(p((506, 78), (700, 60), (700, 200), (556, 186), (506, 182)), fill=ground)
+    d.polygon(p((566, 212), (556, 188), (505, 128), (482, 126), (458, 146), (456, 168), (478, 190), (520, 200), (545, 208)), fill=(18, 18, 22), outline=(0, 0, 0), width=6)
+    d.line(p((492, 142), (536, 188)), fill=(205, 205, 212), width=6)
+    im.save(folder / "211.png")
+    words = {214: "Her raised boot points away to the right and its toe hangs down, heel on top. The toe never points up. ",
+             211: "Her raised knee points right. Her shin is folded back against her thigh, so the shiny black boot goes from the knee back to her fists. Nothing sticks out to the right of her knee. "}
+    batch = json.loads((ROOT / "studio/batches/bootleg-third-d.json").read_text("utf-8"))
+    batch |= {"name": "last-fare/bootleg-third-e", "concepts": {f"frame-{n}": {"title": f"255,{n - 205}", "reference": f"studio/outputs/last-fare/bootleg-third-e-guides/{n}.png", "text": KEEP + w + three.two.END} for n, w in words.items()}}
+    (ROOT / "studio/batches/bootleg-third-e.json").write_text(json.dumps(batch, indent=1) + "\n", "utf-8", newline="\n")
+
+
 if __name__ == "__main__":
     main()
+    last(OUT / "bootleg-third-d/s10/frame-214/frame-214_00003_.png", OUT / "bootleg-third-c/s12/frame-211/frame-211_00002_.png", OUT / "bootleg-third-a/../bootleg-best/g/frame-213/b4.png")

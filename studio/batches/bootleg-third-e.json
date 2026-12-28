@@ -1,0 +1,33 @@
+{
+ "name": "last-fare/bootleg-third-e",
+ "workflow": "studio/workflows/qwen-edit-2511-charlora.api.json",
+ "note": "Bootleg Dalva's third pass.",
+ "batches_per_cell": 1,
+ "steps": 4,
+ "sampler": "euler",
+ "scheduler": "simple",
+ "negative": "",
+ "seed": 918981675,
+ "prefix": "",
+ "batch_size": 4,
+ "models": {
+  "s10": {
+   "ckpt": "-",
+   "cfg": 1.0,
+   "char_lora": "bootleg-v1-250.safetensors",
+   "char_lora_strength": 1.0
+  }
+ },
+ "concepts": {
+  "frame-214": {
+   "title": "255,9",
+   "reference": "studio/outputs/last-fare/bootleg-third-e-guides/214.png",
+   "text": "Finish this drawing as bootlegdalva in clean comic style. Keep the pose exactly as drawn: the direction of her body, each arm and hand, each leg, and the shape and direction of each foot. Do not move or turn anything. She wears a fitted black leather jacket with a belt, dark oxblood-red leather gloves, slim matte charcoal trousers and shiny black knee-high boots with a low heel, a plain matte black mask band across her eyes, and jet-black 1950s waves to the shoulder. No cap or hat: draw her hair there. The jacket covers her waist: no bare skin. Her raised boot points away to the right and its toe hangs down, heel on top. The toe never points up.  No hat. Smooth clean lines, no pixels, dark outline. No motion lines. Plain grey background."
+  },
+  "frame-211": {
+   "title": "255,6",
+   "reference": "studio/outputs/last-fare/bootleg-third-e-guides/211.png",
+   "text": "Finish this drawing as bootlegdalva in clean comic style. Keep the pose exactly as drawn: the direction of her body, each arm and hand, each leg, and the shape and direction of each foot. Do not move or turn anything. She wears a fitted black leather jacket with a belt, dark oxblood-red leather gloves, slim matte charcoal trousers and shiny black knee-high boots with a low heel, a plain matte black mask band across her eyes, and jet-black 1950s waves to the shoulder. No cap or hat: draw her hair there. The jacket covers her waist: no bare skin. Her raised knee points right. Her shin is folded back against her thigh, so the shiny black boot goes from the knee back to her fists. Nothing sticks out to the right of her knee.  No hat. Smooth clean lines, no pixels, dark outline. No motion lines. Plain grey background."
+  }
+ }
+}

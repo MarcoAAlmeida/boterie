@@ -1,0 +1,59 @@
+{
+ "name": "last-fare/bootleg-extra",
+ "workflow": "studio/workflows/qwen-edit-2511-charlora.api.json",
+ "note": "All of Bootleg Dalva's drawings.",
+ "show_reference": true,
+ "batches_per_cell": 1,
+ "steps": 4,
+ "sampler": "euler",
+ "scheduler": "simple",
+ "negative": "",
+ "seed": 918981675,
+ "prefix": "",
+ "batch_size": 4,
+ "models": {
+  "a": {
+   "ckpt": "-",
+   "cfg": 1.0,
+   "char_lora": "bootleg-v1-250.safetensors",
+   "char_lora_strength": 1.5
+  }
+ },
+ "concepts": {
+  "frame-468": {
+   "title": "5920,0",
+   "reference": "studio/outputs/last-fare/bootleg-extra-guides/468.png",
+   "text": "Redraw the fighter as bootlegdalva. Keep exactly the same pose, arms, hands, fingers, legs, size, place and direction as image 1; the hands hold nothing. Replace the yellow jacket, the cap, the wide blue trousers and the low shoes: she wears a plain matte black mask band across her eyes with almond eyeholes, no hat, jet-black 1950s waves to the shoulder, a fitted black leather jacket buttoned shut with the collar turned up and a black leather belt with a square buckle, the neck of a dark charcoal turtleneck at the collar, dark oxblood-red leather gloves, slim matte charcoal trousers tucked into shiny black knee-high leather boots with a low solid heel. No motion lines. Plain grey background."
+  },
+  "frame-469": {
+   "title": "5920,1",
+   "reference": "studio/outputs/last-fare/bootleg-extra-guides/469.png",
+   "text": "Redraw the fighter as bootlegdalva. Keep exactly the same pose, arms, hands, fingers, legs, size, place and direction as image 1; the hands hold nothing. Replace the yellow jacket, the cap, the wide blue trousers and the low shoes: she wears a plain matte black mask band across her eyes with almond eyeholes, no hat, jet-black 1950s waves to the shoulder, a fitted black leather jacket buttoned shut with the collar turned up and a black leather belt with a square buckle, the neck of a dark charcoal turtleneck at the collar, dark oxblood-red leather gloves, slim matte charcoal trousers tucked into shiny black knee-high leather boots with a low solid heel. No motion lines. Plain grey background."
+  },
+  "frame-470": {
+   "title": "5920,2",
+   "reference": "studio/outputs/last-fare/bootleg-extra-guides/470.png",
+   "text": "Redraw the fighter as bootlegdalva. Keep exactly the same pose, arms, hands, fingers, legs, size, place and direction as image 1; the hands hold nothing. Replace the yellow jacket, the cap, the wide blue trousers and the low shoes: she wears a plain matte black mask band across her eyes with almond eyeholes, no hat, jet-black 1950s waves to the shoulder, a fitted black leather jacket buttoned shut with the collar turned up and a black leather belt with a square buckle, the neck of a dark charcoal turtleneck at the collar, dark oxblood-red leather gloves, slim matte charcoal trousers tucked into shiny black knee-high leather boots with a low solid heel. No motion lines. Plain grey background."
+  },
+  "frame-471": {
+   "title": "5920,3",
+   "reference": "studio/outputs/last-fare/bootleg-extra-guides/471.png",
+   "text": "Redraw the fighter as bootlegdalva. Keep exactly the same pose, arms, hands, fingers, legs, size, place and direction as image 1; the hands hold nothing. Replace the yellow jacket, the cap, the wide blue trousers and the low shoes: she wears a plain matte black mask band across her eyes with almond eyeholes, no hat, jet-black 1950s waves to the shoulder, a fitted black leather jacket buttoned shut with the collar turned up and a black leather belt with a square buckle, the neck of a dark charcoal turtleneck at the collar, dark oxblood-red leather gloves, slim matte charcoal trousers tucked into shiny black knee-high leather boots with a low solid heel. No motion lines. Plain grey background."
+  },
+  "frame-472": {
+   "title": "5930,0",
+   "reference": "studio/outputs/last-fare/bootleg-extra-guides/472.png",
+   "text": "Redraw the fighter as bootlegdalva. Keep exactly the same pose, arms, hands, fingers, legs, size, place and direction as image 1; the hands hold nothing. Replace the yellow jacket, the cap, the wide blue trousers and the low shoes: she wears a plain matte black mask band across her eyes with almond eyeholes, no hat, jet-black 1950s waves to the shoulder, a fitted black leather jacket buttoned shut with the collar turned up and a black leather belt with a square buckle, the neck of a dark charcoal turtleneck at the collar, dark oxblood-red leather gloves, slim matte charcoal trousers tucked into shiny black knee-high leather boots with a low solid heel. No motion lines. Plain grey background."
+  },
+  "frame-473": {
+   "title": "5930,1",
+   "reference": "studio/outputs/last-fare/bootleg-extra-guides/473.png",
+   "text": "Redraw the fighter as bootlegdalva. Keep exactly the same pose, arms, hands, fingers, legs, size, place and direction as image 1; the hands hold nothing. Replace the yellow jacket, the cap, the wide blue trousers and the low shoes: she wears a plain matte black mask band across her eyes with almond eyeholes, no hat, jet-black 1950s waves to the shoulder, a fitted black leather jacket buttoned shut with the collar turned up and a black leather belt with a square buckle, the neck of a dark charcoal turtleneck at the collar, dark oxblood-red leather gloves, slim matte charcoal trousers tucked into shiny black knee-high leather boots with a low solid heel. No motion lines. Plain grey background."
+  },
+  "frame-474": {
+   "title": "5930,2",
+   "reference": "studio/outputs/last-fare/bootleg-extra-guides/474.png",
+   "text": "Redraw the fighter as bootlegdalva. Keep exactly the same pose, arms, hands, fingers, legs, size, place and direction as image 1; the hands hold nothing. Replace the yellow jacket, the cap, the wide blue trousers and the low shoes: she wears a plain matte black mask band across her eyes with almond eyeholes, no hat, jet-black 1950s waves to the shoulder, a fitted black leather jacket buttoned shut with the collar turned up and a black leather belt with a square buckle, the neck of a dark charcoal turtleneck at the collar, dark oxblood-red leather gloves, slim matte charcoal trousers tucked into shiny black knee-high leather boots with a low solid heel. No motion lines. Plain grey background."
+  }
+ }
+}

@@ -1,0 +1,3271 @@
+{
+"1": {
+"sprite": [
+0,
+0
+],
+"pick": "a-frame-1_00001_.png"
+},
+"2": {
+"sprite": [
+0,
+1
+],
+"pick": "a-frame-2_00001_.png"
+},
+"3": {
+"sprite": [
+0,
+2
+],
+"pick": "a-frame-3_00001_.png"
+},
+"4": {
+"sprite": [
+0,
+3
+],
+"pick": "a-frame-4_00001_.png"
+},
+"5": {
+"sprite": [
+0,
+4
+],
+"pick": "a-frame-5_00001_.png"
+},
+"6": {
+"sprite": [
+0,
+5
+],
+"pick": "a-frame-6_00001_.png"
+},
+"7": {
+"sprite": [
+0,
+6
+],
+"pick": "a-frame-7_00001_.png"
+},
+"8": {
+"sprite": [
+20,
+0
+],
+"pick": "a-frame-8_00001_.png"
+},
+"9": {
+"sprite": [
+20,
+1
+],
+"pick": "a-frame-9_00001_.png"
+},
+"10": {
+"sprite": [
+20,
+2
+],
+"pick": "a-frame-10_00001_.png"
+},
+"11": {
+"sprite": [
+20,
+3
+],
+"pick": "a-frame-11_00001_.png"
+},
+"12": {
+"sprite": [
+20,
+4
+],
+"pick": "a-frame-12_00001_.png"
+},
+"13": {
+"sprite": [
+20,
+5
+],
+"pick": "a-frame-13_00001_.png"
+},
+"14": {
+"sprite": [
+20,
+6
+],
+"pick": "a-frame-14_00001_.png"
+},
+"15": {
+"sprite": [
+20,
+7
+],
+"pick": "a-frame-15_00001_.png"
+},
+"16": {
+"sprite": [
+21,
+0
+],
+"pick": "a-frame-16_00001_.png"
+},
+"17": {
+"sprite": [
+21,
+1
+],
+"pick": "a-frame-17_00001_.png"
+},
+"18": {
+"sprite": [
+21,
+2
+],
+"pick": "a-frame-18_00001_.png"
+},
+"19": {
+"sprite": [
+21,
+3
+],
+"pick": "a-frame-19_00001_.png"
+},
+"20": {
+"sprite": [
+21,
+4
+],
+"pick": "a-frame-20_00001_.png"
+},
+"21": {
+"sprite": [
+21,
+5
+],
+"pick": "a-frame-21_00001_.png"
+},
+"22": {
+"sprite": [
+21,
+6
+],
+"pick": "a-frame-22_00001_.png"
+},
+"23": {
+"sprite": [
+21,
+7
+],
+"pick": "a-frame-23_00001_.png"
+},
+"24": {
+"sprite": [
+10,
+0
+],
+"pick": "a-frame-24_00002_.png"
+},
+"25": {
+"sprite": [
+10,
+1
+],
+"pick": "a-frame-25_00002_.png"
+},
+"26": {
+"sprite": [
+11,
+0
+],
+"pick": "a-frame-26_00002_.png"
+},
+"27": {
+"sprite": [
+11,
+1
+],
+"pick": "a-frame-27_00002_.png"
+},
+"28": {
+"sprite": [
+200,
+0
+],
+"pick": "a-frame-28_00001_.png"
+},
+"29": {
+"sprite": [
+200,
+1
+],
+"pick": "a-frame-29_00001_.png"
+},
+"30": {
+"sprite": [
+200,
+2
+],
+"pick": "a-frame-30_00001_.png"
+},
+"31": {
+"sprite": [
+200,
+3
+],
+"pick": "a-frame-31_00001_.png"
+},
+"32": {
+"sprite": [
+200,
+4
+],
+"pick": "a-frame-32_00001_.png"
+},
+"33": {
+"sprite": [
+240,
+0
+],
+"pick": "a-frame-33_00002_.png"
+},
+"34": {
+"sprite": [
+240,
+1
+],
+"pick": "c-try1.png"
+},
+"35": {
+"sprite": [
+240,
+2
+],
+"pick": "c-try1.png"
+},
+"36": {
+"sprite": [
+240,
+3
+],
+"pick": "a-frame-36_00002_.png"
+},
+"37": {
+"sprite": [
+240,
+4
+],
+"pick": "a-frame-37_00002_.png"
+},
+"38": {
+"sprite": [
+240,
+5
+],
+"pick": "a-frame-38_00002_.png"
+},
+"39": {
+"sprite": [
+240,
+6
+],
+"pick": "a-frame-39_00002_.png"
+},
+"40": {
+"sprite": [
+1600,
+0
+],
+"pick": "a-frame-40_00001_.png"
+},
+"41": {
+"sprite": [
+1600,
+1
+],
+"pick": "a-frame-41_00001_.png"
+},
+"42": {
+"sprite": [
+1600,
+2
+],
+"pick": "a-frame-42_00001_.png"
+},
+"43": {
+"sprite": [
+1600,
+4
+],
+"pick": "a-frame-43_00001_.png"
+},
+"44": {
+"sprite": [
+1600,
+5
+],
+"pick": "a-frame-44_00001_.png"
+},
+"45": {
+"sprite": [
+1600,
+6
+],
+"pick": "a-frame-45_00002_.png"
+},
+"46": {
+"sprite": [
+1600,
+7
+],
+"pick": "a-frame-46_00002_.png"
+},
+"47": {
+"sprite": [
+1600,
+8
+],
+"pick": "a-frame-47_00002_.png"
+},
+"48": {
+"sprite": [
+1600,
+10
+],
+"pick": "a-frame-48_00002_.png"
+},
+"49": {
+"sprite": [
+1600,
+11
+],
+"pick": "a-frame-49_00002_.png"
+},
+"50": {
+"sprite": [
+1600,
+12
+],
+"pick": "a-frame-50_00002_.png"
+},
+"51": {
+"sprite": [
+5,
+0
+],
+"pick": "a-frame-51_00001_.png"
+},
+"52": {
+"sprite": [
+5,
+1
+],
+"pick": "a-frame-52_00002_.png"
+},
+"53": {
+"sprite": [
+5,
+2
+],
+"pick": "a-frame-53_00001_.png"
+},
+"54": {
+"sprite": [
+6,
+0
+],
+"pick": "a-frame-54_00001_.png"
+},
+"55": {
+"sprite": [
+6,
+1
+],
+"pick": "a-frame-55_00001_.png"
+},
+"56": {
+"sprite": [
+6,
+2
+],
+"pick": "a-frame-56_00001_.png"
+},
+"57": {
+"sprite": [
+41,
+0
+],
+"pick": "a-frame-57_00001_.png"
+},
+"58": {
+"sprite": [
+41,
+1
+],
+"pick": "a-frame-58_00001_.png"
+},
+"59": {
+"sprite": [
+41,
+2
+],
+"pick": "a-frame-59_00001_.png"
+},
+"60": {
+"sprite": [
+41,
+3
+],
+"pick": "a-frame-60_00001_.png"
+},
+"61": {
+"sprite": [
+41,
+4
+],
+"pick": "a-frame-61_00001_.png"
+},
+"62": {
+"sprite": [
+41,
+5
+],
+"pick": "a-frame-62_00001_.png"
+},
+"63": {
+"sprite": [
+41,
+6
+],
+"pick": "a-frame-63_00001_.png"
+},
+"64": {
+"sprite": [
+42,
+0
+],
+"pick": "a-frame-64_00001_.png"
+},
+"65": {
+"sprite": [
+42,
+1
+],
+"pick": "a-frame-65_00001_.png"
+},
+"66": {
+"sprite": [
+42,
+2
+],
+"pick": "a-frame-66_00001_.png"
+},
+"67": {
+"sprite": [
+42,
+3
+],
+"pick": "a-frame-67_00001_.png"
+},
+"68": {
+"sprite": [
+42,
+4
+],
+"pick": "a-frame-68_00001_.png"
+},
+"69": {
+"sprite": [
+42,
+5
+],
+"pick": "a-frame-69_00001_.png"
+},
+"70": {
+"sprite": [
+42,
+6
+],
+"pick": "a-frame-70_00001_.png"
+},
+"71": {
+"sprite": [
+42,
+7
+],
+"pick": "a-frame-71_00001_.png"
+},
+"72": {
+"sprite": [
+42,
+8
+],
+"pick": "a-frame-72_00001_.png"
+},
+"73": {
+"sprite": [
+100,
+0
+],
+"pick": "a-frame-73_00001_.png"
+},
+"74": {
+"sprite": [
+100,
+1
+],
+"pick": "a-frame-74_00001_.png"
+},
+"75": {
+"sprite": [
+100,
+2
+],
+"pick": "a-frame-75_00001_.png"
+},
+"76": {
+"sprite": [
+100,
+3
+],
+"pick": "a-frame-76_00001_.png"
+},
+"77": {
+"sprite": [
+100,
+4
+],
+"pick": "a-frame-77_00001_.png"
+},
+"78": {
+"sprite": [
+100,
+5
+],
+"pick": "a-frame-78_00001_.png"
+},
+"79": {
+"sprite": [
+101,
+0
+],
+"pick": "a-frame-79_00001_.png"
+},
+"80": {
+"sprite": [
+105,
+0
+],
+"pick": "a-frame-80_00001_.png"
+},
+"81": {
+"sprite": [
+105,
+1
+],
+"pick": "a-frame-81_00001_.png"
+},
+"82": {
+"sprite": [
+105,
+2
+],
+"pick": "a-frame-82_00001_.png"
+},
+"83": {
+"sprite": [
+110,
+0
+],
+"pick": "a-frame-83_00001_.png"
+},
+"84": {
+"sprite": [
+110,
+1
+],
+"pick": "a-frame-84_00001_.png"
+},
+"85": {
+"sprite": [
+110,
+2
+],
+"pick": "a-frame-85_00001_.png"
+},
+"86": {
+"sprite": [
+120,
+0
+],
+"pick": "a-frame-86_00002_.png"
+},
+"87": {
+"sprite": [
+120,
+1
+],
+"pick": "a-frame-87_00002_.png"
+},
+"88": {
+"sprite": [
+121,
+0
+],
+"pick": "a-frame-88_00002_.png"
+},
+"89": {
+"sprite": [
+121,
+1
+],
+"pick": "a-frame-89_00001_.png"
+},
+"90": {
+"sprite": [
+122,
+0
+],
+"pick": "a-frame-90_00002_.png"
+},
+"91": {
+"sprite": [
+122,
+1
+],
+"pick": "a-frame-91_00001_.png"
+},
+"92": {
+"sprite": [
+170,
+0
+],
+"pick": "a-frame-92_00002_.png"
+},
+"93": {
+"sprite": [
+170,
+1
+],
+"pick": "a-frame-93_00001_.png"
+},
+"94": {
+"sprite": [
+170,
+2
+],
+"pick": "a-frame-94_00001_.png"
+},
+"95": {
+"sprite": [
+170,
+3
+],
+"pick": "a-frame-95_00001_.png"
+},
+"96": {
+"sprite": [
+170,
+4
+],
+"pick": "a-frame-96_00001_.png"
+},
+"97": {
+"sprite": [
+171,
+0
+],
+"pick": "a-frame-97_00001_.png"
+},
+"98": {
+"sprite": [
+171,
+1
+],
+"pick": "a-frame-98_00001_.png"
+},
+"99": {
+"sprite": [
+171,
+2
+],
+"pick": "a-frame-99_00001_.png"
+},
+"100": {
+"sprite": [
+171,
+3
+],
+"pick": "a-frame-100_00001_.png"
+},
+"101": {
+"sprite": [
+171,
+4
+],
+"pick": "a-frame-101_00001_.png"
+},
+"102": {
+"sprite": [
+171,
+5
+],
+"pick": "a-frame-102_00001_.png"
+},
+"103": {
+"sprite": [
+171,
+6
+],
+"pick": "a-frame-103_00001_.png"
+},
+"104": {
+"sprite": [
+171,
+7
+],
+"pick": "a-frame-104_00001_.png"
+},
+"105": {
+"sprite": [
+171,
+8
+],
+"pick": "a-frame-105_00001_.png"
+},
+"106": {
+"sprite": [
+171,
+9
+],
+"pick": "a-frame-106_00001_.png"
+},
+"107": {
+"sprite": [
+171,
+10
+],
+"pick": "a-frame-107_00001_.png"
+},
+"108": {
+"sprite": [
+171,
+11
+],
+"pick": "a-frame-108_00001_.png"
+},
+"109": {
+"sprite": [
+171,
+12
+],
+"pick": "a-frame-109_00001_.png"
+},
+"110": {
+"sprite": [
+171,
+13
+],
+"pick": "a-frame-110_00001_.png"
+},
+"111": {
+"sprite": [
+171,
+14
+],
+"pick": "a-frame-111_00001_.png"
+},
+"112": {
+"sprite": [
+181,
+0
+],
+"pick": "a-frame-112_00002_.png"
+},
+"113": {
+"sprite": [
+181,
+1
+],
+"pick": "a-frame-113_00002_.png"
+},
+"114": {
+"sprite": [
+181,
+2
+],
+"pick": "a-frame-114_00002_.png"
+},
+"115": {
+"sprite": [
+181,
+3
+],
+"pick": "a-frame-115_00002_.png"
+},
+"116": {
+"sprite": [
+181,
+4
+],
+"pick": "a-frame-116_00002_.png"
+},
+"117": {
+"sprite": [
+181,
+5
+],
+"pick": "a-frame-117_00002_.png"
+},
+"118": {
+"sprite": [
+181,
+6
+],
+"pick": "a-frame-118_00002_.png"
+},
+"119": {
+"sprite": [
+181,
+7
+],
+"pick": "a-frame-119_00002_.png"
+},
+"120": {
+"sprite": [
+181,
+8
+],
+"pick": "a-frame-120_00002_.png"
+},
+"121": {
+"sprite": [
+181,
+9
+],
+"pick": "a-frame-121_00002_.png"
+},
+"122": {
+"sprite": [
+181,
+10
+],
+"pick": "a-frame-122_00002_.png"
+},
+"123": {
+"sprite": [
+182,
+0
+],
+"pick": "a-frame-123_00002_.png"
+},
+"124": {
+"sprite": [
+182,
+1
+],
+"pick": "a-frame-124_00001_.png"
+},
+"125": {
+"sprite": [
+182,
+2
+],
+"pick": "a-frame-125_00001_.png"
+},
+"126": {
+"sprite": [
+182,
+3
+],
+"pick": "a-frame-126_00001_.png"
+},
+"127": {
+"sprite": [
+182,
+4
+],
+"pick": "a-frame-127_00001_.png"
+},
+"128": {
+"sprite": [
+182,
+5
+],
+"pick": "a-frame-128_00001_.png"
+},
+"129": {
+"sprite": [
+182,
+6
+],
+"pick": "a-frame-129_00002_.png"
+},
+"130": {
+"sprite": [
+182,
+7
+],
+"pick": "a-frame-130_00001_.png"
+},
+"131": {
+"sprite": [
+190,
+0
+],
+"pick": "a-frame-131_00001_.png"
+},
+"132": {
+"sprite": [
+190,
+1
+],
+"pick": "b-try6.png"
+},
+"133": {
+"sprite": [
+190,
+2
+],
+"pick": "b-try6.png"
+},
+"134": {
+"sprite": [
+190,
+3
+],
+"pick": "c-try7.png"
+},
+"135": {
+"sprite": [
+190,
+4
+],
+"pick": "c-try7.png"
+},
+"136": {
+"sprite": [
+190,
+5
+],
+"pick": "b-try3.png"
+},
+"137": {
+"sprite": [
+190,
+6
+],
+"pick": "b-try7.png"
+},
+"138": {
+"sprite": [
+191,
+0
+],
+"pick": "a-frame-138_00001_.png"
+},
+"139": {
+"sprite": [
+191,
+1
+],
+"pick": "a-frame-139_00001_.png"
+},
+"140": {
+"sprite": [
+191,
+2
+],
+"pick": "a-frame-140_00001_.png"
+},
+"141": {
+"sprite": [
+192,
+0
+],
+"pick": "a-frame-141_00001_.png"
+},
+"142": {
+"sprite": [
+192,
+1
+],
+"pick": "a-frame-142_00001_.png"
+},
+"143": {
+"sprite": [
+192,
+2
+],
+"pick": "a-frame-143_00001_.png"
+},
+"144": {
+"sprite": [
+192,
+3
+],
+"pick": "a-frame-144_00001_.png"
+},
+"145": {
+"sprite": [
+192,
+4
+],
+"pick": "a-frame-145_00001_.png"
+},
+"146": {
+"sprite": [
+192,
+5
+],
+"pick": "a-frame-146_00001_.png"
+},
+"147": {
+"sprite": [
+192,
+6
+],
+"pick": "a-frame-147_00001_.png"
+},
+"148": {
+"sprite": [
+192,
+7
+],
+"pick": "a-frame-148_00001_.png"
+},
+"149": {
+"sprite": [
+192,
+8
+],
+"pick": "a-frame-149_00001_.png"
+},
+"150": {
+"sprite": [
+192,
+9
+],
+"pick": "a-frame-150_00001_.png"
+},
+"151": {
+"sprite": [
+195,
+0
+],
+"pick": "a-frame-151_00002_.png"
+},
+"152": {
+"sprite": [
+195,
+1
+],
+"pick": "a-frame-152_00001_.png"
+},
+"153": {
+"sprite": [
+205,
+0
+],
+"pick": "a-frame-153_00001_.png"
+},
+"154": {
+"sprite": [
+205,
+1
+],
+"pick": "a-frame-154_00002_.png"
+},
+"155": {
+"sprite": [
+205,
+2
+],
+"pick": "a-frame-155_00002_.png"
+},
+"156": {
+"sprite": [
+205,
+3
+],
+"pick": "a-frame-156_00002_.png"
+},
+"157": {
+"sprite": [
+205,
+4
+],
+"pick": "a-frame-157_00001_.png"
+},
+"158": {
+"sprite": [
+210,
+0
+],
+"pick": "a-frame-158_00002_.png"
+},
+"159": {
+"sprite": [
+210,
+1
+],
+"pick": "a-frame-159_00001_.png"
+},
+"160": {
+"sprite": [
+210,
+2
+],
+"pick": "a-frame-160_00001_.png"
+},
+"161": {
+"sprite": [
+210,
+3
+],
+"pick": "a-frame-161_00001_.png"
+},
+"162": {
+"sprite": [
+210,
+4
+],
+"pick": "a-frame-162_00001_.png"
+},
+"163": {
+"sprite": [
+210,
+5
+],
+"pick": "a-frame-163_00001_.png"
+},
+"164": {
+"sprite": [
+210,
+6
+],
+"pick": "a-frame-164_00001_.png"
+},
+"165": {
+"sprite": [
+210,
+7
+],
+"pick": "a-frame-165_00001_.png"
+},
+"166": {
+"sprite": [
+220,
+0
+],
+"pick": "a-frame-166_00001_.png"
+},
+"167": {
+"sprite": [
+220,
+1
+],
+"pick": "a-frame-167_00001_.png"
+},
+"168": {
+"sprite": [
+220,
+2
+],
+"pick": "a-frame-168_00001_.png"
+},
+"169": {
+"sprite": [
+220,
+3
+],
+"pick": "a-frame-169_00001_.png"
+},
+"170": {
+"sprite": [
+220,
+4
+],
+"pick": "a-frame-170_00001_.png"
+},
+"171": {
+"sprite": [
+220,
+5
+],
+"pick": "a-frame-171_00001_.png"
+},
+"172": {
+"sprite": [
+220,
+6
+],
+"pick": "a-frame-172_00001_.png"
+},
+"173": {
+"sprite": [
+220,
+7
+],
+"pick": "a-frame-173_00001_.png"
+},
+"174": {
+"sprite": [
+225,
+0
+],
+"pick": "a-frame-174_00001_.png"
+},
+"175": {
+"sprite": [
+225,
+1
+],
+"pick": "a-frame-175_00001_.png"
+},
+"176": {
+"sprite": [
+225,
+2
+],
+"pick": "a-frame-176_00001_.png"
+},
+"177": {
+"sprite": [
+225,
+3
+],
+"pick": "a-frame-177_00001_.png"
+},
+"178": {
+"sprite": [
+225,
+4
+],
+"pick": "a-frame-178_00002_.png"
+},
+"179": {
+"sprite": [
+225,
+5
+],
+"pick": "a-frame-179_00002_.png"
+},
+"180": {
+"sprite": [
+230,
+0
+],
+"pick": "a-frame-180_00001_.png"
+},
+"181": {
+"sprite": [
+230,
+1
+],
+"pick": "a-frame-181_00001_.png"
+},
+"182": {
+"sprite": [
+230,
+2
+],
+"pick": "a-frame-182_00001_.png"
+},
+"183": {
+"sprite": [
+230,
+3
+],
+"pick": "e-try4.png"
+},
+"184": {
+"sprite": [
+230,
+4
+],
+"pick": "a-frame-184_00002_.png"
+},
+"185": {
+"sprite": [
+230,
+5
+],
+"pick": "e-try2.png"
+},
+"186": {
+"sprite": [
+230,
+6
+],
+"pick": "a-frame-186_00002_.png"
+},
+"187": {
+"sprite": [
+235,
+0
+],
+"pick": "a-frame-187_00001_.png"
+},
+"188": {
+"sprite": [
+235,
+1
+],
+"pick": "a-frame-188_00002_.png"
+},
+"189": {
+"sprite": [
+235,
+2
+],
+"pick": "a-frame-189_00001_.png"
+},
+"190": {
+"sprite": [
+235,
+3
+],
+"pick": "a-frame-190_00001_.png"
+},
+"191": {
+"sprite": [
+235,
+4
+],
+"pick": "a-frame-191_00001_.png"
+},
+"192": {
+"sprite": [
+235,
+5
+],
+"pick": "a-frame-192_00001_.png"
+},
+"193": {
+"sprite": [
+245,
+0
+],
+"pick": "a-frame-193_00001_.png"
+},
+"194": {
+"sprite": [
+245,
+1
+],
+"pick": "a-frame-194_00001_.png"
+},
+"195": {
+"sprite": [
+245,
+2
+],
+"pick": "a-frame-195_00001_.png"
+},
+"196": {
+"sprite": [
+245,
+3
+],
+"pick": "a-frame-196_00001_.png"
+},
+"197": {
+"sprite": [
+245,
+4
+],
+"pick": "a-frame-197_00001_.png"
+},
+"198": {
+"sprite": [
+245,
+5
+],
+"pick": "a-frame-198_00001_.png"
+},
+"199": {
+"sprite": [
+250,
+0
+],
+"pick": "a-frame-199_00002_.png"
+},
+"200": {
+"sprite": [
+250,
+1
+],
+"pick": "h-c81.png"
+},
+"201": {
+"sprite": [
+250,
+2
+],
+"pick": "h-c81.png"
+},
+"202": {
+"sprite": [
+250,
+3
+],
+"pick": "a-frame-202_00001_.png"
+},
+"203": {
+"sprite": [
+250,
+4
+],
+"pick": "a-frame-203_00001_.png"
+},
+"204": {
+"sprite": [
+250,
+5
+],
+"pick": "a-frame-204_00001_.png"
+},
+"205": {
+"sprite": [
+255,
+0
+],
+"pick": "a-frame-205_00001_.png"
+},
+"206": {
+"sprite": [
+255,
+1
+],
+"pick": "a-frame-206_00001_.png"
+},
+"207": {
+"sprite": [
+255,
+2
+],
+"pick": "a-frame-207_00001_.png"
+},
+"208": {
+"sprite": [
+255,
+3
+],
+"pick": "a-frame-208_00001_.png"
+},
+"209": {
+"sprite": [
+255,
+4
+],
+"pick": "a-frame-209_00001_.png"
+},
+"210": {
+"sprite": [
+255,
+5
+],
+"pick": "a-frame-210_00001_.png"
+},
+"211": {
+"sprite": [
+255,
+6
+],
+"pick": "i-joined.png"
+},
+"212": {
+"sprite": [
+255,
+7
+],
+"pick": "g-b4.png"
+},
+"213": {
+"sprite": [
+255,
+8
+],
+"pick": "g-b4.png"
+},
+"214": {
+"sprite": [
+255,
+9
+],
+"pick": "i-joined.png"
+},
+"215": {
+"sprite": [
+255,
+10
+],
+"pick": "a-frame-215_00001_.png"
+},
+"216": {
+"sprite": [
+255,
+11
+],
+"pick": "a-frame-216_00001_.png"
+},
+"217": {
+"sprite": [
+400,
+0
+],
+"pick": "a-frame-217_00001_.png"
+},
+"218": {
+"sprite": [
+400,
+1
+],
+"pick": "a-frame-218_00001_.png"
+},
+"219": {
+"sprite": [
+400,
+2
+],
+"pick": "a-frame-219_00001_.png"
+},
+"220": {
+"sprite": [
+400,
+3
+],
+"pick": "a-frame-220_00001_.png"
+},
+"221": {
+"sprite": [
+400,
+4
+],
+"pick": "a-frame-221_00001_.png"
+},
+"222": {
+"sprite": [
+410,
+0
+],
+"pick": "a-frame-222_00001_.png"
+},
+"223": {
+"sprite": [
+410,
+1
+],
+"pick": "a-frame-223_00001_.png"
+},
+"224": {
+"sprite": [
+410,
+2
+],
+"pick": "a-frame-224_00001_.png"
+},
+"225": {
+"sprite": [
+410,
+3
+],
+"pick": "a-frame-225_00001_.png"
+},
+"226": {
+"sprite": [
+410,
+4
+],
+"pick": "a-frame-226_00001_.png"
+},
+"227": {
+"sprite": [
+410,
+5
+],
+"pick": "a-frame-227_00001_.png"
+},
+"228": {
+"sprite": [
+420,
+0
+],
+"pick": "a-frame-228_00001_.png"
+},
+"229": {
+"sprite": [
+420,
+1
+],
+"pick": "a-frame-229_00001_.png"
+},
+"230": {
+"sprite": [
+420,
+2
+],
+"pick": "a-frame-230_00001_.png"
+},
+"231": {
+"sprite": [
+420,
+3
+],
+"pick": "a-frame-231_00001_.png"
+},
+"232": {
+"sprite": [
+420,
+4
+],
+"pick": "a-frame-232_00001_.png"
+},
+"233": {
+"sprite": [
+420,
+5
+],
+"pick": "a-frame-233_00001_.png"
+},
+"234": {
+"sprite": [
+430,
+0
+],
+"pick": "a-frame-234_00001_.png"
+},
+"235": {
+"sprite": [
+430,
+1
+],
+"pick": "a-frame-235_00001_.png"
+},
+"236": {
+"sprite": [
+430,
+2
+],
+"pick": "a-frame-236_00001_.png"
+},
+"237": {
+"sprite": [
+430,
+3
+],
+"pick": "a-frame-237_00001_.png"
+},
+"238": {
+"sprite": [
+430,
+4
+],
+"pick": "a-frame-238_00001_.png"
+},
+"239": {
+"sprite": [
+440,
+0
+],
+"pick": "a-frame-239_00001_.png"
+},
+"240": {
+"sprite": [
+440,
+1
+],
+"pick": "a-frame-240_00001_.png"
+},
+"241": {
+"sprite": [
+440,
+2
+],
+"pick": "a-frame-241_00001_.png"
+},
+"242": {
+"sprite": [
+440,
+3
+],
+"pick": "a-frame-242_00001_.png"
+},
+"243": {
+"sprite": [
+440,
+4
+],
+"pick": "a-frame-243_00001_.png"
+},
+"244": {
+"sprite": [
+450,
+0
+],
+"pick": "e-try4.png"
+},
+"245": {
+"sprite": [
+450,
+1
+],
+"pick": "e-try4.png"
+},
+"246": {
+"sprite": [
+450,
+2
+],
+"pick": "d-try3.png"
+},
+"247": {
+"sprite": [
+450,
+3
+],
+"pick": "d-try3.png"
+},
+"248": {
+"sprite": [
+450,
+4
+],
+"pick": "a-frame-248_00001_.png"
+},
+"249": {
+"sprite": [
+450,
+5
+],
+"pick": "a-frame-249_00001_.png"
+},
+"250": {
+"sprite": [
+458,
+0
+],
+"pick": "a-frame-250_00001_.png"
+},
+"251": {
+"sprite": [
+458,
+1
+],
+"pick": "a-frame-251_00001_.png"
+},
+"252": {
+"sprite": [
+458,
+2
+],
+"pick": "a-frame-252_00001_.png"
+},
+"253": {
+"sprite": [
+458,
+3
+],
+"pick": "a-frame-253_00001_.png"
+},
+"254": {
+"sprite": [
+458,
+4
+],
+"pick": "a-frame-254_00001_.png"
+},
+"255": {
+"sprite": [
+458,
+5
+],
+"pick": "a-frame-255_00001_.png"
+},
+"256": {
+"sprite": [
+458,
+6
+],
+"pick": "a-frame-256_00001_.png"
+},
+"257": {
+"sprite": [
+458,
+7
+],
+"pick": "a-frame-257_00001_.png"
+},
+"258": {
+"sprite": [
+600,
+0
+],
+"pick": "a-frame-258_00001_.png"
+},
+"259": {
+"sprite": [
+600,
+1
+],
+"pick": "a-frame-259_00001_.png"
+},
+"260": {
+"sprite": [
+600,
+2
+],
+"pick": "a-frame-260_00001_.png"
+},
+"261": {
+"sprite": [
+600,
+3
+],
+"pick": "a-frame-261_00001_.png"
+},
+"262": {
+"sprite": [
+600,
+4
+],
+"pick": "a-frame-262_00001_.png"
+},
+"263": {
+"sprite": [
+620,
+0
+],
+"pick": "a-frame-263_00001_.png"
+},
+"264": {
+"sprite": [
+620,
+1
+],
+"pick": "a-frame-264_00001_.png"
+},
+"265": {
+"sprite": [
+620,
+2
+],
+"pick": "a-frame-265_00001_.png"
+},
+"266": {
+"sprite": [
+620,
+3
+],
+"pick": "a-frame-266_00001_.png"
+},
+"267": {
+"sprite": [
+620,
+4
+],
+"pick": "a-frame-267_00001_.png"
+},
+"268": {
+"sprite": [
+620,
+5
+],
+"pick": "a-frame-268_00001_.png"
+},
+"269": {
+"sprite": [
+630,
+0
+],
+"pick": "a-frame-269_00001_.png"
+},
+"270": {
+"sprite": [
+630,
+1
+],
+"pick": "a-frame-270_00001_.png"
+},
+"271": {
+"sprite": [
+630,
+2
+],
+"pick": "a-frame-271_00001_.png"
+},
+"272": {
+"sprite": [
+630,
+3
+],
+"pick": "a-frame-272_00001_.png"
+},
+"273": {
+"sprite": [
+640,
+0
+],
+"pick": "a-frame-273_00001_.png"
+},
+"274": {
+"sprite": [
+640,
+1
+],
+"pick": "a-frame-274_00001_.png"
+},
+"275": {
+"sprite": [
+640,
+2
+],
+"pick": "d-try1.png"
+},
+"276": {
+"sprite": [
+640,
+3
+],
+"pick": "d-try1.png"
+},
+"277": {
+"sprite": [
+640,
+4
+],
+"pick": "a-frame-277_00002_.png"
+},
+"278": {
+"sprite": [
+650,
+0
+],
+"pick": "a-frame-278_00002_.png"
+},
+"279": {
+"sprite": [
+650,
+1
+],
+"pick": "a-frame-279_00001_.png"
+},
+"280": {
+"sprite": [
+650,
+2
+],
+"pick": "a-frame-280_00002_.png"
+},
+"281": {
+"sprite": [
+650,
+3
+],
+"pick": "a-frame-281_00002_.png"
+},
+"282": {
+"sprite": [
+650,
+4
+],
+"pick": "a-frame-282_00001_.png"
+},
+"283": {
+"sprite": [
+650,
+5
+],
+"pick": "a-frame-283_00001_.png"
+},
+"284": {
+"sprite": [
+700,
+0
+],
+"pick": "a-frame-284_00001_.png"
+},
+"285": {
+"sprite": [
+700,
+1
+],
+"pick": "a-frame-285_00001_.png"
+},
+"286": {
+"sprite": [
+700,
+2
+],
+"pick": "a-frame-286_00001_.png"
+},
+"287": {
+"sprite": [
+710,
+0
+],
+"pick": "a-frame-287_00001_.png"
+},
+"288": {
+"sprite": [
+710,
+1
+],
+"pick": "a-frame-288_00001_.png"
+},
+"289": {
+"sprite": [
+710,
+2
+],
+"pick": "a-frame-289_00001_.png"
+},
+"290": {
+"sprite": [
+710,
+3
+],
+"pick": "a-frame-290_00001_.png"
+},
+"291": {
+"sprite": [
+710,
+4
+],
+"pick": "a-frame-291_00001_.png"
+},
+"292": {
+"sprite": [
+710,
+5
+],
+"pick": "a-frame-292_00001_.png"
+},
+"293": {
+"sprite": [
+715,
+0
+],
+"pick": "a-frame-293_00001_.png"
+},
+"294": {
+"sprite": [
+715,
+1
+],
+"pick": "a-frame-294_00001_.png"
+},
+"295": {
+"sprite": [
+715,
+2
+],
+"pick": "a-frame-295_00001_.png"
+},
+"296": {
+"sprite": [
+715,
+3
+],
+"pick": "a-frame-296_00001_.png"
+},
+"297": {
+"sprite": [
+715,
+4
+],
+"pick": "a-frame-297_00001_.png"
+},
+"298": {
+"sprite": [
+730,
+0
+],
+"pick": "a-frame-298_00001_.png"
+},
+"299": {
+"sprite": [
+730,
+1
+],
+"pick": "a-frame-299_00002_.png"
+},
+"300": {
+"sprite": [
+730,
+2
+],
+"pick": "a-frame-300_00001_.png"
+},
+"301": {
+"sprite": [
+730,
+3
+],
+"pick": "a-frame-301_00001_.png"
+},
+"302": {
+"sprite": [
+730,
+4
+],
+"pick": "a-frame-302_00002_.png"
+},
+"303": {
+"sprite": [
+730,
+5
+],
+"pick": "a-frame-303_00002_.png"
+},
+"304": {
+"sprite": [
+760,
+1
+],
+"pick": "a-frame-304_00001_.png"
+},
+"305": {
+"sprite": [
+761,
+0
+],
+"pick": "a-frame-305_00001_.png"
+},
+"306": {
+"sprite": [
+762,
+0
+],
+"pick": "a-frame-306_00001_.png"
+},
+"307": {
+"sprite": [
+762,
+1
+],
+"pick": "a-frame-307_00001_.png"
+},
+"308": {
+"sprite": [
+800,
+0
+],
+"pick": "a-frame-308_00002_.png"
+},
+"309": {
+"sprite": [
+800,
+1
+],
+"pick": "e-try1.png"
+},
+"310": {
+"sprite": [
+810,
+0
+],
+"pick": "a-frame-310_00001_.png"
+},
+"311": {
+"sprite": [
+810,
+1
+],
+"pick": "e-try3.png"
+},
+"312": {
+"sprite": [
+810,
+2
+],
+"pick": "a-frame-312_00002_.png"
+},
+"313": {
+"sprite": [
+810,
+3
+],
+"pick": "a-frame-313_00001_.png"
+},
+"314": {
+"sprite": [
+810,
+4
+],
+"pick": "a-frame-314_00001_.png"
+},
+"315": {
+"sprite": [
+810,
+5
+],
+"pick": "a-frame-315_00002_.png"
+},
+"316": {
+"sprite": [
+810,
+6
+],
+"pick": "a-frame-316_00001_.png"
+},
+"317": {
+"sprite": [
+810,
+7
+],
+"pick": "a-frame-317_00001_.png"
+},
+"318": {
+"sprite": [
+810,
+8
+],
+"pick": "a-frame-318_00001_.png"
+},
+"319": {
+"sprite": [
+810,
+9
+],
+"pick": "a-frame-319_00002_.png"
+},
+"320": {
+"sprite": [
+810,
+10
+],
+"pick": "a-frame-320_00001_.png"
+},
+"321": {
+"sprite": [
+810,
+11
+],
+"pick": "a-frame-321_00001_.png"
+},
+"322": {
+"sprite": [
+810,
+12
+],
+"pick": "a-frame-322_00002_.png"
+},
+"323": {
+"sprite": [
+810,
+13
+],
+"pick": "a-frame-323_00001_.png"
+},
+"324": {
+"sprite": [
+810,
+14
+],
+"pick": "a-frame-324_00001_.png"
+},
+"325": {
+"sprite": [
+1000,
+0
+],
+"pick": "a-frame-325_00002_.png"
+},
+"326": {
+"sprite": [
+1000,
+1
+],
+"pick": "a-frame-326_00002_.png"
+},
+"327": {
+"sprite": [
+1000,
+2
+],
+"pick": "d-try3.png"
+},
+"328": {
+"sprite": [
+1000,
+3
+],
+"pick": "d-try4.png"
+},
+"329": {
+"sprite": [
+1000,
+4
+],
+"pick": "e-try4.png"
+},
+"330": {
+"sprite": [
+1000,
+5
+],
+"pick": "e-try2.png"
+},
+"331": {
+"sprite": [
+1000,
+6
+],
+"pick": "a-frame-331_00001_.png"
+},
+"332": {
+"sprite": [
+1000,
+7
+],
+"pick": "a-frame-332_00002_.png"
+},
+"333": {
+"sprite": [
+1100,
+0
+],
+"pick": "a-frame-333_00001_.png"
+},
+"334": {
+"sprite": [
+1100,
+1
+],
+"pick": "a-frame-334_00001_.png"
+},
+"335": {
+"sprite": [
+1100,
+2
+],
+"pick": "a-frame-335_00001_.png"
+},
+"336": {
+"sprite": [
+1100,
+3
+],
+"pick": "a-frame-336_00001_.png"
+},
+"337": {
+"sprite": [
+1100,
+4
+],
+"pick": "a-frame-337_00001_.png"
+},
+"338": {
+"sprite": [
+1100,
+5
+],
+"pick": "a-frame-338_00001_.png"
+},
+"339": {
+"sprite": [
+1100,
+6
+],
+"pick": "a-frame-339_00002_.png"
+},
+"340": {
+"sprite": [
+1100,
+7
+],
+"pick": "e-try4.png"
+},
+"341": {
+"sprite": [
+1100,
+8
+],
+"pick": "e-try3.png"
+},
+"342": {
+"sprite": [
+1100,
+9
+],
+"pick": "a-frame-342_00001_.png"
+},
+"343": {
+"sprite": [
+1100,
+10
+],
+"pick": "e-try3.png"
+},
+"344": {
+"sprite": [
+1100,
+11
+],
+"pick": "e-try1.png"
+},
+"345": {
+"sprite": [
+1100,
+12
+],
+"pick": "a-frame-345_00001_.png"
+},
+"346": {
+"sprite": [
+1100,
+13
+],
+"pick": "a-frame-346_00001_.png"
+},
+"347": {
+"sprite": [
+1200,
+0
+],
+"pick": "a-frame-347_00001_.png"
+},
+"348": {
+"sprite": [
+1200,
+1
+],
+"pick": "a-frame-348_00001_.png"
+},
+"349": {
+"sprite": [
+1200,
+4
+],
+"pick": "a-frame-349_00001_.png"
+},
+"350": {
+"sprite": [
+1200,
+5
+],
+"pick": "a-frame-350_00001_.png"
+},
+"351": {
+"sprite": [
+1200,
+6
+],
+"pick": "a-frame-351_00001_.png"
+},
+"352": {
+"sprite": [
+1200,
+7
+],
+"pick": "a-frame-352_00001_.png"
+},
+"353": {
+"sprite": [
+1201,
+0
+],
+"pick": "smear-frame-353_00001_.png"
+},
+"354": {
+"sprite": [
+1201,
+1
+],
+"pick": "g-from-213.png"
+},
+"355": {
+"sprite": [
+1201,
+2
+],
+"pick": "smear-frame-355_00001_.png"
+},
+"356": {
+"sprite": [
+1201,
+3
+],
+"pick": "smear-frame-356_00001_.png"
+},
+"357": {
+"sprite": [
+1201,
+4
+],
+"pick": "a-frame-357_00001_.png"
+},
+"358": {
+"sprite": [
+1201,
+5
+],
+"pick": "a-frame-358_00002_.png"
+},
+"359": {
+"sprite": [
+1201,
+6
+],
+"pick": "smear-frame-359_00001_.png"
+},
+"360": {
+"sprite": [
+1201,
+7
+],
+"pick": "a-frame-360_00001_.png"
+},
+"361": {
+"sprite": [
+1201,
+8
+],
+"pick": "smear2-from-360-1.png"
+},
+"362": {
+"sprite": [
+1201,
+9
+],
+"pick": "h-c123.png"
+},
+"363": {
+"sprite": [
+1201,
+10
+],
+"pick": "e-try3.png"
+},
+"364": {
+"sprite": [
+1201,
+11
+],
+"pick": "g-a4.png"
+},
+"365": {
+"sprite": [
+1201,
+12
+],
+"pick": "e-try3.png"
+},
+"366": {
+"sprite": [
+1201,
+13
+],
+"pick": "a-frame-366_00001_.png"
+},
+"367": {
+"sprite": [
+1201,
+14
+],
+"pick": "a-frame-367_00001_.png"
+},
+"368": {
+"sprite": [
+1231,
+0
+],
+"pick": "smear2-from-369-2.png"
+},
+"369": {
+"sprite": [
+1231,
+1
+],
+"pick": "g-a4.png"
+},
+"370": {
+"sprite": [
+1231,
+2
+],
+"pick": "smear2-from-369-2.png"
+},
+"371": {
+"sprite": [
+1231,
+3
+],
+"pick": "smear2-from-372-2.png"
+},
+"372": {
+"sprite": [
+1231,
+4
+],
+"pick": "g-a1.png"
+},
+"373": {
+"sprite": [
+1231,
+5
+],
+"pick": "smear2-from-372-1.png"
+},
+"374": {
+"sprite": [
+1231,
+6
+],
+"pick": "smear2-from-375-1.png"
+},
+"375": {
+"sprite": [
+1231,
+7
+],
+"pick": "g-a1.png"
+},
+"376": {
+"sprite": [
+1231,
+8
+],
+"pick": "smear2-from-375-2.png"
+},
+"377": {
+"sprite": [
+1231,
+9
+],
+"pick": "g-b2.png"
+},
+"378": {
+"sprite": [
+1231,
+10
+],
+"pick": "g-a4.png"
+},
+"379": {
+"sprite": [
+1231,
+11
+],
+"pick": "e-try4.png"
+},
+"380": {
+"sprite": [
+1300,
+0
+],
+"pick": "a-frame-380_00001_.png"
+},
+"381": {
+"sprite": [
+1300,
+1
+],
+"pick": "f-try1.png"
+},
+"382": {
+"sprite": [
+1300,
+2
+],
+"pick": "f-try1.png"
+},
+"383": {
+"sprite": [
+1300,
+3
+],
+"pick": "f-try2.png"
+},
+"384": {
+"sprite": [
+1300,
+4
+],
+"pick": "f-try3.png"
+},
+"385": {
+"sprite": [
+1300,
+5
+],
+"pick": "a-frame-385_00001_.png"
+},
+"386": {
+"sprite": [
+1300,
+6
+],
+"pick": "a-frame-386_00001_.png"
+},
+"387": {
+"sprite": [
+1300,
+7
+],
+"pick": "f-try4.png"
+},
+"388": {
+"sprite": [
+1300,
+8
+],
+"pick": "f-try4.png"
+},
+"389": {
+"sprite": [
+1300,
+9
+],
+"pick": "a-frame-389_00001_.png"
+},
+"390": {
+"sprite": [
+1300,
+10
+],
+"pick": "a-frame-390_00001_.png"
+},
+"391": {
+"sprite": [
+1300,
+11
+],
+"pick": "a-frame-391_00001_.png"
+},
+"392": {
+"sprite": [
+1500,
+0
+],
+"pick": "a-frame-392_00001_.png"
+},
+"393": {
+"sprite": [
+1500,
+1
+],
+"pick": "a-frame-393_00001_.png"
+},
+"394": {
+"sprite": [
+3110,
+0
+],
+"pick": "a-frame-394_00001_.png"
+},
+"395": {
+"sprite": [
+3110,
+1
+],
+"pick": "a-frame-395_00001_.png"
+},
+"396": {
+"sprite": [
+3110,
+2
+],
+"pick": "a-frame-396_00001_.png"
+},
+"397": {
+"sprite": [
+3110,
+3
+],
+"pick": "a-frame-397_00001_.png"
+},
+"398": {
+"sprite": [
+3110,
+4
+],
+"pick": "a-frame-398_00001_.png"
+},
+"399": {
+"sprite": [
+3110,
+5
+],
+"pick": "a-frame-399_00001_.png"
+},
+"400": {
+"sprite": [
+3110,
+6
+],
+"pick": "a-frame-400_00001_.png"
+},
+"401": {
+"sprite": [
+3110,
+7
+],
+"pick": "a-frame-401_00001_.png"
+},
+"402": {
+"sprite": [
+3110,
+8
+],
+"pick": "a-frame-402_00001_.png"
+},
+"403": {
+"sprite": [
+3110,
+9
+],
+"pick": "a-frame-403_00001_.png"
+},
+"404": {
+"sprite": [
+3110,
+10
+],
+"pick": "a-frame-404_00001_.png"
+},
+"405": {
+"sprite": [
+3110,
+11
+],
+"pick": "a-frame-405_00001_.png"
+},
+"406": {
+"sprite": [
+3200,
+0
+],
+"pick": "a-frame-406_00001_.png"
+},
+"407": {
+"sprite": [
+3200,
+1
+],
+"pick": "f-try2.png"
+},
+"408": {
+"sprite": [
+3300,
+0
+],
+"pick": "a-frame-408_00002_.png"
+},
+"409": {
+"sprite": [
+3451,
+0
+],
+"pick": "a-frame-409_00001_.png"
+},
+"410": {
+"sprite": [
+3451,
+1
+],
+"pick": "a-frame-410_00001_.png"
+},
+"411": {
+"sprite": [
+3451,
+2
+],
+"pick": "a-frame-411_00001_.png"
+},
+"412": {
+"sprite": [
+3451,
+4
+],
+"pick": "a-frame-412_00001_.png"
+},
+"413": {
+"sprite": [
+5000,
+0
+],
+"pick": "a-frame-413_00001_.png"
+},
+"414": {
+"sprite": [
+5000,
+10
+],
+"pick": "a-frame-414_00001_.png"
+},
+"415": {
+"sprite": [
+5000,
+20
+],
+"pick": "a-frame-415_00001_.png"
+},
+"416": {
+"sprite": [
+5000,
+30
+],
+"pick": "a-frame-416_00001_.png"
+},
+"417": {
+"sprite": [
+5010,
+0
+],
+"pick": "a-frame-417_00001_.png"
+},
+"418": {
+"sprite": [
+5010,
+10
+],
+"pick": "a-frame-418_00002_.png"
+},
+"419": {
+"sprite": [
+5010,
+20
+],
+"pick": "a-frame-419_00001_.png"
+},
+"420": {
+"sprite": [
+5010,
+30
+],
+"pick": "a-frame-420_00001_.png"
+},
+"421": {
+"sprite": [
+5020,
+0
+],
+"pick": "a-frame-421_00001_.png"
+},
+"422": {
+"sprite": [
+5020,
+10
+],
+"pick": "a-frame-422_00001_.png"
+},
+"423": {
+"sprite": [
+5020,
+20
+],
+"pick": "a-frame-423_00001_.png"
+},
+"424": {
+"sprite": [
+5020,
+30
+],
+"pick": "a-frame-424_00001_.png"
+},
+"425": {
+"sprite": [
+5030,
+0
+],
+"pick": "a-frame-425_00001_.png"
+},
+"426": {
+"sprite": [
+5030,
+10
+],
+"pick": "a-frame-426_00001_.png"
+},
+"427": {
+"sprite": [
+5030,
+20
+],
+"pick": "g-b2.png"
+},
+"428": {
+"sprite": [
+5030,
+40
+],
+"pick": "g-a3.png"
+},
+"429": {
+"sprite": [
+5030,
+50
+],
+"pick": "g-b2.png"
+},
+"430": {
+"sprite": [
+5040,
+0
+],
+"pick": "g-a4.png"
+},
+"431": {
+"sprite": [
+5040,
+1
+],
+"pick": "a-frame-431_00001_.png"
+},
+"432": {
+"sprite": [
+5040,
+2
+],
+"pick": "a-frame-432_00001_.png"
+},
+"433": {
+"sprite": [
+5040,
+3
+],
+"pick": "a-frame-433_00001_.png"
+},
+"434": {
+"sprite": [
+5040,
+4
+],
+"pick": "a-frame-434_00001_.png"
+},
+"435": {
+"sprite": [
+5040,
+10
+],
+"pick": "a-frame-435_00001_.png"
+},
+"436": {
+"sprite": [
+5040,
+20
+],
+"pick": "a-frame-436_00001_.png"
+},
+"437": {
+"sprite": [
+5040,
+21
+],
+"pick": "a-frame-437_00001_.png"
+},
+"438": {
+"sprite": [
+5052,
+0
+],
+"pick": "g-b3.png"
+},
+"439": {
+"sprite": [
+5052,
+1
+],
+"pick": "a-frame-439_00001_.png"
+},
+"440": {
+"sprite": [
+5052,
+2
+],
+"pick": "a-frame-440_00002_.png"
+},
+"441": {
+"sprite": [
+5060,
+0
+],
+"pick": "a-frame-441_00001_.png"
+},
+"442": {
+"sprite": [
+5070,
+0
+],
+"pick": "a-frame-442_00001_.png"
+},
+"443": {
+"sprite": [
+5070,
+10
+],
+"pick": "a-frame-443_00001_.png"
+},
+"444": {
+"sprite": [
+5071,
+20
+],
+"pick": "a-frame-444_00001_.png"
+},
+"445": {
+"sprite": [
+5075,
+0
+],
+"pick": "a-frame-445_00001_.png"
+},
+"446": {
+"sprite": [
+5075,
+1
+],
+"pick": "a-frame-446_00001_.png"
+},
+"447": {
+"sprite": [
+5120,
+0
+],
+"pick": "a-frame-447_00001_.png"
+},
+"448": {
+"sprite": [
+5120,
+1
+],
+"pick": "a-frame-448_00001_.png"
+},
+"449": {
+"sprite": [
+5120,
+2
+],
+"pick": "a-frame-449_00001_.png"
+},
+"450": {
+"sprite": [
+5120,
+3
+],
+"pick": "a-frame-450_00001_.png"
+},
+"451": {
+"sprite": [
+5210,
+0
+],
+"pick": "a-frame-451_00001_.png"
+},
+"452": {
+"sprite": [
+5210,
+1
+],
+"pick": "a-frame-452_00001_.png"
+},
+"453": {
+"sprite": [
+5300,
+0
+],
+"pick": "a-frame-453_00001_.png"
+},
+"454": {
+"sprite": [
+5300,
+1
+],
+"pick": "a-frame-454_00001_.png"
+},
+"455": {
+"sprite": [
+5300,
+2
+],
+"pick": "a-frame-455_00001_.png"
+},
+"456": {
+"sprite": [
+5300,
+3
+],
+"pick": "a-frame-456_00001_.png"
+},
+"457": {
+"sprite": [
+5910,
+0
+],
+"pick": "a-frame-457_00001_.png"
+},
+"458": {
+"sprite": [
+5910,
+1
+],
+"pick": "a-frame-458_00001_.png"
+},
+"459": {
+"sprite": [
+5910,
+2
+],
+"pick": "a-frame-459_00001_.png"
+},
+"460": {
+"sprite": [
+5910,
+3
+],
+"pick": "a-frame-460_00001_.png"
+},
+"461": {
+"sprite": [
+5910,
+4
+],
+"pick": "a-frame-461_00002_.png"
+},
+"462": {
+"sprite": [
+5950,
+0
+],
+"pick": "a-frame-462_00001_.png"
+},
+"463": {
+"sprite": [
+5950,
+1
+],
+"pick": "a-frame-463_00001_.png"
+},
+"464": {
+"sprite": [
+5950,
+2
+],
+"pick": "a-frame-464_00001_.png"
+},
+"465": {
+"sprite": [
+5950,
+3
+],
+"pick": "a-frame-465_00001_.png"
+},
+"466": {
+"sprite": [
+5950,
+4
+],
+"pick": "a-frame-466_00001_.png"
+},
+"467": {
+"sprite": [
+5950,
+5
+],
+"pick": "a-frame-467_00001_.png"
+}
+}

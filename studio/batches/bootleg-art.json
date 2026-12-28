@@ -1,0 +1,93 @@
+{
+ "name": "last-fare/bootleg-art",
+ "workflow": "studio/workflows/qwen-edit-2511-charlora.api.json",
+ "note": "Action pictures and portraits of Bootleg Dalva.",
+ "batches_per_cell": 1,
+ "steps": 4,
+ "sampler": "euler",
+ "scheduler": "simple",
+ "negative": "",
+ "seed": 918981675,
+ "prefix": "",
+ "batch_size": 4,
+ "models": {
+  "s10": {
+   "ckpt": "-",
+   "cfg": 1.0,
+   "char_lora": "bootleg-v1-250.safetensors",
+   "char_lora_strength": 1.0
+  }
+ },
+ "concepts": {
+  "kick-alley": {
+   "title": "kick-alley",
+   "reference": "studio/outputs/last-fare/bootleg-art-references/b-kick-04.png",
+   "text": "Redraw her as a dramatic full-colour comic book picture with a complete painted background. She throws a flying kick across a rainy back alley at night, water spraying from her boot, a red neon glow behind her, seen from a low angle. The same woman, bootlegdalva: a masked bouncer with jet-black 1950s waves to the shoulder, a plain matte black mask band with almond eyeholes, a belted black leather jacket buttoned over a charcoal turtleneck, dark oxblood-red leather gloves, slim charcoal trousers and tall shiny black boots. Bold ink lines, 1950s crime comic colours, hard shadows. No text, no letters, no hat. "
+  },
+  "kick-bar": {
+   "title": "kick-bar",
+   "reference": "studio/outputs/last-fare/bootleg-art-references/b-kick-06.png",
+   "text": "Redraw her as a dramatic full-colour comic book picture with a complete painted background. She kicks a wooden chair to splinters in a smoky 1950s bar, bottles and lamps behind her. The same woman, bootlegdalva: a masked bouncer with jet-black 1950s waves to the shoulder, a plain matte black mask band with almond eyeholes, a belted black leather jacket buttoned over a charcoal turtleneck, dark oxblood-red leather gloves, slim charcoal trousers and tall shiny black boots. Bold ink lines, 1950s crime comic colours, hard shadows. No text, no letters, no hat. "
+  },
+  "guard-door": {
+   "title": "guard-door",
+   "reference": "studio/outputs/last-fare/bootleg-art-references/a-guard-04.png",
+   "text": "Redraw her as a dramatic full-colour comic book picture with a complete painted background. She stands guard with raised fists before the steel door of a nightclub, under one hanging lamp, rain falling. The same woman, bootlegdalva: a masked bouncer with jet-black 1950s waves to the shoulder, a plain matte black mask band with almond eyeholes, a belted black leather jacket buttoned over a charcoal turtleneck, dark oxblood-red leather gloves, slim charcoal trousers and tall shiny black boots. Bold ink lines, 1950s crime comic colours, hard shadows. No text, no letters, no hat. "
+  },
+  "guard-ring": {
+   "title": "guard-ring",
+   "reference": "studio/outputs/last-fare/bootleg-art-references/a-guard-01.png",
+   "text": "Redraw her as a dramatic full-colour comic book picture with a complete painted background. Fists up in a warehouse fight at night, the crowd only dark silhouettes, one strong lamp from above, dust in the light. The same woman, bootlegdalva: a masked bouncer with jet-black 1950s waves to the shoulder, a plain matte black mask band with almond eyeholes, a belted black leather jacket buttoned over a charcoal turtleneck, dark oxblood-red leather gloves, slim charcoal trousers and tall shiny black boots. Bold ink lines, 1950s crime comic colours, hard shadows. No text, no letters, no hat. "
+  },
+  "knee-rooftop": {
+   "title": "knee-rooftop",
+   "reference": "studio/outputs/last-fare/bootleg-art-references/b-kick-08.png",
+   "text": "Redraw her as a dramatic full-colour comic book picture with a complete painted background. She leaps between rooftops at night, arms and knee raised, a big yellow moon and city water towers behind her. The same woman, bootlegdalva: a masked bouncer with jet-black 1950s waves to the shoulder, a plain matte black mask band with almond eyeholes, a belted black leather jacket buttoned over a charcoal turtleneck, dark oxblood-red leather gloves, slim charcoal trousers and tall shiny black boots. Bold ink lines, 1950s crime comic colours, hard shadows. No text, no letters, no hat. "
+  },
+  "windup-docks": {
+   "title": "windup-docks",
+   "reference": "studio/outputs/last-fare/bootleg-art-references/c-windup-01.png",
+   "text": "Redraw her as a dramatic full-colour comic book picture with a complete painted background. She gathers a ball of glowing blue energy between her hands on foggy docks at night, blue light on her face and jacket, cranes behind. The same woman, bootlegdalva: a masked bouncer with jet-black 1950s waves to the shoulder, a plain matte black mask band with almond eyeholes, a belted black leather jacket buttoned over a charcoal turtleneck, dark oxblood-red leather gloves, slim charcoal trousers and tall shiny black boots. Bold ink lines, 1950s crime comic colours, hard shadows. No text, no letters, no hat. "
+  },
+  "blast-street": {
+   "title": "blast-street",
+   "reference": "studio/outputs/last-fare/bootleg-art-references/f-close-03.png",
+   "text": "Redraw her as a dramatic full-colour comic book picture with a complete painted background. Close view: she throws a blast of blue energy from both hands toward the right, shouting, sparks flying, a dark street with parked 1950s cars behind. The same woman, bootlegdalva: a masked bouncer with jet-black 1950s waves to the shoulder, a plain matte black mask band with almond eyeholes, a belted black leather jacket buttoned over a charcoal turtleneck, dark oxblood-red leather gloves, slim charcoal trousers and tall shiny black boots. Bold ink lines, 1950s crime comic colours, hard shadows. No text, no letters, no hat. "
+  },
+  "spin-stairs": {
+   "title": "spin-stairs",
+   "reference": "studio/outputs/last-fare/bootleg-art-references/b-kick-02.png",
+   "text": "Redraw her as a dramatic full-colour comic book picture with a complete painted background. A spinning kick at the top of a warehouse staircase, curved motion lines around her leg, long shadows on a brick wall. The same woman, bootlegdalva: a masked bouncer with jet-black 1950s waves to the shoulder, a plain matte black mask band with almond eyeholes, a belted black leather jacket buttoned over a charcoal turtleneck, dark oxblood-red leather gloves, slim charcoal trousers and tall shiny black boots. Bold ink lines, 1950s crime comic colours, hard shadows. No text, no letters, no hat. "
+  },
+  "taxi": {
+   "title": "taxi",
+   "reference": "studio/outputs/last-fare/bootleg-art-references/f-close-02.png",
+   "text": "Redraw her as a dramatic full-colour comic book picture with a complete painted background. She leans on the bonnet of a yellow 1950s taxi in the rain at night, calm and dangerous, street lights reflected on the wet road. The same woman, bootlegdalva: a masked bouncer with jet-black 1950s waves to the shoulder, a plain matte black mask band with almond eyeholes, a belted black leather jacket buttoned over a charcoal turtleneck, dark oxblood-red leather gloves, slim charcoal trousers and tall shiny black boots. Bold ink lines, 1950s crime comic colours, hard shadows. No text, no letters, no hat. "
+  },
+  "mask": {
+   "title": "mask",
+   "reference": "studio/outputs/last-fare/bootleg-art-references/f-close-02.png",
+   "text": "Redraw her as a dramatic full-colour comic book picture with a complete painted background. Close view of her head and shoulders in a dim dressing room as she ties the black mask behind her head with both hands, a mirror with light bulbs behind her. The same woman, bootlegdalva: a masked bouncer with jet-black 1950s waves to the shoulder, a plain matte black mask band with almond eyeholes, a belted black leather jacket buttoned over a charcoal turtleneck, dark oxblood-red leather gloves, slim charcoal trousers and tall shiny black boots. Bold ink lines, 1950s crime comic colours, hard shadows. No text, no letters, no hat. "
+  },
+  "portrait-calm": {
+   "title": "portrait-calm",
+   "reference": "studio/outputs/last-fare/bootleg-art-references/f-close-02.png",
+   "text": "Redraw her as a fighting game character portrait on a plain flat light grey background. Head, shoulders and chest, facing three-quarters to the right, a cool half smile, one gloved fist raised near her chin. The same woman, bootlegdalva: a masked bouncer with jet-black 1950s waves to the shoulder, a plain matte black mask band with almond eyeholes, a belted black leather jacket buttoned over a charcoal turtleneck, dark oxblood-red leather gloves, slim charcoal trousers and tall shiny black boots. Bold ink lines, 1950s crime comic colours, hard shadows. No text, no letters, no hat. "
+  },
+  "portrait-guard": {
+   "title": "portrait-guard",
+   "reference": "studio/outputs/last-fare/bootleg-art-references/a-guard-04.png",
+   "text": "Redraw her as a fighting game character portrait on a plain flat light grey background. From the hips up, turned to the right, both gloved fists up, eyes fixed on her opponent. The same woman, bootlegdalva: a masked bouncer with jet-black 1950s waves to the shoulder, a plain matte black mask band with almond eyeholes, a belted black leather jacket buttoned over a charcoal turtleneck, dark oxblood-red leather gloves, slim charcoal trousers and tall shiny black boots. Bold ink lines, 1950s crime comic colours, hard shadows. No text, no letters, no hat. "
+  },
+  "portrait-win": {
+   "title": "portrait-win",
+   "reference": "studio/outputs/last-fare/bootleg-art-references/f-close-02.png",
+   "text": "Redraw her as a fighting game character portrait on a plain flat light grey background. From the waist up, arms crossed, chin up, a proud smile after winning. The same woman, bootlegdalva: a masked bouncer with jet-black 1950s waves to the shoulder, a plain matte black mask band with almond eyeholes, a belted black leather jacket buttoned over a charcoal turtleneck, dark oxblood-red leather gloves, slim charcoal trousers and tall shiny black boots. Bold ink lines, 1950s crime comic colours, hard shadows. No text, no letters, no hat. "
+  },
+  "portrait-face": {
+   "title": "portrait-face",
+   "reference": "studio/outputs/last-fare/bootleg-art-references/f-close-02.png",
+   "text": "Redraw her as a fighting game character portrait on a plain flat light grey background. Close-up of her face only, filling the picture, looking to the right, serious. The same woman, bootlegdalva: a masked bouncer with jet-black 1950s waves to the shoulder, a plain matte black mask band with almond eyeholes, a belted black leather jacket buttoned over a charcoal turtleneck, dark oxblood-red leather gloves, slim charcoal trousers and tall shiny black boots. Bold ink lines, 1950s crime comic colours, hard shadows. No text, no letters, no hat. "
+  }
+ }
+}

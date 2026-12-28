@@ -1,0 +1,43 @@
+{
+ "name": "last-fare/bootleg-art-3",
+ "workflow": "studio/workflows/qwen-edit-2511-charlora.api.json",
+ "note": "Action pictures and portraits of Bootleg Dalva.",
+ "batches_per_cell": 1,
+ "steps": 4,
+ "sampler": "euler",
+ "scheduler": "simple",
+ "negative": "",
+ "seed": 918981675,
+ "prefix": "",
+ "batch_size": 4,
+ "models": {
+  "s10": {
+   "ckpt": "-",
+   "cfg": 1.0,
+   "char_lora": "bootleg-v1-250.safetensors",
+   "char_lora_strength": 1.0
+  }
+ },
+ "concepts": {
+  "face": {
+   "title": "face",
+   "reference": "studio/outputs/last-fare/bootleg-art-references/face.png",
+   "text": "Redraw this close-up of her face with much more detail, the same framing: her head fills the picture. Serious, looking slightly to the right. The same woman, bootlegdalva: jet-black 1950s waves, a plain matte black mask band with almond eyeholes, black leather jacket collar, charcoal turtleneck. Bold ink lines, crime comic colours, hard shadows. Plain flat light grey background. No text, no hat. "
+  },
+  "bust-calm": {
+   "title": "bust-calm",
+   "reference": "studio/outputs/last-fare/bootleg-art-references/bust-calm.png",
+   "text": "Redraw this portrait of her head and shoulders with much more detail, the same framing and pose. A cool half smile. The same woman, bootlegdalva: jet-black 1950s waves, a plain matte black mask band with almond eyeholes, black leather jacket collar, charcoal turtleneck. Bold ink lines, crime comic colours, hard shadows. Plain flat light grey background. No text, no hat. "
+  },
+  "bust-guard": {
+   "title": "bust-guard",
+   "reference": "studio/outputs/last-fare/bootleg-art-references/bust-guard.png",
+   "text": "Redraw this portrait of her head, shoulders and raised fists in oxblood-red leather gloves with much more detail, the same framing and pose. Fierce. The same woman, bootlegdalva: jet-black 1950s waves, a plain matte black mask band with almond eyeholes, black leather jacket collar, charcoal turtleneck. Bold ink lines, crime comic colours, hard shadows. Plain flat light grey background. No text, no hat. "
+  },
+  "bust-win": {
+   "title": "bust-win",
+   "reference": "studio/outputs/last-fare/bootleg-art-references/bust-win.png",
+   "text": "Redraw this portrait of her from the chest up, arms crossed, oxblood-red leather gloves, with much more detail, the same framing and pose. A proud smile. The same woman, bootlegdalva: jet-black 1950s waves, a plain matte black mask band with almond eyeholes, black leather jacket collar, charcoal turtleneck. Bold ink lines, crime comic colours, hard shadows. Plain flat light grey background. No text, no hat. "
+  }
+ }
+}
