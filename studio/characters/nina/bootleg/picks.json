@@ -3267,5 +3267,54 @@
 5
 ],
 "pick": "a-frame-467_00001_.png"
+},
+"468": {
+"sprite": [
+5920,
+0
+],
+"pick": "extra-frame-468_00001_.png"
+},
+"469": {
+"sprite": [
+5920,
+1
+],
+"pick": "extra-frame-469_00001_.png"
+},
+"470": {
+"sprite": [
+5920,
+2
+],
+"pick": "extra-frame-470_00001_.png"
+},
+"471": {
+"sprite": [
+5920,
+3
+],
+"pick": "extra-frame-471_00001_.png"
+},
+"472": {
+"sprite": [
+5930,
+0
+],
+"pick": "extra-frame-472_00004_.png"
+},
+"473": {
+"sprite": [
+5930,
+1
+],
+"pick": "extra-frame-473_00004_.png"
+},
+"474": {
+"sprite": [
+5930,
+2
+],
+"pick": "extra-frame-474_00004_.png"
 }
 }

@@ -1,11 +1,14 @@
-"""Builds Bootleg Dalva as a fighter of her own in Pulp Fight, from the 467 drawings Marco accepted. Runs locally, no GPU.
+"""Builds Bootleg Dalva as a fighter of her own in Pulp Fight, from the 474 drawings Marco accepted. Runs locally, no GPU.
 
-Usage: python -X utf8 studio/scripts/bootleg-build.py <Pulp Fight's chars/Dalva> <folder to write> [portraits folder]
+Usage: python -X utf8 studio/scripts/bootleg-build.py <Pulp Fight's chars/Dalva> <folder to write> 
 Moves, sounds and effects are the regular Dalva's; that folder is only read. The accepted tries are in
-studio/characters/nina/bootleg/picks.json. The portraits folder has face.png, big.png and win.png (sprites 9000,0 to 9000,2).
+studio/characters/nina/bootleg/picks.json, the accepted portraits and scenes in pictures.json beside it.
 """
 import hashlib
+import inspect
 import json
+import os
+import pickle
 import re
 import shutil
 import sys
@@ -26,6 +29,8 @@ build, pub = import_module("ikemen-build"), import_module("ikemen-pub")
 
 def drawing(n, pick):
     folder, name = pick.split("-", 1)
+    if folder == "extra":
+        return LF / "bootleg-extra/a" / f"frame-{n}" / name
     return next(p for r in ("bootleg-best", "bootleg-full") if (p := LF / r / folder / f"frame-{n}" / name).exists())
 
 
@@ -56,11 +61,39 @@ def cut(job):
     cover = small(k)
     rgb = np.stack([small(a[..., c] * k) for c in range(3)], -1) / np.maximum(cover, 1e-3)[..., None]
     seen = cover > .5
+    # what is left of the light ground along her outline becomes outline
+    rgb[seen & pub.beside(~seen) & (rgb.max(-1) - rgb.min(-1) < 30) & (rgb.max(-1) > 60)] = (8, 8, 10)
     ys, xs = np.nonzero(seen)
     y0, y1, x0, x1 = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1
     out = np.dstack([rgb.clip(0, 255).round(), seen * 255]).astype("uint8")[y0:y1, x0:x1]
     f = size / 1024
     return out, (round(axis[0] * f - x0), round(axis[1] * f - y0))
+
+
+SHARP = 4  # her portraits have this many times the usual pixels; "portraitscale" in her .def shrinks them again
+# sprite: the accepted picture and the part of it to show (x, y, width, height)
+PORTRAITS = {(9000, 0): ("face", 190, 60, 640, 640), (9000, 1): ("bust-calm", 130, 20, 800, 960), (9000, 2): ("bust-win", 0, 20, 1024, 944)}
+
+
+def picture(name):
+    file = json.loads((ROOT / "studio/characters/nina/bootleg/pictures.json").read_text("utf-8"))[name]
+    model, rest = file.split("-", 1)
+    return next(p for a in ("bootleg-art-3", "bootleg-art-2", "bootleg-art-4", "bootleg-art") if (p := LF / a / model / name / rest).exists()) and Image.open(p).convert("RGB")
+
+
+def flash(im, axis):
+    """The gold flash behind a super finish, from her fighting portrait. It is added to the screen, so black is nothing."""
+    pic = picture("bust-guard").crop((60, 40, 1024, 40 + round(964 * im.height / im.width))).resize(im.size, Image.LANCZOS)
+    a = np.array(pic).astype(float)
+    ground = np.median(a[:12, :12].reshape(-1, 3), axis=0)
+    grey = (np.abs(a - ground).max(-1) < 34) & (a.max(-1) - a.min(-1) < 22)
+    v = (a @ [.5, .4, .1]) / 255
+    for i, p in enumerate(build.parts(grey)):
+        if len(p[0]) > 400:
+            v[p] = 0
+    v = (v * 1.35 + .1 * (v > 0)).clip(0, 1) * np.minimum(1, np.arange(im.height)[::-1] / 60)[:, None]
+    gold = np.dstack([(v * 2.2).clip(0, 1), (v * 1.7 - .35).clip(0, 1), (v * 2.4 - 1.5).clip(0, 1)])
+    return Image.fromarray(np.dstack([gold * 255, np.full(v.shape, 255)]).astype("uint8")), axis
 
 
 def main():
@@ -69,10 +102,19 @@ def main():
         sys.exit(f"{out} is there already")
     picks = json.loads((ROOT / "studio/characters/nina/bootleg/picks.json").read_text("utf-8"))
     frames = json.loads((LF / "bootleg-full-guides/frames.json").read_text("utf-8"))
+    frames |= json.loads((LF / "bootleg-extra-guides/frames.json").read_text("utf-8"))
     sprites = ikemen_sff.read(src / "BootlegSprite.sff")
     jobs = [(str(drawing(n, p["pick"])), frames[n]["scale"], frames[n]["axis"]) for n, p in picks.items()]
-    with ProcessPoolExecutor(4) as pool:
-        cells = list(pool.map(cut, jobs, chunksize=8))
+    # cut drawings are kept, so that only new ones take time; a change to cut() starts over
+    cache = LF / "bootleg-best/cut.pickle"
+    kept = pickle.loads(cache.read_bytes()) if cache.exists() else {}
+    names = [hashlib.md5(repr((j, os.path.getmtime(j[0]), inspect.getsource(cut))).encode()).hexdigest() for j in jobs]
+    todo = [(n, j) for n, j in zip(names, jobs) if n not in kept]
+    if todo:
+        with ProcessPoolExecutor(6) as pool:
+            kept |= zip([n for n, _ in todo], pool.map(cut, [j for _, j in todo], chunksize=8))
+        cache.write_bytes(pickle.dumps({n: kept[n] for n in names}))
+    cells = [kept[n] for n in names]
     pixels = np.concatenate([c[c[..., 3] > 0][::37, :3] for c, _ in cells])
     warm = pixels[pixels.max(-1).astype(int) - pixels.min(-1) > 40]  # skin, lips and gloves get their share
     colours = set()
@@ -111,14 +153,15 @@ def main():
         sys.exit(f"the old Dalva still shows in {left}; nothing written")
     print("still the old Dalva:", left or "nowhere")
     sprites.update(new)
-    if len(sys.argv) > 3:
-        for i, name in enumerate(("face", "big", "win")):
-            im, axis = sprites[9000, i]
-            sprites[9000, i] = (Image.open(Path(sys.argv[3]) / f"{name}.png").convert("RGBA").resize(im.size, Image.LANCZOS), axis)
+    for (g, i), (name, x, y, w, h) in PORTRAITS.items():
+        im, (ax, ay) = sprites[g, i]
+        pic = picture(name)
+        sprites[g, i] = (pic.crop((x, y, x + w, y + h)).resize((im.width * SHARP, im.height * SHARP), Image.LANCZOS).convert("RGBA"), (ax * SHARP, ay * SHARP))
+    sprites[8525, 0] = flash(*sprites[8525, 0])
     shutil.copytree(src, out, ignore=shutil.ignore_patterns("*Sprite.sff", "*.def"))
     mine = pub.write_sff(out / "Sprite.sff", sprites, colours, [{}] * 12)
     d = (src / "BootlegDalva.def").read_bytes().decode("latin-1")
-    (out / "Bootleg.def").write_bytes(d.replace("BootlegSprite.sff", "Sprite.sff").encode("latin-1"))
+    (out / "Bootleg.def").write_bytes(d.replace("BootlegSprite.sff", "Sprite.sff").replace("[Info]\r\n", f"[Info]\r\nportraitscale = {1 / SHARP}\r\n", 1).encode("latin-1"))
     print(f"{len(picks)} drawings, {twins} sprites that repeat one, {mine} in {len(colours)} colours -> {out}")
 
 
