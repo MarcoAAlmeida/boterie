@@ -6,6 +6,7 @@ Usage: python -X utf8 studio/scripts/studio-run.py create <run> <title> <guides 
        python -X utf8 studio/scripts/studio-run.py token <run> <file>                  writes the rented machine's upload token to a file
        python -X utf8 studio/scripts/studio-run.py marks <run> [out.json]
        python -X utf8 studio/scripts/studio-run.py archive <run> [zip ...]             puts the accepted pictures in the R2 archive, and tells the studio
+guides: frames.json may give a drawing's identical copies ("same": [[group, item], ...]); names.json, if there, names moves: {"<number>": "<name>"}.
 zoom: how many of the fighter's pixels one of the original's pixels is (3.7 unless given).
 pictures: any batches of bulk.py. A concept is a group ("title", "reference", "reference2"); a model is a variant, shown by its
 "label" on every picture. Batches that share a concept name share the group. Run it before the pod: it also checks the names.
@@ -86,6 +87,9 @@ def create(run, title, guides, fighter, original=None, zoom=3.7):
     import ikemen_sff
     frames = json.loads((Path(guides) / "frames.json").read_text("utf-8"))
     by = {tuple(f["sprite"]): n for n, f in frames.items()}
+    shows = by | {tuple(k): n for n, f in frames.items() for k in f.get("same", [])}  # identical copies are shown with the same drawing
+    names = json.loads(p.read_text("utf-8")) if (p := Path(guides) / "names.json").is_file() else {}
+    names = NAMES | {int(a): name for a, name in names.items()}
     her = Character(fighter)
     sources = [(her.folder.name, her, 1.0)] + ([(Path(original).name, Character(original), 1 / zoom)] if original else [])
     refs, files = {n: {} for n in frames}, []
@@ -97,12 +101,12 @@ def create(run, title, guides, fighter, original=None, zoom=3.7):
             refs[by[k]][name] = {"file": file, "axis": list(axis), "scale": scale}
     moves, seen = [], set()
     for a, shown in her.actions.items():
-        used = [{"drawing": by[f["sprite"]], "ticks": f["ticks"] if f["ticks"] > 0 else 30, "x": round(f["offset"][0] * zoom), "y": round(f["offset"][1] * zoom)}
-                for f in shown if f["sprite"] in by]
+        used = [{"drawing": shows[f["sprite"]], "ticks": f["ticks"] if f["ticks"] > 0 else 30, "x": round(f["offset"][0] * zoom), "y": round(f["offset"][1] * zoom)}
+                for f in shown if f["sprite"] in shows]
         if used and (key := json.dumps(used)) not in seen:
             seen.add(key)
             left = len(shown) - len(used)
-            moves.append({"id": str(a), "title": f"{NAMES[a]} ({a})" if a in NAMES else f"Move {a}", "frames": used,
+            moves.append({"id": str(a), "title": f"{names[a]} ({a})" if a in names else f"Move {a}", "frames": used,
                           "note": f"{left} of its frames are effects or repeated drawings that aren't part of this run." if left else ""})
     first = [0, 20, 21, 10, 11, 200, 240, 1600]
     moves.sort(key=lambda m: (first.index(int(m["id"])) if int(m["id"]) in first else 99, int(m["id"])))
@@ -191,7 +195,7 @@ def main():
         pictures(run, *rest)
     elif what == "send":
         folder = Path(rest[0])
-        send(run, [(f"tries/{f.parent.name.removeprefix('frame-')}/{folder.name}-{f.name}", f.read_bytes()) for f in sorted(folder.glob("*/*.png"))])
+        send(run, [(f"tries/{f.parent.name.removeprefix('frame-')}/{folder.name}-{f.name}", f.read_bytes()) for f in sorted(folder.glob("*/*")) if f.suffix in (".png", ".mp4", ".webm")])
     elif what == "token":
         Path(rest[0]).write_text(token("add", run), "utf-8")
     elif what == "archive":

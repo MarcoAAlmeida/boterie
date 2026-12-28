@@ -4,7 +4,11 @@ Counted by `studio/scripts/fighter-poses.py` from Mature's own files (`C:/Games/
 King's list was chosen by hand: it had 255 drawings and missed 235 more. The machine-readable list, with sizes and which animations use each
 drawing, is `poses.json`.
 
-**Total: 382 drawings, 96 sheets of four.** Plus the portraits: small and large for the selection screen.
+**The total is 404 drawings, corrected on 2026-12-27; `poses.json` is right, and the tables below are the older count of 382.** All 1,792 pictures
+in her file were looked at: 404 of her body, 67 identical copies, 1,318 effects and 3 portraits. The 22 extra ones are 1101,11; 1200,7;
+1401,1-12; 5040,32; 5920,2-3; 5921,0/2/3; 5922,0-1.
+
+Older count: 382 drawings, 96 sheets of four. Plus the portraits: small and large for the selection screen.
 
 ## 1 Basics: 62
 

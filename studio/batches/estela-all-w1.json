@@ -1,0 +1,38 @@
+{
+ "name": "last-fare/estela-all-w1",
+ "workflow": "studio/workflows/minimax-h3-character-swap.api.json",
+ "note": "Estela's walk again: the first round gave her the same step in every drawing.",
+ "batches_per_cell": 4,
+ "batch_size": 1,
+ "steps": 6,
+ "sampler": "euler",
+ "scheduler": "simple",
+ "width": 1536,
+ "height": 1024,
+ "seed_base": 20270210,
+ "same_seeds": true,
+ "prefix": "",
+ "negative": "",
+ "models": {
+  "walk": {
+   "ckpt": "-",
+   "cfg": 1.0,
+   "label": "From sheet 12",
+   "char_lora_strength": 1.0
+  }
+ },
+ "concepts": {
+  "s21-0": {
+   "title": "s21-0",
+   "reference": "studio/outputs/last-fare/estela-all-guides/s21-0.png",
+   "reference2": "studio/characters/estela/picks-13/sheet-12.png",
+   "text": "A tasteful, fully clothed, family-friendly illustration. Replace the woman in all six figures of <Picture 1> with the woman from the character sheet in <Picture 2>. Keep exactly six separate figures, in two rows of three, each in its own place and at the same size. It is an animation: each figure keeps its own exact pose and direction from <Picture 1>, its arms, hands, legs and the swing of its skirt. Counted from the top left, row by row: Three-quarter front view, chest and belt buckle towards us, face to the right, her right hand flat on her hip, her left arm low and away from her side, body upright. Every figure has a different leg position, exactly the one in <Picture 1>, and the skirt follows it: Figure 1: legs apart, both shoes flat on the ground. Figure 2: weight on her left-hand leg, straight under her; the right-hand foot just lifted off the ground. Figure 3: standing on one straight leg in the middle, feet close together, the other foot lifted behind it, skirt hanging narrow. Figure 4: standing on the right-hand leg, the other foot lifted behind at the left. Figure 5: the right-hand foot flat, the left-hand foot touching the ground behind with its toes, small step. Figure 6: legs apart, right-hand foot flat, left-hand foot on its toes. Her face, hair and dress are the same in all. She is a mature woman of about forty-five, with lines around her eyes and mouth, a strong jaw and a raised eyebrow, as in the large face. Her short wavy blonde hair is loose and ends above her collar, never pinned up. She wears diamond earrings and one light petrol-blue dress: V-neck with dark blue trim, long sleeves to the wrists, closed back, black belt, calf-length skirt with a plain hem, no cape. Bare legs, black pumps. The star buckle is only at the front of the belt; from behind the belt is plain. The skirt covers her thighs and hips in every pose, also in the air and upside down. She holds nothing. Painted style of <Picture 2>, on one plain grey background, no lines or borders."
+  },
+  "s21-6": {
+   "title": "s21-6",
+   "reference": "studio/outputs/last-fare/estela-all-guides/s21-6.png",
+   "reference2": "studio/characters/estela/picks-13/sheet-12.png",
+   "text": "A tasteful, fully clothed, family-friendly illustration. Replace the woman in all six figures of <Picture 1> with the woman from the character sheet in <Picture 2>. Keep exactly six separate figures, in two rows of three, each in its own place and at the same size. It is an animation: each figure keeps its own exact pose and direction from <Picture 1>, its arms, hands, legs and the swing of its skirt. Counted from the top left, row by row: Three-quarter front view, chest and belt buckle towards us, face to the right, her right hand flat on her hip, her left arm low and away from her side, body upright. Every figure has a different leg position, exactly the one in <Picture 1>, and the skirt follows it: Figure 1: legs apart, left-hand foot flat, right-hand heel down with its toes up. Figure 2: weight on the left-hand foot, the right-hand foot lifted a little off the ground. Figure 3: both knees together and bent, feet close together under her, one foot lifted, skirt hanging narrow. Figure 4: standing on the straight right-hand leg, the left-hand foot stretched out and lifted off the ground. Figure 5: legs apart, right-hand foot flat, the left-hand foot landing on its heel. Figure 6: legs apart, both shoes flat on the ground. Her face, hair and dress are the same in all. She is a mature woman of about forty-five, with lines around her eyes and mouth, a strong jaw and a raised eyebrow, as in the large face. Her short wavy blonde hair is loose and ends above her collar, never pinned up. She wears diamond earrings and one light petrol-blue dress: V-neck with dark blue trim, long sleeves to the wrists, closed back, black belt, calf-length skirt with a plain hem, no cape. Bare legs, black pumps. The star buckle is only at the front of the belt; from behind the belt is plain. The skirt covers her thighs and hips in every pose, also in the air and upside down. She holds nothing. Painted style of <Picture 2>, on one plain grey background, no lines or borders."
+  }
+ }
+}

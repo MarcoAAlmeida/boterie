@@ -1,0 +1,32 @@
+{
+ "name": "last-fare/estela-all-b3",
+ "workflow": "studio/workflows/minimax-h3-character-swap.api.json",
+ "note": "Every other drawing of Estela.",
+ "batches_per_cell": 4,
+ "batch_size": 1,
+ "steps": 6,
+ "sampler": "euler",
+ "scheduler": "simple",
+ "width": 1536,
+ "height": 2048,
+ "seed_base": 20270110,
+ "same_seeds": true,
+ "prefix": "",
+ "negative": "",
+ "models": {
+  "sheet12": {
+   "ckpt": "-",
+   "cfg": 1.0,
+   "label": "From sheet 12",
+   "char_lora_strength": 1.0
+  }
+ },
+ "concepts": {
+  "s1100-5": {
+   "title": "s1100-5",
+   "reference": "studio/outputs/last-fare/estela-all-guides/s1100-5.png",
+   "reference2": "studio/characters/estela/picks-13/sheet-12.png",
+   "text": "A tasteful, fully clothed, family-friendly illustration. Replace the woman in all eight figures of <Picture 1> with the woman from the character sheet in <Picture 2>. Keep exactly eight separate figures, in four rows of two, each in its own place and at the same size. It is an animation: each figure keeps its own exact pose and direction from <Picture 1>, its arms, hands, legs and the swing of its skirt. Counted from the top left, row by row: Figures 1 to 4: down on one knee, one arm swung so fast to the right that it is painted as one long curved motion trail in the blue of her sleeve. Figures 5 to 6: in a wide low stance, both arms swung wide. Figure 7: turning, her arms low, her weight on her back foot. Figure 8: standing on guard, facing us, arms raised in front of her chest. Her face, hair and dress are the same in all. She is a mature woman of about forty-five, with lines around her eyes and mouth, a strong jaw and a raised eyebrow, as in the large face. Her short wavy blonde hair is loose and ends above her collar, never pinned up. She wears diamond earrings and one light petrol-blue dress: V-neck with dark blue trim, long sleeves to the wrists, closed back, black belt, calf-length skirt with a plain hem, no cape. Bare legs, black pumps. The star buckle is only at the front of the belt; from behind the belt is plain. The skirt covers her thighs and hips in every pose, also in the air and upside down. She holds nothing. Painted style of <Picture 2>, on one plain grey background, no lines or borders."
+  }
+ }
+}
