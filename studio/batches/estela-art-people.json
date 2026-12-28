@@ -1,0 +1,48 @@
+{
+ "name": "last-fare/estela-art-people",
+ "note": "Estela's screens and stage.",
+ "workflow": "studio/workflows/minimax-h3-character-swap.api.json",
+ "batches_per_cell": 2,
+ "batch_size": 1,
+ "steps": 6,
+ "sampler": "euler",
+ "scheduler": "simple",
+ "same_seeds": false,
+ "prefix": "",
+ "negative": "",
+ "width": 1024,
+ "height": 1024,
+ "seed_base": 20270401,
+ "models": {
+  "plain": {
+   "ckpt": "-",
+   "cfg": 1.0,
+   "char_lora_strength": 0.0
+  },
+  "swap": {
+   "ckpt": "-",
+   "cfg": 1.0,
+   "char_lora_strength": 0.6
+  }
+ },
+ "concepts": {
+  "face": {
+   "title": "Portrait: face",
+   "reference": "studio/characters/estela/picks-3/typewriter.png",
+   "reference2": "studio/characters/estela/picks-13/sheet-12.png",
+   "text": "One single portrait on a plain flat light grey background. Close-up of her face, filling the picture from hair to chin, turned slightly to the right, a cold, knowing look. She is the woman of <Picture 1>, with the same face: about forty-five, a strong jaw, lines around her eyes and mouth, one raised eyebrow, red lips, short set golden-blonde waves that end above her collar, star-shaped diamond earrings. She wears the dress of <Picture 2>: petrol-blue, V-neck with dark blue trim, long sleeves, black belt with a star buckle, calf-length skirt, black pumps. Painted like <Picture 1>: a 1950s pulp magazine cover in gouache, visible brushwork, hard light, deep petrol-blue shadows. Not a photograph. Tasteful, fully clothed. No letters, no words, no signature, no frame."
+  },
+  "bust-calm": {
+   "title": "Portrait: select screen",
+   "reference": "studio/characters/estela/picks-3/typewriter.png",
+   "reference2": "studio/characters/estela/picks-13/sheet-12.png",
+   "text": "One single portrait on a plain flat light grey background. Head, shoulders and chest, turned three-quarters to the right, chin a little raised, a polite smile that does not reach her eyes. She is the woman of <Picture 1>, with the same face: about forty-five, a strong jaw, lines around her eyes and mouth, one raised eyebrow, red lips, short set golden-blonde waves that end above her collar, star-shaped diamond earrings. She wears the dress of <Picture 2>: petrol-blue, V-neck with dark blue trim, long sleeves, black belt with a star buckle, calf-length skirt, black pumps. Painted like <Picture 1>: a 1950s pulp magazine cover in gouache, visible brushwork, hard light, deep petrol-blue shadows. Not a photograph. Tasteful, fully clothed. No letters, no words, no signature, no frame."
+  },
+  "bust-win": {
+   "title": "Portrait: after a win",
+   "reference": "studio/characters/estela/picks-3/typewriter.png",
+   "reference2": "studio/characters/estela/picks-13/sheet-12.png",
+   "text": "One single portrait on a plain flat light grey background. From the waist up, arms crossed, head tilted back, looking down at the viewer with a cold half smile. She is the woman of <Picture 1>, with the same face: about forty-five, a strong jaw, lines around her eyes and mouth, one raised eyebrow, red lips, short set golden-blonde waves that end above her collar, star-shaped diamond earrings. She wears the dress of <Picture 2>: petrol-blue, V-neck with dark blue trim, long sleeves, black belt with a star buckle, calf-length skirt, black pumps. Painted like <Picture 1>: a 1950s pulp magazine cover in gouache, visible brushwork, hard light, deep petrol-blue shadows. Not a photograph. Tasteful, fully clothed. No letters, no words, no signature, no frame."
+  }
+ }
+}

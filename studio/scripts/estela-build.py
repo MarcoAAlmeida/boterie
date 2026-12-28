@@ -24,9 +24,42 @@ pub = import_module("ikemen-pub")
 SCALE = 3.7
 SHARP = 4  # portraits have this many times the usual pixels; "portraitscale" shrinks them
 ALL = 1792  # pictures in Mature's file, every one looked at: 404 bodies, 67 copies of them, 1318 effects, 3 portraits
-# until she has portraits of her own: parts of the agreed face (x, y, width)
-PORTRAITS = {(9000, 0): (290, 60, 430), (9000, 1): (100, 0, 732), (9000, 2): (0, 0, 832)}
+# sprite: picture, part of it to show (x, y, width), size and ground point in the game (as Bootleg Dalva's)
+PORTRAITS = {(9000, 0): ("face", 330, 0, 480, (100, 100), (0, 0)), (9000, 1): ("bust-calm", 80, 0, 830, (480, 576), (0, 16)),
+             (9000, 2): ("bust-win", 270, 5, 540, (768, 708), (96, 148))}
 FRAME = re.compile(r"^([ \t]*-?\d+[ \t]*,[ \t]*-?\d+[ \t]*,[^;\r\n]*?)([ \t]*(?:;[^\r\n]*)?)$")
+
+
+def picture(name):
+    """An accepted portrait or scene of estela-art.py."""
+    batch, rest = json.loads((HERS / "pictures.json").read_text("utf-8"))[name].split("/", 1)
+    im = Image.open(ROOT / f"studio/outputs/last-fare/estela-art-{batch}" / rest).convert("RGB")
+    return im.crop((10, 10, im.width - 10, im.height - 10))  # the model's thin line along the edges
+
+
+def cut_in(sprites, air, cns):
+    """Her eyes slide in behind her when a super move starts, as with Bootleg Dalva."""
+    im = picture("eyes")
+    h = im.width * 9 // 16
+    y = (im.height - h) // 2
+    framed = Image.new("RGBA", (816, 466), (18, 14, 20, 255))
+    framed.paste(im.crop((0, y, im.width, y + h)).resize((800, 450), Image.LANCZOS), (8, 8))
+    if (9200, 0) in sprites or re.search(r"(?i)begin action 9200\]", air):
+        sys.exit("9200 is taken")
+    sprites[9200, 0] = framed, (0, 0)
+    air += "\r\n\r\n[Begin Action 9200]\r\n9200,0, 0,0, 44,,,0.25,0.25\r\n"
+    out, state, n = [], 0, 0
+    for block in re.split(r"(?m)(?=^\[)", cns):
+        if m := re.match(r"(?i)\[statedef\s+(-?\d+)", block):
+            state = int(m[1])
+        if 3000 <= state < 3200 and re.search(r"(?mi)^type\s*=\s*superpause", block):
+            when = "\r\n".join(x.rstrip() for x in block.splitlines() if re.match(r"(?i)trigger", x))
+            out.append(f"[State {state}, Cut-in]\r\ntype = Explod\r\n{when}\r\nanim = 9200\r\nID = 9200\r\npostype = back\r\npos = -66, 44\r\n"
+                       "vel = 1.5, 0\r\nsprpriority = -5\r\nremovetime = 44\r\nsupermovetime = 9999\r\npausemovetime = 9999\r\nownpal = 1\r\n\r\n")
+            n += 1
+        out.append(block)
+    print(n, "super starts show her eyes")
+    return air, "".join(out)
 
 
 def drawing(path, scale, axis):
@@ -99,12 +132,9 @@ def main():
             copies += k != first
     if (len(frames), copies) != (404, 67):
         sys.exit(f"{len(frames)} drawings and {copies} copies, expected 404 and 67: an old one would show")
-    face = Image.open(HERS / "picks-3/typewriter.png").convert("RGB")
-    for k, (x, y, w) in PORTRAITS.items():
-        im, (ax, ay) = sprites[k]
-        size = im.width * SHARP, im.height * SHARP
-        part = face.crop((x, y, x + w, min(face.height, y + round(w * im.height / im.width))))
-        sprites[k] = part.resize(size, Image.LANCZOS).convert("RGBA"), (ax * SHARP, ay * SHARP)
+    for k, (name, x, y, w, size, axis) in PORTRAITS.items():
+        im = picture(name)
+        sprites[k] = im.crop((x, y, x + w, y + round(w * size[1] / size[0]))).resize(size, Image.LANCZOS).convert("RGBA"), axis
 
     text = lambda name: (src / name).read_bytes().decode("latin-1")
     air = text("cvsmature.air")
@@ -125,11 +155,14 @@ def main():
         if n != 1:
             sys.exit(f"{n} starts of state {state}")
 
+    air, cns = cut_in(sprites, air, text("cvsmature.cns"))
+
     if out.exists():
         shutil.rmtree(out)
     out.mkdir(parents=True)
-    for a, b in (("cvsmature.cns", "Estela.cns"), ("groove.cns",) * 2, ("config.txt",) * 2, ("cvsmature.snd", "Estela.snd"), ("README!!.txt", "Mature-README.txt")):
+    for a, b in (("groove.cns",) * 2, ("config.txt",) * 2, ("cvsmature.snd", "Estela.snd"), ("README!!.txt", "Mature-README.txt")):
         shutil.copyfile(src / a, out / b)
+    (out / "Estela.cns").write_bytes(cns.encode("latin-1"))
     (out / "Estela.air").write_bytes(air.encode("latin-1"))
     (out / "Estela.cmd").write_bytes(cmd.encode("latin-1"))
     shutil.copyfile(HERS / "ikemen/movelist.dat", out / "movelist.dat")
@@ -157,7 +190,7 @@ anim = Estela.air
 sound = Estela.snd
 movelist = movelist.dat
 """, "utf-8", newline="\r\n")
-    print(f"{len(frames)} drawings, {copies} copies, {len(sprites) - len(scale) - 3} effects -> {out}")
+    print(f"{len(frames)} drawings, {copies} copies, {len(sprites) - len(scale) - 4} effects -> {out}")
     print("missing pictures filled in actions:", {a: len(v) for a, v in filled.items()})
 
 
