@@ -326,6 +326,8 @@ pictures. The code is in jaime (its AGENTS.md, "Studio").
   everything in it, then give me `https://jaime.stream/studio/<run>`.
 - When I say "check my marks", read them with `studio-run.py marks`. Act on every mark, notes
   included; ask only about what is unclear. Unmarked means undecided, not rejected.
+- Once I have finished a run, archive what I accepted: `studio-run.py archive <run>`, then commit `r2-manifest.json`. I clear
+  rejected pictures and old sessions myself on https://jaime.stream/studio; it warns me about accepted pictures not archived this way.
 - Save what I accepted and why I rejected the rest in the character's folder or the session file.
 - The studio can't show films or sound yet. Only for those, use a page of `feedback-page.py`'s kind
   on a local server, and say that the link opens only on this computer.

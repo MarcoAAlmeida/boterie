@@ -5,10 +5,13 @@ Usage: python -X utf8 studio/scripts/studio-run.py create <run> <title> <guides 
        python -X utf8 studio/scripts/studio-run.py send <run> <batch folder/model>     sends pictures that are on this computer
        python -X utf8 studio/scripts/studio-run.py token <run> <file>                  writes the rented machine's upload token to a file
        python -X utf8 studio/scripts/studio-run.py marks <run> [out.json]
+       python -X utf8 studio/scripts/studio-run.py archive <run> [zip ...]             puts the accepted pictures in the R2 archive, and tells the studio
 zoom: how many of the fighter's pixels one of the original's pixels is (3.7 unless given).
 pictures: any batches of bulk.py. A concept is a group ("title", "reference", "reference2"); a model is a variant, shown by its
 "label" on every picture. Batches that share a concept name share the group. Run it before the pod: it also checks the names.
 Needs STUDIO_SECRET (in .env, the same as jaime's). STUDIO_URL chooses another site, such as http://127.0.0.1:8788.
+archive: only the accepted pictures that aren't archived yet, as images/studio/<run>/<hash>.zip. A zip given here is one that is already in
+the archive (its SHA-256 is in r2-manifest.json): pictures found in it, byte for byte, aren't stored twice. Commit r2-manifest.json afterwards.
 The token can only add pictures to its run; studio-send.sh uses it on the machine.
 """
 import datetime
@@ -19,10 +22,13 @@ import json
 import os
 import re
 import sys
+import tempfile
 import urllib.error
 import urllib.parse
 import urllib.request
+import zipfile
 from concurrent.futures import ThreadPoolExecutor
+from importlib import import_module
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -45,13 +51,13 @@ def token(scope, run):
     return hmac.new(secret().encode(), f"{scope}:{run}".encode(), hashlib.sha256).hexdigest()
 
 
-def call(method, run, path, scope, body=None, kind="application/json"):
+def call(method, run, path, scope, body=None, kind="application/json", read=json.load):
     for tries in range(4):
         r = urllib.request.Request(f"{URL}/api/studio/runs/{run}{path}", body, method=method,
                                    headers={"Authorization": f"Bearer {token(scope, run)}", "Content-Type": kind, "User-Agent": "studio-run/1"})
         try:
             with urllib.request.urlopen(r, timeout=60) as a:
-                return json.load(a)
+                return read(a)
         except urllib.error.HTTPError as e:
             if e.code < 500 or tries == 3:
                 sys.exit(f"{method} {path}: HTTP {e.code}")
@@ -143,6 +149,40 @@ def pictures(run, title, *batches):
     print(len(groups), "groups,", sum(len(g["variants"]) for g in groups.values()), "variants ->", f"{URL}/studio/{run}")
 
 
+def archive(run, *zips):
+    r2 = import_module("archive-r2")
+    known = {o["sha256"]: key for key, o in r2.load()["objects"].items()}
+    have = {}  # a picture's hash: the archived object it is in
+    for z in zips:
+        key = known.get(r2.sha256(z)) or sys.exit(f"{z} isn't in r2-manifest.json: not archived")
+        with zipfile.ZipFile(z) as f:
+            have |= {hashlib.sha256(f.read(n)).hexdigest(): key for n in f.namelist()}
+    todo = call("GET", run, "/clearing", "manage")["unarchived"]
+    if not todo:
+        return print("every accepted picture is archived already")
+    with ThreadPoolExecutor(8) as pool:
+        data = dict(zip(todo, pool.map(lambda f: call("GET", run, "/files/" + urllib.parse.quote(f), "manage", read=lambda a: a.read()), todo)))
+    where = {f: have.get(hashlib.sha256(d).hexdigest()) for f, d in data.items()}
+    parts, size = [[]], 0
+    for f in sorted(f for f, key in where.items() if not key):
+        if parts[-1] and size + len(data[f]) > 250_000_000:  # wrangler's limit is a little over 300 MB
+            parts.append([])
+            size = 0
+        parts[-1].append(f)
+        size += len(data[f])
+    with tempfile.TemporaryDirectory() as tmp:
+        for part in filter(None, parts):
+            z = Path(tmp) / "pictures.zip"
+            with zipfile.ZipFile(z, "w", zipfile.ZIP_STORED) as out:
+                for f in part:  # fixed dates: the same pictures always give the same file
+                    out.writestr(zipfile.ZipInfo(f, (1980, 1, 1, 0, 0, 0)), data[f])
+            key = f"images/studio/{run}/{r2.sha256(z)[:16]}.zip"
+            print(r2.archive(key, z))
+            where |= dict.fromkeys(part, key)
+    call("PUT", run, "/archived", "manage", json.dumps({"files": todo, "keys": sorted(set(where.values()))}).encode())
+    print(len(todo), "accepted pictures are in the archive:", ", ".join(sorted(set(where.values()))))
+
+
 def main():
     what, run, *rest = sys.argv[1:]
     if what == "create":
@@ -154,6 +194,8 @@ def main():
         send(run, [(f"tries/{f.parent.name.removeprefix('frame-')}/{folder.name}-{f.name}", f.read_bytes()) for f in sorted(folder.glob("*/*.png"))])
     elif what == "token":
         Path(rest[0]).write_text(token("add", run), "utf-8")
+    elif what == "archive":
+        archive(run, *rest)
     elif what == "marks":
         r = call("GET", run, "", "manage")
         if rest:
