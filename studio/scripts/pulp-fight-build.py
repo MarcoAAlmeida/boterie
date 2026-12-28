@@ -16,7 +16,7 @@ SHA = "9338eaeb68599ceb13b0867819a091ea3f92eba58077e800b4540b7a1f9c3731"
 CAST = [("Dalva", "Dalva.def", "kfm"), ("King", "King.def", "KOFXI_South_Beach_Stage"), ("Chun_Li", "Chun_Li.def", "chunlistage"),
         ("cammy", "cammy.def", "MikonosIsland_Zoom"), ("sakura", "sakura.def", "Sakura's_House1.1"), ("DivinePoison", "DivinePoison.def", "STREET_BRAWL"),
         ("yuri", "yuri.def", "aof2yuri"), ("DivineMai", "DivineMai.def", "FFSP_Mai_Stage_Wide"), ("DivineEliza", "DivineEliza.def", "birthday-wide-cps"),
-        ("DivineBlair", "DivineBlair.def", "sfex-sky"), ("G6_Robin", "G6_Robin.def", "Thousand_Sunny"),
+        ("DivineBlair", "DivineBlair.def", "sfex-sky"),
         ("cvsmature", "cvsmature.def", "orochi1"),
         ("ryu", "normalryu.def", "ryusvc"), ("ken", "NormalKen.def", "Ken-SNK"), ("shingouki", "shingouki.def", "YDA_CVS_Gouki")]
 # the full portraits (120 x 140) in the squares, instead of the 25 x 25 ones
