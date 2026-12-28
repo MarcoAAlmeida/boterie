@@ -1,0 +1,25 @@
+<#f0f000>THROWS (close)</>
+
+Deathblow	_F_+^Z
+Backlash	_F_+^C
+
+<#f0f000>SPECIAL MOVES</>
+
+Deathrow (up to 3 times)	_D_DB_B^P
+Despair	_D_DF_F^P
+Metal Massacre	_D_DB_B^K
+Decide	_B_DB_D_DF_F^K
+Ebony Tears	_D_DF_F_DF_D_DB_B^P
+
+<#f0f000>SUPER MOVES</>
+
+Heaven's Gate	_D_DB_B_D_DF^K
+Nocturnal Lights	_D_DF_F_D_DF^P
+
+<#f0f000>SYSTEM</>
+
+Run	_F_F
+Backward Dash	_B_B
+Dodge	^A_+^X
+Roll	_F_+^A_+^X
+Power Charge	(hold)^C_+^Z
