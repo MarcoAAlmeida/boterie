@@ -3,6 +3,8 @@
 Usage: python -X utf8 studio/scripts/king-scene.py watch            two takes of the first clip, 15 s, with King in the background
        python -X utf8 studio/scripts/king-scene.py taunt <watch.mp4>  two takes of the second, 13 s: starts on the last 22 frames of that
            clip and ends on the first 22 of the strong punches (bootleg-film/take/intro/s1.mp4), so all three run on without a cut
+       python -X utf8 studio/scripts/king-scene.py kick             two takes of the last one, 10 s: from the last 22 frames of the punches, a
+           roundhouse splits the bag and sand pours out
 Writes outputs/last-fare/king-scene/<clip>-s<n>.json and in/. Join: film-join.py out.mp4 watch.mp4 taunt.mp4:22 intro/s1.mp4:22
 """
 import json
@@ -71,6 +73,22 @@ non_diegetic_music:
 No music.
 """
 
+KICK = WHO.replace("<Picture 8>", "<Picture 9>") + """<Picture 7> and <Picture 8> are two moments of the signature roundhouse of <Subject 1> in [Shot 2]: <Picture 7> is the middle of the spin, her back to us, the leg already sweeping round; <Picture 8> is the impact. Only the poses are taken from them, one after the other: there is only one of her.
+
+summary:
+[video continuation + reference generation] The end of the training, in three shots: after her last punch <Subject 1> spins into a tremendous roundhouse kick that splits the heavy bag open in <Subject 3>; sand pours out of it, while <Subject 2> looks on from the ring.
+""" + KEEP + STYLE + """Nobody speaks in this scene; all mouths stay closed.
+[Shot 1] It continues from the opening frames, close on the sweating, furious face of <Subject 1>. Until 00:02.000 she breathes out hard, her eyes fix on the bag, and she drops her shoulder to wind up.
+[Shot 2] At 00:02.000, the shot cuts to a low, wide side view of the whole of her, head to boots, and the bag hanging at the right. She does her own signature spinning roundhouse: she steps across and turns her back to the bag, looking over her shoulder; she whips all the way round on her left boot with her right leg sweeping in a wide horizontal arc, as in <Picture 7>; and at 00:03.500 the leg lands at full stretch, straight and horizontal at chest height, body upright and leaning slightly back, both red fists up by her face, exactly as in <Picture 8>. The shiny black boot crashes into the side of the bag. Bold black impact lines flash; the bag folds in the middle round her boot, the leather splits open in a long tear, and a burst of pale yellow sand sprays through the light. She follows the kick through and lands in her guard, both boots firm on the floor. Far in the background <Subject 2> stands by the ring post, small, arms folded, watching.
+[Shot 3] At 00:06.000, the shot cuts to a view from the floor, close to the torn bag, which swings slowly on its chain in the foreground: a steady thin stream of sand runs out of the tear and builds a small heap on the cracked concrete, glowing in the shaft of light. Beyond it <Subject 1> lowers her fists, breathing hard, and looks at the bag with a small, satisfied, closed-mouth smile. The view holds quietly on the running sand until the end. """ + film.BODY + """
+
+overall_soundscape:
+A large empty hall with a long echo. Hard breathing, a boot scraping round on concrete, a whoosh, one enormous crack of leather and a deep thud, sand spraying on the floor, the chain groaning as the bag swings, then the soft, steady hiss of running sand. No voices.
+
+non_diegetic_music:
+No music.
+"""
+
 
 def king():
     """Her portrait from the game, with the blond hair made white"""
@@ -84,9 +102,23 @@ def king():
     face = ((xx - 345) / 88) ** 2 + ((yy - 195) / 122) ** 2 < 1
     ear = ((xx - 462) / 20) ** 2 + ((yy - 200) / 45) ** 2 < 1
     hair = (hsv[..., 0] > 8) & (hsv[..., 0] < 50) & (hsv[..., 1] > 20) & (yy < 275) & ((~face & ~ear) | ((hsv[..., 0] > 26) & (yy < 215)))
+    hair |= (hsv[..., 0] > 16) & (hsv[..., 0] < 50) & (hsv[..., 1] > 95) & (yy < 275) & ((xx < 290) | (xx > 395))
     hsv[hair, 1] *= .08
     hsv[hair, 2] = (hsv[hair, 2] * 1.06).clip(0, 255)
     Image.fromarray(hsv.astype(np.uint8), "HSV").convert("RGB").save(OUT / "in/king.png")
+
+
+
+def own_kick():
+    """Two drawings of her roundhouse in the game (action 240): the spin and the impact"""
+    sff = import_module("ikemen_sff").read(Path("C:/Games/Pulp-Fight/chars/Bootleg/Sprite.sff"), {(240, 2), (240, 3)})
+    for k, name in ((2, "kick-spin"), (3, "kick-impact")):
+        im = sff[240, k][0].convert("RGBA")
+        z = 760 / im.height
+        im = im.resize((round(im.width * z), 760), Image.LANCZOS)
+        flat = Image.new("RGBA", (max(864, im.width + 100), 860), (112, 128, 150, 255))
+        flat.alpha_composite(im, ((flat.width - im.width) // 2, 50))
+        flat.convert("RGB").save(OUT / f"in/{name}.png")
 
 
 def piece(src, name, last):
@@ -103,7 +135,8 @@ def piece(src, name, last):
 
 
 def job(clip, seed, prompt, length, guides):
-    g = film.job("behind", seed, [f"{s}.png" for s in REFS] + ["king.png"])
+    refs = REFS[:-1] + ["kick-spin", "kick-impact"] if clip.startswith("kick") else REFS
+    g = film.job("behind", seed, [f"{s}.png" for s in refs] + ["king.png"])
     g["104"]["inputs"] |= {"prompt": prompt, "length": length}
     last = ["104", 0]
     for i, (name, at) in enumerate(guides):
@@ -127,7 +160,12 @@ if __name__ == "__main__":
         piece(sys.argv[2], "taunt-first.mp4", True)
         piece(PUNCHES, "taunt-last.mp4", False)
         guides = [("taunt-first.mp4", 0), ("taunt-last.mp4", -LAP)]
+    if clip == "kick":
+        own_kick()
+        piece(PUNCHES, "kick-first.mp4", True)
+        guides = [("kick-first.mp4", 0)]
+    prompt, length = {"watch": (WATCH, 362), "taunt": (TAUNT, 311), "kick": (KICK, 243)}[clip]
     for k, seed in enumerate(film.SEEDS, 1):
-        g = job(f"{clip}-s{k}", seed, WATCH if clip == "watch" else TAUNT, 362 if clip == "watch" else 311, guides)
+        g = job(f"{clip}-s{k}", seed, prompt, length, guides)
         (OUT / f"{clip}-s{k}.json").write_text(json.dumps({"prompt": g}, indent=1, ensure_ascii=False), "utf-8", newline="\n")
     print("2 takes ->", OUT)

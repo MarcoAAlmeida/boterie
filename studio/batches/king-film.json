@@ -10,8 +10,14 @@
   }
  },
  "concepts": {
+  "whole-3": {
+   "title": "The whole film, with the roundhouse ending"
+  },
   "whole-2": {
    "title": "The whole film, with King watching"
+  },
+  "kick": {
+   "title": "Clip 4: the roundhouse, and the sand"
   },
   "watch": {
    "title": "Clip 1: King watches from the ring"
