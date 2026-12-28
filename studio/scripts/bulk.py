@@ -126,6 +126,8 @@ def fill(wf_template, cfg, job, ref_name=None, ref2_name=None):
         elif ct == "LoraLoaderModelOnly" and title == "Character LoRA":
             # a character LoRA on top of Lightning (workflow qwen-edit-2511-charlora): "char_lora" + "char_lora_strength"
             inp.update(lora_name=m.get("char_lora", inp["lora_name"]), strength_model=m.get("char_lora_strength", 1.0))
+        elif ct == "ControlNetApplyAdvanced":  # stick figures (workflow sdxl-lora-openpose): 0 turns them off
+            inp["strength"] = m.get("control_strength", inp["strength"])
         elif ct == "IPAdapterAdvanced":
             inp["weight"] = m.get("ipa_weight", inp["weight"])
             inp.update(m.get("ipa", {}))

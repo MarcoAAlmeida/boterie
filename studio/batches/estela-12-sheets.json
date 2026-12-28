@@ -1,0 +1,42 @@
+{
+ "workflow": "studio/workflows/sdxl-lora-openpose.api.json",
+ "same_seeds": true,
+ "steps": 30,
+ "sampler": "dpmpp_2m",
+ "scheduler": "karras",
+ "name": "last-fare/estela-12-sheets",
+ "batches_per_cell": 2,
+ "batch_size": 4,
+ "width": 1344,
+ "height": 768,
+ "seed_base": 20261230,
+ "prefix": "a tasteful, fully clothed, family-friendly illustration, ",
+ "rows_by_model": true,
+ "note": "Same prompt and seeds, with and without the stick figures. Same number = same seed. Nothing was filtered out.",
+ "negative": "nsfw, nudity, naked, cleavage, large breasts, lingerie, suggestive, gore, blood, anime, manga, cartoon, cel shading, chibi, 3d render, photograph, text, watermark, signature, logo, blurry, deformed, bad hands, young, man, hat, gloves, bag",
+ "models": {
+  "words": {
+   "ckpt": "sd_xl_base_1.0.safetensors",
+   "cfg": 7.0,
+   "lora": "Pulp_Cover_Art.safetensors",
+   "lora_strength": 0.8,
+   "control_strength": 0.0,
+   "label": "Words only, LoRA 0.80"
+  },
+  "sticks": {
+   "ckpt": "sd_xl_base_1.0.safetensors",
+   "cfg": 7.0,
+   "lora": "Pulp_Cover_Art.safetensors",
+   "lora_strength": 0.8,
+   "control_strength": 1.0,
+   "label": "Stick figures, LoRA 0.80"
+  }
+ },
+ "concepts": {
+  "one-outfit": {
+   "title": "One outfit",
+   "reference": "studio/characters/estela/layout-1.png",
+   "text": "character sheet, multiple views of the same woman, front view, side view, back view, large close-up of her face. Severe, elegant blonde woman of fifty-five, lined face, short 1950s hair, silver temples, star earrings. Petrol-blue dress, high collar, split skirt, wide black belt, black ankle boots. Painted pulp magazine illustration, visible brushstrokes, plain grey background"
+  }
+ }
+}
