@@ -96,7 +96,7 @@ non_diegetic_music:
 No music.
 """
 
-a, b = KICK.index("[Shot 2]"), KICK.index("[Shot 3]")
+a = KICK.index("\n[Shot 2]") + 1
 KICK2 = (KICK[:a] + """[Shot 2] At 00:02.000, the shot cuts to a low, wide side view of the whole of her, head to boots, and the bag hanging at the right. She does her own signature spinning roundhouse: she turns her back to us and to the bag, as in <Picture 7>, and whips on round until the front of her body is turned to us; at 00:03.500 the leg lands at full stretch, straight and horizontal at chest height, exactly as in <Picture 8>. At the impact her body is sound and natural: the open lapels, the buttons, the chest and the belt buckle are all on the front of her torso, which is turned to us and towards the bag, the same way as her face; her back is hidden from us, straight and smooth; shoulders, waist and hips face one way, without any twist. The shiny black boot crashes into the side of the bag. Bold black impact lines flash; the bag folds in the middle round her boot, the leather splits open in a long tear, and a burst of pale yellow sand sprays through the light. At 00:05.000 she draws the leg back and lands in her guard, facing the bag, both boots firm on the floor, sand pouring from the tear, and holds her guard until the end. Far in the background <Subject 2> stands by the ring post, small, arms folded, watching. """ + KICK[KICK.index(film.BODY):]).replace("in three shots", "in two shots").replace(", then the soft, steady hiss of running sand", ", the hiss of running sand")
 
 PUNCHLINE = "O saco não soca de volta."
