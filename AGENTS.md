@@ -166,7 +166,7 @@ Each session follows these steps. Say which step we're on.
    load the workflow from `studio/workflows/` into the page
    (`app.loadApiJson`), queue it, follow `/history`, and download results
    from `/view` into `studio/outputs/<session>/`. Show me the
-   results on a feedback page (section 8, "Review pages") and
+   results on the studio page (section 8, "Review pages") and
    explain what changed between runs. I can watch or take over at the
    ComfyUI link at any time. Ask before each new batch.
 5. Harvest. Before the pod goes away: download the kept images and the
@@ -213,7 +213,7 @@ studio/
   models.md                 checkpoint names, sources, URLs, sizes
   scripts/fetch-models.sh   bootstrap downloads (runs on the pod)
   scripts/archive-r2.py     archives weights, datasets and picks in R2 (runs locally)
-  scripts/feedback-page.py  the accept/reject review page (section 8)
+  scripts/feedback-page.py  local review page, only for what the studio page can't show (section 8)
   scripts/studio-run.py     puts a run on jaime.stream/studio and reads Marco's marks back (runs locally)
   scripts/studio-send.sh    sends each picture there as it is drawn (runs on the pod, with a token that can only add)
   r2-manifest.json          what is in the R2 archive: key, size, SHA-256
@@ -312,37 +312,25 @@ Two older objects keep their flat keys, because docs point to them:
 
 ### Review pages
 
-How I review images, films or sprites, every time there is something to pick (Marco, 2026-12-26):
+Everything I review goes on https://jaime.stream/studio (Marco, 2026-12-27): fighters' frames, portraits,
+faces, costumes, covers, scenes. It is private to me, opens on any device, and marks save by
+themselves, so there is no "Copy all". Never give me a localhost link, a folder or a file path for
+pictures. The code is in jaime (its AGENTS.md, "Studio").
 
-1. Build the page: `python -X utf8 studio/scripts/feedback-page.py
-   studio/outputs/<project>/<name>.html <batch.json>...`. Every image has a code, Accept and
-   Reject buttons and a feedback field; every row and the page have one too. "Copy all" copies
-   the lot.
-2. One page per round, with everything in it, and a new file name each round (marks are kept in
-   the browser by page name). For redrawn poses, put `"show_reference": true` in the batch, so
-   the original is beside the tries.
-   Moves must also be shown moving: the original's full move, its same frames, and every try, in
-   step, with a speed control. The original's own sprites must also be there as stills, in the
-   same layout as the tries (not my recoloured guide), so a wrong pose can be spotted frame by
-   frame and marked with the frame buttons. The page does it when the guide has a `.anim.json` beside it
-   (written by the guide script, see `mature-guides.py`).
-3. Look at the images yourself first and test the page in a browser. Then serve it from a local
-   server (`python -m http.server 8765 --bind 127.0.0.1 --directory studio/outputs/<project>`)
-   and give me the `http://localhost:8765/...` link. Never a folder or a file path.
-4. I mark, press "Copy all" and paste it into the chat. Act on every line, notes included; ask
-   only about lines that are unclear. Unmarked means undecided, not rejected.
-5. Save what I accepted and why I rejected the rest in the character's folder or the session file.
+- Any pictures: `studio-run.py pictures <run> "<title>" <batch.json>...`, then
+  `studio-run.py send <run> <batch>/<model>` for each model. A concept is a group; give it a "title"
+  that says where the picture will be used, and a "reference" if there is something to compare with.
+- A fighter's frames: `studio-run.py create`, see below. Every move plays beside the originals, in
+  step; each drawing's tries are accepted or rejected, with notes.
+- Look at the pictures yourself first and leave out the plainly broken ones. One run per round, with
+  everything in it, then give me `https://jaime.stream/studio/<run>`.
+- When I say "check my marks", read them with `studio-run.py marks`. Act on every mark, notes
+  included; ask only about what is unclear. Unmarked means undecided, not rejected.
+- Save what I accepted and why I rejected the rest in the character's folder or the session file.
+- The studio can't show films or sound yet. Only for those, use a page of `feedback-page.py`'s kind
+  on a local server, and say that the link opens only on this computer.
 
-A page that needs more than still images (moving sprites, side-by-side play) gets its own script,
-with the same buttons, notes and "Copy all".
-
-### The studio page (a fighter's frames)
-
-When the drawings are frames of a fighter's moves, use https://jaime.stream/studio instead of a
-local page. It is private to me. Every move plays beside the originals, in step; each drawing's
-tries are accepted or rejected, with notes. Marks save by themselves, so there is no "Copy all".
-For anything else (faces, costumes, films) use the local pages above. The code is in jaime
-(its AGENTS.md, "Studio").
+### A fighter's frames on the studio page
 
 One batch of drawings is a run, with a name such as `<character>-full`. It needs:
 
@@ -381,7 +369,9 @@ Rules:
 
 Count every drawing first with `studio/scripts/fighter-poses.py` and commit the list
 (`characters/<name>/ikemen/poses.md`). King's list was chosen by hand and missed 235 of 490
-drawings. Tell me the full number before the first GPU run.
+drawings; Bootleg Dalva's left out 7 that nothing in the code seems to start. The script now counts those
+too ("unclear"): draw them. Tell me the full number before the first GPU run. Before building, look at
+every sprite that wasn't replaced; `bootleg-build.py` stops while an old drawing can still show.
 
 ## 9. The rest of this repo
 
