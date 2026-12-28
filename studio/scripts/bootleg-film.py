@@ -3,7 +3,7 @@
 Usage: python -X utf8 studio/scripts/bootleg-film.py <marks.json>     marks of the studio run bootleg-gym (studio-run.py marks)
 Writes outputs/last-fare/bootleg-film/in/*.png and one ComfyUI job per take, outputs/last-fare/bootleg-film/<plan>-s<n>.json.
 Two camera plans (Marco: less obvious angles, follow her punches from behind, circle round her): "behind" starts over her shoulder,
-"gloves" starts on the opening still, pinned to frame 0. The other pictures are references. Sizes: 864x480, 362 frames at 24 fps (17k+5).
+"cuts" is six shots (above, below, her straining face) and starts on the opening still, pinned to frame 0. The other pictures are references. Sizes: 864x480, 362 frames at 24 fps (17k+5).
 """
 import json
 import sys
@@ -33,8 +33,7 @@ retention_analysis:
 """
 STYLE = """
 detailed_description:
-The whole video is a hand-inked 1950s pulp crime comic in motion: bold black outlines of varying weight, flat blue-grey and pale yellow colours, deep solid black shadows, a little print grain. It is fluid traditional animation, one unbroken shot with no cuts, no text and no other people. The camera is a character in the scene: it never stands still in front of her, it prowls round her in one full circle, always moving the same way, counter-clockwise, close to her body.
-"""
+The whole video is a hand-inked 1950s pulp crime comic in motion: bold black outlines of varying weight, flat blue-grey and pale yellow colours, deep solid black shadows, a little print grain. It is fluid traditional animation, with no text and no other people. """
 SOUND = """
 overall_soundscape:
 A large empty hall with a long echo. Leather creaks as the gloves are pulled tight. Dull, heavy thuds as each punch lands, sharp breaths out with each strike, boots scraping and stepping on concrete, the chain rattling as the bag swings, two deep impacts for the kicks, then her slow breathing and the chain creaking to rest.
@@ -48,25 +47,32 @@ PLANS = {
     "behind": (False, """
 summary:
 [reference generation] One continuous 15-second shot in the inked comic style of <Subject 3>: the camera starts behind the shoulder of <Subject 1> as she trains alone in <Subject 2>, follows her punches from behind into the heavy bag, and circles all the way round her through her kicks, back to where it began.
-""", """[Shot 1] The scene opens directly behind <Subject 1>, close over her right shoulder and a little below it. The back of her head fills the left of the frame: black waves, the knot of the mask, the turned-up collar of the leather jacket. Beyond her, in a shaft of pale yellow light in <Subject 2>, hangs the heavy bag. Until 00:02.500 she raises her oxblood-red gloves into view and pulls one tight; her shoulders rise and settle.
+""", """It is one unbroken shot with no cuts: the camera prowls round her in one full circle, always moving the same way, counter-clockwise, close to her body.
+[Shot 1] The scene opens directly behind <Subject 1>, close over her right shoulder and a little below it. The back of her head fills the left of the frame: black waves, the knot of the mask, the turned-up collar of the leather jacket. Beyond her, in a shaft of pale yellow light in <Subject 2>, hangs the heavy bag. Until 00:02.500 she raises her oxblood-red gloves into view and pulls one tight; her shoulders rise and settle.
 From 00:02.500 to 00:07.000 she punches, and the camera follows each punch from behind, travelling forward along her arm with it: jab, the red glove shoots away from us and lands on the leather, the bag jolts; jab again; then a hard cross, her back and shoulders twisting, the jacket creasing, dust bursting off the bag towards the light. Between punches the camera sinks to hip height and slides to the left behind her back, the ring and tall windows sweeping past.
-From 00:07.000 to 00:10.000 the camera comes round her left side, low, looking up at her profile against the broken skylights, as she throws a hook and an uppercut; then it passes behind the swinging bag, which wipes the frame black for an instant, and finds her masked face beyond it, eyes fixed.
+From 00:07.000 to 00:10.000 the camera comes round her left side, low, looking up at her profile against the broken skylights, as she throws a hook; then it passes behind the swinging bag, which wipes the frame black for an instant, and pushes in on her masked face: teeth clenched, brow tight, a drop of sweat on her cheek, a hard breath out as she strikes.
 From 00:10.000 to 00:13.000 the camera drops almost to the floor and keeps circling to her right side. She pivots on her left boot and drives a high side kick over the camera into the bag, her leg fully extended as in <Picture 9>, the shiny boot large in the foreground; the bag flies away on its chain.
-From 00:13.000 to the end the camera rises and closes the circle behind her again. She lands, back in her guard, breathing, and turns her head over her shoulder towards us with a small, confident half smile, the bag still swinging beyond her. """ + BODY),
-    "gloves": (True, """
+From 00:13.000 to the end the camera rises high above her, looking down at her long shadow in the pool of light, and closes the circle behind her. She lands, back in her guard, breathing, and turns her head over her shoulder towards us with a small, confident half smile, the bag still swinging beyond her. """ + BODY),
+    "cuts": (True, """
 summary:
-[keyframe completion + reference generation] One continuous 15-second shot in the inked comic style of <Subject 3>, starting on <Picture 1>: <Subject 1> tightens her gloves in <Subject 2>, the camera slips round behind her back, follows her punches from behind into the heavy bag, and finishes the full circle through her kicks.
-""", """[Shot 1] The shot begins from <Picture 1>. <Subject 1> stands beside the heavy bag in <Subject 2>, eyes down, pulling her oxblood-red gloves tight. At once the camera moves in and sweeps round her side, low and close, and by 00:03.000 it is behind her, over her right shoulder: the knot of the mask, the black waves of her hair and the back of the belted leather jacket in the foreground, the bag beyond her in a shaft of pale yellow light.
-From 00:03.000 to 00:08.000 she punches, and the camera follows each punch from behind, travelling forward along her arm with it: jab, the red glove shoots away from us and lands on the leather, the bag jolts; jab again; then a hard cross and a hook, her back and shoulders twisting, the jacket creasing, dust bursting off the bag. Between punches the camera sinks to hip height and keeps sliding round behind her back, the ring and tall windows sweeping past.
-From 00:08.000 to 00:12.500 the camera comes round her far side, almost at floor level, looking up at her against the broken skylights. She pivots on her left boot and drives a high side kick over the camera into the bag, her leg fully extended as in <Picture 9>, the shiny boot large in the foreground; the bag flies away on its chain; she turns with it and lands a second, spinning kick.
-From 00:12.500 to the end the camera passes behind the swinging bag, which wipes the frame black for an instant, and closes the circle on her masked face: back in her guard, breathing, looking straight past us with a small, confident half smile. """ + BODY),
+[keyframe completion + reference generation] A 15-second training sequence in six shots in the inked comic style of <Subject 3>, starting on <Picture 1>: <Subject 1> tightens her gloves and works the heavy bag in <Subject 2>, seen from behind, from above, from below and in a close-up of her straining face, ending on a high kick.
+""", """Six shots with hard cuts on the impacts, like the panels of a comic page; every shot has a bold, unusual angle and a moving camera that keeps circling her in the same direction.
+[Shot 1] The shot begins from <Picture 1>. <Subject 1> stands beside the heavy bag in <Subject 2>, eyes down, pulling her oxblood-red gloves tight. The camera slides quickly round her side towards her back.
+[Shot 2] At 00:02.500, the shot cuts to directly behind her, close over her right shoulder: the knot of the mask, the black waves of her hair and the collar of the leather jacket in the foreground, the bag beyond her in a shaft of pale yellow light. She punches, and the camera follows each punch from behind, travelling forward along her arm: jab, jab, a hard cross. The glove lands on the leather, the bag jolts, dust bursts off it.
+[Shot 3] At 00:06.000, the shot cuts to a view from high above, looking straight down from the steel beam past the chain: <Subject 1> and the bag in a round pool of light on the cracked floor, her long black shadow turning with her as she circles the bag and hooks it from the side. The camera turns slowly overhead.
+[Shot 4] At 00:08.500, the shot cuts to an extreme close-up of her masked face, filling the frame, three-quarter view: teeth clenched, brow tight, eyes burning through the almond eyeholes, sweat on her cheek, a lock of black hair falling loose. Her face jolts with the effort of each blow and she breathes out hard; the red glove flashes past the camera.
+[Shot 5] At 00:10.500, the shot cuts to a view from floor level, looking steeply up at her against the broken skylights. She pivots on her left boot and drives a high side kick over the camera into the bag, her leg fully extended as in <Picture 9>, the shiny boot large in the foreground; the bag flies away on its chain, dust pouring through the light.
+[Shot 6] At 00:13.000, the shot cuts to behind her at three quarters, at hip height. She lowers her leg with control and settles into her guard, breathing, the bag still swinging beyond her. She turns her head over her shoulder towards us with a small, confident half smile as the camera comes to rest. """ + BODY),
 }
-TAKES = [("behind", SEEDS[0]), ("behind", SEEDS[1]), ("gloves", SEEDS[0]), ("gloves", SEEDS[1])]
+TAKES = [("behind", SEEDS[0]), ("behind", SEEDS[1]), ("cuts", SEEDS[0]), ("cuts", SEEDS[1])]
 
 
 def prompt(plan):
     pinned, summary, shot = PLANS[plan]
     subjects, keep = SUBJECTS, KEEP
+    if plan == "cuts":
+        subjects = subjects.replace("near the end of [Shot 1]", "in [Shot 5]")
+        keep = keep.replace("(appears in [Shot 1])", "(appears in [Shot 1], [Shot 2], [Shot 3], [Shot 4], [Shot 5], [Shot 6])").replace("([Shot 1] kick)", "([Shot 5] kick)")
     if pinned:
         subjects += "<Picture 1> is the first frame of [Shot 1].\n"
         keep += "<Picture 1> ([Shot 1] first frame): fully_preserved - composition, light and drawing.\n"
