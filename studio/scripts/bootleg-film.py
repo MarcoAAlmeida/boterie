@@ -63,20 +63,32 @@ summary:
 [Shot 4] At 00:08.500, the shot cuts to an extreme close-up of her masked face, filling the frame, three-quarter view: teeth clenched, brow tight, eyes burning through the almond eyeholes, sweat on her cheek, a lock of black hair falling loose. Her face jolts with the effort of each blow and she breathes out hard; the red glove flashes past the camera.
 [Shot 5] At 00:10.500, the shot cuts to a view from floor level, looking steeply up at her against the broken skylights. She pivots on her left boot and drives a high side kick over the camera into the bag, her leg fully extended as in <Picture 9>, the shiny boot large in the foreground; the bag flies away on its chain, dust pouring through the light.
 [Shot 6] At 00:13.000, the shot cuts to behind her at three quarters, at hip height. She lowers her leg with control and settles into her guard, breathing, the bag still swinging beyond her. She turns her head over her shoulder towards us with a small, confident half smile as the camera comes to rest. """ + BODY),
+    "intro": (False, """
+summary:
+[reference generation] A 10-second introduction in the inked comic style of <Subject 3>, one unbroken shot: from close behind the head of <Subject 1>, the camera follows a run of brutally strong punches into the heavy bag in <Subject 2>, then swings round to her face, sweat pouring from her brow.
+""", """It is one unbroken shot with no cuts; the camera is handheld-close and shakes with every impact.
+[Shot 1] The scene opens close behind the head of <Subject 1>, in <Subject 2>: the knot of the mask, the damp black waves of her hair and the shoulders of the leather jacket fill the foreground, the heavy bag waits beyond her in a shaft of pale yellow light. Until 00:01.500 she rolls her shoulders, lifts her fists and sinks her weight into her legs. Her gloves are her own thin, fitted oxblood-red leather gloves, with separate fingers and visible knuckles, never boxing gloves.
+From 00:01.500 to 00:05.500 she hits with her full weight, and every punch is a heavy, violent blow: her back foot drives off the floor, hips and shoulders whip round, and the fist sinks deep into the leather. A right cross folds the bag in the middle and throws it back on its chain; a left hook stops it dead and bends it sideways; another cross, harder, bursts a seam and sand sprays into the light. The camera follows each punch from behind along her arm and jolts at the impact; thick black impact lines flash round the fist, dust jumps off the bag, drops of sweat fly from her hair.
+From 00:05.500 to 00:08.500 the camera swings fast round her left side without stopping, past her shoulder and along her arm, and pushes in to a close-up of her masked face while she keeps punching: teeth clenched, nostrils wide, brow deeply furrowed above the mask. Sweat runs from her brow and hairline in big, shining inked drops, down over the black mask and along her cheek and jaw; at each blow her head snaps and the drops are flung off into the yellow light.
+From 00:08.500 to the end she lands one last enormous right, the hardest of all: the red glove crosses the picture, the chain cracks and the bag flies out of the frame. She holds the punch, breathing hard, one drop of sweat falling from her brow past her burning eyes. The camera comes to rest on her face. """ + BODY),
 }
-TAKES = [("behind", SEEDS[0]), ("behind", SEEDS[1]), ("cuts", SEEDS[0]), ("cuts", SEEDS[1])]
+FRAMES_OF = {"intro": 243}  # 10 s; the others FRAMES
+TAKES = [("behind", SEEDS[0]), ("behind", SEEDS[1]), ("cuts", SEEDS[0]), ("cuts", SEEDS[1]), ("intro", SEEDS[0]), ("intro", SEEDS[1])]
 
 
 def prompt(plan):
     pinned, summary, shot = PLANS[plan]
     subjects, keep = SUBJECTS, KEEP
+    if plan == "intro":  # no kick in it
+        subjects = "\n".join(x for x in subjects.split("\n") if "<Picture 9>" not in x)
+        keep = "\n".join(x for x in keep.split("\n") if "<Picture 9>" not in x)
     if plan == "cuts":
         subjects = subjects.replace("near the end of [Shot 1]", "in [Shot 5]")
         keep = keep.replace("(appears in [Shot 1])", "(appears in [Shot 1], [Shot 2], [Shot 3], [Shot 4], [Shot 5], [Shot 6])").replace("([Shot 1] kick)", "([Shot 5] kick)")
     if pinned:
         subjects += "<Picture 1> is the first frame of [Shot 1].\n"
         keep += "<Picture 1> ([Shot 1] first frame): fully_preserved - composition, light and drawing.\n"
-    return subjects + summary + keep + STYLE + shot.strip() + "\n" + SOUND
+    return subjects + summary + keep + STYLE + shot.strip() + "\n" + (SOUND.replace("Leather creaks as the gloves are pulled tight. Dull, heavy thuds as each punch lands, sharp breaths out with each strike", "Deep, crushing thuds as each punch lands, fierce breaths out with each strike").replace("two deep impacts for the kicks, then", "one last huge impact, then") if plan == "intro" else SOUND)
 
 
 def load(marks):
@@ -100,7 +112,7 @@ def job(plan, seed, names):
         "24": {"class_type": "VAELoader", "inputs": {"vae_name": "minimax_h3_audio_vae_fp32.safetensors"}},
         **{f"L{i}": {"class_type": "LoadImage", "inputs": {"image": n}} for i, n in enumerate(names)},
         "104": {"class_type": "MiniMaxH3ReferenceToVideo", "inputs": {"clip": ["13", 0], "vae": ["11", 0], "audio_vae": ["24", 0], "prompt": prompt(plan),
-                "width": W, "height": H, "length": FRAMES, "ref_image_size": "match", **ref}},
+                "width": W, "height": H, "length": FRAMES_OF.get(plan, FRAMES), "ref_image_size": "match", **ref}},
         **(pin if PLANS[plan][0] else {}),
         "16": {"class_type": "BasicGuider", "inputs": {"model": ["6", 0], "conditioning": ["G0" if PLANS[plan][0] else "104", 0]}},
         "15": {"class_type": "RandomNoise", "inputs": {"noise_seed": seed}},
@@ -129,5 +141,5 @@ if __name__ == "__main__":
         names.append(f"gym-{i}-{group}.png")
         im.save(OUT / "in" / names[-1])
     for plan, seed in TAKES:
-        (OUT / f"{plan}-s{SEEDS.index(seed) + 1}.json").write_text(json.dumps(job(plan, seed, names), indent=1), "utf-8", newline="\n")
+        (OUT / f"{plan}-s{SEEDS.index(seed) + 1}.json").write_text(json.dumps(job(plan, seed, names[:8] if plan == "intro" else names), indent=1), "utf-8", newline="\n")
     print(len(names), "references,", len(TAKES), "takes ->", OUT)
