@@ -7,6 +7,8 @@ Usage: python -X utf8 studio/scripts/king-scene.py watch            two takes of
            roundhouse splits the bag and sand pours out
        python -X utf8 studio/scripts/king-scene.py last             two takes of the punchline, 10 s: from the last 22 frames of the kick; King's voice
            is the one of the taunt, given as a reference sound
+       python -X utf8 studio/scripts/king-scene.py kick2 react      remakes, 7 s each: the roundhouse with a sound body (the game's own drawing 240,3
+           has the chest on her back, so the impact pose is gym-8), and Dalva's contained answer, going on from King's line
        python -X utf8 studio/scripts/king-scene.py mix              no GPU: the punchline cut from both takes, as take/last/mix.mp4
        python -X utf8 studio/scripts/king-scene.py left             no GPU: taunt take 1 with King's hair at the left border only, as take/taunt/s1-left.mp4
 Writes outputs/last-fare/king-scene/<clip>-s<n>.json and in/. Join: film-join.py out.mp4 watch.mp4 taunt.mp4:22 intro/s1.mp4:22
@@ -94,6 +96,9 @@ non_diegetic_music:
 No music.
 """
 
+a, b = KICK.index("[Shot 2]"), KICK.index("[Shot 3]")
+KICK2 = (KICK[:a] + """[Shot 2] At 00:02.000, the shot cuts to a low, wide side view of the whole of her, head to boots, and the bag hanging at the right. She does her own signature spinning roundhouse: she turns her back to us and to the bag, as in <Picture 7>, and whips on round until the front of her body is turned to us; at 00:03.500 the leg lands at full stretch, straight and horizontal at chest height, exactly as in <Picture 8>. At the impact her body is sound and natural: the open lapels, the buttons, the chest and the belt buckle are all on the front of her torso, which is turned to us and towards the bag, the same way as her face; her back is hidden from us, straight and smooth; shoulders, waist and hips face one way, without any twist. The shiny black boot crashes into the side of the bag. Bold black impact lines flash; the bag folds in the middle round her boot, the leather splits open in a long tear, and a burst of pale yellow sand sprays through the light. At 00:05.000 she draws the leg back and lands in her guard, facing the bag, both boots firm on the floor, sand pouring from the tear, and holds her guard until the end. Far in the background <Subject 2> stands by the ring post, small, arms folded, watching. """ + KICK[KICK.index(film.BODY):]).replace("in three shots", "in two shots").replace(", then the soft, steady hiss of running sand", ", the hiss of running sand")
+
 PUNCHLINE = "O saco não soca de volta."
 LAST = WHO.replace("<Picture 8>", "<Picture 7>") + f"""<Audio 1> is the voice of <Subject 2>: low, husky, amused, speaking Brazilian Portuguese.
 
@@ -106,6 +111,19 @@ summary:
 
 overall_soundscape:
 A large empty hall with a long echo. The soft hiss of the last sand; silence; the voice of <Subject 2>, clear and close; a short pause; then the loud groan of <Subject 1>, a boot stamping on concrete, the creak of leather, and quiet again, with the chain creaking.
+
+non_diegetic_music:
+No music.
+"""
+
+REACT = WHO.replace("<Picture 8>", "<Picture 7>") + """
+summary:
+[video continuation + reference generation] One quiet, continuous shot: <Subject 1> has just been mocked by <Subject 2>, who stands behind her by the ring in <Subject 3>. She answers only with her face: contempt, a little rage held in, then a smirk.
+""" + KEEP + STYLE + """Nobody speaks in this scene; all mouths stay closed from beginning to end.
+[Shot 1] It is one single shot without any cut, going on from the opening frames: <Subject 1> waist up in the foreground, the torn, empty bag beside her, <Subject 2> behind her at the right, leaning on the ring post with folded arms. The view moves in very slowly on the face of <Subject 1>. Her acting is small, dry and controlled, all in the eyes, the jaw and one corner of the mouth. Until 00:02.500 the smile leaves her lips; she does not turn round, she only looks sideways towards <Subject 2> through half-closed eyes, cold and full of contempt. From 00:02.500 to 00:04.500 she holds her rage in: her eyes go back to the front, her jaw tightens, her brows sink, her nostrils widen, and she breathes out slowly through her nose; one red fist comes up to her chest and squeezes until the leather creaks, then opens. From 00:04.500 her brows ease, one eyebrow rises, and one corner of her closed, dark red lips curls slowly into a sly, dangerous smirk. She keeps that smirk, looking straight ahead, still and sure of herself, until the end. She never shouts, never opens her mouth, never throws her head back and never raises her arms. <Subject 2> stays where she is, arms folded, and only lifts an eyebrow. """ + film.BODY.replace("Every punch starts from her hips and feet. ", "") + """
+
+overall_soundscape:
+A large empty hall with a long echo, almost silent. The chain creaks softly; one long, slow breath out through the nose; the creak of a leather glove squeezed tight. No voices.
 
 non_diegetic_music:
 No music.
@@ -155,8 +173,9 @@ def own_kick():
         flat.convert("RGB").save(OUT / f"in/{name}.png")
 
 
-def piece(src, name, last):
+def piece(src, name, last, end=None):
     frames = [f.to_image() for f in av.open(str(src)).decode(video=0)]
+    frames = frames[:end]
     frames = frames[-LAP:] if last else frames[:LAP]
     with av.open(str(OUT / "in" / name), "w") as c:
         v = c.add_stream("libx264", rate=24, options={"crf": "8"})
@@ -169,7 +188,7 @@ def piece(src, name, last):
 
 
 def job(clip, seed, prompt, length, guides):
-    refs = REFS[:-1] + ["kick-spin", "kick-impact"] if clip.startswith("kick") else REFS[:-1] if clip.startswith("last") else REFS
+    refs = REFS[:-1] + ["kick-spin", "gym-8-open-kick" if clip.startswith("kick2") else "kick-impact"] if clip.startswith("kick") else REFS[:-1] if clip.startswith(("last", "react")) else REFS
     g = film.job("behind", seed, [f"{s}.png" for s in refs] + ["king.png"])
     g["104"]["inputs"] |= {"prompt": prompt, "length": length}
     if clip.startswith("last"):
@@ -248,7 +267,7 @@ if __name__ == "__main__":
         piece(sys.argv[2], "taunt-first.mp4", True)
         piece(PUNCHES, "taunt-last.mp4", False)
         guides = [("taunt-first.mp4", 0), ("taunt-last.mp4", -LAP)]
-    if clip == "kick":
+    if clip in ("kick", "kick2"):
         own_kick()
         piece(PUNCHES, "kick-first.mp4", True)
         guides = [("kick-first.mp4", 0)]
@@ -256,8 +275,11 @@ if __name__ == "__main__":
         voice()
         piece(OUT / "take/kick/s1.mp4", "last-first.mp4", True)
         guides = [("last-first.mp4", 0)]
-    prompt, length = {"watch": (WATCH, 362), "taunt": (TAUNT, 311), "kick": (KICK, 243), "last": (LAST, 243)}[clip]
-    for k, seed in enumerate(film.SEEDS, 1):
+    if clip == "react":  # King's line ends at 4.2 s of last/s1, the shot at frame 122
+        piece(OUT / "take/last/s1.mp4", "react-first.mp4", True, 122)
+        guides = [("react-first.mp4", 0)]
+    prompt, length = {"watch": (WATCH, 362), "taunt": (TAUNT, 311), "kick": (KICK, 243), "last": (LAST, 243), "kick2": (KICK2, 175), "react": (REACT, 175)}[clip]
+    for k, seed in enumerate((*film.SEEDS, 303) if clip == "kick2" else film.SEEDS, 1):
         g = job(f"{clip}-s{k}", seed, prompt, length, guides)
         (OUT / f"{clip}-s{k}.json").write_text(json.dumps({"prompt": g}, indent=1, ensure_ascii=False), "utf-8", newline="\n")
-    print("2 takes ->", OUT)
+    print(k, "takes ->", OUT)
