@@ -1,0 +1,34 @@
+{
+ "workflow": "studio/workflows/sdxl-lora-openpose.api.json",
+ "same_seeds": true,
+ "steps": 30,
+ "sampler": "dpmpp_2m",
+ "scheduler": "karras",
+ "name": "last-fare/estela-13-words",
+ "batches_per_cell": 2,
+ "batch_size": 4,
+ "width": 1344,
+ "height": 768,
+ "seed_base": 20261230,
+ "prefix": "a tasteful, fully clothed, family-friendly illustration, ",
+ "rows_by_model": true,
+ "note": "Stick figures and the new words. Nothing was filtered out.",
+ "negative": "nsfw, nudity, naked, cleavage, large breasts, lingerie, suggestive, gore, blood, anime, manga, cartoon, cel shading, chibi, 3d render, photograph, text, watermark, signature, logo, blurry, deformed, bad hands, young woman, girl, smooth skin, hair bun, man, hat, gloves, bag",
+ "models": {
+  "words": {
+   "ckpt": "sd_xl_base_1.0.safetensors",
+   "cfg": 7.0,
+   "lora": "Pulp_Cover_Art.safetensors",
+   "lora_strength": 0.8,
+   "control_strength": 1.0,
+   "label": "Words only"
+  }
+ },
+ "concepts": {
+  "sheets": {
+   "title": "Sheets",
+   "reference": "studio/characters/estela/layout-2.png",
+   "text": "character sheet, multiple views of the same woman, front view, side profile view, back view, large close-up of her face. Stately blonde lady of fifty-five, hollow cheeks, crow's feet, deep smile lines, hooded eyes, strong jaw, lined neck, short wavy 1950s hair, silver temples, diamond star earrings. Long petrol-blue wool dress, high collar, long sleeves, skirt split at the front, wide black belt, black ankle boots. Painted pulp magazine illustration, visible brushstrokes, plain grey background"
+  }
+ }
+}

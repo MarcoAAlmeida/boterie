@@ -134,3 +134,9 @@ NoobAI downloaded in about 45 s.
 Text to image, Comfy-Org/Krea-2 on Hugging Face (krea-2-community-license). Installed by
 `scripts/fetch-models-hf.sh` (SET=krea2). Workflow: `workflows/krea2-turbo-lora.api.json`, with the settings of
 ComfyUI's template: 8 steps, cfg 1, euler/simple, zeroed negative (so SFW wording must be in the prompt).
+
+## H3 Character Swap LoRA (tested 2026-12-27)
+
+`h3_image_character_swap_v1.safetensors`, 155,110,448 bytes, https://huggingface.co/akatz-ai/MiniMax-H3-Image-Character-Swap-LoRA, models/loras/.
+SHA-256 `68378574bede5ca9d7d69df8bb8f8d9f7860d07ea45b26d9c67a7babf50d330f`. Picture 1 = pose, Picture 2 = character sheet; strength 1.0, 6 steps, CFG 1.
+Workflow `minimax-h3-character-swap`.

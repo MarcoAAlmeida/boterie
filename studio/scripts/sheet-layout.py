@@ -42,8 +42,8 @@ def main():
     big = Image.new("RGB", (SIZE[0] * 3, SIZE[1] * 3))
     d = ImageDraw.Draw(big)
     draw(d, FACE, 275 * 3, 545 * 3, 8.2 * 3, 11 * 3)
-    for pose, x in ((FRONT, 675), (SIDE, 930), (BACK, 1180)):
-        draw(d, pose, x * 3, 158 * 3, 3.3 * 3, 8 * 3)
+    for pose, x in ((FRONT, 690), (SIDE, 940), (BACK, 1180)):
+        draw(d, pose, x * 3, 138 * 3, 3.0 * 3, 8 * 3)
     big.resize(SIZE, Image.LANCZOS).save(sys.argv[1])
 
 

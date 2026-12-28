@@ -1,0 +1,50 @@
+{
+ "name": "last-fare/estela-13-poses",
+ "workflow": "studio/workflows/minimax-h3-character-swap.api.json",
+ "steps": 6,
+ "sampler": "euler",
+ "scheduler": "simple",
+ "batches_per_cell": 3,
+ "batch_size": 1,
+ "width": 1024,
+ "height": 1024,
+ "seed_base": 20261231,
+ "same_seeds": true,
+ "prefix": "",
+ "negative": "",
+ "rows_by_model": true,
+ "note": "Rough test: Mature's pose, and the woman of the sheet Marco accepted.",
+ "models": {
+  "swap": {
+   "ckpt": "-",
+   "cfg": 1.0,
+   "label": "H3 + Character Swap"
+  }
+ },
+ "concepts": {
+  "stance": {
+   "title": "Stance",
+   "reference": "studio/outputs/last-fare/estela-13/pose-0-5.png",
+   "reference2": "studio/outputs/last-fare/estela-12-sheets/sticks/one-outfit/one-outfit_00001_.png",
+   "text": "A tasteful, fully clothed, family-friendly illustration. Replace the woman in <Picture 1> with the woman from the character sheet in <Picture 2>. Keep the exact pose, position, size and direction of <Picture 1>: head, arms, hands, legs and the swing of the skirt. Carry over the face, short blonde hair, earrings, petrol-blue dress, black belt, black shoes and painted style of <Picture 2>. Draw only one figure, on the same plain grey background. She stands on guard, her arms raised in front of her chest."
+  },
+  "kick-1": {
+   "title": "High kick, start",
+   "reference": "studio/outputs/last-fare/estela-13/pose-250-1.png",
+   "reference2": "studio/outputs/last-fare/estela-12-sheets/sticks/one-outfit/one-outfit_00001_.png",
+   "text": "A tasteful, fully clothed, family-friendly illustration. Replace the woman in <Picture 1> with the woman from the character sheet in <Picture 2>. Keep the exact pose, position, size and direction of <Picture 1>: head, arms, hands, legs and the swing of the skirt. Carry over the face, short blonde hair, earrings, petrol-blue dress, black belt, black shoes and painted style of <Picture 2>. Draw only one figure, on the same plain grey background. She stands on one leg, seen from behind, her other knee lifted to the right."
+  },
+  "kick-2": {
+   "title": "High kick, highest point",
+   "reference": "studio/outputs/last-fare/estela-13/pose-250-3.png",
+   "reference2": "studio/outputs/last-fare/estela-12-sheets/sticks/one-outfit/one-outfit_00001_.png",
+   "text": "A tasteful, fully clothed, family-friendly illustration. Replace the woman in <Picture 1> with the woman from the character sheet in <Picture 2>. Keep the exact pose, position, size and direction of <Picture 1>: head, arms, hands, legs and the swing of the skirt. Carry over the face, short blonde hair, earrings, petrol-blue dress, black belt, black shoes and painted style of <Picture 2>. Draw only one figure, on the same plain grey background. Seen from behind, she kicks high to the right with one leg straight."
+  },
+  "kick-3": {
+   "title": "High kick, end",
+   "reference": "studio/outputs/last-fare/estela-13/pose-250-5.png",
+   "reference2": "studio/outputs/last-fare/estela-12-sheets/sticks/one-outfit/one-outfit_00001_.png",
+   "text": "A tasteful, fully clothed, family-friendly illustration. Replace the woman in <Picture 1> with the woman from the character sheet in <Picture 2>. Keep the exact pose, position, size and direction of <Picture 1>: head, arms, hands, legs and the swing of the skirt. Carry over the face, short blonde hair, earrings, petrol-blue dress, black belt, black shoes and painted style of <Picture 2>. Draw only one figure, on the same plain grey background. Seen from behind, she stands on one leg, the other knee bent, the skirt swinging to the right."
+  }
+ }
+}
