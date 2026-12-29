@@ -258,7 +258,12 @@ from gone. Two R2 buckets, two jobs:
 | Bucket | For | How |
 | --- | --- | --- |
 | `boterie-studio` (private) | The studio's archive: LoRA weights, datasets, picked images | `studio/scripts/archive-r2.py` here |
-| `jaime-games-media` (served publicly) | Finished files a game loads | `scripts/media.ts` in jaime-games (its AGENTS.md, "Media in the bucket") |
+| `jaime-games-media` (served publicly) | Finished files a game loads, and films Marco publishes, for a game or not | `scripts/media.ts` in jaime-games (its AGENTS.md, "Media in the bucket"); Pulp Fight's with its own `scripts/pulp.py files push` |
+
+A published film that no game loads goes under `films/<film>/` and is served at
+`https://games.jaime.stream/media/films/<film>/<file>`. Ask Marco before every upload
+to that bucket. Long story films go on Marco's YouTube channel. Pulp Fight's policy for large
+files is in its AGENTS.md, "Large files".
 
 Never put weights, datasets or raw outputs in `jaime-games-media`, and never
 give `boterie-studio` a public address.
