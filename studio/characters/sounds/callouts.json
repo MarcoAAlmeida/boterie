@@ -23,6 +23,9 @@
   {"id": "3200-0", "title": "Phantom Strike", "from": "king", "slots": ["dalva", "bootleg", "king-pt"], "act": {"anims": [3200]}},
   {"id": "1600-0", "title": "Hadouken", "from": "ryu", "slots": ["dalva", "bootleg"], "act": {"anims": [1600], "elem": 3, "own": {"bootleg": [1620], "ryu": [1000]}}},
   {"id": "3400-0", "title": "Shinku Hadoken, first word", "from": "ryu", "slots": ["dalva", "bootleg"], "act": {"anims": [3400], "tick": 3, "own": {"ryu": [3000]}}},
-  {"id": "3400-1", "title": "Shinku Hadoken, second word", "from": "ryu", "slots": ["dalva", "bootleg"], "act": {"anims": [3400], "elem": 7, "own": {"ryu": [3000]}}}
+  {"id": "3400-1", "title": "Shinku Hadoken, second word", "from": "ryu", "slots": ["dalva", "bootleg"], "act": {"anims": [3400], "elem": 7, "own": {"ryu": [3000]}}},
+  {"id": "3450-0", "title": "Ryukoku Hadoken, first words", "from": "ryu", "slots": ["dalva", "bootleg"], "act": {"anims": [3450], "tick": 3, "own": {"ryu": [3000]}}},
+  {"id": "3450-1", "title": "Ryukoku Hadoken, the shout", "from": "ryu", "slots": ["dalva", "bootleg"], "act": {"anims": [3450], "elem": 7, "own": {"ryu": [3000]}}},
+  {"id": "3450-4", "title": "Ryukoku Hadoken, out of breath", "from": "ryu", "slots": ["dalva", "bootleg"], "act": {"anims": [3451], "elem": 8, "own": {"ryu": [3051]}}}
  ]
 }
