@@ -2,13 +2,14 @@
 
 Usage: python -X utf8 studio/scripts/callouts.py setup <game folder>               puts the originals, faces, moves and list on the page; takes stay
        python -X utf8 studio/scripts/callouts.py get                               downloads the takes, whole, to studio/outputs/pulp-fight/callouts/takes
-       python -X utf8 studio/scripts/callouts.py build <game folder> <voice>       fits them to the originals' time and puts them in the fighter's sound file
+       python -X utf8 studio/scripts/callouts.py build <game folder> <voice> [raw] fits them to the originals' time and puts them in the fighter's sound file
 voice: dalva, bootleg or king-pt. The sounds to record are in characters/sounds/callouts.json, each with its "act":
 the animations it goes with ("own": other ones for a voice), and when the game starts the sound: at a drawing ("elem") or a "tick" (0 unless given).
 Needs jaime beside this repo, for research/ikemen/moves.py.
 build: cuts the silence before the voice first, then the silence after it. What still passes the original's length is cut with a short fade, and
 reported. A shorter one is filled with silence. The first build keeps the fighter's file in callouts/original-<fighter>.snd, and every build
 starts from it, so it can be repeated. Lines without a take keep the original's voice. Loudness isn't changed.
+With raw, the takes go in exactly as recorded, longer than the originals.
 STUDIO_URL and STUDIO_SECRET as in studio-run.py.
 """
 import io
@@ -201,7 +202,7 @@ def write_snd(source, new):
     return bytes(out)
 
 
-def build(game, voice):
+def build(game, voice, raw=False):
     fighter = FIGHTERS.get(voice) or sys.exit(f"voice: {', '.join(FIGHTERS)}")
     file, kept = game / "chars" / fighter / "Sound.snd", OUT / f"original-{fighter}.snd"
     if not kept.is_file():
@@ -209,7 +210,7 @@ def build(game, voice):
         kept.write_bytes(file.read_bytes())
     originals, new = sounds.read_snd(kept), {}
     for t in sorted((OUT / "takes" / voice).glob("*.wav"), key=lambda t: key(t.stem)):
-        data, cut = fit(t.read_bytes(), originals[key(t.stem)])
+        data, cut = (t.read_bytes(), 0) if raw else fit(t.read_bytes(), originals[key(t.stem)])
         if data is None:
             print(f"{t.stem}: no voice in it, the original stays")
             continue
@@ -224,8 +225,8 @@ def main():
         get()
     elif len(sys.argv) == 3 and sys.argv[1] == "setup":
         setup(Path(sys.argv[2]))
-    elif len(sys.argv) == 4 and sys.argv[1] == "build":
-        build(Path(sys.argv[2]), sys.argv[3])
+    elif sys.argv[1:2] == ["build"] and (len(sys.argv) == 4 or sys.argv[4:] == ["raw"]):
+        build(Path(sys.argv[2]), sys.argv[3], len(sys.argv) == 5)
     else:
         sys.exit(__doc__)
 
