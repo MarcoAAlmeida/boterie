@@ -4,9 +4,7 @@ Usage: python -X utf8 studio/scripts/ryo-build.py <Ryu's folder> <folder to writ
 Run ryo-gather.py first. --again replaces a folder this script wrote before. Moves, sounds and effects are Ryu's (vanilla); that folder is only read.
 The build stops if one of Ryu's body drawings would be left.
 
-A thrown fighter is shown at the scale in the thrower's animation file, and our fighters' drawings are 3.7 times the usual size. So:
-  - Ryo's thrown animations are there twice: at the usual size for the old fighters, and +20000 at our scale for the fighters in OURS;
-  - when an old fighter throws Ryo, state -4 shrinks him to our scale.
+A thrown fighter is shown at the scale in the thrower's animation file: throw-scale.py has the rule our fighters follow.
 """
 import json
 import re
@@ -24,15 +22,13 @@ import ikemen_sff  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 HIS, GIVEN = ROOT / "studio/characters/ryo", ROOT / "studio/outputs/last-fare/ryo-build"
-estela, pub = import_module("estela-build"), import_module("ikemen-pub")
+estela, pub, throw = import_module("estela-build"), import_module("ikemen-pub"), import_module("throw-scale")
 SHARP, NL = estela.SHARP, "\r\n"
 ALL = 1141  # pictures in Ryu's file, every one looked at: 626 bodies, 23 jokes nothing starts, 489 effects (with the punching bag), 3 portraits
 JOKES = {7688, 7689, 9021, 19030}
-OURS = ("Dalva", "Bootleg Dalva", "Estela Vidal", "Ryo Nakamura")  # fighters with drawings of 3.7 times the usual size
 # sprite: picture, part of it to show (x, y, width), size and ground point in the game (as Estela's)
 PORTRAITS = {(9000, 0): ("face", 190, 30, 660, (100, 100), (0, 0)), (9000, 1): ("bust-calm", 40, 0, 850, (480, 576), (0, 16)),
              (9000, 2): ("bust-win", 0, 0, 1024, (768, 708), (96, 148))}
-one_of = lambda who: "(" + " || ".join(f'{who}name = "{n}"' for n in OURS) + ")"
 
 
 def art(name):
@@ -56,8 +52,8 @@ def super_picture():
 
 
 def animations(text, have, scale, thrown):
-    """His scale on each of his frames; the animations of a thrown opponent are kept, and copied at our scale to +20000."""
-    out, copies, filled = [], [], {}
+    """His scale on each of his frames, except in the animations of a thrown opponent."""
+    out, filled = [], {}
     for part in re.split(r"(?mi)^(?=[ \t]*\[begin action)", text):
         m = re.match(r"(?i)\s*\[begin action\s+(-?\d+)", part)
         action = int(m[1]) if m else None
@@ -78,32 +74,8 @@ def animations(text, have, scale, thrown):
                 size = [float(v or 1) for v in (f[7:9] + ["", ""])[:2]]
                 f[7:9] = [f"{v * (scale[k] if k in scale else .5):.5f}" for v in size]
                 lines[n] = ",".join(f) + r[2] + ("\r" if lines[n].endswith("\r") else "")
-        if action in thrown:
-            out.append(part)
-            copies.append(re.sub(r"(?i)(begin action\s+)\d+", rf"\g<1>{action + 20000}", "\n".join(lines), count=1))
-        else:
-            out.append("\n".join(lines))
-    return "".join(out).rstrip() + NL * 2 + "".join(copies).rstrip() + NL, filled
-
-
-def throws(code):
-    """The thrown animation at the opponent's own scale. Returns the code and the animations' numbers."""
-    used = set()
-
-    def one(m):
-        a = int(m[2])
-        if a // 1000 == 5:  # a falling animation every fighter has
-            return m[0]
-        used.add(a)
-        return f"{m[1]}ifelse({one_of('')}, {a + 20000}, {a})"
-    parts = re.split(r"(?m)(?=^\[)", code)
-    for i, p in enumerate(parts):
-        if re.search(r"(?mi)^type\s*=\s*changeanim2", p):
-            parts[i] = re.sub(r"(?mi)^(value\s*=\s*)(\d+)(?=[ \t]*(?:;.*)?\r?$)", one, p)
-    code = "".join(parts)
-    for a in used:
-        code = re.sub(rf"(?mi)^(trigger\w+\s*=\s*)anim = {a}(?=[ \t]*\r?$)", rf"\g<1>anim = {a} || anim = {a + 20000}", code)
-    return code, used
+        out.append(part if action in thrown else "\n".join(lines))
+    return "".join(out).rstrip() + NL, filled
 
 
 def cut_in(code):
@@ -166,22 +138,18 @@ def main():
     for f in ("ryusystem.st", "ryunormal.st", "ryuspecial.st", "ryusuper.st", "ryuhelper.st", "ryuzss.zss", "inputs.zss"):
         states[f] = text(f"states/{f}")
         if f.endswith(".st"):
-            states[f], used = throws(states[f])
-            thrown |= used
+            thrown |= throw.thrown(states[f])
     states["ryusuper.st"], n = cut_in(states["ryusuper.st"])
     print(n, "super starts show his eyes; thrown animations:", sorted(thrown))
     states["ryuhelper.st"] = states["ryuhelper.st"].replace("ifelse((root, var(1) = 3), 7527, ifelse((root, var(1) = 2), 7526, 7525))", "7525")
     if any(re.search(r"\b752[67]\b", s) for s in states.values()):
         sys.exit("the big pictures of Evil or Master Ryu are still used")
     # -4 runs always, also while another fighter has him
-    states["ryusystem.st"] = estela.once(states["ryusystem.st"], "[Statedef -4]" + NL, "[Statedef -4]" + NL + NL + NL.join((
-        "[State -4, His size when an old fighter throws him]", "type = angledraw", "trigger1 = !ishelper && animplayerno != playerno",
-        *(f'trigger1 = stateowner, name != "{o}"' for o in OURS),
-        f"scale = {scale[0, 0]:.5f}, {scale[0, 0]:.5f}", "ignorehitpause = 1")) + NL)
+    states["ryusystem.st"] = estela.once(states["ryusystem.st"], "[Statedef -4]" + NL, "[Statedef -4]" + NL * 2 + throw.STATE)
     states["ryusystem.st"] = estela.once(states["ryusystem.st"], "Master Ryu...", "Master Ryo...")
     air = text("ryuanim.air")
-    if re.search(r"(?i)begin action (9200|2\d{4})\]", air):
-        sys.exit("9200 or 2xxxx is taken")
+    if re.search(r"(?i)begin action 9200\]", air):
+        sys.exit("9200 is taken")
     air, filled = animations(air, sprites.keys(), scale, thrown)
     air += f"{NL}[Begin Action 9200]{NL}9200,0, 0,0, 44,,,0.25,0.25{NL}"
 
