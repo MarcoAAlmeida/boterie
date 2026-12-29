@@ -43,6 +43,42 @@
       "source": "bootleg-pictures.zip",
       "verified": "2026-12-27"
     },
+    "images/studio/ryo-art-1/9945a7fac237aa92.zip": {
+      "bytes": 38760868,
+      "sha256": "9945a7fac237aa929bd2985d22464957e5b8ea3b72cff6bffea3feaab5616ef7",
+      "source": "pictures.zip",
+      "verified": "2026-12-29"
+    },
+    "images/studio/ryo-art-10/5e79f1d877ab5ca2.zip": {
+      "bytes": 2569238,
+      "sha256": "5e79f1d877ab5ca2cb16d2f4acdcbb9c6d088c608bb719b28dc8ccccdd5c0faf",
+      "source": "pictures.zip",
+      "verified": "2026-12-29"
+    },
+    "images/studio/ryo-art-11/bc30a2a4839bdf16.zip": {
+      "bytes": 5295008,
+      "sha256": "bc30a2a4839bdf16004866452d2d32d739aca3b09e1386e9f122c3d53248aa8a",
+      "source": "pictures.zip",
+      "verified": "2026-12-29"
+    },
+    "images/studio/ryo-art-2/79f8544a3e96143b.zip": {
+      "bytes": 10809715,
+      "sha256": "79f8544a3e96143b3a7737107d842fc1b57f33326836da4b2d267bed45315b1b",
+      "source": "pictures.zip",
+      "verified": "2026-12-29"
+    },
+    "images/studio/ryo-art-3/b45d3da049f71b1e.zip": {
+      "bytes": 20502255,
+      "sha256": "b45d3da049f71b1e8d6a4ff8e6360b949c7d8c942736f80750bcb30ad93c38fb",
+      "source": "pictures.zip",
+      "verified": "2026-12-29"
+    },
+    "images/studio/ryo-art-7/be4ff3d8dc323070.zip": {
+      "bytes": 25366800,
+      "sha256": "be4ff3d8dc3230709962dc3e128a15cdbbe0c2829466c6c3ac6e9392d2b9b484",
+      "source": "pictures.zip",
+      "verified": "2026-12-29"
+    },
     "images/studio/ryo-face-1/a92af10cfc5de528.zip": {
       "bytes": 1606354,
       "sha256": "a92af10cfc5de5286868622c33a92fad07262511c14592344a3a22b56c0fe9d4",
