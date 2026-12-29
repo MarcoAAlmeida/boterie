@@ -1,0 +1,31 @@
+{
+ "name": "last-fare/ryo-4-fight",
+ "note": "Marco: a bit more worn. ryo-3-fight was overdone (rags, stains, sweat like tears) and never shown.",
+ "workflow": "studio/workflows/minimax-h3-image-edit-2img.api.json",
+ "batches_per_cell": 4,
+ "batch_size": 1,
+ "steps": 6,
+ "sampler": "euler",
+ "scheduler": "simple",
+ "same_seeds": false,
+ "prefix": "",
+ "negative": "",
+ "width": 832,
+ "height": 1216,
+ "seed_base": 20261231,
+ "models": {
+  "h3": {
+   "label": "MiniMax H3 from the approved face",
+   "ckpt": "-",
+   "cfg": 1.0
+  }
+ },
+ "concepts": {
+  "fight-worn": {
+   "title": "Ready to fight, worn clothes",
+   "reference": "studio/outputs/last-fare/ryo-2-outfits/h3/fight/fight_00003_.png",
+   "reference2": "studio/characters/ryo/picks-1/face.png",
+   "text": "Repaint the man of <Picture 1>. Keep his exact pose, build, size, position and the same clothes. Change only these things. The clothes are clean but no longer new: soft, washed many times, a little creased, slightly off-white, the black sash a little faded to charcoal. All hems are whole and straight. No holes, no rags, no stains, no dirt, no patches. His hair is a little messier. His skin is dry, with a natural light tan. His face is exactly the face of the man in <Picture 2>, in the same direction as in <Picture 1>: full cheeks, broad cheekbones, calm dark eyes, small short moustache trimmed straight above the lip, ending at the corners of the mouth. About fifty, dignified and calm, mouth closed. Painted like <Picture 2>: a 1950s pulp magazine cover in matte gouache with loose, visible brushstrokes and soft edges. One single man, whole figure with both feet inside the picture, on a plain flat light grey background. No letters, no signature, no frame."
+  }
+ }
+}

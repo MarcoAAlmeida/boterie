@@ -1,0 +1,30 @@
+{
+ "name": "last-fare/ryo-6-sheet",
+ "note": "The fighting sheet, from the accepted fighting picture.",
+ "workflow": "studio/workflows/minimax-h3-image-edit.api.json",
+ "batches_per_cell": 3,
+ "batch_size": 1,
+ "steps": 6,
+ "sampler": "euler",
+ "scheduler": "simple",
+ "same_seeds": false,
+ "prefix": "",
+ "negative": "",
+ "width": 1792,
+ "height": 1024,
+ "seed_base": 20270102,
+ "models": {
+  "h3": {
+   "label": "MiniMax H3 from the approved face",
+   "ckpt": "-",
+   "cfg": 1.0
+  }
+ },
+ "concepts": {
+  "fight-sheet": {
+   "title": "Fighting sheet: face, front, side, back",
+   "reference": "studio/characters/ryo/picks-3/fight.png",
+   "text": "Character sheet of the man of <Picture 1>, four separate figures side by side in one row. First, on the left: a large close-up of his head and shoulders, turned three-quarters to the right. Second: his whole body from the front, standing straight, arms a little away from his sides, hands open. Third: his whole body in exact profile, facing right. Fourth: his whole body seen from behind, his back to us and his face not visible, with the towel's knot and its two long ends hanging down his back, and the sash plain at the back without a knot. The three whole figures have the same height, with their feet on the same line and fully inside the picture. In every figure he is the same man in the same clothes: a white cotton towel band round his forehead knotted at the back with two long ends hanging, messy black hair, small black moustache, white sleeveless undershirt whose hem falls below a knotted black sash with two hanging ends, wide worn ivory linen trousers with a small cuff just above the ankle, white cotton wraps on both wrists and the backs of the hands, bare feet. Same painted style as <Picture 1>. Plain flat light grey background. No letters, no labels, no lines, no frame."
+  }
+ }
+}

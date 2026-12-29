@@ -43,6 +43,84 @@
       "source": "bootleg-pictures.zip",
       "verified": "2026-12-27"
     },
+    "images/studio/ryo-art-1/9945a7fac237aa92.zip": {
+      "bytes": 38760868,
+      "sha256": "9945a7fac237aa929bd2985d22464957e5b8ea3b72cff6bffea3feaab5616ef7",
+      "source": "pictures.zip",
+      "verified": "2026-12-29"
+    },
+    "images/studio/ryo-art-10/5e79f1d877ab5ca2.zip": {
+      "bytes": 2569238,
+      "sha256": "5e79f1d877ab5ca2cb16d2f4acdcbb9c6d088c608bb719b28dc8ccccdd5c0faf",
+      "source": "pictures.zip",
+      "verified": "2026-12-29"
+    },
+    "images/studio/ryo-art-11/bc30a2a4839bdf16.zip": {
+      "bytes": 5295008,
+      "sha256": "bc30a2a4839bdf16004866452d2d32d739aca3b09e1386e9f122c3d53248aa8a",
+      "source": "pictures.zip",
+      "verified": "2026-12-29"
+    },
+    "images/studio/ryo-art-2/79f8544a3e96143b.zip": {
+      "bytes": 10809715,
+      "sha256": "79f8544a3e96143b3a7737107d842fc1b57f33326836da4b2d267bed45315b1b",
+      "source": "pictures.zip",
+      "verified": "2026-12-29"
+    },
+    "images/studio/ryo-art-3/b45d3da049f71b1e.zip": {
+      "bytes": 20502255,
+      "sha256": "b45d3da049f71b1e8d6a4ff8e6360b949c7d8c942736f80750bcb30ad93c38fb",
+      "source": "pictures.zip",
+      "verified": "2026-12-29"
+    },
+    "images/studio/ryo-art-7/be4ff3d8dc323070.zip": {
+      "bytes": 25366800,
+      "sha256": "be4ff3d8dc3230709962dc3e128a15cdbbe0c2829466c6c3ac6e9392d2b9b484",
+      "source": "pictures.zip",
+      "verified": "2026-12-29"
+    },
+    "images/studio/ryo-face-1/a92af10cfc5de528.zip": {
+      "bytes": 1606354,
+      "sha256": "a92af10cfc5de5286868622c33a92fad07262511c14592344a3a22b56c0fe9d4",
+      "source": "pictures.zip",
+      "verified": "2026-12-28"
+    },
+    "images/studio/ryo-faces-1/134b2089d9824032.zip": {
+      "bytes": 2071099,
+      "sha256": "134b2089d98240328262f09afff95df28578fbfa7d8d5acb357fd67ef3212b6a",
+      "source": "pictures.zip",
+      "verified": "2026-12-28"
+    },
+    "images/studio/ryo-fight-2/280039445189cc3b.zip": {
+      "bytes": 1227880,
+      "sha256": "280039445189cc3ba077fb3974257fe78c3034711cd5f3e9b43fb69cee96659e",
+      "source": "pictures.zip",
+      "verified": "2026-12-28"
+    },
+    "images/studio/ryo-full/2e0e26b01a7bfdc3.zip": {
+      "bytes": 76093325,
+      "sha256": "2e0e26b01a7bfdc38b4d48fae6f3a8a9d60dbef23dad60c6053e789373927bbd",
+      "source": "pictures.zip",
+      "verified": "2026-12-29"
+    },
+    "images/studio/ryo-moves-1/2eae665a8ea9e830.zip": {
+      "bytes": 3748102,
+      "sha256": "2eae665a8ea9e830143611d59dea5ccf6899fd383aa4099e93c6011240ad71d8",
+      "source": "pictures.zip",
+      "verified": "2026-12-28"
+    },
+    "images/studio/ryo-outfits-1/5fb77c8c8135f59e.zip": {
+      "bytes": 1036480,
+      "sha256": "5fb77c8c8135f59e9162f07e43fad37086de1b1354cfaf979f808aba51011872",
+      "source": "pictures.zip",
+      "verified": "2026-12-28"
+    },
+    "images/studio/ryo-sheet-1/33990287d4cb1e1e.zip": {
+      "bytes": 7199667,
+      "sha256": "33990287d4cb1e1e6293f6cc1323aaf3e0d2ef468837dfcb57958a29222b1cf7",
+      "source": "pictures.zip",
+      "verified": "2026-12-28"
+    },
     "loras/attrition/a2-spanish-comic-QComic-01_000008000.safetensors": {
       "bytes": 295146168,
       "sha256": "c4e1ce8d8450bdc7c96cfcbeae0c5fa14727082391250fb531debe1173e72344",

@@ -1,14 +1,16 @@
 """Puts a fighter's run on the review page (jaime.stream/studio), and reads Marco's marks back. Runs locally.
 
 Usage: python -X utf8 studio/scripts/studio-run.py create <run> <title> <guides folder with frames.json> <fighter folder> [original's folder] [zoom]
-       python -X utf8 studio/scripts/studio-run.py pictures <run> <title> <batch.json> [...]   a run of any other pictures: faces, costumes, covers
-       python -X utf8 studio/scripts/studio-run.py send <run> <batch folder/model>     sends pictures that are on this computer
+       python -X utf8 studio/scripts/studio-run.py pictures <run> <title> <batch.json> [...]   a run of any other pictures, films or sounds: faces, covers, voices
+       python -X utf8 studio/scripts/studio-run.py send <run> <batch folder/model>     sends pictures, films or sounds that are on this computer
        python -X utf8 studio/scripts/studio-run.py token <run> <file>                  writes the rented machine's upload token to a file
        python -X utf8 studio/scripts/studio-run.py marks <run> [out.json]
        python -X utf8 studio/scripts/studio-run.py archive <run> [zip ...]             puts the accepted pictures in the R2 archive, and tells the studio
+guides: frames.json may give a drawing's identical copies ("same": [[group, item], ...]); names.json, if there, names moves: {"<number>": "<name>"};
+        only.json, if there, lists the only moves to show, for a test: [0, 1000].
 zoom: how many of the fighter's pixels one of the original's pixels is (3.7 unless given).
 pictures: any batches of bulk.py. A concept is a group ("title", "reference", "reference2"); a model is a variant, shown by its
-"label" on every picture. Batches that share a concept name share the group. Run it before the pod: it also checks the names.
+"label" on every picture. "names" in a concept says what to call a file: {"<model>-<file>": "<name>"}. Batches that share a concept name share the group. Run it before the pod: it also checks the names.
 Needs STUDIO_SECRET (in .env, the same as jaime's). STUDIO_URL chooses another site, such as http://127.0.0.1:8788.
 archive: only the accepted pictures that aren't archived yet, as images/studio/<run>/<hash>.zip. A zip given here is one that is already in
 the archive (its SHA-256 is in r2-manifest.json): pictures found in it, byte for byte, aren't stored twice. Commit r2-manifest.json afterwards.
@@ -32,6 +34,8 @@ from importlib import import_module
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+SOUNDS = (".wav", ".mp3", ".ogg", ".flac", ".m4a")
+SENT = (".png", ".jpg", ".webp", ".mp4", ".webm", *SOUNDS)
 URL = os.environ.get("STUDIO_URL", "https://jaime.stream").rstrip("/")
 NAMES = {0: "Stance", 5: "Turning", 6: "Turning, crouched", 10: "Crouching down", 11: "Crouched", 12: "Standing up", 20: "Walking forward", 21: "Walking back",
          40: "Jump start", 47: "Landing", 100: "Running", 105: "Hopping back", 120: "Guard start", 121: "Guard start, crouched", 122: "Guard start, in the air",
@@ -69,7 +73,7 @@ def call(method, run, path, scope, body=None, kind="application/json", read=json
 def send(run, files):
     """files: [(path in the run, bytes)]"""
     with ThreadPoolExecutor(8) as pool:
-        new = sum(pool.map(lambda f: call("PUT", run, "/files/" + urllib.parse.quote(f[0]), "add", f[1], "image/png")["saved"], files))
+        new = sum(pool.map(lambda f: call("PUT", run, "/files/" + urllib.parse.quote(f[0]), "add", f[1], "application/octet-stream")["saved"], files))
     print(new, "sent,", len(files) - new, "already there")
 
 
@@ -86,6 +90,9 @@ def create(run, title, guides, fighter, original=None, zoom=3.7):
     import ikemen_sff
     frames = json.loads((Path(guides) / "frames.json").read_text("utf-8"))
     by = {tuple(f["sprite"]): n for n, f in frames.items()}
+    shows = by | {tuple(k): n for n, f in frames.items() for k in f.get("same", [])}  # identical copies are shown with the same drawing
+    names = json.loads(p.read_text("utf-8")) if (p := Path(guides) / "names.json").is_file() else {}
+    names = NAMES | {int(a): name for a, name in names.items()}
     her = Character(fighter)
     sources = [(her.folder.name, her, 1.0)] + ([(Path(original).name, Character(original), 1 / zoom)] if original else [])
     refs, files = {n: {} for n in frames}, []
@@ -96,13 +103,16 @@ def create(run, title, guides, fighter, original=None, zoom=3.7):
             files.append((file, png(im)))
             refs[by[k]][name] = {"file": file, "axis": list(axis), "scale": scale}
     moves, seen = [], set()
+    only = json.loads(p.read_text("utf-8")) if (p := Path(guides) / "only.json").is_file() else None
     for a, shown in her.actions.items():
-        used = [{"drawing": by[f["sprite"]], "ticks": f["ticks"] if f["ticks"] > 0 else 30, "x": round(f["offset"][0] * zoom), "y": round(f["offset"][1] * zoom)}
-                for f in shown if f["sprite"] in by]
+        if only and a not in only:
+            continue
+        used = [{"drawing": shows[f["sprite"]], "ticks": f["ticks"] if f["ticks"] > 0 else 30, "x": round(f["offset"][0] * zoom), "y": round(f["offset"][1] * zoom)}
+                for f in shown if f["sprite"] in shows]
         if used and (key := json.dumps(used)) not in seen:
             seen.add(key)
             left = len(shown) - len(used)
-            moves.append({"id": str(a), "title": f"{NAMES[a]} ({a})" if a in NAMES else f"Move {a}", "frames": used,
+            moves.append({"id": str(a), "title": f"{names[a]} ({a})" if a in names else f"Move {a}", "frames": used,
                           "note": f"{left} of its frames are effects or repeated drawings that aren't part of this run." if left else ""})
     first = [0, 20, 21, 10, 11, 200, 240, 1600]
     moves.sort(key=lambda m: (first.index(int(m["id"])) if int(m["id"]) in first else 99, int(m["id"])))
@@ -128,13 +138,14 @@ def pictures(run, title, *batches):
         b = json.loads(Path(path).read_text("utf-8"))
         for c, concept in b["concepts"].items():
             c, concept = named("concept", c), concept if isinstance(concept, dict) else {}
-            g = groups.setdefault(c, {"id": c, "title": concept.get("title", c), "note": "", "refs": [], "variants": []})
-            g["note"] = " ".join(filter(None, [g["note"], b.get("note") if b.get("note") not in g["note"] else ""]))
+            g = groups.setdefault(c, {"id": c, "title": concept.get("title", c), "note": "", "refs": [], "variants": [], "names": {}})
+            g["names"] |= concept.get("names", {})
+            g["note"] = " ".join(filter(None, [g["note"], b.get("note") if b.get("note") not in g["note"] else "", concept.get("note")]))
             for key, label in (("reference", "Reference"), ("reference2", "Reference 2")):
                 if r := concept.get(key) or (b.get(key) if key == "reference" else None):
                     data, kind = (ROOT / r).read_bytes(), Path(r).suffix.lower().replace("jpeg", "jpg")
-                    if kind not in (".png", ".jpg", ".webp"):
-                        sys.exit(f"{r}: only png, jpg and webp")
+                    if kind not in (".png", ".jpg", ".webp", *SOUNDS):
+                        sys.exit(f"{r}: only png, jpg, webp and sounds")
                     file = f"refs/{hashlib.sha256(data).hexdigest()[:16]}{kind}"  # named by its bytes, because a sent picture never changes
                     files[file] = data
                     if file not in [x["file"] for x in g["refs"]]:
@@ -191,7 +202,7 @@ def main():
         pictures(run, *rest)
     elif what == "send":
         folder = Path(rest[0])
-        send(run, [(f"tries/{f.parent.name.removeprefix('frame-')}/{folder.name}-{f.name}", f.read_bytes()) for f in sorted(folder.glob("*/*.png"))])
+        send(run, [(f"tries/{f.parent.name.removeprefix('frame-')}/{folder.name}-{f.name}", f.read_bytes()) for f in sorted(folder.glob("*/*")) if f.suffix in SENT])
     elif what == "token":
         Path(rest[0]).write_text(token("add", run), "utf-8")
     elif what == "archive":

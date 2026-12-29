@@ -1,0 +1,63 @@
+{
+ "name": "last-fare/ryo-art-1-wide",
+ "workflow": "studio/workflows/minimax-h3-character-swap.api.json",
+ "note": "Ryo's artwork.",
+ "batches_per_cell": 3,
+ "batch_size": 1,
+ "steps": 6,
+ "sampler": "euler",
+ "scheduler": "simple",
+ "width": 1792,
+ "height": 1024,
+ "seed_base": 20270501,
+ "same_seeds": false,
+ "prefix": "",
+ "negative": "",
+ "front": true,
+ "models": {
+  "r1": {
+   "ckpt": "-",
+   "cfg": 1.0,
+   "label": "r1",
+   "char_lora_strength": 0.0
+  }
+ },
+ "concepts": {
+  "inside-a": {
+   "title": "Issue 2: the warehouse, stage and film",
+   "reference": "studio/outputs/last-fare/estela-art-wide/plain/typewriter/typewriter_00002_.png",
+   "reference2": "studio/characters/estela/picks-3/typewriter.png",
+   "text": "An empty fighting game stage, seen straight from the side at eye level: the inside of a 1950s port warehouse at night: a brick back wall with a big wooden sliding gate in the middle, open only by a narrow gap through which the dark harbour is seen, a row of tall windows high above the gate, iron pillars, timber roof beams, stacked crates, barrels and coils of rope along the wall, warm light from two hanging tin lamps, blue moonlight from the windows. The lower third is a level, empty floor of worn wooden planks from edge to edge. Nobody is in the picture: no person, no figure, no face. The scenery is painted like the background of a pulp crime magazine cover: one strong warm light against deep petrol-blue darkness, long slanting shadows, beams of light in dusty air, rich saturated colour with a few accents of red and orange, loose thick brushstrokes, details lost in the dark. Moody and dramatic, never flat or evenly lit. Only use <Picture 1> and <Picture 2> for the paint, never for what is in them: a 1950s pulp magazine cover in gouache, visible brushwork, hard light, deep petrol-blue shadows, shapes made of paint and light, no black outlines, no comic-book lines, not a photograph. No letters, no words, no signature, no frame."
+  },
+  "inside-b": {
+   "title": "Issue 2: the warehouse, stage and film",
+   "reference": "studio/outputs/last-fare/estela-art-wide/plain/typewriter/typewriter_00002_.png",
+   "reference2": "studio/characters/nina/master-dalva-01.png",
+   "text": "An empty fighting game stage, seen straight from the side at eye level: the inside of a 1950s port warehouse at night: a brick back wall with a big wooden sliding gate in the middle, open only by a narrow gap through which the dark harbour is seen, a row of tall windows high above the gate, iron pillars, timber roof beams, stacked crates, barrels and coils of rope along the wall, warm light from two hanging tin lamps, blue moonlight from the windows. The lower third is a level, empty floor of worn wooden planks from edge to edge. Nobody is in the picture: no person, no figure, no face. The scenery is painted like the background of a pulp crime magazine cover: one strong warm light against deep petrol-blue darkness, long slanting shadows, beams of light in dusty air, rich saturated colour with a few accents of red and orange, loose thick brushstrokes, details lost in the dark. Moody and dramatic, never flat or evenly lit. Only use <Picture 1> and <Picture 2> for the paint, never for what is in them: a 1950s pulp magazine cover in gouache, visible brushwork, hard light, deep petrol-blue shadows, shapes made of paint and light, no black outlines, no comic-book lines, not a photograph. No letters, no words, no signature, no frame."
+  },
+  "office-a": {
+   "title": "Ryo's stage: his office at the port",
+   "reference": "studio/outputs/last-fare/estela-art-wide/plain/typewriter/typewriter_00002_.png",
+   "reference2": "studio/characters/estela/picks-3/typewriter.png",
+   "text": "An empty fighting game stage, seen straight from the side at eye level: an improvised office inside a 1950s port warehouse at night. The lower third is a level, empty floor of worn wooden planks from edge to edge. Against the back wall, at the left: a heavy wooden desk with a green lamp, a black typewriter, piles of papers and one small standing photo frame; on the wooden wall above it one large sheet of plain empty cream paper and beside it one small plain empty dark frame. In the middle a very big open warehouse door: outside, a dark harbour, a moored cargo ship and beyond the water the lit skyline of a big 1950s city under a petrol-blue night sky. At the right: filing cabinets, crates and a coat stand with a hat. Nobody is in the picture: no person, no figure, no face. The scenery is painted like the background of a pulp crime magazine cover: one strong warm light against deep petrol-blue darkness, long slanting shadows, beams of light in dusty air, rich saturated colour with a few accents of red and orange, loose thick brushstrokes, details lost in the dark. Moody and dramatic, never flat or evenly lit. Only use <Picture 1> and <Picture 2> for the paint, never for what is in them: a 1950s pulp magazine cover in gouache, visible brushwork, hard light, deep petrol-blue shadows, shapes made of paint and light, no black outlines, no comic-book lines, not a photograph. No letters, no words, no signature, no frame."
+  },
+  "office-b": {
+   "title": "Ryo's stage: his office at the port",
+   "reference": "studio/outputs/last-fare/estela-art-wide/plain/typewriter/typewriter_00002_.png",
+   "reference2": "studio/characters/nina/master-dalva-01.png",
+   "text": "An empty fighting game stage, seen straight from the side at eye level: an improvised office inside a 1950s port warehouse at night. The lower third is a level, empty floor of worn wooden planks from edge to edge. Against the back wall, at the left: a heavy wooden desk with a green lamp, a black typewriter, piles of papers and one small standing photo frame; on the wooden wall above it one large sheet of plain empty cream paper and beside it one small plain empty dark frame. In the middle a very big open warehouse door: outside, a dark harbour, a moored cargo ship and beyond the water the lit skyline of a big 1950s city under a petrol-blue night sky. At the right: filing cabinets, crates and a coat stand with a hat. Nobody is in the picture: no person, no figure, no face. The scenery is painted like the background of a pulp crime magazine cover: one strong warm light against deep petrol-blue darkness, long slanting shadows, beams of light in dusty air, rich saturated colour with a few accents of red and orange, loose thick brushstrokes, details lost in the dark. Moody and dramatic, never flat or evenly lit. Only use <Picture 1> and <Picture 2> for the paint, never for what is in them: a 1950s pulp magazine cover in gouache, visible brushwork, hard light, deep petrol-blue shadows, shapes made of paint and light, no black outlines, no comic-book lines, not a photograph. No letters, no words, no signature, no frame."
+  },
+  "1a-a": {
+   "title": "1a: the taxi arrives",
+   "reference": "studio/outputs/last-fare/estela-art-wide/plain/typewriter/typewriter_00002_.png",
+   "reference2": "studio/characters/estela/picks-3/typewriter.png",
+   "text": "Deep night. Wide film shot of a wet dock, puddles on the cobbles. A plain yellow 1950s taxi sedan with round headlights, chrome bumper and a small lamp on the roof, no checkerboard pulls up at the left, headlights shining on the wall of a big brick port warehouse that fills the background. The warehouse has one big wooden sliding gate, open only by a narrow gap with warm light inside, and a row of tall dim windows high above the gate. Harbour cranes in the dark behind it. Nobody is seen. The scenery is painted like the background of a pulp crime magazine cover: one strong warm light against deep petrol-blue darkness, long slanting shadows, beams of light in dusty air, rich saturated colour with a few accents of red and orange, loose thick brushstrokes, details lost in the dark. Moody and dramatic, never flat or evenly lit. Only use <Picture 1> and <Picture 2> for the paint, never for what is in them: a 1950s pulp magazine cover in gouache, visible brushwork, hard light, deep petrol-blue shadows, shapes made of paint and light, no black outlines, no comic-book lines, not a photograph. No letters, no words, no signature, no frame."
+  },
+  "1a-b": {
+   "title": "1a: the taxi arrives",
+   "reference": "studio/outputs/last-fare/estela-art-wide/plain/typewriter/typewriter_00002_.png",
+   "reference2": "studio/characters/nina/master-dalva-01.png",
+   "text": "Deep night. Wide film shot of a wet dock, puddles on the cobbles. A plain yellow 1950s taxi sedan with round headlights, chrome bumper and a small lamp on the roof, no checkerboard pulls up at the left, headlights shining on the wall of a big brick port warehouse that fills the background. The warehouse has one big wooden sliding gate, open only by a narrow gap with warm light inside, and a row of tall dim windows high above the gate. Harbour cranes in the dark behind it. Nobody is seen. The scenery is painted like the background of a pulp crime magazine cover: one strong warm light against deep petrol-blue darkness, long slanting shadows, beams of light in dusty air, rich saturated colour with a few accents of red and orange, loose thick brushstrokes, details lost in the dark. Moody and dramatic, never flat or evenly lit. Only use <Picture 1> and <Picture 2> for the paint, never for what is in them: a 1950s pulp magazine cover in gouache, visible brushwork, hard light, deep petrol-blue shadows, shapes made of paint and light, no black outlines, no comic-book lines, not a photograph. No letters, no words, no signature, no frame."
+  }
+ }
+}

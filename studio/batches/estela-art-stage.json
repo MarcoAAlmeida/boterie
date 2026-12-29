@@ -1,0 +1,43 @@
+{
+ "name": "last-fare/estela-art-stage",
+ "note": "Estela's screens and stage.",
+ "workflow": "studio/workflows/minimax-h3-character-swap.api.json",
+ "batches_per_cell": 4,
+ "batch_size": 1,
+ "steps": 6,
+ "sampler": "euler",
+ "scheduler": "simple",
+ "same_seeds": false,
+ "prefix": "",
+ "negative": "",
+ "width": 1792,
+ "height": 1024,
+ "seed_base": 20270403,
+ "models": {
+  "plain": {
+   "ckpt": "-",
+   "cfg": 1.0,
+   "char_lora_strength": 0.0
+  }
+ },
+ "concepts": {
+  "stage-one": {
+   "title": "Stage, all in one",
+   "reference": "studio/characters/estela/picks-3/typewriter.png",
+   "reference2": "studio/characters/estela/picks-13/sheet-12.png",
+   "text": "An empty fighting game stage, seen straight from the side at eye level: the flat roof of a 1950s newspaper building before dawn. The lower third is a level, empty roof floor of dark wet tar paper from edge to edge. Behind it a low brick parapet, a wooden water tower at the far left, chimneys and vents, a big star-shaped neon sign on an iron frame in the middle, and beyond it a city skyline under a petrol-blue sky with a thin orange line of dawn. Only use <Picture 1> and <Picture 2> for the paint and the colours: 1950s pulp magazine gouache, visible brushwork, petrol blue. Nobody is in the picture: no person, no figure, no face. No letters, no words, no frame."
+  },
+  "stage-far": {
+   "title": "Stage, sky and city",
+   "reference": "studio/characters/estela/picks-3/typewriter.png",
+   "reference2": "studio/characters/estela/picks-13/sheet-12.png",
+   "text": "A wide view of a 1950s city skyline before dawn seen from a high roof: rows of dark towers with a few lit windows, water tanks, haze between the buildings, a petrol-blue sky with thin clouds, a few stars and a thin orange line of dawn. No roof and no floor in front. Only use <Picture 1> and <Picture 2> for the paint and the colours: 1950s pulp magazine gouache, visible brushwork, petrol blue. Nobody is in the picture: no person, no figure, no face. No letters, no words, no frame."
+  },
+  "stage-near": {
+   "title": "Stage, the roof",
+   "reference": "studio/characters/estela/picks-3/typewriter.png",
+   "reference2": "studio/characters/estela/picks-13/sheet-12.png",
+   "text": "Only the flat roof of a 1950s newspaper building, seen straight from the side at eye level, cut out on a plain flat bright green background. The lower half is a level, empty floor of dark wet tar paper from edge to edge. Along its back edge runs a low brick parapet; on it stand a wooden water tower at the far left, a brick chimney with vents at the far right. Above and between them everything is only flat bright green. Only use <Picture 1> and <Picture 2> for the paint and the colours: 1950s pulp magazine gouache, visible brushwork, petrol blue. Nobody is in the picture: no person, no figure, no face. No letters, no words, no frame."
+  }
+ }
+}

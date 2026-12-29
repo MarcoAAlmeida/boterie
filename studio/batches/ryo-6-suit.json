@@ -1,0 +1,30 @@
+{
+ "name": "last-fare/ryo-6-suit",
+ "note": "The suit sheet, from the accepted suit picture: for screens and, later, video references.",
+ "workflow": "studio/workflows/minimax-h3-image-edit.api.json",
+ "batches_per_cell": 3,
+ "batch_size": 1,
+ "steps": 6,
+ "sampler": "euler",
+ "scheduler": "simple",
+ "same_seeds": false,
+ "prefix": "",
+ "negative": "",
+ "width": 1792,
+ "height": 1024,
+ "seed_base": 20270103,
+ "models": {
+  "h3": {
+   "label": "MiniMax H3 from the approved face",
+   "ckpt": "-",
+   "cfg": 1.0
+  }
+ },
+ "concepts": {
+  "suit-sheet": {
+   "title": "Suit sheet: face, front, side, back (screens and video)",
+   "reference": "studio/characters/ryo/picks-2/suit.png",
+   "text": "Character sheet of the man of <Picture 1>, four separate figures side by side in one row. First, on the left: a large close-up of his head and shoulders, turned three-quarters to the right. Second: his whole body from the front, standing straight, arms at his sides, both hands visible. Third: his whole body in exact profile, facing right. Fourth: his whole body seen from behind, his back to us and his face not visible. The three whole figures have the same height, with their shoes on the same line and fully inside the picture. In every figure he is the same man with the same face and in the same clothes: bare head, black hair combed flat with a side parting and a little grey at the temples, small black moustache, charcoal three-piece suit, waistcoat with a gold watch chain seen only from the front, white collar, dark red tie, black shoes; the back of the jacket is plain. Same painted style as <Picture 1>. Plain flat light grey background. No letters, no labels, no lines, no frame."
+  }
+ }
+}

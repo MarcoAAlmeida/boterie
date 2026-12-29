@@ -1,0 +1,16 @@
+{
+ "face": "people/swap/face/face_00002_.png",
+ "bust-calm": "people/plain/bust-calm/bust-calm_00001_.png",
+ "bust-win": "people/plain/bust-win/bust-win_00001_.png",
+ "eyes": "wide/plain/eyes/eyes_00002_.png",
+ "title": "wide/plain/title/title_00001_.png",
+ "newsroom": "wide/plain/newsroom/newsroom_00002_.png",
+ "typewriter": "wide/plain/typewriter/typewriter_00002_.png",
+ "presses": "wide/plain/presses/presses_00002_.png",
+ "roof-door": "wide/plain/roof-door/roof-door_00002_.png",
+ "roof-star": "wide/plain/roof-door/roof-door_00001_.png",
+ "front-page": "wide/swap/front-page/front-page_00002_.png",
+ "toast": "wide/swap/toast/toast_00001_.png",
+ "window": "wide/plain/window/window_00002_.png",
+ "stage": "stage/plain/stage-one/stage-one_00001_.png"
+}

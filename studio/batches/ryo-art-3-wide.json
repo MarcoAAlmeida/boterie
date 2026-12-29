@@ -1,0 +1,39 @@
+{
+ "name": "last-fare/ryo-art-3-wide",
+ "workflow": "studio/workflows/minimax-h3-character-swap.api.json",
+ "note": "Ryo's artwork.",
+ "batches_per_cell": 3,
+ "batch_size": 1,
+ "steps": 6,
+ "sampler": "euler",
+ "scheduler": "simple",
+ "width": 1792,
+ "height": 1024,
+ "seed_base": 20270503,
+ "same_seeds": false,
+ "prefix": "",
+ "negative": "",
+ "front": true,
+ "models": {
+  "r3": {
+   "ckpt": "-",
+   "cfg": 1.0,
+   "label": "r3",
+   "char_lora_strength": 0.0
+  }
+ },
+ "concepts": {
+  "2b": {
+   "title": "2b: the flash",
+   "reference": "studio/characters/ryo/art/opening-2a.png",
+   "reference2": "studio/outputs/last-fare/estela-art-wide/plain/typewriter/typewriter_00002_.png",
+   "text": "Keep the picture of <Picture 1> exactly as it is, the same camera, place, buildings, light and paint. Only one change: a sudden flash of blinding blue-white light inside the warehouse: all the high windows blaze blue-white, light bursts out of the gap in the gate and spills over the wet cobbles. No letters, no words, no signature, no frame."
+  },
+  "4b": {
+   "title": "4b: Bah, que luz e essa",
+   "reference": "studio/characters/ryo/art/opening-4a.png",
+   "reference2": "studio/outputs/last-fare/ryo-guides/dalva.png",
+   "text": "Keep the picture of <Picture 1> exactly as it is, the same camera, place, buildings, light and paint. Only one change: the woman now has both hands on her waist and smiles wryly, one eyebrow raised, lips a little parted as she speaks; the blue light on her face is gone. She is the woman of <Picture 2>, with the same face: jet-black 1950s waves, red lips, small gold earrings, yellow peaked cap with a black visor, fitted yellow jacket with brass buttons, white collar, dark trousers, black gloves. No letters, no words, no signature, no frame."
+  }
+ }
+}

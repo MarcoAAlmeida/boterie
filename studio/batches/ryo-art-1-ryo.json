@@ -1,0 +1,93 @@
+{
+ "name": "last-fare/ryo-art-1-ryo",
+ "workflow": "studio/workflows/minimax-h3-character-swap.api.json",
+ "note": "Ryo's artwork.",
+ "batches_per_cell": 3,
+ "batch_size": 1,
+ "steps": 6,
+ "sampler": "euler",
+ "scheduler": "simple",
+ "width": 1792,
+ "height": 1024,
+ "seed_base": 20270501,
+ "same_seeds": false,
+ "prefix": "",
+ "negative": "",
+ "front": true,
+ "models": {
+  "r1": {
+   "ckpt": "-",
+   "cfg": 1.0,
+   "label": "r1",
+   "char_lora_strength": 0.0
+  }
+ },
+ "concepts": {
+  "super-ball": {
+   "title": "Super move 1: the Hadouken",
+   "reference": "studio/characters/ryo/picks-4/fight-sheet.png",
+   "reference2": "studio/characters/ryo/picks-4/hadouken-hands.png",
+   "text": "Very wide, dramatic close shot. He pushes both open palms forward to the right, wrists together, upper hand with fingers up, lower hand with fingers down as in <Picture 2>, and a ball of blinding blue-white light bursts from them. He shouts, mouth wide open, his face lit blue. Dark background with slanted streaks of light. He is the man of <Picture 1>: Japanese, about fifty, small black moustache, the same face, lean and wiry, messy black hair, a white cotton towel band round his forehead knotted at the back with two long ends, white sleeveless undershirt, narrow black sash, wide off-white linen trousers, white wraps on his wrists, bare feet. Painted like <Picture 1>: a 1950s pulp magazine cover in gouache, visible brushwork, hard light, deep petrol-blue shadows, shapes made of paint and light, no black outlines, no comic-book lines, not a photograph. No letters, no words, no signature, no frame."
+  },
+  "super-fist": {
+   "title": "Super move 2: the Shoryuken",
+   "reference": "studio/characters/ryo/picks-4/fight-sheet.png",
+   "reference2": "studio/characters/ryo/picks-4/fight-faces.png",
+   "text": "Very wide, dramatic low shot. He leaps upwards, one closed fist thrust high above his head, shouting, the towel ends flying. Dark petrol-blue background with rising streaks of orange light. He is the man of <Picture 1>: Japanese, about fifty, small black moustache, the same face, lean and wiry, messy black hair, a white cotton towel band round his forehead knotted at the back with two long ends, white sleeveless undershirt, narrow black sash, wide off-white linen trousers, white wraps on his wrists, bare feet. Painted like <Picture 1>: a 1950s pulp magazine cover in gouache, visible brushwork, hard light, deep petrol-blue shadows, shapes made of paint and light, no black outlines, no comic-book lines, not a photograph. No letters, no words, no signature, no frame."
+  },
+  "super-eyes": {
+   "title": "Super move 3: the eyes",
+   "reference": "studio/characters/ryo/picks-4/fight-sheet.png",
+   "reference2": "studio/characters/ryo/picks-4/fight-faces.png",
+   "text": "Extreme close-up, very wide: only his eyes, eyebrows and the white towel band, hard concentrated look straight at us, blue-white light flickering on his skin. Dark background with slanted streaks of light. Painted like <Picture 1>: a 1950s pulp magazine cover in gouache, visible brushwork, hard light, deep petrol-blue shadows, shapes made of paint and light, no black outlines, no comic-book lines, not a photograph. No letters, no words, no signature, no frame."
+  },
+  "title": {
+   "title": "Start menu",
+   "reference": "studio/characters/ryo/picks-4/suit-sheet.png",
+   "reference2": "studio/characters/ryo/picks-4/fight-sheet.png",
+   "text": "Wide poster. He stands on the left third, seen from the knees up, one hand straightening his tie, looking at us. Behind him a big open warehouse door and the lit city across the dark harbour at night. The right half is only dark night sky, water and distant lights. He is the man of <Picture 1>: Japanese, about fifty, small black moustache, the same face, lean and wiry, black hair combed flat, in his charcoal three-piece suit, white shirt and dark red tie, a dignified man. Painted like <Picture 1>: a 1950s pulp magazine cover in gouache, visible brushwork, hard light, deep petrol-blue shadows, shapes made of paint and light, no black outlines, no comic-book lines, not a photograph. No letters, no words, no signature, no frame."
+  },
+  "intro-letter": {
+   "title": "Arcade intro 1: the interpreter",
+   "reference": "studio/characters/ryo/picks-4/suit-sheet.png",
+   "reference2": "studio/outputs/last-fare/estela-art-wide/plain/typewriter/typewriter_00002_.png",
+   "text": "Deep night. An improvised office in a port warehouse, one green desk lamp. He sits at a wooden desk and reads a letter aloud, kindly, to a young couple with a small child and a suitcase, who sit in front of the desk, seen from behind. He is the man of <Picture 1>: Japanese, about fifty, small black moustache, the same face, lean and wiry, black hair combed flat, in his charcoal three-piece suit, white shirt and dark red tie, a dignified man. Painted like <Picture 1>: a 1950s pulp magazine cover in gouache, visible brushwork, hard light, deep petrol-blue shadows, shapes made of paint and light, no black outlines, no comic-book lines, not a photograph. No letters, no words, no signature, no frame."
+  },
+  "intro-list": {
+   "title": "Arcade intro 2: the list of the forty",
+   "reference": "studio/characters/ryo/picks-4/suit-sheet.png",
+   "reference2": "studio/outputs/last-fare/estela-art-wide/plain/typewriter/typewriter_00002_.png",
+   "text": "Deep night. The same small office, later, he is alone. Under one desk lamp he looks at a long handwritten list, only grey illegible lines, his face grave; his other hand rests on a small standing photo frame. He is the man of <Picture 1>: Japanese, about fifty, small black moustache, the same face, lean and wiry, black hair combed flat, in his charcoal three-piece suit, white shirt and dark red tie, a dignified man. Painted like <Picture 1>: a 1950s pulp magazine cover in gouache, visible brushwork, hard light, deep petrol-blue shadows, shapes made of paint and light, no black outlines, no comic-book lines, not a photograph. No letters, no words, no signature, no frame."
+  },
+  "intro-seven": {
+   "title": "Arcade intro 3: the seven",
+   "reference": "studio/characters/ryo/picks-4/suit-sheet.png",
+   "reference2": "studio/outputs/last-fare/estela-art-wide/plain/typewriter/typewriter_00002_.png",
+   "text": "Deep night. Seen from inside a dark office over his shoulder: he looks out of a window, half hidden, frightened. Outside on the foggy dock under one lamp stand exactly seven men in dark coats and hats, only black silhouettes, no faces. He is the man of <Picture 1>: Japanese, about fifty, small black moustache, the same face, lean and wiry, black hair combed flat, in his charcoal three-piece suit, white shirt and dark red tie, a dignified man. Painted like <Picture 1>: a 1950s pulp magazine cover in gouache, visible brushwork, hard light, deep petrol-blue shadows, shapes made of paint and light, no black outlines, no comic-book lines, not a photograph. No letters, no words, no signature, no frame."
+  },
+  "intro-towel": {
+   "title": "Arcade intro 4: the towel",
+   "reference": "studio/characters/ryo/picks-4/fight-sheet.png",
+   "reference2": "studio/characters/ryo/picks-4/suit-sheet.png",
+   "text": "Deep night. Inside the warehouse under a hanging lamp. He ties the white towel round his forehead with both hands behind his head, calm and resolved; his charcoal suit jacket, vest and tie hang neatly folded over a chair beside him. He is the man of <Picture 1>: Japanese, about fifty, small black moustache, the same face, lean and wiry, messy black hair, a white cotton towel band round his forehead knotted at the back with two long ends, white sleeveless undershirt, narrow black sash, wide off-white linen trousers, white wraps on his wrists, bare feet. Painted like <Picture 1>: a 1950s pulp magazine cover in gouache, visible brushwork, hard light, deep petrol-blue shadows, shapes made of paint and light, no black outlines, no comic-book lines, not a photograph. No letters, no words, no signature, no frame."
+  },
+  "ending-dock": {
+   "title": "Arcade ending 1: they leave",
+   "reference": "studio/characters/ryo/picks-4/fight-sheet.png",
+   "reference2": "studio/characters/ryo/picks-4/suit-sheet.png",
+   "text": "Deep night. The wet dock in the fog. In the foreground he stands seen from behind, fists lowered, the towel ends in the wind. Far away exactly seven men in dark coats and hats, only small silhouettes, walk off into the fog. He is the man of <Picture 1>: Japanese, about fifty, small black moustache, the same face, lean and wiry, messy black hair, a white cotton towel band round his forehead knotted at the back with two long ends, white sleeveless undershirt, narrow black sash, wide off-white linen trousers, white wraps on his wrists, bare feet. Painted like <Picture 1>: a 1950s pulp magazine cover in gouache, visible brushwork, hard light, deep petrol-blue shadows, shapes made of paint and light, no black outlines, no comic-book lines, not a photograph. No letters, no words, no signature, no frame."
+  },
+  "ending-list": {
+   "title": "Arcade ending 2: the list for Dalva",
+   "reference": "studio/characters/ryo/picks-4/suit-sheet.png",
+   "reference2": "studio/outputs/last-fare/ryo-guides/dalva.png",
+   "text": "Deep night. In his office in the warehouse, one green lamp. Across the desk he hands a long folded paper list to a woman; both look at each other seriously, with respect. He is the man of <Picture 1>: Japanese, about fifty, small black moustache, the same face, lean and wiry, black hair combed flat, in his charcoal three-piece suit, white shirt and dark red tie, a dignified man. She is the woman of <Picture 2>, with the same face: jet-black 1950s waves, red lips, small gold earrings, yellow peaked cap with a black visor, fitted yellow jacket with brass buttons, white collar, dark trousers, black gloves. Painted like <Picture 1>: a 1950s pulp magazine cover in gouache, visible brushwork, hard light, deep petrol-blue shadows, shapes made of paint and light, no black outlines, no comic-book lines, not a photograph. No letters, no words, no signature, no frame."
+  },
+  "ending-desk": {
+   "title": "Arcade ending 3: the photograph",
+   "reference": "studio/characters/ryo/picks-4/suit-sheet.png",
+   "reference2": "studio/outputs/last-fare/estela-art-wide/plain/typewriter/typewriter_00002_.png",
+   "text": "Deep night. He sits alone at his desk under one green lamp with a cup of steaming tea, jacket off, in vest and shirtsleeves, and smiles a little at a small standing photo frame that is seen only from behind. Through the open door the lit city across the harbour. He is the man of <Picture 1>: Japanese, about fifty, small black moustache, the same face, lean and wiry, black hair combed flat, in his charcoal three-piece suit, white shirt and dark red tie, a dignified man. Painted like <Picture 1>: a 1950s pulp magazine cover in gouache, visible brushwork, hard light, deep petrol-blue shadows, shapes made of paint and light, no black outlines, no comic-book lines, not a photograph. No letters, no words, no signature, no frame."
+  }
+ }
+}

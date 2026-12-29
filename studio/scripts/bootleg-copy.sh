@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Runs locally: copies a batch's new pictures from the pod every 45 s until its log says EXAM_DONE or FAILED, then checks them all by SHA-256.
 # Usage: bash bootleg-copy.sh <host> <port> <batch folder name> <log on the pod>
-H=root@$1; P=$2; B=$3; LOG=$4; O="-o BatchMode=yes -o ConnectTimeout=15"; bad=0
+# KNOWN=<file> uses that known_hosts file, for a machine at an address an older one had.
+H=root@$1; P=$2; B=$3; LOG=$4; O="-o BatchMode=yes -o ConnectTimeout=15 ${KNOWN:+-o UserKnownHostsFile=$KNOWN}"; bad=0
 cd "$(dirname "$0")/../outputs/last-fare" && mkdir -p "$B" && cd "$B" || exit 1
 R=/workspace/boterie/studio/outputs/last-fare/$B
 while true; do

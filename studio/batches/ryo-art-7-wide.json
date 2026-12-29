@@ -1,0 +1,51 @@
+{
+ "name": "last-fare/ryo-art-7-wide",
+ "workflow": "studio/workflows/minimax-h3-character-swap.api.json",
+ "note": "Ryo's artwork.",
+ "batches_per_cell": 4,
+ "batch_size": 1,
+ "steps": 6,
+ "sampler": "euler",
+ "scheduler": "simple",
+ "width": 1792,
+ "height": 1024,
+ "seed_base": 20270507,
+ "same_seeds": false,
+ "prefix": "",
+ "negative": "",
+ "front": true,
+ "models": {
+  "r7": {
+   "ckpt": "-",
+   "cfg": 1.0,
+   "label": "r7",
+   "char_lora_strength": 0.0
+  }
+ },
+ "concepts": {
+  "1-start": {
+   "title": "Clip 1, start: the empty dock",
+   "reference": "studio/characters/ryo/art/opening-1a.png",
+   "reference2": "studio/outputs/last-fare/estela-art-wide/plain/typewriter/typewriter_00002_.png",
+   "text": "Keep the picture of <Picture 1> exactly as it is, the same camera, place, buildings, light and paint. Only one change: the taxi is gone, and its headlight beam and its reflections with it. The dock in front of the warehouse is empty: only wet cobbles, puddles, and the warm light that falls out of the gap in the gate. No letters, no words, no signature, no frame."
+  },
+  "6-end": {
+   "title": "Clip 6, end: he has seen her",
+   "reference": "studio/characters/ryo/art/opening-3c.png",
+   "reference2": "studio/characters/ryo/picks-4/fight-faces.png",
+   "text": "Keep the man of <Picture 1>, his face, clothes, place, size and the light exactly as they are, and the same background and camera. Only this changes: his hands have sunk out of the picture, his eyebrows are drawn together and his mouth is closed: he has seen who is there. No letters, no words, no signature, no frame."
+  },
+  "8-end": {
+   "title": "Clip 8, end: annoyed, fists closed",
+   "reference": "studio/characters/ryo/art/opening-5a.png",
+   "reference2": "studio/characters/ryo/picks-4/fight-faces.png",
+   "text": "Keep the man of <Picture 1>, his face, clothes, place, size and the light exactly as they are, and the same background and camera. Only this changes: both arms hang at his sides with closed fists, his chin is raised a little, his mouth is a hard line. No letters, no words, no signature, no frame."
+  },
+  "9-end": {
+   "title": "Clip 9, end: he has said it",
+   "reference": "studio/characters/ryo/art/opening-5b.png",
+   "reference2": "studio/characters/ryo/picks-4/fight-faces.png",
+   "text": "Keep the man of <Picture 1>, his face, clothes, place, size and the light exactly as they are, and the same background and camera. Only this changes: his mouth is closed now, his jaw tight, his eyes turned away from the person he spoke to. No letters, no words, no signature, no frame."
+  }
+ }
+}

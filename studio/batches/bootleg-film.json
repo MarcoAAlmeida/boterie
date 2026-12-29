@@ -1,0 +1,23 @@
+{
+ "name": "last-fare/bootleg-film",
+ "note": "Training film, 864x480, with sound.",
+ "models": {
+  "take": {
+   "label": "Take"
+  }
+ },
+ "concepts": {
+  "intro": {
+   "title": "C. Introduction: stronger punches, sweat",
+   "reference": "studio/outputs/last-fare/bootleg-film/in/gym-0-open-gloves.png"
+  },
+  "cuts": {
+   "title": "B. The comic page: six shots",
+   "reference": "studio/outputs/last-fare/bootleg-film/in/gym-0-open-gloves.png"
+  },
+  "behind": {
+   "title": "A. The circle: one unbroken shot",
+   "reference": "studio/outputs/last-fare/bootleg-film/in/gym-0-open-gloves.png"
+  }
+ }
+}

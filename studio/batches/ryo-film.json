@@ -1,0 +1,83 @@
+{
+ "name": "last-fare/ryo-film",
+ "note": "The opening of issue 2, one take per clip.",
+ "batches_per_cell": 1,
+ "batch_size": 1,
+ "steps": 20,
+ "sampler": "res_multistep",
+ "scheduler": "simple",
+ "width": 1344,
+ "height": 768,
+ "seed_base": 20261229,
+ "prefix": "",
+ "negative": "",
+ "models": {
+  "take": {
+   "ckpt": "-",
+   "cfg": 1.0,
+   "label": "take"
+  }
+ },
+ "concepts": {
+  "c1": {
+   "title": "Clip 1: The taxi arrives",
+   "reference": "studio/characters/ryo/art/opening-1a.png",
+   "text": "The dock in front of a brick warehouse at night, empty. A yellow 1950s taxi rolls in slowly from the left, its headlights sweeping over the wet cobbles, brakes gently and stops at its place by the fourth second. Then it stands still."
+  },
+  "c2": {
+   "title": "Clip 2: Dalva gets out",
+   "reference": "studio/characters/ryo/art/opening-1b.png",
+   "text": "The woman is a taxi driver with black wavy hair, a yellow cap and a yellow jacket. The taxi stands with its headlights on. The door on its far side opens, she rises out of the car behind it, closes the door and stands still, looking at the lit gap in the warehouse gate. Her size stays natural beside the car."
+  },
+  "c3": {
+   "title": "Clip 3: The glow",
+   "reference": "studio/characters/ryo/art/opening-2b-soft.png",
+   "text": "The woman is a taxi driver with black wavy hair, a yellow cap and a yellow jacket. Seen from behind her shoulder, she looks at the warehouse gate and hardly moves, only her hair and breath. For two seconds nothing happens. Then the warm light in the gap of the gate flickers and turns blue; the blue swells softly like a lantern being turned up, the high windows glow blue from inside, and a thin blue strip of light reaches over the cobbles to her. No explosion, no white glare. She tilts her head a little, curious."
+  },
+  "c4": {
+   "title": "Clip 4: The kata",
+   "reference": "studio/characters/ryo/art/opening-4-end.png",
+   "text": "The man is Japanese, about fifty, lean and wiry, with a moustache and a white headband, in a white tank top. Alone in the warehouse he practises a slow karate kata: from the punch he draws his arm back slowly, with control, breathing out, and settles into a low wide stance with both closed fists at his sides. Bare feet firm on the boards, no sliding. The lamps hardly swing."
+  },
+  "c4b": {
+   "title": "Clip 4b: From the kata into the Hadouken",
+   "reference": "studio/characters/ryo/art/opening-5-start.png",
+   "text": "The man is Japanese, about fifty, lean and wiry, with a moustache and a white headband, in a white tank top. One continuous karate movement: from the low wide stance with closed fists he breathes in, turns his body to the right, shifts his weight, opens his hands, and draws both of them in a circle back to his side, one above the other. Between his palms a small blue spark lights up. Slow, controlled, precise; bare feet on the boards."
+  },
+  "c5": {
+   "title": "Clip 5: The Hadouken",
+   "reference": "studio/characters/ryo/art/opening-3b.png",
+   "text": "The man is Japanese, about fifty, lean and wiry, with a moustache and a white headband, in a white tank top. He holds both open hands drawn back beside his body. Between them a small blue-white glow grows into a bright ball for two seconds and lights the room blue. Then he steps forward and thrusts both open hands to the right with a shout, and the ball blazes in front of his palms. His feet stay on the floor."
+  },
+  "c5b": {
+   "title": "Clip 5b: His face, before the throw",
+   "reference": "studio/characters/ryo/art/opening-5-face-end.png",
+   "text": "The man is Japanese, about fifty, lean and wiry, with a moustache and a white headband, in a white tank top. Close-up of his face, lit from below by a blue-white light that grows and flickers. Teeth clenched, he gathers his strength, trembling a little, sweat shining, hair and headband stirring in the energy. The light swells until, at the very end, his mouth opens in a fierce shout."
+  },
+  "c6": {
+   "title": "Clip 6: Someone is there",
+   "reference": "studio/characters/ryo/art/opening-6-end.png",
+   "text": "The man is Japanese, about fifty, lean and wiry, with a moustache and a white headband, in a white tank top. Close-up. Startled, hands half raised, he holds his breath; his eyes search and find someone outside the picture. His hands sink slowly out of the picture and his face closes: surprise turns into a frown. His mouth ends closed."
+  },
+  "c7": {
+   "title": "Clip 7: Dalva speaks",
+   "reference": "studio/characters/ryo/art/opening-4b-sly.png",
+   "text": "The woman is a taxi driver with black wavy hair, a yellow cap and a yellow jacket. She stands in the open gate, amazed. She says, in Brazilian Portuguese with a warm, low, slightly husky voice and a southern Brazilian accent: <d>[Portuguese] Bah, que luz é essa nas tuas mãos?</d> The first word is short, low and dry, almost under her breath, with her mouth barely open, never drawn out or shouted. She speaks calmly, with small, natural lip movements. While she speaks her amazement cools into curiosity and she puts both hands on her waist. She says it once. Then her lips close into a sly, knowing half-smile, one corner of the mouth up, one eyebrow raised, and she holds his gaze."
+  },
+  "c8": {
+   "title": "Clip 8: Annoyed",
+   "reference": "studio/characters/ryo/art/opening-8-end.png",
+   "text": "The man is Japanese, about fifty, lean and wiry, with a moustache and a white headband, in a white tank top. He looks at someone outside the picture on the left. His open hands sink to his sides and slowly close into fists, he raises his chin a little and breathes out through his nose, annoyed. His mouth stays closed."
+  },
+  "c9": {
+   "title": "Clip 9: Ryo answers",
+   "reference": "studio/characters/ryo/art/opening-9-end-still.png",
+   "text": "The man is Japanese, about fifty, lean and wiry, with a moustache and a white headband, in a white tank top. Close-up. Annoyed, he stares at one person outside the picture on the left. His head stays still and his eyes stay fixed on that one point the whole time; he never looks around. He waits a moment and then says, curtly and quietly, once: <d>[Japanese] ナォン・エ・ダ・スア・コンタ。</d> His lips move with the words. Then his mouth closes and he keeps staring. The speaker is a native Japanese man from Osaka, fifty years old, who learned Portuguese late: a slightly hoarse, dry tenor voice, not deep, with Japanese rhythm, every syllable short and equally long, flat intonation, clipped at the end. Never an American or Brazilian voice, never a deep film-hero voice; dignified, never comic."
+  },
+  "whole": {
+   "title": "The whole scene, joined",
+   "reference": "studio/characters/ryo/art/opening-1a.png",
+   "text": "-"
+  }
+ }
+}

@@ -1,0 +1,39 @@
+{
+ "name": "last-fare/ryo-art-5",
+ "workflow": "studio/workflows/minimax-h3-character-swap.api.json",
+ "note": "Ryo's artwork.",
+ "batches_per_cell": 3,
+ "batch_size": 1,
+ "steps": 6,
+ "sampler": "euler",
+ "scheduler": "simple",
+ "width": 1792,
+ "height": 1024,
+ "seed_base": 20270505,
+ "same_seeds": false,
+ "prefix": "",
+ "negative": "",
+ "front": true,
+ "models": {
+  "r4": {
+   "ckpt": "-",
+   "cfg": 1.0,
+   "label": "r4",
+   "char_lora_strength": 0.0
+  },
+  "r4swap": {
+   "ckpt": "-",
+   "cfg": 1.0,
+   "label": "r4swap",
+   "char_lora_strength": 0.8
+  }
+ },
+ "concepts": {
+  "3a-near": {
+   "title": "3a: the kata, drawn closer (goes back into the wide shot)",
+   "reference": "studio/outputs/last-fare/ryo-guides/place-3a-near.png",
+   "reference2": "studio/characters/ryo/picks-4/fight-sheet.png",
+   "text": "Replace the man in <Picture 1> with the man from the character sheet in <Picture 2>. Keep the warehouse of <Picture 1>, the camera, the gate, windows, lamps and floor exactly, and keep the man's exact place, size and pose: he is a small man, much lower than the big gate behind him. Lean and wiry, narrow shoulders. He stands in the room, with the lamplight on him and a shadow on the floor. He practises a karate kata: low wide stance, one long straight punch to the right with a closed fist, all fingers curled, no finger pointing, the other fist at his hip, calm face, mouth closed. He is the man of <Picture 2>: Japanese, about fifty, small black moustache, the same face, lean and wiry, messy black hair, a white cotton towel band round his forehead knotted at the back with two long ends, white sleeveless undershirt, narrow black sash, wide off-white linen trousers, white wraps on his wrists, bare feet. Painted like <Picture 2>: a 1950s pulp magazine cover in gouache, visible brushwork, hard light, deep petrol-blue shadows, shapes made of paint and light, no black outlines, no comic-book lines, not a photograph. No letters, no words, no signature, no frame."
+  }
+ }
+}

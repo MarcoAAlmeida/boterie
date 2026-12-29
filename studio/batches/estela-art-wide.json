@@ -1,0 +1,84 @@
+{
+ "name": "last-fare/estela-art-wide",
+ "note": "Estela's screens and stage.",
+ "workflow": "studio/workflows/minimax-h3-character-swap.api.json",
+ "batches_per_cell": 2,
+ "batch_size": 1,
+ "steps": 6,
+ "sampler": "euler",
+ "scheduler": "simple",
+ "same_seeds": false,
+ "prefix": "",
+ "negative": "",
+ "width": 1536,
+ "height": 1024,
+ "seed_base": 20270402,
+ "models": {
+  "plain": {
+   "ckpt": "-",
+   "cfg": 1.0,
+   "char_lora_strength": 0.0
+  },
+  "swap": {
+   "ckpt": "-",
+   "cfg": 1.0,
+   "char_lora_strength": 0.6
+  }
+ },
+ "concepts": {
+  "title": {
+   "title": "Start menu",
+   "reference": "studio/characters/estela/picks-3/typewriter.png",
+   "reference2": "studio/characters/estela/picks-13/sheet-12.png",
+   "text": "Wide poster. She stands on the left third, seen from the knees up, one hand on her hip, looking at the viewer. Behind her a newspaper building at night with one big glowing star on its roof. The right half is only dark night sky and distant city lights. She is the woman of <Picture 1>, with the same face: about forty-five, a strong jaw, lines around her eyes and mouth, one raised eyebrow, red lips, short set golden-blonde waves that end above her collar, star-shaped diamond earrings. She wears the dress of <Picture 2>: petrol-blue, V-neck with dark blue trim, long sleeves, black belt with a star buckle, calf-length skirt, black pumps. Painted like <Picture 1>: a 1950s pulp magazine cover in gouache, visible brushwork, hard light, deep petrol-blue shadows. Not a photograph. Tasteful, fully clothed. No letters, no words, no signature, no frame."
+  },
+  "eyes": {
+   "title": "Super move",
+   "reference": "studio/characters/estela/picks-3/typewriter.png",
+   "reference2": "studio/characters/estela/picks-13/sheet-12.png",
+   "text": "Extreme close-up, very wide: only her eyes, eyebrows and one star-shaped diamond earring that flashes with light. Dark petrol-blue background with slanted streaks of light. She is the woman of <Picture 1>, with the same face: about forty-five, a strong jaw, lines around her eyes and mouth, one raised eyebrow, red lips, short set golden-blonde waves that end above her collar, star-shaped diamond earrings.  Painted like <Picture 1>: a 1950s pulp magazine cover in gouache, visible brushwork, hard light, deep petrol-blue shadows. Not a photograph. Tasteful, fully clothed. No letters, no words, no signature, no frame."
+  },
+  "newsroom": {
+   "title": "Intro 1: the friend",
+   "reference": "studio/characters/estela/picks-3/typewriter.png",
+   "reference2": "studio/characters/estela/picks-13/sheet-12.png",
+   "text": "A busy 1950s newsroom in the evening, desks, typewriters, green lamps, cigarette smoke. She sits on the edge of a desk and smiles warmly at a younger woman, who is seen only from behind at the right edge: black curly hair, yellow jacket and yellow cap. She is the woman of <Picture 1>, with the same face: about forty-five, a strong jaw, lines around her eyes and mouth, one raised eyebrow, red lips, short set golden-blonde waves that end above her collar, star-shaped diamond earrings. She wears the dress of <Picture 2>: petrol-blue, V-neck with dark blue trim, long sleeves, black belt with a star buckle, calf-length skirt, black pumps. Painted like <Picture 1>: a 1950s pulp magazine cover in gouache, visible brushwork, hard light, deep petrol-blue shadows. Not a photograph. Tasteful, fully clothed. No letters, no words, no signature, no frame."
+  },
+  "typewriter": {
+   "title": "Intro 2: the column",
+   "reference": "studio/characters/estela/picks-3/typewriter.png",
+   "reference2": "studio/characters/estela/picks-13/sheet-12.png",
+   "text": "Night, the newsroom is empty and dark. She types alone at a black typewriter under one desk lamp, a cigarette burning in an ashtray, her face hard and concentrated, no smile. A small paper star lies beside the typewriter. She is the woman of <Picture 1>, with the same face: about forty-five, a strong jaw, lines around her eyes and mouth, one raised eyebrow, red lips, short set golden-blonde waves that end above her collar, star-shaped diamond earrings. She wears the dress of <Picture 2>: petrol-blue, V-neck with dark blue trim, long sleeves, black belt with a star buckle, calf-length skirt, black pumps. Painted like <Picture 1>: a 1950s pulp magazine cover in gouache, visible brushwork, hard light, deep petrol-blue shadows. Not a photograph. Tasteful, fully clothed. No letters, no words, no signature, no frame."
+  },
+  "presses": {
+   "title": "Intro 3: the presses",
+   "reference": "studio/characters/estela/picks-3/typewriter.png",
+   "reference2": "studio/characters/estela/picks-13/sheet-12.png",
+   "text": "A printing hall at night: giant dark presses roll long bands of newspaper through the air, steam and lamps. She stands small on an iron gallery above them with her hands on the rail, looking down. She is the woman of <Picture 1>, with the same face: about forty-five, a strong jaw, lines around her eyes and mouth, one raised eyebrow, red lips, short set golden-blonde waves that end above her collar, star-shaped diamond earrings. She wears the dress of <Picture 2>: petrol-blue, V-neck with dark blue trim, long sleeves, black belt with a star buckle, calf-length skirt, black pumps. Painted like <Picture 1>: a 1950s pulp magazine cover in gouache, visible brushwork, hard light, deep petrol-blue shadows. Not a photograph. Tasteful, fully clothed. No letters, no words, no signature, no frame."
+  },
+  "roof-door": {
+   "title": "Intro 4: the roof",
+   "reference": "studio/characters/estela/picks-3/typewriter.png",
+   "reference2": "studio/characters/estela/picks-13/sheet-12.png",
+   "text": "Before dawn, on the flat roof of the newspaper building. She steps out of a lit doorway onto the roof, wind in her skirt, loose newspaper pages flying past, a big glowing star sign behind her, the dark city below. She is the woman of <Picture 1>, with the same face: about forty-five, a strong jaw, lines around her eyes and mouth, one raised eyebrow, red lips, short set golden-blonde waves that end above her collar, star-shaped diamond earrings. She wears the dress of <Picture 2>: petrol-blue, V-neck with dark blue trim, long sleeves, black belt with a star buckle, calf-length skirt, black pumps. Painted like <Picture 1>: a 1950s pulp magazine cover in gouache, visible brushwork, hard light, deep petrol-blue shadows. Not a photograph. Tasteful, fully clothed. No letters, no words, no signature, no frame."
+  },
+  "front-page": {
+   "title": "Ending 1: the front page",
+   "reference": "studio/characters/estela/picks-3/typewriter.png",
+   "reference2": "studio/characters/estela/picks-13/sheet-12.png",
+   "text": "Morning at an elegant breakfast table. She holds an open newspaper and looks over its top edge, pleased with herself. The page towards us shows only grey blurred columns and a drawing of one big black star. She is the woman of <Picture 1>, with the same face: about forty-five, a strong jaw, lines around her eyes and mouth, one raised eyebrow, red lips, short set golden-blonde waves that end above her collar, star-shaped diamond earrings. She wears the dress of <Picture 2>: petrol-blue, V-neck with dark blue trim, long sleeves, black belt with a star buckle, calf-length skirt, black pumps. Painted like <Picture 1>: a 1950s pulp magazine cover in gouache, visible brushwork, hard light, deep petrol-blue shadows. Not a photograph. Tasteful, fully clothed. No letters, no words, no signature, no frame."
+  },
+  "toast": {
+   "title": "Ending 2: the toast",
+   "reference": "studio/characters/estela/picks-3/typewriter.png",
+   "reference2": "studio/characters/estela/picks-13/sheet-12.png",
+   "text": "A dark panelled office at night, one lamp. She raises a champagne glass to a heavy man in a suit who sits behind a big desk; his face is completely hidden in black shadow, only his hand with a glass is lit. She is the woman of <Picture 1>, with the same face: about forty-five, a strong jaw, lines around her eyes and mouth, one raised eyebrow, red lips, short set golden-blonde waves that end above her collar, star-shaped diamond earrings. She wears a black velvet evening gown with long sleeves and a petrol-blue satin stole. Painted like <Picture 1>: a 1950s pulp magazine cover in gouache, visible brushwork, hard light, deep petrol-blue shadows. Not a photograph. Tasteful, fully clothed. No letters, no words, no signature, no frame."
+  },
+  "window": {
+   "title": "Ending 3: one star",
+   "reference": "studio/characters/estela/picks-3/typewriter.png",
+   "reference2": "studio/characters/estela/picks-13/sheet-12.png",
+   "text": "She stands alone at a tall dark window at night, seen from the side, her stole slipping from one shoulder over the long sleeve, not smiling, tired and lonely. Outside, the sleeping city and one single bright star. Her face is reflected faintly in the glass. She is the woman of <Picture 1>, with the same face: about forty-five, a strong jaw, lines around her eyes and mouth, one raised eyebrow, red lips, short set golden-blonde waves that end above her collar, star-shaped diamond earrings. She wears a black velvet evening gown with long sleeves and a petrol-blue satin stole. Painted like <Picture 1>: a 1950s pulp magazine cover in gouache, visible brushwork, hard light, deep petrol-blue shadows. Not a photograph. Tasteful, fully clothed. No letters, no words, no signature, no frame."
+  }
+ }
+}

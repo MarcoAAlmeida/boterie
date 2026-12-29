@@ -213,13 +213,17 @@ studio/
   models.md                 checkpoint names, sources, URLs, sizes
   scripts/fetch-models.sh   bootstrap downloads (runs on the pod)
   scripts/archive-r2.py     archives weights, datasets and picks in R2 (runs locally)
-  scripts/feedback-page.py  local review page, only for what the studio page can't show (section 8)
+  scripts/fighter-sounds.py every sound of a fighter and where it is played; writes characters/sounds/ (runs locally)
+  scripts/callouts.py       voice lines recorded on jaime.stream/voxscope/callouts: sets the page up, fetches the takes, puts them in the game (runs locally)
+  scripts/pulp-fight-font.py turns a font file into a drawn font for Pulp Fight, with gradient and outline (runs locally)
+  scripts/pulp-fight-song.py makes a song ready for Pulp Fight: trims silence, lowers the volume, adds fades (runs locally)
   scripts/studio-run.py     puts a run on jaime.stream/studio and reads Marco's marks back (runs locally)
   scripts/studio-send.sh    sends each picture there as it is drawn (runs on the pod, with a token that can only add)
   r2-manifest.json          what is in the R2 archive: key, size, SHA-256
   profiles/sfw.md           prefix + negative per model
   workflows/                <name>.json and <name>.api.json
   sessions/                 one file per session
+  characters/sounds/        the fighters' sounds and the stages' songs: what is ours and what isn't yet
   characters/jah/canon.md   jah's canon: files, look, palette, how it was made
   characters/jah/keep/      curated images, committed
   outputs/<project>/<batch>/ everything else, gitignored; a batch's "name" is "<project>/<batch>"
@@ -261,7 +265,12 @@ from gone. Two R2 buckets, two jobs:
 | Bucket | For | How |
 | --- | --- | --- |
 | `boterie-studio` (private) | The studio's archive: LoRA weights, datasets, picked images | `studio/scripts/archive-r2.py` here |
-| `jaime-games-media` (served publicly) | Finished files a game loads | `scripts/media.ts` in jaime-games (its AGENTS.md, "Media in the bucket") |
+| `jaime-games-media` (served publicly) | Finished files a game loads, and films Marco publishes, for a game or not | `scripts/media.ts` in jaime-games (its AGENTS.md, "Media in the bucket"); Pulp Fight's with its own `scripts/pulp.py files push` |
+
+A published film that no game loads goes under `films/<film>/` and is served at
+`https://games.jaime.stream/media/films/<film>/<file>`. Ask Marco before every upload
+to that bucket. Long story films go on Marco's YouTube channel. Pulp Fight's policy for large
+files is in its AGENTS.md, "Large files".
 
 Never put weights, datasets or raw outputs in `jaime-games-media`, and never
 give `boterie-studio` a public address.
@@ -320,7 +329,7 @@ Two older objects keep their flat keys, because docs point to them:
 ### Review pages
 
 Everything I review goes on https://jaime.stream/studio (Marco, 2026-12-27): fighters' frames, portraits,
-faces, costumes, covers, scenes. It is private to me, opens on any device, and marks save by
+faces, costumes, covers, scenes, sounds and songs. It is private to me, opens on any device, and marks save by
 themselves, so there is no "Copy all". Never give me a localhost link, a folder or a file path for
 pictures. The code is in jaime (its AGENTS.md, "Studio").
 
@@ -336,8 +345,10 @@ pictures. The code is in jaime (its AGENTS.md, "Studio").
 - Once I have finished a run, archive what I accepted: `studio-run.py archive <run>`, then commit `r2-manifest.json`. I clear
   rejected pictures and old sessions myself on https://jaime.stream/studio; it warns me about accepted pictures not archived this way.
 - Save what I accepted and why I rejected the rest in the character's folder or the session file.
-- The studio can't show films or sound yet. Only for those, use a page of `feedback-page.py`'s kind
-  on a local server, and say that the link opens only on this computer.
+- Films go there too, as pictures of a `pictures` run: mp4 (H.264) or webm, up to 40 MB each, sent with
+  `studio-run.py send`.
+- Sounds too, the same way: wav, mp3, ogg, flac or m4a, up to 40 MB each, shown as waveforms. Give a sound to compare with as the
+  concept's "reference", and what each file is in the concept's "names".
 
 ### A fighter's frames on the studio page
 

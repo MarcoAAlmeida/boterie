@@ -1,0 +1,32 @@
+{
+ "name": "last-fare/ryo-all-shock",
+ "workflow": "studio/workflows/minimax-h3-character-swap.api.json",
+ "note": "Every drawing of Ryo.",
+ "batches_per_cell": 3,
+ "batch_size": 1,
+ "steps": 6,
+ "sampler": "euler",
+ "scheduler": "simple",
+ "width": 1280,
+ "height": 704,
+ "seed_base": 20270202,
+ "same_seeds": true,
+ "prefix": "",
+ "negative": "",
+ "models": {
+  "words": {
+   "ckpt": "-",
+   "cfg": 1.0,
+   "label": "words",
+   "char_lora_strength": 1.0
+  }
+ },
+ "concepts": {
+  "shock-01": {
+   "title": "shock-01",
+   "reference": "studio/outputs/last-fare/ryo-guides/all/shock-01.png",
+   "reference2": "studio/characters/ryo/picks-4/fight-sheet.png",
+   "text": "Replace the man in all two figures of <Picture 1> with the man from the character sheet in <Picture 2>. Keep exactly two separate figures, in one row of two, each in its own place and at the same size. It is an animation: each figure keeps its own exact pose and direction from <Picture 1>, its arms, hands, legs and feet. He faces right unless a figure says otherwise. Counted from the top left, row by row: Figure 1: electrocuted: standing stiff, arms and legs spread, towel flying, his whole outline surrounded by bright yellow jagged sparks, face twisted in pain, eyes squeezed shut, teeth clenched. Figure 2: electrocuted: the same pose, but only his skeleton is seen, white painted bones on a black body with a towel round the skull, the whole outline surrounded by bright yellow jagged sparks, his face hidden. He is about fifty, with a small black moustache and messy black hair, the same man in all. His build is that of the man in <Picture 2>, not of the fighter in <Picture 1>: lean and wiry, narrower shoulders, slimmer arms, no bodybuilder. He wears a white cotton towel band round his forehead, knotted at the back with two long ends that swing with him; white sleeveless undershirt with bare arms and shoulders, its hem falling below a narrow black sash with two hanging ends; wide off-white linen trousers with a small cuff just above the ankle; white cotton wraps on both wrists; bare feet. The undershirt has narrow straps, with no collar, no lapels and no loose cloth at the shoulders. Fists are closed; an open hand has all four fingers together, not one finger pointing. Painted style of <Picture 2>, on one plain grey background, no lines or borders."
+  }
+ }
+}

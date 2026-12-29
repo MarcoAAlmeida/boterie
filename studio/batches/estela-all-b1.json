@@ -1,0 +1,62 @@
+{
+ "name": "last-fare/estela-all-b1",
+ "workflow": "studio/workflows/minimax-h3-character-swap.api.json",
+ "note": "Every other drawing of Estela.",
+ "batches_per_cell": 4,
+ "batch_size": 1,
+ "steps": 6,
+ "sampler": "euler",
+ "scheduler": "simple",
+ "width": 1536,
+ "height": 1536,
+ "seed_base": 20270110,
+ "same_seeds": true,
+ "prefix": "",
+ "negative": "",
+ "models": {
+  "sheet12": {
+   "ckpt": "-",
+   "cfg": 1.0,
+   "label": "From sheet 12",
+   "char_lora_strength": 1.0
+  }
+ },
+ "concepts": {
+  "s1300-7": {
+   "title": "s1300-7",
+   "reference": "studio/outputs/last-fare/estela-all-guides/s1300-7.png",
+   "reference2": "studio/characters/estela/picks-13/sheet-12.png",
+   "text": "A tasteful, fully clothed, family-friendly illustration. Replace the woman in all nine figures of <Picture 1> with the woman from the character sheet in <Picture 2>. Keep exactly nine separate figures, in three rows of three, each in its own place and at the same size. It is an animation: each figure keeps its own exact pose and direction from <Picture 1>, its arms, hands, legs and the swing of its skirt. Counted from the top left, row by row: Figures 1 to 4: flying head first to the right and down, arms spread, legs behind her. Figures 5 to 7: landing on her hands and knees, then getting up. Figures 8 to 9: standing on guard, facing us, arms raised in front of her chest. Her face, hair and dress are the same in all. She is a mature woman of about forty-five, with lines around her eyes and mouth, a strong jaw and a raised eyebrow, as in the large face. Her short wavy blonde hair is loose and ends above her collar, never pinned up. She wears diamond earrings and one light petrol-blue dress: V-neck with dark blue trim, long sleeves to the wrists, closed back, black belt, calf-length skirt with a plain hem, no cape. Bare legs, black pumps. The star buckle is only at the front of the belt; from behind the belt is plain. The skirt covers her thighs and hips in every pose, also in the air and upside down. She holds nothing. Painted style of <Picture 2>, on one plain grey background, no lines or borders."
+  },
+  "s4000-0": {
+   "title": "s4000-0",
+   "reference": "studio/outputs/last-fare/estela-all-guides/s4000-0.png",
+   "reference2": "studio/characters/estela/picks-13/sheet-12.png",
+   "text": "A tasteful, fully clothed, family-friendly illustration. Replace the woman in all nine figures of <Picture 1> with the woman from the character sheet in <Picture 2>. Keep exactly nine separate figures, in three rows of three, each in its own place and at the same size. It is an animation: each figure keeps its own exact pose and direction from <Picture 1>, its arms, hands, legs and the swing of its skirt. Counted from the top left, row by row: Figures 1 to 2: standing on guard, one open hand raised at the right. Figures 3 to 4: kneeling on guard, one open hand raised at the right. Figures 5 to 8: hit in the face, her head and shoulders thrown back to the left, arms loose. Figure 9: standing on guard, facing us, arms raised in front of her chest. Her face, hair and dress are the same in all. She is a mature woman of about forty-five, with lines around her eyes and mouth, a strong jaw and a raised eyebrow, as in the large face. Her short wavy blonde hair is loose and ends above her collar, never pinned up. She wears diamond earrings and one light petrol-blue dress: V-neck with dark blue trim, long sleeves to the wrists, closed back, black belt, calf-length skirt with a plain hem, no cape. Bare legs, black pumps. The star buckle is only at the front of the belt; from behind the belt is plain. The skirt covers her thighs and hips in every pose, also in the air and upside down. She holds nothing. Painted style of <Picture 2>, on one plain grey background, no lines or borders."
+  },
+  "s5010-0": {
+   "title": "s5010-0",
+   "reference": "studio/outputs/last-fare/estela-all-guides/s5010-0.png",
+   "reference2": "studio/characters/estela/picks-13/sheet-12.png",
+   "text": "A tasteful, fully clothed, family-friendly illustration. Replace the woman in all nine figures of <Picture 1> with the woman from the character sheet in <Picture 2>. Keep exactly nine separate figures, in three rows of three, each in its own place and at the same size. It is an animation: each figure keeps its own exact pose and direction from <Picture 1>, its arms, hands, legs and the swing of its skirt. Counted from the top left, row by row: Figures 1 to 4: hit in the stomach, doubled over, arms around her waist. Figures 5 to 8: hit while kneeling, bent back to the left. Figure 9: standing on guard, facing us, arms raised in front of her chest. Her face, hair and dress are the same in all. She is a mature woman of about forty-five, with lines around her eyes and mouth, a strong jaw and a raised eyebrow, as in the large face. Her short wavy blonde hair is loose and ends above her collar, never pinned up. She wears diamond earrings and one light petrol-blue dress: V-neck with dark blue trim, long sleeves to the wrists, closed back, black belt, calf-length skirt with a plain hem, no cape. Bare legs, black pumps. The star buckle is only at the front of the belt; from behind the belt is plain. The skirt covers her thighs and hips in every pose, also in the air and upside down. She holds nothing. Painted style of <Picture 2>, on one plain grey background, no lines or borders."
+  },
+  "s5030-0": {
+   "title": "s5030-0",
+   "reference": "studio/outputs/last-fare/estela-all-guides/s5030-0.png",
+   "reference2": "studio/characters/estela/picks-13/sheet-12.png",
+   "text": "A tasteful, fully clothed, family-friendly illustration. Replace the woman in all nine figures of <Picture 1> with the woman from the character sheet in <Picture 2>. Keep exactly nine separate figures, in three rows of three, each in its own place and at the same size. It is an animation: each figure keeps its own exact pose and direction from <Picture 1>, its arms, hands, legs and the swing of its skirt. Counted from the top left, row by row: Figure 1: falling backwards, head at the left. Figure 2: falling flat on her back in the air, head at the left. Figure 3: falling, upside down, head low at the left. Figure 4: falling straight down, upside down, legs together straight up. Figures 5 to 7: thrown backwards through the air, head at the upper left, arms loose. Figure 8: hanging limp, upright, arms loose. Figure 9: standing on guard, facing us, arms raised in front of her chest. Her face, hair and dress are the same in all. She is a mature woman of about forty-five, with lines around her eyes and mouth, a strong jaw and a raised eyebrow, as in the large face. Her short wavy blonde hair is loose and ends above her collar, never pinned up. She wears diamond earrings and one light petrol-blue dress: V-neck with dark blue trim, long sleeves to the wrists, closed back, black belt, calf-length skirt with a plain hem, no cape. Bare legs, black pumps. The star buckle is only at the front of the belt; from behind the belt is plain. The skirt covers her thighs and hips in every pose, also in the air and upside down. She holds nothing. Painted style of <Picture 2>, on one plain grey background, no lines or borders."
+  },
+  "s5070-1": {
+   "title": "s5070-1",
+   "reference": "studio/outputs/last-fare/estela-all-guides/s5070-1.png",
+   "reference2": "studio/characters/estela/picks-13/sheet-12.png",
+   "text": "A tasteful, fully clothed, family-friendly illustration. Replace the woman in all nine figures of <Picture 1> with the woman from the character sheet in <Picture 2>. Keep exactly nine separate figures, in three rows of three, each in its own place and at the same size. It is an animation: each figure keeps its own exact pose and direction from <Picture 1>, its arms, hands, legs and the swing of its skirt. Counted from the top left, row by row: Figure 1: tripped, leaning back. Figure 2: falling on her back, legs together to the right. Figure 3: thrown forwards in the air, bent over, head down. Figure 4: lying on her side, propped on one elbow. Figure 5: sitting up. Figure 6: crouched on one knee. Figure 7: standing up, knees bent, one hand on her chest. Figures 8 to 9: standing on guard, facing us, arms raised in front of her chest. Her face, hair and dress are the same in all. She is a mature woman of about forty-five, with lines around her eyes and mouth, a strong jaw and a raised eyebrow, as in the large face. Her short wavy blonde hair is loose and ends above her collar, never pinned up. She wears diamond earrings and one light petrol-blue dress: V-neck with dark blue trim, long sleeves to the wrists, closed back, black belt, calf-length skirt with a plain hem, no cape. Bare legs, black pumps. The star buckle is only at the front of the belt; from behind the belt is plain. The skirt covers her thighs and hips in every pose, also in the air and upside down. She holds nothing. Painted style of <Picture 2>, on one plain grey background, no lines or borders."
+  },
+  "s5920-0": {
+   "title": "s5920-0",
+   "reference": "studio/outputs/last-fare/estela-all-guides/s5920-0.png",
+   "reference2": "studio/characters/estela/picks-13/sheet-12.png",
+   "text": "A tasteful, fully clothed, family-friendly illustration. Replace the woman in all nine figures of <Picture 1> with the woman from the character sheet in <Picture 2>. Keep exactly nine separate figures, in three rows of three, each in its own place and at the same size. It is an animation: each figure keeps its own exact pose and direction from <Picture 1>, its arms, hands, legs and the swing of its skirt. Counted from the top left, row by row: Figures 1 to 4: badly hurt, leaning back, arms thrown out. Figures 5 to 7: badly hurt, on her knees, leaning back, arms thrown out. Figures 8 to 9: badly hurt, in the air, knees tucked up, arms thrown out. Her face, hair and dress are the same in all. She is a mature woman of about forty-five, with lines around her eyes and mouth, a strong jaw and a raised eyebrow, as in the large face. Her short wavy blonde hair is loose and ends above her collar, never pinned up. She wears diamond earrings and one light petrol-blue dress: V-neck with dark blue trim, long sleeves to the wrists, closed back, black belt, calf-length skirt with a plain hem, no cape. Bare legs, black pumps. The star buckle is only at the front of the belt; from behind the belt is plain. The skirt covers her thighs and hips in every pose, also in the air and upside down. She holds nothing. Painted style of <Picture 2>, on one plain grey background, no lines or borders."
+  }
+ }
+}

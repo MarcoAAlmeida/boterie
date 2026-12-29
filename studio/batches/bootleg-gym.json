@@ -1,0 +1,74 @@
+{
+ "name": "last-fare/bootleg-gym",
+ "workflow": "studio/workflows/qwen-edit-2511-charlora.api.json",
+ "note": "For the training film.",
+ "batches_per_cell": 1,
+ "steps": 4,
+ "sampler": "euler",
+ "scheduler": "simple",
+ "negative": "",
+ "seed": 20261228,
+ "prefix": "",
+ "batch_size": 4,
+ "models": {
+  "s10": {
+   "ckpt": "-",
+   "cfg": 1.0,
+   "char_lora": "bootleg-v1-250.safetensors",
+   "char_lora_strength": 1.0,
+   "label": "Bootleg LoRA"
+  }
+ },
+ "concepts": {
+  "gym-front": {
+   "title": "The gym, from the front",
+   "reference": "studio/outputs/last-fare/bootleg-gym-references/guard-ring.png",
+   "text": "Replace the picture with an empty place seen in a wide view, nobody in it, no person, no crowd: an abandoned harbour warehouse used as a secret boxing gym: a heavy leather punching bag hanging from a chain on a steel beam, an old boxing ring with sagging ropes, wooden crates, iron weights, worn mats on a cracked concrete floor, tall broken skylights with shafts of pale yellow light and dust. The punching bag hangs in the centre, the ring stands behind it. Bold ink lines, 1950s crime comic colours, deep black hard shadows, blue-grey walls and pale yellow light, full painted background. No text, no letters. "
+  },
+  "gym-side": {
+   "title": "The gym, from the side",
+   "reference": "studio/outputs/last-fare/bootleg-gym-references/guard-ring.png",
+   "text": "Replace the picture with an empty place seen in a wide view, nobody in it, no person, no crowd: an abandoned harbour warehouse used as a secret boxing gym: a heavy leather punching bag hanging from a chain on a steel beam, an old boxing ring with sagging ropes, wooden crates, iron weights, worn mats on a cracked concrete floor, tall broken skylights with shafts of pale yellow light and dust. Seen from the side: the punching bag at the left, a long brick wall with tall windows behind, the ring far at the right. Bold ink lines, 1950s crime comic colours, deep black hard shadows, blue-grey walls and pale yellow light, full painted background. No text, no letters. "
+  },
+  "gym-back": {
+   "title": "The gym, looking at the door",
+   "reference": "studio/outputs/last-fare/bootleg-gym-references/guard-ring.png",
+   "text": "Replace the picture with an empty place seen in a wide view, nobody in it, no person, no crowd: an abandoned harbour warehouse used as a secret boxing gym: a heavy leather punching bag hanging from a chain on a steel beam, an old boxing ring with sagging ropes, wooden crates, iron weights, worn mats on a cracked concrete floor, tall broken skylights with shafts of pale yellow light and dust. Seen from the ring: the punching bag in front, behind it a big closed sliding steel door, stacked crates and hanging hooks. Bold ink lines, 1950s crime comic colours, deep black hard shadows, blue-grey walls and pale yellow light, full painted background. No text, no letters. "
+  },
+  "open-gloves": {
+   "title": "Opening: she tightens her gloves",
+   "reference": "studio/outputs/last-fare/bootleg-gym-references/guard-ring.png",
+   "text": "Redraw her inside an abandoned harbour warehouse used as a secret boxing gym: a heavy leather punching bag hanging from a chain on a steel beam, an old boxing ring with sagging ropes, wooden crates, iron weights, worn mats on a cracked concrete floor, tall broken skylights with shafts of pale yellow light and dust. No crowd, she is alone. Wide film frame, her whole body visible. She stands beside the punching bag and pulls her glove tight, eyes down, calm. Bold ink lines, 1950s crime comic colours, deep black hard shadows, blue-grey walls and pale yellow light, full painted background. No text, no letters. The same woman, bootlegdalva: a masked bouncer with jet-black 1950s waves to the shoulder, a plain matte black mask band with almond eyeholes, a belted black leather jacket buttoned over a charcoal turtleneck, dark oxblood-red leather gloves, slim charcoal trousers and tall shiny black boots. Bold ink lines, 1950s crime comic colours, hard shadows. No text, no letters, no hat. "
+  },
+  "open-guard": {
+   "title": "Opening: fists up at the bag",
+   "reference": "studio/outputs/last-fare/bootleg-gym-references/guard-door.png",
+   "text": "Redraw her inside an abandoned harbour warehouse used as a secret boxing gym: a heavy leather punching bag hanging from a chain on a steel beam, an old boxing ring with sagging ropes, wooden crates, iron weights, worn mats on a cracked concrete floor, tall broken skylights with shafts of pale yellow light and dust. No crowd, she is alone. Wide film frame, her whole body visible. Indoors, no rain, no neon sign. She faces the punching bag with both fists up, ready to strike. Bold ink lines, 1950s crime comic colours, deep black hard shadows, blue-grey walls and pale yellow light, full painted background. No text, no letters. The same woman, bootlegdalva: a masked bouncer with jet-black 1950s waves to the shoulder, a plain matte black mask band with almond eyeholes, a belted black leather jacket buttoned over a charcoal turtleneck, dark oxblood-red leather gloves, slim charcoal trousers and tall shiny black boots. Bold ink lines, 1950s crime comic colours, hard shadows. No text, no letters, no hat. "
+  },
+  "open-kick": {
+   "title": "Key moment: the kick on the bag",
+   "reference": "studio/outputs/last-fare/bootleg-gym-references/kick-bar.png",
+   "text": "Redraw her inside an abandoned harbour warehouse used as a secret boxing gym: a heavy leather punching bag hanging from a chain on a steel beam, an old boxing ring with sagging ropes, wooden crates, iron weights, worn mats on a cracked concrete floor, tall broken skylights with shafts of pale yellow light and dust. No crowd, she is alone. Wide film frame, her whole body visible. Instead of a chair she kicks the heavy punching bag, which swings away on its chain, dust flying. Bold ink lines, 1950s crime comic colours, deep black hard shadows, blue-grey walls and pale yellow light, full painted background. No text, no letters. The same woman, bootlegdalva: a masked bouncer with jet-black 1950s waves to the shoulder, a plain matte black mask band with almond eyeholes, a belted black leather jacket buttoned over a charcoal turtleneck, dark oxblood-red leather gloves, slim charcoal trousers and tall shiny black boots. Bold ink lines, 1950s crime comic colours, hard shadows. No text, no letters, no hat. "
+  },
+  "her-front": {
+   "title": "Her, front",
+   "reference": "studio/outputs/last-fare/bootleg-art-references/a-guard-02.png",
+   "text": "Redraw the same woman in the same clothes, whole body from head to boots, on a plain flat light grey background, standing in a relaxed fighting stance. Seen exactly from the front. The same woman, bootlegdalva: a masked bouncer with jet-black 1950s waves to the shoulder, a plain matte black mask band with almond eyeholes, a belted black leather jacket buttoned over a charcoal turtleneck, dark oxblood-red leather gloves, slim charcoal trousers and tall shiny black boots. Bold ink lines, 1950s crime comic colours, hard shadows. No text, no letters, no hat. "
+  },
+  "her-side": {
+   "title": "Her, side",
+   "reference": "studio/outputs/last-fare/bootleg-art-references/a-guard-02.png",
+   "text": "Redraw the same woman in the same clothes, whole body from head to boots, on a plain flat light grey background, standing in a relaxed fighting stance. Seen exactly from the side, in profile. The same woman, bootlegdalva: a masked bouncer with jet-black 1950s waves to the shoulder, a plain matte black mask band with almond eyeholes, a belted black leather jacket buttoned over a charcoal turtleneck, dark oxblood-red leather gloves, slim charcoal trousers and tall shiny black boots. Bold ink lines, 1950s crime comic colours, hard shadows. No text, no letters, no hat. "
+  },
+  "her-three-quarter-back": {
+   "title": "Her, three-quarter back",
+   "reference": "studio/outputs/last-fare/bootleg-art-references/b-kick-04.png",
+   "text": "Redraw the same woman in the same clothes, whole body from head to boots, on a plain flat light grey background, standing in a relaxed fighting stance. Seen from behind at a three-quarter angle: the back of the leather jacket, the belt, the waves of her hair and the knot of the mask. The same woman, bootlegdalva: a masked bouncer with jet-black 1950s waves to the shoulder, a plain matte black mask band with almond eyeholes, a belted black leather jacket buttoned over a charcoal turtleneck, dark oxblood-red leather gloves, slim charcoal trousers and tall shiny black boots. Bold ink lines, 1950s crime comic colours, hard shadows. No text, no letters, no hat. "
+  },
+  "her-back": {
+   "title": "Her, back",
+   "reference": "studio/outputs/last-fare/bootleg-art-references/b-kick-04.png",
+   "text": "Redraw the same woman in the same clothes, whole body from head to boots, on a plain flat light grey background, standing in a relaxed fighting stance. Seen exactly from behind: her face isn't visible, only the back of her hair with the knot of the mask, the back of the belted leather jacket, trousers and boots. The same woman, bootlegdalva: a masked bouncer with jet-black 1950s waves to the shoulder, a plain matte black mask band with almond eyeholes, a belted black leather jacket buttoned over a charcoal turtleneck, dark oxblood-red leather gloves, slim charcoal trousers and tall shiny black boots. Bold ink lines, 1950s crime comic colours, hard shadows. No text, no letters, no hat. "
+  }
+ }
+}

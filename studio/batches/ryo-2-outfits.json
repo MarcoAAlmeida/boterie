@@ -1,0 +1,35 @@
+{
+ "name": "last-fare/ryo-2-outfits",
+ "note": "Ryo's approved face in both outfits.",
+ "workflow": "studio/workflows/minimax-h3-image-edit.api.json",
+ "batches_per_cell": 3,
+ "batch_size": 1,
+ "steps": 6,
+ "sampler": "euler",
+ "scheduler": "simple",
+ "same_seeds": false,
+ "prefix": "",
+ "negative": "",
+ "width": 832,
+ "height": 1216,
+ "seed_base": 20261229,
+ "models": {
+  "h3": {
+   "label": "MiniMax H3 from the approved face",
+   "ckpt": "-",
+   "cfg": 1.0
+  }
+ },
+ "concepts": {
+  "suit": {
+   "title": "Outfit 1, the suit: scenes and screens",
+   "text": "Full-length picture, head to toe with room above the head and below the feet, on a plain flat light grey background. He stands upright and polite, facing us, one hand in his trouser pocket. He is the man of <Picture 1>, with exactly the same face: a dignified Japanese man of about fifty, broad forehead, strong cheekbones, calm dark eyes, small neat black moustache, greying a little at the temples. His hair is combed flat with a side parting, his head is bare. He looks small and slight in a charcoal three-piece suit a little too big for him: waistcoat with a watch chain, white collar, dark red tie, black shoes. Painted like <Picture 1>: a 1950s pulp magazine cover in gouache, visible brushwork. Not a photograph, not a cartoon. Natural proportions. No letters, no words, no signature, no frame. One single man.",
+   "reference": "studio/characters/ryo/picks-1/face.png"
+  },
+  "fight": {
+   "title": "Outfit 2, ready to fight",
+   "text": "Full-length picture, head to toe with room above the head and below the feet, on a plain flat light grey background. He stands on guard, turned three-quarters to the right, knees bent, both hands raised and open. He is the man of <Picture 1>, with exactly the same face: a dignified Japanese man of about fifty, broad forehead, strong cheekbones, calm dark eyes, small neat black moustache, greying a little at the temples. His hair is loose and tousled. A plain white cotton towel, folded into a narrow band, is tied round his forehead and knotted at the back, with two long narrow ends hanging down behind his head. He is short, lean and surprisingly muscular, with strong bare arms and shoulders. He wears a white sleeveless cotton undershirt, worn long so that its hem falls over his hips below a narrow black cloth sash; the sash is knotted at the front and its two ends hang down. Wide, loose ivory linen trousers with a small turned-up cuff end just above his ankles. White cotton wraps cover his wrists and the backs of his hands; his fingers and palms are free. Bare feet. Painted like <Picture 1>: a 1950s pulp magazine cover in gouache, visible brushwork. Not a photograph, not a cartoon. Natural proportions. No letters, no words, no signature, no frame. One single man.",
+   "reference": "studio/characters/ryo/picks-1/face.png"
+  }
+ }
+}

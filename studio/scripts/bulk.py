@@ -28,6 +28,7 @@ import os
 import random
 import sys
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 import uuid
@@ -44,8 +45,16 @@ if os.environ.get("COMFYUI_PASSWORD"):
 def http_json(url, body=None):
     data = json.dumps(body).encode() if body is not None else None
     req = urllib.request.Request(url, data=data, headers={"Content-Type": "application/json", **UA})
-    with urllib.request.urlopen(req, timeout=60) as r:
-        return json.loads(r.read())
+    for tries in range(1 if data else 60):  # reading may be repeated: a dropped tunnel must not end a long run
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                return json.loads(r.read())
+        except urllib.error.HTTPError:
+            raise
+        except OSError:
+            if data or tries == 59:
+                raise
+            time.sleep(10)
 
 
 def upload_image(base, path):
@@ -83,12 +92,13 @@ def build_jobs(cfg):
                 jobs.append({"model": mkey, "concept": ckey, "batch": b,
                              "reference": concept.get("reference") if isinstance(concept, dict) else None,
                              "reference2": concept.get("reference2") if isinstance(concept, dict) else None,
+                             "reference3": concept.get("reference3") if isinstance(concept, dict) else None,
                              "seed": cfg["seed"] if "seed" in cfg else shared[(ckey, b)] if shared else rng.randrange(1, 2**32),
                              "positive": cfg["prefix"] + cfg["models"][mkey].get("style", "") + ctext})
     return jobs
 
 
-def fill(wf_template, cfg, job, ref_name=None, ref2_name=None):
+def fill(wf_template, cfg, job, ref_name=None, ref2_name=None, ref3_name=None):
     wf = json.loads(json.dumps(wf_template))
     m = cfg["models"][job["model"]]
     for node in wf.values():
@@ -114,6 +124,8 @@ def fill(wf_template, cfg, job, ref_name=None, ref2_name=None):
         elif ct == "LoadImage" and title == "Image 2":
             # second input for Qwen edit (a dress photo or a pose skeleton): concept "reference2"
             inp["image"] = ref2_name
+        elif ct == "LoadImage" and title == "Image 3":  # details, such as faces and hands: concept "reference3"
+            inp["image"] = ref3_name
         elif ct == "LoadImage" and ref_name:
             inp["image"] = ref_name
         elif ct == "LoraLoader" and title == "LoRA 2":
@@ -195,7 +207,12 @@ def main():
             if job["reference2"] not in uploaded:
                 uploaded[job["reference2"]] = upload_image(base, ROOT / job["reference2"])
             ref2 = uploaded[job["reference2"]]
-        r = http_json(f"{base}/prompt", {"prompt": fill(wf_template, cfg, job, ref, ref2), "client_id": client, "front": cfg.get("front", False)})
+        ref3 = None
+        if job["reference3"]:
+            if job["reference3"] not in uploaded:
+                uploaded[job["reference3"]] = upload_image(base, ROOT / job["reference3"])
+            ref3 = uploaded[job["reference3"]]
+        r = http_json(f"{base}/prompt", {"prompt": fill(wf_template, cfg, job, ref, ref2, ref3), "client_id": client, "front": cfg.get("front", False)})
         pending[r["prompt_id"]] = job
     print(f"queued {len(pending)} jobs ({len(jobs) - len(pending)} already done)")
 
@@ -221,8 +238,16 @@ def main():
                     for im in o.get("images", []):
                         q = urllib.parse.urlencode({"filename": im["filename"], "subfolder": im["subfolder"], "type": im["type"]})
                         dest = sub / im["filename"]
-                        with urllib.request.urlopen(urllib.request.Request(f"{base}/view?{q}", headers=UA), timeout=120) as r, dest.open("wb") as f:
-                            f.write(r.read())
+                        for tries in range(60):
+                            try:
+                                with urllib.request.urlopen(urllib.request.Request(f"{base}/view?{q}", headers=UA), timeout=120) as r:
+                                    data = r.read()
+                                break
+                            except OSError:
+                                if tries == 59:
+                                    raise
+                                time.sleep(10)
+                        dest.write_bytes(data)
                         row = {"file": str(dest.relative_to(out_dir)).replace("\\", "/"), "model": job["model"],
                                "concept": job["concept"], "batch": job["batch"], "seed": job["seed"],
                                "prompt": job["positive"]}

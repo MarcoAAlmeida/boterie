@@ -90,8 +90,8 @@ ISSUES = [{
         "next": "Dalva learned the Hadouken! Continued in the next issue", "again": "Once more",
     },
 }, {
-    "n": 3, "p1": "Dalva", "p2": "cvsmature/Estela.def", "name": "Estela", "ai": 3, "hadouken": True, "colour": (52, 34, 84),
-    "stage": "stages/pulp-roof.def", "music": None, "film": None,
+    "n": 3, "p1": "Dalva", "p2": "Estela/Estela.def", "name": "Estela", "ai": 3, "hadouken": True, "colour": (52, 34, 84),
+    "stage": "stages/estela-roof.def", "music": None, "film": None,
     "pt": {
         "title": "A Estrela da Tarde", "headline": "QUEM É ESTRELA VÉSPER?",
         "place": "No telhado do jornal, antes do amanhecer",
@@ -291,42 +291,6 @@ delta = 1,1
 
 for name, args in STAGES.items():
     stage(name, *args)
-
-def estela():
-    """Mature under Estela's name and face, until Estela has her own drawings. Not in the fighter grid."""
-    folder = GAME / "chars/cvsmature"
-    data = bytearray((folder / "cvsmature.sff").read_bytes())
-    face = Image.open(HERE.parent / "characters/estela/picks-3/typewriter.png").convert("RGB")
-    crops = {(9000, 1): (150, 30, 810, 822)}  # 9000,0 (life bar) takes Mature's colours, so it stays hers
-    at, came_from, end = struct.unpack_from("<I", data, 24)[0], 24, len(data)
-    while 0 < at < end:
-        after, _, x, y, g, i = struct.unpack_from("<IIhhHH", data, at)
-        if (g, i) in crops:
-            left, top, right, bottom = struct.unpack_from("<4H", data, at + 36)
-            size = right - left + 1, bottom - top + 1
-            f = io.BytesIO()
-            face.crop(crops[g, i]).resize(size, Image.LANCZOS).quantize(255).point(lambda v: v + 1).save(f, "PCX")
-            pcx = bytearray(f.getvalue())
-            pal = pcx[-768:]
-            pcx[-768:] = b"\0\0\0" + pal[:765]  # colour 0 is see-through, so the picture starts at 1
-            struct.pack_into("<I", data, came_from, len(data))
-            new = len(data)
-            data += struct.pack("<IIhhHHHB13x", after, len(pcx), x, y, g, i, 0, 0) + pcx
-            came_from = new
-        else:
-            came_from = at
-        at = after
-    struct.pack_into("<I", data, came_from, 0)  # the last picture pointed at the old end of the file
-    (folder / "Estela.sff").write_bytes(data)
-    text = (folder / "cvsmature.def").read_bytes()
-    text = re.sub(rb'(?m)^displayname = "Mature"', b'displayname = "Estela"', text)
-    text = re.sub(rb"(?m)^sprite=cvsmature\.sff", b"sprite=Estela.sff", text)
-    assert text.count(b"Estela") == 2
-    (folder / "Estela.def").write_bytes(text)
-
-
-estela()
-
 
 def wear(path, palettes):
     """Puts the colours 1,1 1,2 ... of a drawings file (SFF v2); the drawings themselves stay as they are."""

@@ -1,0 +1,30 @@
+{
+ "name": "last-fare/ryo-6-suit-b",
+ "note": "Second row of the suit sheet: three expressions and the shirtsleeves. Joined below the first row in code.",
+ "workflow": "studio/workflows/minimax-h3-image-edit.api.json",
+ "batches_per_cell": 3,
+ "batch_size": 1,
+ "steps": 6,
+ "sampler": "euler",
+ "scheduler": "simple",
+ "same_seeds": false,
+ "prefix": "",
+ "negative": "",
+ "width": 1792,
+ "height": 1024,
+ "seed_base": 20270104,
+ "models": {
+  "h3": {
+   "label": "MiniMax H3 from the approved face",
+   "ckpt": "-",
+   "cfg": 1.0
+  }
+ },
+ "concepts": {
+  "suit-row-2": {
+   "title": "Suit sheet, second row",
+   "reference": "studio/characters/ryo/picks-2/suit.png",
+   "text": "Character sheet of the man of <Picture 1>, four separate figures side by side in one row. The first three are large close-ups of his head and shoulders in his charcoal three-piece suit, white collar and dark red tie, all the same size, turned slightly to the right, each with a different expression. First: polite, a small reserved smile. Second: afraid, eyes wide open and looking to the side, eyebrows raised, lips a little parted, restrained and natural, not exaggerated. Third: determined, eyebrows lowered, steady eyes, mouth firmly closed. Fourth, on the right: his whole body from head to shoes, without the jacket: white long-sleeved shirt with the sleeves rolled up to the elbows, charcoal waistcoat with a gold watch chain, the dark red tie pulled loose and the top shirt button open, charcoal trousers, black shoes fully inside the picture, one hand loosening the tie. In every figure he is the same man with the same face: bare head, black hair combed flat with a side parting and a little grey at the temples, small black moustache. Same painted style as <Picture 1>. Plain flat light grey background. No letters, no labels, no lines, no frame."
+  }
+ }
+}
