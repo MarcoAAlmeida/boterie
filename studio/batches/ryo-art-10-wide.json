@@ -1,0 +1,33 @@
+{
+ "name": "last-fare/ryo-art-10-wide",
+ "workflow": "studio/workflows/minimax-h3-character-swap.api.json",
+ "note": "Ryo's artwork.",
+ "batches_per_cell": 4,
+ "batch_size": 1,
+ "steps": 6,
+ "sampler": "euler",
+ "scheduler": "simple",
+ "width": 1792,
+ "height": 1024,
+ "seed_base": 20270510,
+ "same_seeds": false,
+ "prefix": "",
+ "negative": "",
+ "front": true,
+ "models": {
+  "r10": {
+   "ckpt": "-",
+   "cfg": 1.0,
+   "label": "r10",
+   "char_lora_strength": 0.0
+  }
+ },
+ "concepts": {
+  "4b-sly": {
+   "title": "Clip 7, end: a sly smile",
+   "reference": "studio/characters/ryo/art/opening-4b.png",
+   "reference2": "studio/characters/ryo/picks-4/fight-faces.png",
+   "text": "Keep the woman of <Picture 1>, her cap, hair, jacket, gloves, hands on her waist, place and size, the gate, the night and the camera exactly as they are. Only her face changes: a sly, knowing half-smile with her lips closed, one corner of her mouth higher than the other, no teeth visible, one eyebrow slightly raised, eyes a little narrowed, looking straight at us as if she knows his secret. No letters, no words, no signature, no frame."
+  }
+ }
+}

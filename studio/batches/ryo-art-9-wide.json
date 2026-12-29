@@ -1,0 +1,39 @@
+{
+ "name": "last-fare/ryo-art-9-wide",
+ "workflow": "studio/workflows/minimax-h3-character-swap.api.json",
+ "note": "Ryo's artwork.",
+ "batches_per_cell": 3,
+ "batch_size": 1,
+ "steps": 6,
+ "sampler": "euler",
+ "scheduler": "simple",
+ "width": 1792,
+ "height": 1024,
+ "seed_base": 20270509,
+ "same_seeds": false,
+ "prefix": "",
+ "negative": "",
+ "front": true,
+ "models": {
+  "r9": {
+   "ckpt": "-",
+   "cfg": 1.0,
+   "label": "r9",
+   "char_lora_strength": 0.0
+  }
+ },
+ "concepts": {
+  "5-face-start": {
+   "title": "The close-up before the throw, start: he gathers the light",
+   "reference": "studio/outputs/last-fare/ryo-guides/face-right.png",
+   "reference2": "studio/characters/ryo/picks-4/fight-faces.png",
+   "text": "Keep the man of <Picture 1>, his face, headband, moustache, clothes, place, size, the direction he looks in, the background and the camera exactly as they are. Only his expression and a little of the light change: a soft blue glow from below touches his chin, his cheekbone and the edge of his neck; the rest of his face keeps its natural warm skin colour and its dark shadows. His eyes are normal human eyes, dark brown with a small highlight, not glowing. No hands in the picture. The room stays dark. His teeth are clenched, his eyes narrow and fixed on his target. No letters, no words, no signature, no frame."
+  },
+  "5-face-end": {
+   "title": "The close-up before the throw, end: the shout begins",
+   "reference": "studio/outputs/last-fare/ryo-guides/face-right.png",
+   "reference2": "studio/characters/ryo/picks-4/fight-faces.png",
+   "text": "Keep the man of <Picture 1>, his face, headband, moustache, clothes, place, size, the direction he looks in, the background and the camera exactly as they are. Only his expression and a little of the light change: a soft blue glow from below touches his chin, his cheekbone and the edge of his neck; the rest of his face keeps its natural warm skin colour and its dark shadows. His eyes are normal human eyes, dark brown with a small highlight, not glowing. No hands in the picture. The room stays dark. The blue glow is a little stronger. His mouth is wide open in a fierce shout, brows down, his dark eyes fixed on his target. No letters, no words, no signature, no frame."
+  }
+ }
+}

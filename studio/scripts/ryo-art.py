@@ -1,6 +1,6 @@
 """Ryo's artwork: the opening of issue 2, the two stages, portraits, super moves, start menu, arcade intro and ending. No GPU: writes the batches.
 
-Usage: python -X utf8 studio/scripts/ryo-art.py <round 1 to 4>
+Usage: python -X utf8 studio/scripts/ryo-art.py <round 1 to 4, 7, 9, 10 or 11>
 Round 1 needs nothing. Rounds 2 to 4 are drawn from what Marco approved: characters/ryo/opening-picks.json, {"inside": file, "1a": file, "2a": file, "4a": file}.
 Writes batches/ryo-art-<round>-<kind>.json. Estela is the target for the paint (Marco, 2026-12-28): places are painted after pictures of her
 ("a") or of Dalva before the clock tower ("b"), never after the old line-drawn warehouse, nor after Estela's roof, which he isn't sure of.
@@ -110,9 +110,10 @@ def placed():
     """The warehouse with Ryu's sprite where Ryo has to stand, at the right size: told only in words, he came out as tall as the gate (rejected). The barrels are about 90 cm, so a standing man is 330 pixels at y 930."""
     m = import_module("ryo-moves")
     d = Path("C:/Games/Pulp-Fight/chars/ryu")
-    got = m.ikemen_sff.read(d / "ryusprite.sff", {(213, 3), (1000, 7)}, (d / "ryupalettes/default.act").read_bytes())
+    got = m.ikemen_sff.read(d / "ryusprite.sff", {(213, 3), (1000, 7), (1000, 3), (740, 0)}, (d / "ryupalettes/default.act").read_bytes())
     room, scale = Image.open(ROOT / HIS / "art/warehouse.png").convert("RGB"), 330 / 113
-    for name, k, x, box in (("3a", (213, 3), 880, None), ("3b", (1000, 7), 850, (450, 400, 1450, 971)), ("3a-near", (213, 3), 880, (450, 400, 1450, 971))):
+    for name, k, x, box in (("3a", (213, 3), 880, None), ("3b", (1000, 7), 850, (450, 400, 1450, 971)), ("3a-near", (213, 3), 880, (450, 400, 1450, 971)), ("4-end", (740, 0), 880, (450, 400, 1450, 971)),
+                            ("5-start", (1000, 3), 850, (450, 400, 1450, 971))):
         pic, (im, (ax, ay)) = room.copy(), got[k]
         big = m.white(im).resize((round(im.width * scale), round(im.height * scale)), Image.LANCZOS)
         pic.paste(big, (round(x - ax * scale), 930 - big.height), big)
@@ -145,6 +146,53 @@ def four(p):
     ]}
 
 
+def seven(p):
+    """The missing first and last pictures of the film's clips (opening-film-plan.md), so that every clip has both. Each keeps the camera of the approved still it goes with."""
+    placed()
+    g, art = (lambda n: LF + f"ryo-guides/place-{n}.png"), (lambda n: HIS + f"art/opening-{n}.png")
+    put = ("Replace the man in <Picture 1> with the man from the character sheet in <Picture 2>. Keep the warehouse of <Picture 1>, the camera, the gate and floor exactly, and keep the man's exact place, size and pose. Lean and wiry, narrow shoulders. "
+           "The lamplight falls on him and he has a shadow on the floor. ")
+    his = IN_FIGHT.replace("<Picture 1>", "<Picture 2>") + LIKE.replace("<Picture 1>", "<Picture 2>")
+    man = "Keep the man of <Picture 1>, his face, clothes, place, size and the light exactly as they are, and the same background and camera. Only this changes: "
+    return {"swap": [
+        ("4-end", "Clip 4, end: the kata, gathering strength", 4, g("4-end"), FIGHT, put + "Karate kata: low wide horse stance facing us, both closed fists held at his sides, elbows bent, calm face, mouth closed. " + his),
+        ("5-start", "Clip 5, start: gathering the light", 4, g("5-start"), FIGHT, put + "He leans forward, both open hands drawn back at the left beside his body, one above the other, fingers spread as if holding a ball; between the hands a small blue-white glow begins. Clenched teeth, concentrated. " + his),
+    ], "wide": [
+        ("1-start", "Clip 1, start: the empty dock", 4, p["1a"], NEWS, SAME + "the taxi is gone, and its headlight beam and its reflections with it. The dock in front of the warehouse is empty: only wet cobbles, puddles, and the warm light that falls out of the gap in the gate. " + END),
+        ("6-end", "Clip 6, end: he has seen her", 4, art("3c"), FACES, man + "his hands have sunk out of the picture, his eyebrows are drawn together and his mouth is closed: he has seen who is there. " + END),
+        ("8-end", "Clip 8, end: annoyed, fists closed", 4, art("5a"), FACES, man + "both arms hang at his sides with closed fists, his chin is raised a little, his mouth is a hard line. " + END),
+        ("9-end", "Clip 9, end: he has said it", 4, art("5b"), FACES, man + "his mouth is closed now, his jaw tight, his eyes turned away from the person he spoke to. " + END),
+    ]}
+
+
+def eight(p):
+    """Marco: "some close up on his face right before he throws the Hadouken". Two pictures with one camera; he looks to the right, where he throws."""
+    man = ("Keep the man of <Picture 1>, his face, headband, moustache, clothes, place, size, the direction he looks in, the background and the camera exactly as they are. Only his expression and a little of the light change: "
+           "a soft blue glow from below touches his chin, his cheekbone and the edge of his neck; the rest of his face keeps its natural warm skin colour and its dark shadows. His eyes are normal human eyes, dark brown with a small highlight, not glowing. "
+           "No hands in the picture. The room stays dark. ")
+    return {"wide": [
+        ("5-face-start", "The close-up before the throw, start: he gathers the light", 3, LF + "ryo-guides/face-right.png", FACES, man + "His teeth are clenched, his eyes narrow and fixed on his target. " + END),
+        ("5-face-end", "The close-up before the throw, end: the shout begins", 3, LF + "ryo-guides/face-right.png", FACES, man + "The blue glow is a little stronger. His mouth is wide open in a fierce shout, brows down, his dark eyes fixed on his target. " + END),
+    ]}
+
+
+def ten(p):
+    """Marco on the first take of clip 7: "should be more sly at end". The clip ends on 4b, so 4b changes."""
+    return {"wide": [("4b-sly", "Clip 7, end: a sly smile", 4, HIS + "art/opening-4b.png", FACES,
+                      "Keep the woman of <Picture 1>, her cap, hair, jacket, gloves, hands on her waist, place and size, the gate, the night and the camera exactly as they are. Only her face changes: "
+                      "a sly, knowing half-smile with her lips closed, one corner of her mouth higher than the other, no teeth visible, one eyebrow slightly raised, eyes a little narrowed, looking straight at us as if she knows his secret. " + END)]}
+
+
+def eleven(p):
+    """Marco on the first takes: the flash is far too big a blast, and Ryo looks from side to side while he answers."""
+    return {"wide": [
+        ("2b-soft", "Clip 3, end: the glow of a Hadouken, not an explosion", 3, HIS + "art/opening-2a.png", FACES,
+         "Keep <Picture 1> exactly as it is: the woman seen from behind, her cap and hair, the warehouse, the gate, the cobbles, the night and the camera. Only the light inside the warehouse changes: the light in the narrow gap of the gate is now a clear, soft blue instead of yellow, "
+         "it falls as a thin blue strip on the wet cobbles, and the high windows glow faintly blue from inside. No explosion, no rays, no sparks, no white glare; the gate, bricks and windows stay clearly visible. A little blue light touches her cheek and the peak of her cap. " + END),
+        ("9-end-still", "Clip 9, end: his eyes stay on her", 3, HIS + "art/opening-5b.png", FACES,
+         "Keep the man of <Picture 1>, his face, head, eyes, the direction he looks in, clothes, place, size and the light exactly as they are, and the same background and camera. Only his mouth changes: it is firmly closed, his jaw tight. " + END)]}
+
+
 def main():
     n = int(sys.argv[1])
     sheet = ROOT / "studio/characters/nina/sheet"
@@ -159,7 +207,7 @@ def main():
     pic.save(ROOT / DALVA)
     picks = json.loads((ROOT / HIS / "opening-picks.json").read_text("utf-8")) if n > 1 else {}
     total = 0
-    for kind, items in (ONE if n == 1 else {2: two, 3: three, 4: four}[n](picks)).items():
+    for kind, items in (ONE if n == 1 else {2: two, 3: three, 4: four, 7: seven, 8: eight, 9: eight, 10: ten, 11: eleven}[n](picks)).items():
         counts = sorted({i[2] for i in items})
         for tries in counts:
             some = [i for i in items if i[2] == tries]
@@ -170,7 +218,7 @@ def main():
             name = f"ryo-art-{n}-{kind}" + (f"-x{tries}" if tries != counts[0] else "")  # one batch file for each number of tries
             b = {"name": f"last-fare/{name}", "workflow": f"studio/workflows/minimax-h3-character-swap{'-3img' if kind == 'three' else ''}.api.json", "note": "Ryo's artwork.", "batches_per_cell": tries, "batch_size": 1, "steps": 6,
                  "sampler": "euler", "scheduler": "simple", "width": w, "height": h, "seed_base": 20270500 + n, "same_seeds": False, "prefix": "", "negative": "", "front": True,
-                 "models": {f"r{n}{k}": {"ckpt": "-", "cfg": 1.0, "label": f"r{n}{k}", "char_lora_strength": v} for k, v in ({"": 0.0, "swap": .8} if kind == "guide" else {"": 0.0}).items()},
+                 "models": {f"r{n}{k}": {"ckpt": "-", "cfg": 1.0, "label": f"r{n}{k}", "char_lora_strength": v} for k, v in ({"": 0.0, "swap": .8} if kind == "guide" else {"swap": .8} if kind == "swap" else {"": 0.0}).items()},
                  "concepts": {i[0]: {"title": i[1], "reference": i[3], "reference2": i[4], **({"reference3": i[6]} if len(i) > 6 else {}), "text": i[5]} for i in some}}
             (ROOT / f"studio/batches/{name}.json").write_text(json.dumps(b, indent=1) + "\n", "utf-8", newline="\n")
             total += tries * len(some)

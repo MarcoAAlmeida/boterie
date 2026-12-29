@@ -82,13 +82,21 @@ def main():
     for name, o in layout.items():
         files = [LF / f"ryo-guides/all/{name}.png"] if test else sorted(LF.glob(f"ryo-all-*/words/{name}/*.png"))
         jobs += [(name, o, f, 1 if test else int(f.stem.strip("_").split("_")[-1]), number, out) for f in files if not only or name in only]
-    frames, low = {}, []
+    frames, low, every = {}, [], {}
     with ProcessPoolExecutor(3) as pool:
         for name, t, joined, fits, some in pool.map(sheet, jobs):
             frames |= some
+            for f in fits:
+                every.setdefault(number[f[1]], {})[t] = f[0]
             low += [(f[0], f[1], t) for f in fits if f[0] < .5]
             if not test or joined or min(fits)[0] < .9:
                 print(f"{name:9} try {t} fit {np.mean([f[0] for f in fits]):.2f} lowest {min(fits)[:2]} most moved {max(max(abs(f[2]), abs(f[3])) for f in fits)} px", f"JOINED {joined}" if joined else "")
+    if not test:   # how well each drawing's outline matches Ryu's: fits.json, and the ones to look at first
+        file = out / "fits.json"
+        old = json.loads(file.read_text("utf-8")) if file.exists() else {}
+        old |= {str(k): v for k, v in every.items()}
+        file.write_text(json.dumps(old) + "\n", "utf-8")
+        print("furthest from Ryu's outline (best try):", sorted((max(v.values()), int(k)) for k, v in old.items())[:16])
     to = LF / ("ryo-guides/ryo-all-test" if test else "ryo-guides/ryo-all")
     to.mkdir(parents=True, exist_ok=True)
     if not only:

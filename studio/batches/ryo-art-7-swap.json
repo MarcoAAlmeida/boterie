@@ -1,0 +1,39 @@
+{
+ "name": "last-fare/ryo-art-7-swap",
+ "workflow": "studio/workflows/minimax-h3-character-swap.api.json",
+ "note": "Ryo's artwork.",
+ "batches_per_cell": 4,
+ "batch_size": 1,
+ "steps": 6,
+ "sampler": "euler",
+ "scheduler": "simple",
+ "width": 1792,
+ "height": 1024,
+ "seed_base": 20270507,
+ "same_seeds": false,
+ "prefix": "",
+ "negative": "",
+ "front": true,
+ "models": {
+  "r7swap": {
+   "ckpt": "-",
+   "cfg": 1.0,
+   "label": "r7swap",
+   "char_lora_strength": 0.8
+  }
+ },
+ "concepts": {
+  "4-end": {
+   "title": "Clip 4, end: the kata, gathering strength",
+   "reference": "studio/outputs/last-fare/ryo-guides/place-4-end.png",
+   "reference2": "studio/characters/ryo/picks-4/fight-sheet.png",
+   "text": "Replace the man in <Picture 1> with the man from the character sheet in <Picture 2>. Keep the warehouse of <Picture 1>, the camera, the gate and floor exactly, and keep the man's exact place, size and pose. Lean and wiry, narrow shoulders. The lamplight falls on him and he has a shadow on the floor. Karate kata: low wide horse stance facing us, both closed fists held at his sides, elbows bent, calm face, mouth closed. He is the man of <Picture 2>: Japanese, about fifty, small black moustache, the same face, lean and wiry, messy black hair, a white cotton towel band round his forehead knotted at the back with two long ends, white sleeveless undershirt, narrow black sash, wide off-white linen trousers, white wraps on his wrists, bare feet. Painted like <Picture 2>: a 1950s pulp magazine cover in gouache, visible brushwork, hard light, deep petrol-blue shadows, shapes made of paint and light, no black outlines, no comic-book lines, not a photograph. No letters, no words, no signature, no frame."
+  },
+  "5-start": {
+   "title": "Clip 5, start: gathering the light",
+   "reference": "studio/outputs/last-fare/ryo-guides/place-5-start.png",
+   "reference2": "studio/characters/ryo/picks-4/fight-sheet.png",
+   "text": "Replace the man in <Picture 1> with the man from the character sheet in <Picture 2>. Keep the warehouse of <Picture 1>, the camera, the gate and floor exactly, and keep the man's exact place, size and pose. Lean and wiry, narrow shoulders. The lamplight falls on him and he has a shadow on the floor. He leans forward, both open hands drawn back at the left beside his body, one above the other, fingers spread as if holding a ball; between the hands a small blue-white glow begins. Clenched teeth, concentrated. He is the man of <Picture 2>: Japanese, about fifty, small black moustache, the same face, lean and wiry, messy black hair, a white cotton towel band round his forehead knotted at the back with two long ends, white sleeveless undershirt, narrow black sash, wide off-white linen trousers, white wraps on his wrists, bare feet. Painted like <Picture 2>: a 1950s pulp magazine cover in gouache, visible brushwork, hard light, deep petrol-blue shadows, shapes made of paint and light, no black outlines, no comic-book lines, not a photograph. No letters, no words, no signature, no frame."
+  }
+ }
+}

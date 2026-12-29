@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
 # On the pod: fetches MiniMax H3 (reference to video), starts ComfyUI, makes each take in turn and sends it to the studio at once.
+# VARIANT=fl2va for clips between a first and a last picture (default: ref2va).
 # Usage: nohup bash film-run.sh <studio run> <token file> <jobs folder> <plan-sN>... > run.log 2>&1 &
 # Jobs folder: <plan-sN>.json (ComfyUI API) and in/*.png. A take lands in out/<plan>/<sN>.mp4. Ends with FILM_DONE <count>, or FAILED: at a dead stop.
 RUN=$1; TOKEN=$2; JOBS=$3; shift 3; C=http://127.0.0.1:18188; cd /workspace; M=/opt/comfyui-baked; ok=0
 say() { echo "$(date -u +%T) $*"; }
-DEST=$M/models VARIANT=ref2va bash fetch-h3.sh > fetch.log 2>&1
+DEST=$M/models VARIANT=${VARIANT:-ref2va} bash fetch-h3.sh > fetch.log 2>&1
 tail -3 fetch.log | grep -q "all done" || { say "FAILED: download"; tail -3 fetch.log; exit 1; }
 say "models ready"
 mkdir -p $M/input && cp "$JOBS"/in/*.png $M/input/
@@ -13,6 +14,7 @@ for i in $(seq 80); do curl -s -m 3 -o /dev/null $C/queue && break; sleep 3; don
 curl -s -m 3 -o /dev/null $C/queue || { say "FAILED: ComfyUI didn't start"; tail -5 comfy.log; exit 1; }
 HEAD=$(mktemp); chmod 600 "$HEAD"; printf 'Authorization: Bearer %s' "$(cat "$TOKEN")" > "$HEAD"
 for t in "$@"; do
+  cp "$JOBS"/in/*.png $M/input/   # a later take may bring its pictures while others run
   python3 -c 'import json,sys;print(json.dumps({"prompt":json.load(open(sys.argv[1]))}))' "$JOBS/$t.json" > body.json
   a=$(curl -s -m 60 -H 'Content-Type: application/json' --data-binary @body.json $C/prompt)
   id=$(python3 -c 'import json,sys;print(json.loads(sys.argv[1]).get("prompt_id",""))' "$a" 2>/dev/null)

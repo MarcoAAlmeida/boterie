@@ -26,3 +26,13 @@ About 31 s. Then the fight starts in the same warehouse.
 - The flash in clip 3 and the ball in clip 5 are the same Hadouken: same blue, same blast.
 - Pod: RTX PRO 6000, Secure, USD 2.69/h on 2026-12-28 (check again). Estimate: 27 takes, 1 to 1.5 h, USD 3 to 4. Needs Marco's yes.
 - Then in the game: replaces `kata-dawn.webm`, issue 2's texts are rewritten for Ryo, the fight's stage is `art/warehouse.png`.
+
+## Made on 2026-12-29
+
+- Two cuts, both on the studio run `ryo-film`, group `whole`: `ryo-film.py join` (52 s, the model's own sound; `opening.wav` for remixing) and `ryo-kubrick.py` (85 s, no voices, all sound made in code). Marco has yet to choose.
+- 14 takes at about 4 min 6 s each on an RTX PRO 6000. Camera moves come from cropping the first and last picture of a clip differently.
+- Extra clips: `c4b` links the kata to the Hadouken, `c5b` is Ryo's face just before the throw.
+- "No music" in the prompt is not always obeyed. `film-dry.py` takes music out and keeps breath and steps.
+- Accent: writing Ryo's line in katakana was tried in take 2; "deep voice" had made him sound like an American film star. Marco has yet to hear take 2.
+- A big light brings a big bang. For a soft glow, say so and describe the sound too.
+- The studio page takes films up to 40 MB.

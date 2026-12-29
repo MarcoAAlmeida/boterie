@@ -50,7 +50,7 @@ def write(out, frames, sound, fade=True):
     h, w = frames[0].shape[:2]
     Path(out).parent.mkdir(parents=True, exist_ok=True)
     with av.open(out, "w", options={"movflags": "faststart"}) as c:
-        v = c.add_stream("libx264", rate=FPS, options={"crf": "15", "preset": "slow"})
+        v = c.add_stream("libx264", rate=FPS, options={"crf": "17", "preset": "slow"})
         v.width, v.height, v.pix_fmt = w, h, "yuv420p"
         s = c.add_stream("aac", rate=RATE, layout="stereo")
         s.bit_rate = 192000

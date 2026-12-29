@@ -1,0 +1,39 @@
+{
+ "name": "last-fare/ryo-art-11-wide",
+ "workflow": "studio/workflows/minimax-h3-character-swap.api.json",
+ "note": "Ryo's artwork.",
+ "batches_per_cell": 3,
+ "batch_size": 1,
+ "steps": 6,
+ "sampler": "euler",
+ "scheduler": "simple",
+ "width": 1792,
+ "height": 1024,
+ "seed_base": 20270511,
+ "same_seeds": false,
+ "prefix": "",
+ "negative": "",
+ "front": true,
+ "models": {
+  "r11": {
+   "ckpt": "-",
+   "cfg": 1.0,
+   "label": "r11",
+   "char_lora_strength": 0.0
+  }
+ },
+ "concepts": {
+  "2b-soft": {
+   "title": "Clip 3, end: the glow of a Hadouken, not an explosion",
+   "reference": "studio/characters/ryo/art/opening-2a.png",
+   "reference2": "studio/characters/ryo/picks-4/fight-faces.png",
+   "text": "Keep <Picture 1> exactly as it is: the woman seen from behind, her cap and hair, the warehouse, the gate, the cobbles, the night and the camera. Only the light inside the warehouse changes: the light in the narrow gap of the gate is now a clear, soft blue instead of yellow, it falls as a thin blue strip on the wet cobbles, and the high windows glow faintly blue from inside. No explosion, no rays, no sparks, no white glare; the gate, bricks and windows stay clearly visible. A little blue light touches her cheek and the peak of her cap. No letters, no words, no signature, no frame."
+  },
+  "9-end-still": {
+   "title": "Clip 9, end: his eyes stay on her",
+   "reference": "studio/characters/ryo/art/opening-5b.png",
+   "reference2": "studio/characters/ryo/picks-4/fight-faces.png",
+   "text": "Keep the man of <Picture 1>, his face, head, eyes, the direction he looks in, clothes, place, size and the light exactly as they are, and the same background and camera. Only his mouth changes: it is firmly closed, his jaw tight. No letters, no words, no signature, no frame."
+  }
+ }
+}

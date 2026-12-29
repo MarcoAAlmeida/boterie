@@ -1,0 +1,28 @@
+{
+ "name": "last-fare/ryo-draft",
+ "note": "A rough cut from the stills, no sound.",
+ "batches_per_cell": 1,
+ "batch_size": 1,
+ "steps": 20,
+ "sampler": "res_multistep",
+ "scheduler": "simple",
+ "width": 1344,
+ "height": 768,
+ "seed_base": 20261229,
+ "prefix": "",
+ "negative": "",
+ "models": {
+  "draft": {
+   "ckpt": "-",
+   "cfg": 1.0,
+   "label": "rough cut"
+  }
+ },
+ "concepts": {
+  "whole": {
+   "title": "The whole scene: stills, planned timing, lines as subtitles, no sound",
+   "reference": "studio/characters/ryo/art/opening-1a.png",
+   "text": "-"
+  }
+ }
+}
