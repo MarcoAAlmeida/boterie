@@ -28,6 +28,7 @@ import os
 import random
 import sys
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 import uuid
@@ -44,8 +45,16 @@ if os.environ.get("COMFYUI_PASSWORD"):
 def http_json(url, body=None):
     data = json.dumps(body).encode() if body is not None else None
     req = urllib.request.Request(url, data=data, headers={"Content-Type": "application/json", **UA})
-    with urllib.request.urlopen(req, timeout=60) as r:
-        return json.loads(r.read())
+    for tries in range(1 if data else 60):  # reading may be repeated: a dropped tunnel must not end a long run
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                return json.loads(r.read())
+        except urllib.error.HTTPError:
+            raise
+        except OSError:
+            if data or tries == 59:
+                raise
+            time.sleep(10)
 
 
 def upload_image(base, path):
@@ -229,8 +238,16 @@ def main():
                     for im in o.get("images", []):
                         q = urllib.parse.urlencode({"filename": im["filename"], "subfolder": im["subfolder"], "type": im["type"]})
                         dest = sub / im["filename"]
-                        with urllib.request.urlopen(urllib.request.Request(f"{base}/view?{q}", headers=UA), timeout=120) as r, dest.open("wb") as f:
-                            f.write(r.read())
+                        for tries in range(60):
+                            try:
+                                with urllib.request.urlopen(urllib.request.Request(f"{base}/view?{q}", headers=UA), timeout=120) as r:
+                                    data = r.read()
+                                break
+                            except OSError:
+                                if tries == 59:
+                                    raise
+                                time.sleep(10)
+                        dest.write_bytes(data)
                         row = {"file": str(dest.relative_to(out_dir)).replace("\\", "/"), "model": job["model"],
                                "concept": job["concept"], "batch": job["batch"], "seed": job["seed"],
                                "prompt": job["positive"]}

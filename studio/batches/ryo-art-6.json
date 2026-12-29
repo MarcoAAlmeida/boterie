@@ -1,0 +1,34 @@
+{
+ "name": "last-fare/ryo-art-6",
+ "workflow": "studio/workflows/minimax-h3-character-swap.api.json",
+ "note": "Finished in code: the close kata put into the warehouse; 3c mirrored.",
+ "batches_per_cell": 1,
+ "batch_size": 1,
+ "steps": 6,
+ "sampler": "euler",
+ "scheduler": "simple",
+ "width": 1792,
+ "height": 1024,
+ "seed_base": 1,
+ "prefix": "",
+ "negative": "",
+ "models": {
+  "r5": {
+   "ckpt": "-",
+   "cfg": 1.0,
+   "label": "finished"
+  }
+ },
+ "concepts": {
+  "3a": {
+   "title": "3a: the kata, sharper face and a clean fist",
+   "reference": "studio/characters/ryo/art/opening-3a.png",
+   "text": "-"
+  },
+  "3c": {
+   "title": "3c: mirrored, he looks towards Dalva as in 5a and 5b",
+   "reference": "studio/characters/ryo/art/opening-3c.png",
+   "text": "-"
+  }
+ }
+}

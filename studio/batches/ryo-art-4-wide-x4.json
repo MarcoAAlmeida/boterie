@@ -1,0 +1,33 @@
+{
+ "name": "last-fare/ryo-art-4-wide-x4",
+ "workflow": "studio/workflows/minimax-h3-character-swap.api.json",
+ "note": "Ryo's artwork.",
+ "batches_per_cell": 4,
+ "batch_size": 1,
+ "steps": 6,
+ "sampler": "euler",
+ "scheduler": "simple",
+ "width": 1792,
+ "height": 1024,
+ "seed_base": 20270504,
+ "same_seeds": false,
+ "prefix": "",
+ "negative": "",
+ "front": true,
+ "models": {
+  "r4": {
+   "ckpt": "-",
+   "cfg": 1.0,
+   "label": "r4",
+   "char_lora_strength": 0.0
+  }
+ },
+ "concepts": {
+  "1b": {
+   "title": "1b: Dalva gets out on the driver's side",
+   "reference": "studio/characters/ryo/art/opening-1a.png",
+   "reference2": "studio/outputs/last-fare/ryo-guides/dalva.png",
+   "text": "Keep the picture of <Picture 1> exactly as it is, the same camera, place, buildings, light and paint. Only one change: a woman has got out of the taxi on its far side, the driver's side, away from us. She stands behind the car: we see her only from the waist up above the car's roof and bonnet, the car hides her legs. She looks at the warehouse. All doors on our side of the taxi stay closed. She is the woman of <Picture 2>, with the same face: jet-black 1950s waves, red lips, small gold earrings, yellow peaked cap with a black visor, fitted yellow jacket with brass buttons, white collar, dark trousers, black gloves. No letters, no words, no signature, no frame."
+  }
+ }
+}

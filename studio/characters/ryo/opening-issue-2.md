@@ -24,3 +24,8 @@ Fade out.
 - The "b" of a pair is drawn from the approved "a" (1, 2, 4), so the camera and the place stay put.
 - Dalva: yellow jacket and cap, no mask (`../nina/`; faces `sheet/` awe #3 and sly #3). Ryo: `picks-4/fight-sheet.png`, `picks-4/fight-faces.png`.
 - No text in the stills. The warehouse is new, more pulp, and becomes the stage of issue 2.
+
+## Approved pictures (Marco, 2026-12-29)
+- `art/opening-<still>.png`, all eleven. The warehouse is `art/warehouse.png`, his office `art/office.png` (windows, no giant door; its empty sheets and frames get the real poster, stamps and period art).
+- Sizes matter to him: Ryo a little over half the gate's height when standing; Dalva no "giantess" beside the taxi; she gets out on the driver's side, away from us.
+- 3c is a close-up. Behind Ryo in 5a and 5b there is a wall, because Dalva stands in the gate.

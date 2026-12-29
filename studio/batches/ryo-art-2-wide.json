@@ -1,0 +1,45 @@
+{
+ "name": "last-fare/ryo-art-2-stills",
+ "workflow": "studio/workflows/minimax-h3-character-swap.api.json",
+ "note": "Ryo's artwork.",
+ "batches_per_cell": 3,
+ "batch_size": 1,
+ "steps": 6,
+ "sampler": "euler",
+ "scheduler": "simple",
+ "width": 1792,
+ "height": 1024,
+ "seed_base": 20270502,
+ "same_seeds": false,
+ "prefix": "",
+ "negative": "",
+ "front": true,
+ "models": {
+  "r2": {
+   "ckpt": "-",
+   "cfg": 1.0,
+   "label": "r2",
+   "char_lora_strength": 0.0
+  }
+ },
+ "concepts": {
+  "1b": {
+   "title": "1b: Dalva steps out",
+   "reference": "studio/characters/ryo/art/opening-1a.png",
+   "reference2": "studio/outputs/last-fare/ryo-guides/dalva.png",
+   "text": "Keep the picture of <Picture 1> exactly as it is, the same camera, place, buildings, light and paint. Only one change: the driver's door of the taxi is open and a woman steps out of it, one hand on the open door, looking at the warehouse. She is the woman of <Picture 2>, with the same face: jet-black 1950s waves, red lips, small gold earrings, yellow peaked cap with a black visor, fitted yellow jacket with brass buttons, white collar, dark trousers, black gloves. No letters, no words, no signature, no frame."
+  },
+  "2a": {
+   "title": "2a: the gate, a little open",
+   "reference": "studio/characters/ryo/art/opening-1a.png",
+   "reference2": "studio/outputs/last-fare/ryo-guides/dalva.png",
+   "text": "Deep night. Wide film shot, closer to the warehouse of <Picture 1>, the same bricks, big wooden sliding gate and row of tall windows high above it. The gate is open only by a narrow gap; warm light falls through it on the wet cobbles; the windows are dim. At the left edge, close to us and dark, the shoulder and yellow cap of a woman seen from behind, looking at the gate. She is the woman of <Picture 2>, with the same face: jet-black 1950s waves, red lips, small gold earrings, yellow peaked cap with a black visor, fitted yellow jacket with brass buttons, white collar, dark trousers, black gloves. Painted like <Picture 1>: a 1950s pulp magazine cover in gouache, visible brushwork, hard light, deep petrol-blue shadows, shapes made of paint and light, no black outlines, no comic-book lines, not a photograph. No letters, no words, no signature, no frame."
+  },
+  "4a": {
+   "title": "4a: in awe at the gate",
+   "reference": "studio/characters/ryo/art/warehouse.png",
+   "reference2": "studio/outputs/last-fare/ryo-guides/dalva.png",
+   "text": "Deep night. Film shot, half body. A woman stands in the open wooden gate of the warehouse of <Picture 1>, the dark harbour behind her, in awe: eyes wide, lips parted, the last soft blue light on her face. Her arms hang at her sides. She is the woman of <Picture 2>, with the same face: jet-black 1950s waves, red lips, small gold earrings, yellow peaked cap with a black visor, fitted yellow jacket with brass buttons, white collar, dark trousers, black gloves. Painted like <Picture 1>: a 1950s pulp magazine cover in gouache, visible brushwork, hard light, deep petrol-blue shadows, shapes made of paint and light, no black outlines, no comic-book lines, not a photograph. No letters, no words, no signature, no frame."
+  }
+ }
+}

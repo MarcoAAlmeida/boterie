@@ -1,0 +1,62 @@
+{
+ "name": "last-fare/ryo-art-2-three",
+ "workflow": "studio/workflows/minimax-h3-character-swap-3img.api.json",
+ "note": "Ryo's artwork.",
+ "batches_per_cell": 3,
+ "batch_size": 1,
+ "steps": 6,
+ "sampler": "euler",
+ "scheduler": "simple",
+ "width": 1792,
+ "height": 1024,
+ "seed_base": 20270502,
+ "same_seeds": false,
+ "prefix": "",
+ "negative": "",
+ "front": true,
+ "models": {
+  "r2": {
+   "ckpt": "-",
+   "cfg": 1.0,
+   "label": "r2",
+   "char_lora_strength": 0.0
+  }
+ },
+ "concepts": {
+  "3a": {
+   "title": "3a: the kata",
+   "reference": "studio/characters/ryo/picks-4/fight-sheet.png",
+   "reference2": "studio/characters/ryo/art/warehouse.png",
+   "reference3": "studio/characters/ryo/picks-4/fight-faces.png",
+   "text": "Deep night. Wide film shot, his whole body. He is alone in the middle of the warehouse and practises a slow karate kata in a low wide stance, one closed fist forward, the other at his hip, calm and concentrated. The place is the warehouse of <Picture 2>, the same gate, windows, pillars, lamps and floor. He is the man of <Picture 1>: Japanese, about fifty, small black moustache, the same face, lean and wiry, messy black hair, a white cotton towel band round his forehead knotted at the back with two long ends, white sleeveless undershirt, narrow black sash, wide off-white linen trousers, white wraps on his wrists, bare feet. Painted like <Picture 1>: a 1950s pulp magazine cover in gouache, visible brushwork, hard light, deep petrol-blue shadows, shapes made of paint and light, no black outlines, no comic-book lines, not a photograph. No letters, no words, no signature, no frame."
+  },
+  "3b": {
+   "title": "3b: the Hadouken",
+   "reference": "studio/characters/ryo/picks-4/fight-sheet.png",
+   "reference2": "studio/characters/ryo/art/warehouse.png",
+   "reference3": "studio/characters/ryo/picks-4/hadouken-hands.png",
+   "text": "Deep night. Film shot from the side, from the knees up. In a deep lunge to the right he pushes both open palms forward, wrists together, hands as on the right of <Picture 3>; a ball of blinding blue-white light leaves them. He shouts, his face and the warehouse lit blue. The place is the warehouse of <Picture 2>, the same gate, windows, pillars, lamps and floor. He is the man of <Picture 1>: Japanese, about fifty, small black moustache, the same face, lean and wiry, messy black hair, a white cotton towel band round his forehead knotted at the back with two long ends, white sleeveless undershirt, narrow black sash, wide off-white linen trousers, white wraps on his wrists, bare feet. Painted like <Picture 1>: a 1950s pulp magazine cover in gouache, visible brushwork, hard light, deep petrol-blue shadows, shapes made of paint and light, no black outlines, no comic-book lines, not a photograph. No letters, no words, no signature, no frame."
+  },
+  "3c": {
+   "title": "3c: a noise",
+   "reference": "studio/characters/ryo/picks-4/fight-sheet.png",
+   "reference2": "studio/characters/ryo/art/warehouse.png",
+   "reference3": "studio/characters/ryo/picks-4/hadouken-hands.png",
+   "text": "Deep night. Film shot, half body. He turns his head sharply towards us, startled, eyes wide, mouth a little open, both open hands still raised in front of him, the last blue light fading on them. The place is the warehouse of <Picture 2>, the same gate, windows, pillars, lamps and floor. He is the man of <Picture 1>: Japanese, about fifty, small black moustache, the same face, lean and wiry, messy black hair, a white cotton towel band round his forehead knotted at the back with two long ends, white sleeveless undershirt, narrow black sash, wide off-white linen trousers, white wraps on his wrists, bare feet. Painted like <Picture 1>: a 1950s pulp magazine cover in gouache, visible brushwork, hard light, deep petrol-blue shadows, shapes made of paint and light, no black outlines, no comic-book lines, not a photograph. No letters, no words, no signature, no frame."
+  },
+  "5a": {
+   "title": "5a: annoyed",
+   "reference": "studio/characters/ryo/picks-4/fight-sheet.png",
+   "reference2": "studio/characters/ryo/art/warehouse.png",
+   "reference3": "studio/characters/ryo/picks-4/fight-faces.png",
+   "text": "Deep night. Film shot, half body. He lowers his hands, annoyed, brows drawn together, mouth closed, looking at someone at the left outside the picture. The place is the warehouse of <Picture 2>, the same gate, windows, pillars, lamps and floor. He is the man of <Picture 1>: Japanese, about fifty, small black moustache, the same face, lean and wiry, messy black hair, a white cotton towel band round his forehead knotted at the back with two long ends, white sleeveless undershirt, narrow black sash, wide off-white linen trousers, white wraps on his wrists, bare feet. Painted like <Picture 1>: a 1950s pulp magazine cover in gouache, visible brushwork, hard light, deep petrol-blue shadows, shapes made of paint and light, no black outlines, no comic-book lines, not a photograph. No letters, no words, no signature, no frame."
+  },
+  "5b": {
+   "title": "5b: not your business",
+   "reference": "studio/characters/ryo/picks-4/fight-sheet.png",
+   "reference2": "studio/characters/ryo/art/warehouse.png",
+   "reference3": "studio/characters/ryo/picks-4/fight-faces.png",
+   "text": "Deep night. Film close-up of his face. Irritated, he speaks curtly to someone at the left outside the picture, brows drawn together, mouth half open, not shouting. The place is the warehouse of <Picture 2>, the same gate, windows, pillars, lamps and floor. He is the man of <Picture 1>: Japanese, about fifty, small black moustache, the same face, lean and wiry, messy black hair, a white cotton towel band round his forehead knotted at the back with two long ends, white sleeveless undershirt, narrow black sash, wide off-white linen trousers, white wraps on his wrists, bare feet. Painted like <Picture 1>: a 1950s pulp magazine cover in gouache, visible brushwork, hard light, deep petrol-blue shadows, shapes made of paint and light, no black outlines, no comic-book lines, not a photograph. No letters, no words, no signature, no frame."
+  }
+ }
+}

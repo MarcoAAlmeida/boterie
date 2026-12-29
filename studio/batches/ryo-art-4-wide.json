@@ -1,0 +1,33 @@
+{
+ "name": "last-fare/ryo-art-4-wide",
+ "workflow": "studio/workflows/minimax-h3-character-swap.api.json",
+ "note": "Ryo's artwork.",
+ "batches_per_cell": 3,
+ "batch_size": 1,
+ "steps": 6,
+ "sampler": "euler",
+ "scheduler": "simple",
+ "width": 1792,
+ "height": 1024,
+ "seed_base": 20270504,
+ "same_seeds": false,
+ "prefix": "",
+ "negative": "",
+ "front": true,
+ "models": {
+  "r4": {
+   "ckpt": "-",
+   "cfg": 1.0,
+   "label": "r4",
+   "char_lora_strength": 0.0
+  }
+ },
+ "concepts": {
+  "5b": {
+   "title": "5b: not your business, without the gate",
+   "reference": "studio/characters/ryo/art/opening-5b-gate.png",
+   "reference2": "studio/outputs/last-fare/ryo-guides/place-wall.png",
+   "text": "Keep the man of <Picture 1> exactly as he is: his face, look, open mouth, towel, undershirt, place, size and light. Only change what is behind him. Behind him the other side of the warehouse: a dark red brick wall with stacked wooden crates, barrels and a coil of rope as in <Picture 2>, one iron pillar, dark beams. There is no gate, no door and no window behind him. Moody lamplight, a little out of focus. No letters, no words, no signature, no frame."
+  }
+ }
+}

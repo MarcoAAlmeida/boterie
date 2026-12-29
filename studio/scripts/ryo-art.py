@@ -1,17 +1,19 @@
 """Ryo's artwork: the opening of issue 2, the two stages, portraits, super moves, start menu, arcade intro and ending. No GPU: writes the batches.
 
-Usage: python -X utf8 studio/scripts/ryo-art.py <round 1, 2 or 3>
-Round 1 needs nothing. Rounds 2 and 3 are drawn from what Marco approved: characters/ryo/opening-picks.json, {"inside": file, "1a": file, "2a": file, "4a": file}.
+Usage: python -X utf8 studio/scripts/ryo-art.py <round 1 to 4>
+Round 1 needs nothing. Rounds 2 to 4 are drawn from what Marco approved: characters/ryo/opening-picks.json, {"inside": file, "1a": file, "2a": file, "4a": file}.
 Writes batches/ryo-art-<round>-<kind>.json. Estela is the target for the paint (Marco, 2026-12-28): places are painted after pictures of her
 ("a") or of Dalva before the clock tower ("b"), never after the old line-drawn warehouse, nor after Estela's roof, which he isn't sure of.
 """
 import json
 import sys
+from importlib import import_module
 from pathlib import Path
 
-from PIL import Image
+from PIL import Image, ImageFilter
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "studio/scripts"))
 HIS, LF = "studio/characters/ryo/", "studio/outputs/last-fare/"
 SUIT, FIGHT, HANDS, FACES = (HIS + f"picks-4/{n}.png" for n in ("suit-sheet", "fight-sheet", "hadouken-hands", "fight-faces"))
 COVER, CLOCK = "studio/characters/estela/picks-3/typewriter.png", "studio/characters/nina/master-dalva-01.png"  # two painted covers: Estela, and Dalva before the clock tower
@@ -79,6 +81,10 @@ ONE["wide"] = [(k + way, t, n, a, b if way == "-a" else CLOCK, text) for k, t, n
 
 def two(p):
     return {"wide": [
+        ("office-c", "Ryo's stage: his office, with windows", 4, NEWS, COVER, "An empty fighting game stage, seen straight from the side at eye level: a small improvised office upstairs in a 1950s port warehouse at night. The lower third is a level, empty floor of worn wooden "
+         "planks from edge to edge. In the middle of the wooden back wall a row of three tall factory windows with small panes, their sills at waist height; far away through the glass, small in the distance, a harbour with a cargo ship at a pier and the lit skyline of a big "
+         "city under a petrol-blue night sky. There is no door. At the left a heavy wooden desk with a green lamp, a black typewriter, papers and one small standing photo frame. On the wall at the left of the windows hang one large sheet of plain empty cream paper and two "
+         "small plain empty dark frames; on the wall at the right of the windows two more sheets of plain empty cream paper of different sizes and one small empty frame. Under them at the right a filing cabinet, a crate and a coat stand with a hat." + EMPTY + PLACE),
         ("1b", "1b: Dalva steps out", 3, p["1a"], DALVA, SAME + "the driver's door of the taxi is open and a woman steps out of it, one hand on the open door, looking at the warehouse. She is " + SHE + END),
         ("2a", "2a: the gate, a little open", 3, p["1a"], DALVA, NIGHT + "Wide film shot, closer to the warehouse of <Picture 1>, the same bricks, big wooden sliding gate and row of tall windows high above it. The gate is open only by a narrow gap; warm light falls through it on the wet cobbles; the "
          "windows are dim. At the left edge, close to us and dark, the shoulder and yellow cap of a woman seen from behind, looking at the gate. She is " + SHE + LIKE),
@@ -100,6 +106,45 @@ def three(p):
     ]}
 
 
+def placed():
+    """The warehouse with Ryu's sprite where Ryo has to stand, at the right size: told only in words, he came out as tall as the gate (rejected). The barrels are about 90 cm, so a standing man is 330 pixels at y 930."""
+    m = import_module("ryo-moves")
+    d = Path("C:/Games/Pulp-Fight/chars/ryu")
+    got = m.ikemen_sff.read(d / "ryusprite.sff", {(213, 3), (1000, 7)}, (d / "ryupalettes/default.act").read_bytes())
+    room, scale = Image.open(ROOT / HIS / "art/warehouse.png").convert("RGB"), 330 / 113
+    for name, k, x, box in (("3a", (213, 3), 880, None), ("3b", (1000, 7), 850, (450, 400, 1450, 971)), ("3a-near", (213, 3), 880, (450, 400, 1450, 971))):
+        pic, (im, (ax, ay)) = room.copy(), got[k]
+        big = m.white(im).resize((round(im.width * scale), round(im.height * scale)), Image.LANCZOS)
+        pic.paste(big, (round(x - ax * scale), 930 - big.height), big)
+        if box:
+            pic = pic.crop(box).resize((1792, 1024), Image.LANCZOS)
+        pic.filter(ImageFilter.GaussianBlur(1.5)).save(ROOT / LF / f"ryo-guides/place-{name}.png")
+    room.crop((0, 500, 590, 837)).resize((1792, 1024), Image.LANCZOS).save(ROOT / LF / "ryo-guides/place-wall.png")
+
+
+def four(p):
+    """After Marco's marks on round 2: she gets out on the driver's side, he has the size of a man beside the gate, a close-up of the startled face, and no gate behind him in 5."""
+    placed()
+    g = lambda n: LF + f"ryo-guides/place-{n}.png"
+    put = ("Replace the man in <Picture 1> with the man from the character sheet in <Picture 2>. Keep the warehouse of <Picture 1>, the camera, the gate, windows, lamps and floor exactly, and keep the man's exact place, size and pose: he is a small man, "
+           "much lower than the big gate behind him. Lean and wiry, narrow shoulders. He stands in the room, with the lamplight on him and a shadow on the floor. ")
+    wall = ("Behind him the other side of the warehouse: a dark red brick wall with stacked wooden crates, barrels and a coil of rope as in <Picture {n}>, one iron pillar, dark beams. There is no gate, no door and no window behind him. ")
+    return {"guide": [
+        ("3a", "3a: the kata, right size", 2, g("3a"), FIGHT, put + "He practises a karate kata: low wide stance, one long straight punch to the right, the other fist at his hip, calm face, mouth closed. " + IN_FIGHT.replace("<Picture 1>", "<Picture 2>") + LIKE.replace("<Picture 1>", "<Picture 2>")),
+        ("3b", "3b: the Hadouken, right size", 2, g("3b"), FIGHT, put + "In a deep lunge he pushes both open palms forward to the right, wrists together, and a ball of blinding blue-white light leaves them. He shouts, mouth wide open. The ball turns his face, the floor and the whole warehouse blue. "
+         + IN_FIGHT.replace("<Picture 1>", "<Picture 2>") + LIKE.replace("<Picture 1>", "<Picture 2>")),
+    ], "wide": [
+        ("1b", "1b: Dalva gets out on the driver's side", 4, p["1a"], DALVA, SAME + "a woman has got out of the taxi on its far side, the driver's side, away from us. She stands behind the car: we see her only from the waist up above the car's roof and bonnet, the car hides her legs. She looks at the "
+         "warehouse. All doors on our side of the taxi stay closed. She is " + SHE + END),
+        ("5b", "5b: not your business, without the gate", 3, p["5b"], g("wall"), "Keep the man of <Picture 1> exactly as he is: his face, look, open mouth, towel, undershirt, place, size and light. Only change what is behind him. " + wall.format(n=2) + "Moody lamplight, a little out of focus. " + END),
+    ], "three": [
+        ("3c", "3c: a noise, close-up", 3, FIGHT, g("wall"), NIGHT + "Film close-up: his face fills most of the picture. He has just turned his head sharply to the left, startled, eyes wide, eyebrows up, mouth a little open. At the lower edge his two open hands are still raised, the last blue light fading on "
+         "them and on his cheek. The background is dark and out of focus: " + wall.format(n=2) + IN_FIGHT + LIKE, HANDS),
+        ("5a", "5a: annoyed, without the gate", 3, FIGHT, g("wall"), NIGHT + "Film shot from the waist up. Annoyed, brows drawn together, mouth closed, he lowers both hands and looks at someone at the left outside the picture. " + wall.format(n=2) + "The crates and barrels behind him have the right size for a "
+         "man: a barrel reaches to his waist. " + IN_FIGHT + LIKE, FACES),
+    ]}
+
+
 def main():
     n = int(sys.argv[1])
     sheet = ROOT / "studio/characters/nina/sheet"
@@ -114,17 +159,18 @@ def main():
     pic.save(ROOT / DALVA)
     picks = json.loads((ROOT / HIS / "opening-picks.json").read_text("utf-8")) if n > 1 else {}
     total = 0
-    for kind, items in (ONE if n == 1 else two(picks) if n == 2 else three(picks)).items():
-        for tries in sorted({i[2] for i in items}):
+    for kind, items in (ONE if n == 1 else {2: two, 3: three, 4: four}[n](picks)).items():
+        counts = sorted({i[2] for i in items})
+        for tries in counts:
             some = [i for i in items if i[2] == tries]
             for i in some:
                 for f in (i[3], i[4], *i[6:]):
                     assert (ROOT / f).exists(), f
             w, h = (1024, 1024) if kind == "portraits" else (1792, 1024)
-            name = f"ryo-art-{n}-{kind}"
+            name = f"ryo-art-{n}-{kind}" + (f"-x{tries}" if tries != counts[0] else "")  # one batch file for each number of tries
             b = {"name": f"last-fare/{name}", "workflow": f"studio/workflows/minimax-h3-character-swap{'-3img' if kind == 'three' else ''}.api.json", "note": "Ryo's artwork.", "batches_per_cell": tries, "batch_size": 1, "steps": 6,
                  "sampler": "euler", "scheduler": "simple", "width": w, "height": h, "seed_base": 20270500 + n, "same_seeds": False, "prefix": "", "negative": "", "front": True,
-                 "models": {f"r{n}": {"ckpt": "-", "cfg": 1.0, "label": f"r{n}", "char_lora_strength": 0.0}},
+                 "models": {f"r{n}{k}": {"ckpt": "-", "cfg": 1.0, "label": f"r{n}{k}", "char_lora_strength": v} for k, v in ({"": 0.0, "swap": .8} if kind == "guide" else {"": 0.0}).items()},
                  "concepts": {i[0]: {"title": i[1], "reference": i[3], "reference2": i[4], **({"reference3": i[6]} if len(i) > 6 else {}), "text": i[5]} for i in some}}
             (ROOT / f"studio/batches/{name}.json").write_text(json.dumps(b, indent=1) + "\n", "utf-8", newline="\n")
             total += tries * len(some)

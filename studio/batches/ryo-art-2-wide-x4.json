@@ -1,0 +1,33 @@
+{
+ "name": "last-fare/ryo-art-2-wide-x4",
+ "workflow": "studio/workflows/minimax-h3-character-swap.api.json",
+ "note": "Ryo's artwork.",
+ "batches_per_cell": 4,
+ "batch_size": 1,
+ "steps": 6,
+ "sampler": "euler",
+ "scheduler": "simple",
+ "width": 1792,
+ "height": 1024,
+ "seed_base": 20270502,
+ "same_seeds": false,
+ "prefix": "",
+ "negative": "",
+ "front": true,
+ "models": {
+  "r2": {
+   "ckpt": "-",
+   "cfg": 1.0,
+   "label": "r2",
+   "char_lora_strength": 0.0
+  }
+ },
+ "concepts": {
+  "office-c": {
+   "title": "Ryo's stage: his office, with windows",
+   "reference": "studio/outputs/last-fare/estela-art-wide/plain/typewriter/typewriter_00002_.png",
+   "reference2": "studio/characters/estela/picks-3/typewriter.png",
+   "text": "An empty fighting game stage, seen straight from the side at eye level: a small improvised office upstairs in a 1950s port warehouse at night. The lower third is a level, empty floor of worn wooden planks from edge to edge. In the middle of the wooden back wall a row of three tall factory windows with small panes, their sills at waist height; far away through the glass, small in the distance, a harbour with a cargo ship at a pier and the lit skyline of a big city under a petrol-blue night sky. There is no door. At the left a heavy wooden desk with a green lamp, a black typewriter, papers and one small standing photo frame. On the wall at the left of the windows hang one large sheet of plain empty cream paper and two small plain empty dark frames; on the wall at the right of the windows two more sheets of plain empty cream paper of different sizes and one small empty frame. Under them at the right a filing cabinet, a crate and a coat stand with a hat. Nobody is in the picture: no person, no figure, no face. The scenery is painted like the background of a pulp crime magazine cover: one strong warm light against deep petrol-blue darkness, long slanting shadows, beams of light in dusty air, rich saturated colour with a few accents of red and orange, loose thick brushstrokes, details lost in the dark. Moody and dramatic, never flat or evenly lit. Only use <Picture 1> and <Picture 2> for the paint, never for what is in them: a 1950s pulp magazine cover in gouache, visible brushwork, hard light, deep petrol-blue shadows, shapes made of paint and light, no black outlines, no comic-book lines, not a photograph. No letters, no words, no signature, no frame."
+  }
+ }
+}
