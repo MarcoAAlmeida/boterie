@@ -215,6 +215,7 @@ studio/
   scripts/archive-r2.py     archives weights, datasets and picks in R2 (runs locally)
   scripts/fighter-sounds.py every sound of a fighter and where it is played; writes characters/sounds/ (runs locally)
   scripts/callouts.py       voice lines recorded on jaime.stream/voxscope/callouts: sets the page up, fetches the takes, puts them in the game (runs locally)
+  scripts/pulp-fight-font.py turns a font file into a drawn font for Pulp Fight, with gradient and outline (runs locally)
   scripts/pulp-fight-song.py makes a song ready for Pulp Fight: trims silence, lowers the volume, adds fades (runs locally)
   scripts/studio-run.py     puts a run on jaime.stream/studio and reads Marco's marks back (runs locally)
   scripts/studio-send.sh    sends each picture there as it is drawn (runs on the pod, with a token that can only add)
