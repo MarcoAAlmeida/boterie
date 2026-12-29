@@ -38,3 +38,5 @@ About 31 s. Then the fight starts in the same warehouse.
 - The studio page takes films up to 40 MB.
 - A third cut, `ryo-tarkovsky.py` (125 s, no voices, sound made in code): brown until the light brings colour, water and rain indoors. Marco's idea: memories of the family and of the seven during the throw, 8 s at most, black and white and fuzzy.
 - `super-eyes.png` has blue irises. Use `super-eyes-brown.png` (film and super move): Ryo's eyes are dark brown.
+- A fourth cut, `ryo-glauber.py` (79 s, black and white, every cut on the beat): cordel woodcuts, a fight made from Ryo's own game moves (`ryuanim.air` + `ryo-guides/ryo-all/frames.json`), the run to the sea.
+- Never put a sun with rays behind Ryo: it is Japan's war flag. No strobes: at most three flashes a second.
