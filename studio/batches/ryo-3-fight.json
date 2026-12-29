@@ -1,0 +1,31 @@
+{
+ "name": "last-fare/ryo-3-fight",
+ "note": "Marco: Fight 3 has the closest look, just too neat; make the clothes a bit more worn.",
+ "workflow": "studio/workflows/minimax-h3-image-edit-2img.api.json",
+ "batches_per_cell": 4,
+ "batch_size": 1,
+ "steps": 6,
+ "sampler": "euler",
+ "scheduler": "simple",
+ "same_seeds": false,
+ "prefix": "",
+ "negative": "",
+ "width": 832,
+ "height": 1216,
+ "seed_base": 20261230,
+ "models": {
+  "h3": {
+   "label": "MiniMax H3 from the approved face",
+   "ckpt": "-",
+   "cfg": 1.0
+  }
+ },
+ "concepts": {
+  "fight-worn": {
+   "title": "Ready to fight, worn clothes",
+   "reference": "studio/outputs/last-fare/ryo-2-outfits/h3/fight/fight_00003_.png",
+   "reference2": "studio/characters/ryo/picks-1/face.png",
+   "text": "Repaint the man of <Picture 1>. Keep his exact pose, build, size and position, and the same clothes: white towel band with two long ends, white sleeveless undershirt whose hem falls below the knotted black sash, wide ivory trousers with a small cuff above the ankle, white wraps on his wrists, bare feet. His clothes are old and worn from years of work on the docks: the undershirt is thin, stretched, creased and yellowed, with a sagging neckline and a frayed hem; the trousers are faded, crumpled and baggy at the knees, with frayed cuffs and an even grey grime; the sash is faded and frayed at the ends; the towel and the wraps are rough, twisted and off-white. Nothing is new, bright or ironed. His hair is messy and damp, and his skin has a little sweat. His face is exactly the face of the man in <Picture 2>: full cheeks, broad cheekbones, calm dark eyes, a short, neat, straight black moustache that does not droop, natural light tan skin. About fifty. He is serious and calm. Painted like <Picture 2>: a 1950s pulp magazine cover in gouache, loose visible brushstrokes, not polished. One single man on a plain flat light grey background. No letters, no signature, no frame."
+  }
+ }
+}

@@ -1,0 +1,39 @@
+{
+ "workflow": "studio/workflows/sdxl-lora.api.json",
+ "batches_per_cell": 2,
+ "width": 832,
+ "height": 1216,
+ "same_seeds": true,
+ "steps": 30,
+ "sampler": "dpmpp_2m",
+ "scheduler": "karras",
+ "prefix": "a tasteful, fully clothed, family-friendly illustration, pulp cover art, 1950s pulp magazine cover painting, gouache and oil paint, visible brushstrokes, realistic proportions, ",
+ "name": "last-fare/ryo-1-face",
+ "seed_base": 20261228,
+ "batch_size": 4,
+ "note": "Ryo Nakamura, run 1: only his face, three kinds of man. No outfits until Marco approves one. His face is invented, not taken from the reference photos.",
+ "negative": "nsfw, nudity, naked, shirtless, suggestive, gore, blood, anime, manga, cartoon, cel shading, chibi, 3d render, photograph, text, writing, watermark, signature, logo, blurry, deformed, bad hands, border, frame, canvas edge, caricature, stereotype, exaggerated features, grotesque, yellow skin, long thin moustache, long beard, topknot, samurai, ninja, kimono, karate uniform, sword, weapon, young man, teenager, woman, crowd, hat, headband, muscular, bodybuilder",
+ "models": {
+  "pulp": {
+   "label": "SDXL + Pulp Cover Art 0.8",
+   "ckpt": "sd_xl_base_1.0.safetensors",
+   "cfg": 7.0,
+   "lora": "Pulp_Cover_Art.safetensors",
+   "lora_strength": 0.8
+  }
+ },
+ "concepts": {
+  "lean": {
+   "title": "Face A: lean and angular",
+   "text": "head and shoulders portrait of a dignified Japanese man of fifty, natural realistic face, lean and angular, high cheekbones, hollow cheeks, tired kind dark eyes, lines on his forehead, black hair combed flat, greying at the temples, small neatly trimmed moustache, natural tan skin, calm and reserved, white collar, dark tie, plain charcoal jacket, facing the viewer, plain dark background, warm lamp light"
+  },
+  "gentle": {
+   "title": "Face B: softer and gentle",
+   "text": "head and shoulders portrait of a dignified Japanese man of fifty, natural realistic face, oval face, soft features, warm gentle dark eyes with laugh lines, slightly sad smile, black hair combed flat, greying at the temples, small neatly trimmed moustache, natural tan skin, calm and reserved, white collar, dark tie, plain charcoal jacket, facing the viewer, plain dark background, warm lamp light"
+  },
+  "weathered": {
+   "title": "Face C: weathered by work",
+   "text": "head and shoulders portrait of a dignified Japanese man of fifty, natural realistic face, square jaw, broad face weathered by years of sun, deep lines, steady serious dark eyes, short hair, more grey than black, small neatly trimmed moustache, natural tan skin, calm and reserved, white collar, dark tie, plain charcoal jacket, facing the viewer, plain dark background, warm lamp light"
+  }
+ }
+}

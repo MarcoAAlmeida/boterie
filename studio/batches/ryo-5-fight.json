@@ -1,0 +1,31 @@
+{
+ "name": "last-fare/ryo-5-fight",
+ "note": "Marco: a bit more worn. ryo-3 overdone (rags), ryo-4 lost the outfit (karate uniform: the clothes weren't named). Every garment named, light wear.",
+ "workflow": "studio/workflows/minimax-h3-image-edit-2img.api.json",
+ "batches_per_cell": 4,
+ "batch_size": 1,
+ "steps": 6,
+ "sampler": "euler",
+ "scheduler": "simple",
+ "same_seeds": false,
+ "prefix": "",
+ "negative": "",
+ "width": 832,
+ "height": 1216,
+ "seed_base": 20270101,
+ "models": {
+  "h3": {
+   "label": "MiniMax H3 from the approved face",
+   "ckpt": "-",
+   "cfg": 1.0
+  }
+ },
+ "concepts": {
+  "fight-worn": {
+   "title": "Ready to fight, worn clothes",
+   "reference": "studio/outputs/last-fare/ryo-2-outfits/h3/fight/fight_00003_.png",
+   "reference2": "studio/characters/ryo/picks-1/face.png",
+   "text": "Repaint the man of <Picture 1> in the same pose, build, size and position. He wears the same clothes as in <Picture 1>: a white cotton towel band round his forehead, knotted at the back with two long ends hanging; a white sleeveless tank-top undershirt with bare arms and bare shoulders, its hem falling below a knotted black sash with two hanging ends; wide ivory linen trousers with a small cuff just above the ankle; white cotton wraps on both wrists; bare feet. The clothes are a working man's, a bit worn: soft and washed many times, creased, slightly off-white, the undershirt a little stretched at the neck, the trousers baggy at the knees, the sash faded. Hems are whole. No holes, no rags, no stains. His hair is messier, falling over the band. Dry skin, natural light tan. His face is exactly the face of the man in <Picture 2>: full cheeks, broad cheekbones, calm dark eyes, small short moustache trimmed straight, ending at the corners of his closed mouth. About fifty, dignified. Painted like <Picture 2>: a 1950s pulp magazine cover in matte gouache, loose visible brushstrokes, soft edges. One single man, whole figure with both feet inside the picture, plain flat light grey background. No letters, no signature, no frame."
+  }
+ }
+}

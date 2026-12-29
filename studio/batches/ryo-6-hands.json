@@ -1,0 +1,31 @@
+{
+ "name": "last-fare/ryo-6-hands",
+ "note": "The Hadouken's three hand positions, traced from Ryu 1000,3 1000,8 1000,10.",
+ "workflow": "studio/workflows/minimax-h3-image-edit-2img.api.json",
+ "batches_per_cell": 3,
+ "batch_size": 1,
+ "steps": 6,
+ "sampler": "euler",
+ "scheduler": "simple",
+ "same_seeds": false,
+ "prefix": "",
+ "negative": "",
+ "width": 1792,
+ "height": 768,
+ "seed_base": 20270102,
+ "models": {
+  "h3": {
+   "label": "MiniMax H3 from the approved face",
+   "ckpt": "-",
+   "cfg": 1.0
+  }
+ },
+ "concepts": {
+  "hadouken-hands": {
+   "title": "Hadouken hands: gathering, release, letting go",
+   "reference": "studio/characters/ryo/picks-3/fight.png",
+   "reference2": "studio/outputs/last-fare/ryo-guides/hadouken-hands.png",
+   "text": "Redraw the three figures of <Picture 2> as the man of <Picture 1>, from the head to the waist, keeping the exact pose, position and size of each figure in <Picture 2>. Left figure: both hands drawn back beside his body, one above the other, palms facing each other with fingers spread and curved, as if holding a ball. Middle figure: both arms stretched straight forward to the right, wrists together, open palms pushed forward, the upper hand with its fingers pointing up, the lower hand with its fingers pointing down. Right figure: both arms still stretched forward, hands relaxed and open, fingers pointing forward. Every hand is complete, with four fingers and a thumb, drawn clearly. He wears a white cotton towel band round his forehead knotted at the back with two long ends hanging, messy black hair, small black moustache, white sleeveless undershirt whose hem falls below a knotted black sash with two hanging ends, wide worn ivory linen trousers with a small cuff just above the ankle, white cotton wraps on both wrists and the backs of the hands, bare feet. Same painted style as <Picture 1>. Plain flat light grey background. No letters, no labels, no lines, no frame."
+  }
+ }
+}

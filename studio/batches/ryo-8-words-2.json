@@ -1,0 +1,32 @@
+{
+ "name": "last-fare/ryo-8-words-2",
+ "workflow": "studio/workflows/minimax-h3-character-swap.api.json",
+ "note": "Movement test.",
+ "batches_per_cell": 1,
+ "batch_size": 1,
+ "steps": 6,
+ "sampler": "euler",
+ "scheduler": "simple",
+ "width": 1536,
+ "height": 1024,
+ "seed_base": 20270201,
+ "same_seeds": true,
+ "prefix": "",
+ "negative": "",
+ "models": {
+  "words": {
+   "ckpt": "-",
+   "cfg": 1.0,
+   "label": "words",
+   "char_lora_strength": 1.0
+  }
+ },
+ "concepts": {
+  "hadouken-1": {
+   "title": "hadouken-1",
+   "reference": "studio/outputs/last-fare/ryo-guides/moves/hadouken-1.png",
+   "reference2": "studio/characters/ryo/picks-4/fight-sheet.png",
+   "text": "Replace the man in all six figures of <Picture 1> with the man from the character sheet in <Picture 2>. Keep exactly six separate figures, in two rows of three, each in its own place and at the same size. It is an animation: each figure keeps its own exact pose and direction from <Picture 1>, its arms, hands, legs and feet. Counted from the top left, row by row: Figure 1: on guard, turning, fists low, calm face, mouth closed. Figure 2: drawing both open hands back to the left, face of great effort, clenched teeth showing. Figures 3 to 5: both open hands drawn back at the left beside his body, one above the other, fingers spread as if holding a ball, leaning forward, face of great effort, clenched teeth showing. Figure 6: lunging to the right, both hands still at the left by his ribs, face of great effort, clenched teeth showing. He is about fifty, with a small black moustache and messy black hair, the same man in all. He wears a white cotton towel band round his forehead, knotted at the back with two long ends that swing with him; white sleeveless undershirt with bare arms and shoulders, its hem falling below a narrow black sash with two hanging ends; wide off-white linen trousers with a small cuff just above the ankle; white cotton wraps on both wrists; bare feet. Painted style of <Picture 2>, on one plain grey background, no lines or borders."
+  }
+ }
+}

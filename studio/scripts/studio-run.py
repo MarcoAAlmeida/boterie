@@ -6,7 +6,8 @@ Usage: python -X utf8 studio/scripts/studio-run.py create <run> <title> <guides 
        python -X utf8 studio/scripts/studio-run.py token <run> <file>                  writes the rented machine's upload token to a file
        python -X utf8 studio/scripts/studio-run.py marks <run> [out.json]
        python -X utf8 studio/scripts/studio-run.py archive <run> [zip ...]             puts the accepted pictures in the R2 archive, and tells the studio
-guides: frames.json may give a drawing's identical copies ("same": [[group, item], ...]); names.json, if there, names moves: {"<number>": "<name>"}.
+guides: frames.json may give a drawing's identical copies ("same": [[group, item], ...]); names.json, if there, names moves: {"<number>": "<name>"};
+        only.json, if there, lists the only moves to show, for a test: [0, 1000].
 zoom: how many of the fighter's pixels one of the original's pixels is (3.7 unless given).
 pictures: any batches of bulk.py. A concept is a group ("title", "reference", "reference2"); a model is a variant, shown by its
 "label" on every picture. Batches that share a concept name share the group. Run it before the pod: it also checks the names.
@@ -100,7 +101,10 @@ def create(run, title, guides, fighter, original=None, zoom=3.7):
             files.append((file, png(im)))
             refs[by[k]][name] = {"file": file, "axis": list(axis), "scale": scale}
     moves, seen = [], set()
+    only = json.loads(p.read_text("utf-8")) if (p := Path(guides) / "only.json").is_file() else None
     for a, shown in her.actions.items():
+        if only and a not in only:
+            continue
         used = [{"drawing": shows[f["sprite"]], "ticks": f["ticks"] if f["ticks"] > 0 else 30, "x": round(f["offset"][0] * zoom), "y": round(f["offset"][1] * zoom)}
                 for f in shown if f["sprite"] in shows]
         if used and (key := json.dumps(used)) not in seen:

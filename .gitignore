@@ -60,3 +60,7 @@ __pycache__/
 # third-party asset downloads (re-fetch with the browser script; see studio/assets/README.md)
 studio/assets/*/
 .playwright-cli/
+
+# Ryo's references whose rights are not confirmed: this repo is public
+studio/characters/ryo/refs/tupa-seven-1946.jpg
+studio/characters/ryo/refs/stamps-1958-brazil-block.webp
