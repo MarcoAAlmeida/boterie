@@ -20,8 +20,9 @@ Started 2026-12-28. **His face is `picks-1/face.png`** (run 1, Weathered 7, appr
 - Marco, 2026-12-28: Ryo replaces Ryu in every cutscene and all artwork, not only in the fighter; and **every pose, with none found missing later** (as happened with Estela). `scripts/ryu-artwork.py` gathers it all (studio run `ryu-artwork`) and stops if a picture of Ryu's file is in no group.
 - **The drawings: `ikemen/full-run.json`** (Marco's marks on `ryu-artwork`, 2026-12-28). Evil and Master Ryu's poses are drawn too. No joke pictures. Effects stay as they are.
 - The portraits and the three super-move pictures get new ones of Ryo. The dawn film is not remade: Marco wants something better.
-- His stage: no castle or temple, it doesn't belong in the Pulp universe. Behind it, a nice view of the city at sundown, seen from the port.
+- His stage: no castle or temple, it doesn't belong in the Pulp universe. Behind it, a nice view of the city from the port, **at night** (Marco first said sundown, then night).
 - The warehouse of issue 2 has to look more pulp: repaint it.
+- The new opening of issue 2 is `opening-issue-2.md`, all at night. The issue gets a drawn cover. Everything is to be drawn on one pod with the poses.
 - **The suit sheet is `picks-4/suit-sheet.png`**, approved 2026-12-28: views, three expressions, shirtsleeves. For screens and video.
 - The suit is `picks-2/suit.png`, approved 2026-12-28. The fighting clothes must look worn, not neat.
 - Moustache in both looks. A little shorter than Dalva.
