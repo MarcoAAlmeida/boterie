@@ -1,0 +1,45 @@
+{
+ "name": "last-fare/ryo-art-1-portraits",
+ "workflow": "studio/workflows/minimax-h3-character-swap.api.json",
+ "note": "Ryo's artwork.",
+ "batches_per_cell": 3,
+ "batch_size": 1,
+ "steps": 6,
+ "sampler": "euler",
+ "scheduler": "simple",
+ "width": 1024,
+ "height": 1024,
+ "seed_base": 20270501,
+ "same_seeds": false,
+ "prefix": "",
+ "negative": "",
+ "front": true,
+ "models": {
+  "r1": {
+   "ckpt": "-",
+   "cfg": 1.0,
+   "label": "r1",
+   "char_lora_strength": 0.0
+  }
+ },
+ "concepts": {
+  "face": {
+   "title": "Portrait: life bar",
+   "reference": "studio/characters/ryo/picks-4/fight-sheet.png",
+   "reference2": "studio/characters/ryo/picks-4/fight-faces.png",
+   "text": "One single portrait on a plain flat light grey background. Close-up of his face, filling the picture from hair to chin, turned slightly to the right, a hard, concentrated look. He is the man of <Picture 1>: Japanese, about fifty, small black moustache, the same face, lean and wiry, messy black hair, a white cotton towel band round his forehead knotted at the back with two long ends, white sleeveless undershirt, narrow black sash, wide off-white linen trousers, white wraps on his wrists, bare feet. Painted like <Picture 1>: a 1950s pulp magazine cover in gouache, visible brushwork, hard light, deep petrol-blue shadows, shapes made of paint and light, no black outlines, no comic-book lines, not a photograph. No letters, no words, no signature, no frame."
+  },
+  "bust-calm": {
+   "title": "Portrait: select screen",
+   "reference": "studio/characters/ryo/picks-4/suit-sheet.png",
+   "reference2": "studio/characters/ryo/picks-4/fight-sheet.png",
+   "text": "One single portrait on a plain flat light grey background. Head, shoulders and chest, turned three-quarters to the right, calm and polite, a hint of worry in his eyes. He is the man of <Picture 1>: Japanese, about fifty, small black moustache, the same face, lean and wiry, black hair combed flat, in his charcoal three-piece suit, white shirt and dark red tie, a dignified man. Painted like <Picture 1>: a 1950s pulp magazine cover in gouache, visible brushwork, hard light, deep petrol-blue shadows, shapes made of paint and light, no black outlines, no comic-book lines, not a photograph. No letters, no words, no signature, no frame."
+  },
+  "bust-win": {
+   "title": "Portrait: after a win",
+   "reference": "studio/characters/ryo/picks-4/suit-sheet.png",
+   "reference2": "studio/characters/ryo/picks-4/fight-sheet.png",
+   "text": "One single portrait on a plain flat light grey background. From the waist up, straightening his tie with one hand, chin a little raised, a small satisfied smile under the moustache. He is the man of <Picture 1>: Japanese, about fifty, small black moustache, the same face, lean and wiry, black hair combed flat, in his charcoal three-piece suit, white shirt and dark red tie, a dignified man. Painted like <Picture 1>: a 1950s pulp magazine cover in gouache, visible brushwork, hard light, deep petrol-blue shadows, shapes made of paint and light, no black outlines, no comic-book lines, not a photograph. No letters, no words, no signature, no frame."
+  }
+ }
+}

@@ -46,3 +46,8 @@ Started 2026-12-28. **His face is `picks-1/face.png`** (run 1, Weathered 7, appr
 ## Proposed (not decided)
 - About 50. The gang is called Os Sete. Dark cloth sash for Ryu's belt, white hand wraps for his gloves, dark red tie, suit slightly too big.
 - Real people's faces are not copied: his face and the family on his desk are invented.
+
+## Style of the stages (Marco, 2026-12-28)
+- **Estela is the style target for the whole game**, "so far": she matches best what Marco wants. A stage has to match the characters, as if one hand had painted both.
+- The game's older characters and stages are pixel art, which he finds lovely; the art changes "little by little". So the port warehouse (issue 2) and Ryo's stage are painted pulp like Estela, not pixel art and not line comics.
+- **Pulp scenarios** (Marco): places painted like the background of a pulp magazine cover. The target is Estela herself, not her stage: he isn't sure her roof is right yet and it may be reworked.
