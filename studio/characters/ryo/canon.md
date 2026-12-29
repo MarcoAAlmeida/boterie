@@ -17,6 +17,7 @@ Started 2026-12-28. **His face is `picks-1/face.png`** (run 1, Weathered 7, appr
 - **The Hadouken hands are `picks-4/hadouken-hands.png`**: only the hands are approved. The calm face there is not: he shouts at the release (drawings 6 to 9), clenches his teeth while gathering.
 - **The fighting faces are `picks-4/fight-faces.png`** (effort, shout, pain), approved 2026-12-28.
 - **How he moves is `picks-5/`** (stance, Hadouken, Seoi Nage; try 1 of ryo-9-words), approved 2026-12-28 ("perfect"). Lean and wiry, not Ryu's build. The full run uses the same method and words (`scripts/ryo-moves.py`): the fighting sheet as Picture 2, faces described in words only.
+- Marco, 2026-12-28: Ryo replaces Ryu in every cutscene and all artwork, not only in the fighter; and **every pose, with none found missing later** (as happened with Estela). `scripts/ryu-artwork.py` gathers it all (studio run `ryu-artwork`) and stops if a picture of Ryu's file is in no group.
 - **The suit sheet is `picks-4/suit-sheet.png`**, approved 2026-12-28: views, three expressions, shirtsleeves. For screens and video.
 - The suit is `picks-2/suit.png`, approved 2026-12-28. The fighting clothes must look worn, not neat.
 - Moustache in both looks. A little shorter than Dalva.

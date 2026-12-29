@@ -1,0 +1,87 @@
+{
+ "name": "last-fare/ryu-artwork",
+ "note": "Now in the game.",
+ "models": {
+  "now": {
+   "label": "Ryu, now"
+  }
+ },
+ "concepts": {
+  "1-portraits": {
+   "title": "Portraits: life bar, select screen, versus, after a win",
+   "text": ""
+  },
+  "2-super-pictures": {
+   "title": "Pictures behind him when a super move starts",
+   "text": ""
+  },
+  "3-dawn-film": {
+   "title": "Issue 2: the dawn film, Ryu teaches Dalva the Hadouken",
+   "text": ""
+  },
+  "4-film-shots": {
+   "title": "Issue 2: key pictures from the making of the film",
+   "text": ""
+  },
+  "5-his-stage": {
+   "title": "His stage in the roster (Ryu's Stage), in layers",
+   "text": ""
+  },
+  "6-story-stage": {
+   "title": "Issue 2: the warehouse where they fight",
+   "text": ""
+  },
+  "7a-basics": {
+   "title": "Poses: basics, jumps, guard (98)",
+   "text": ""
+  },
+  "7b-wins": {
+   "title": "Poses: entrances, wins, taunts (15)",
+   "text": ""
+  },
+  "7c-normals": {
+   "title": "Poses: punches and kicks (186)",
+   "text": ""
+  },
+  "7d-special-poses": {
+   "title": "Poses: special entrances (66)",
+   "text": ""
+  },
+  "7e-dodges": {
+   "title": "Poses: dodges, rolls, power charge (23)",
+   "text": ""
+  },
+  "7f-throws": {
+   "title": "Poses: throws (22)",
+   "text": ""
+  },
+  "7g-specials": {
+   "title": "Poses: special moves (49)",
+   "text": ""
+  },
+  "7h-supers": {
+   "title": "Poses: super moves (33)",
+   "text": ""
+  },
+  "7i-hits": {
+   "title": "Poses: hit, falling, dizzy, other fighters' effects (64)",
+   "text": ""
+  },
+  "8-gang": {
+   "title": "Poses only Evil or Master Ryu seems to use (34)",
+   "text": ""
+  },
+  "8-jokes": {
+   "title": "Joke pictures (26): sacks, squashed Ryu, his face on a coin, a stranger",
+   "text": ""
+  },
+  "9-effects": {
+   "title": "Effects: fireballs, lightning, dust (469 pictures, the first of each kind)",
+   "text": ""
+  },
+  "9-words": {
+   "title": "Names of the super moves on the screen",
+   "text": ""
+  }
+ }
+}
