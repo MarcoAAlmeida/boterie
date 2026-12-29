@@ -1,9 +1,11 @@
 """New voice lines for Pulp Fight's fighters, recorded on jaime.stream/voxscope/callouts. Runs locally.
 
-Usage: python -X utf8 studio/scripts/callouts.py setup <game folder>               puts the originals, faces and list on the page; takes stay
+Usage: python -X utf8 studio/scripts/callouts.py setup <game folder>               puts the originals, faces, moves and list on the page; takes stay
        python -X utf8 studio/scripts/callouts.py get                               downloads the takes, whole, to studio/outputs/pulp-fight/callouts/takes
        python -X utf8 studio/scripts/callouts.py build <game folder> <voice>       fits them to the originals' time and puts them in the fighter's sound file
-voice: dalva, bootleg or king-pt. The sounds to record are in characters/sounds/callouts.json.
+voice: dalva, bootleg or king-pt. The sounds to record are in characters/sounds/callouts.json, each with its "act":
+the animations it goes with ("own": other ones for a voice), and when the game starts the sound: at a drawing ("elem") or a "tick" (0 unless given).
+Needs jaime beside this repo, for research/ikemen/moves.py.
 build: cuts the silence before the voice first, then the silence after it. What still passes the original's length is cut with a short fade, and
 reported. A shorter one is filled with silence. The first build keeps the fighter's file in callouts/original-<fighter>.snd, and every build
 starts from it, so it can be repeated. Lines without a take keep the original's voice. Loudness isn't changed.
@@ -16,6 +18,7 @@ import sys
 import urllib.error
 import urllib.request
 import wave
+from concurrent.futures import ThreadPoolExecutor
 from importlib import import_module
 from pathlib import Path
 
@@ -26,6 +29,9 @@ sys.path.insert(0, str(Path(__file__).parent))
 run, sounds, sff = import_module("studio-run"), import_module("fighter-sounds"), import_module("ikemen_sff")
 LIST = run.ROOT / "studio/characters/sounds/callouts.json"
 OUT = run.ROOT / "studio/outputs/pulp-fight/callouts"
+MOVES = {"dalva": ("Dalva", "Sprite.sff", "Anim.air"), "bootleg": ("Bootleg", "Sprite.sff", "Anim.air"), "king": ("King", "Sprite.sff", "Anim.air", "Palettes/Default.act"),
+         "ryu": ("ryu", "ryusprite.sff", "ryuanim.air", "ryupalettes/default.act")}
+HEIGHT, WIDEST, STANDING, COLUMNS = 220, 380, 175, 8  # of a drawing in a sheet, in pixels
 FIGHTERS = {"dalva": "Dalva", "bootleg": "Bootleg", "king-pt": "King"}
 
 
@@ -41,6 +47,55 @@ def call(method, path, body=None, kind="application/octet-stream"):
 
 def key(sound):
     return tuple(map(int, sound.split("-")))
+
+
+def sheet(fighter, anims):
+    """(the sheet as webp, its entry for the page, the steps): the animations one after the other, each drawing once in a row"""
+    reach = [fighter.reach(a) for a in anims]
+    left, top = min(r[0] for r in reach), min(r[1] for r in reach)
+    wide, high = max(r[2] for r in reach) - left, max(r[3] for r in reach) - top
+    stand = fighter.reach(0)
+    zoom = min(STANDING / (stand[3] - stand[1]), HEIGHT / high, WIDEST / wide)
+    w, h = max(round(wide * zoom), 1), HEIGHT
+    steps, cells, ends, ticks = [s for a in anims for s in fighter.steps(a, 24)], [], [], 0
+    for frame, t in steps:
+        im = Image.new("RGB", (w, h), "#2b2f3a")
+        fighter.draw(im, frame, -left * zoom, h - (top + high) * zoom, zoom)
+        ticks += t
+        if cells and cells[-1].tobytes() == im.tobytes():
+            ends[-1] = round(ticks / 60, 3)
+        else:
+            cells.append(im)
+            ends.append(round(ticks / 60, 3))
+    columns = min(COLUMNS, len(cells))
+    whole = Image.new("RGB", (w * columns, h * -(-len(cells) // columns)), "#2b2f3a")
+    for i, im in enumerate(cells):
+        whole.paste(im, (i % columns * w, i // columns * h))
+    out = io.BytesIO()
+    whole.save(out, "WEBP", quality=80, method=6)
+    return out.getvalue(), {"width": w, "height": h, "columns": columns, "ends": ends}, steps
+
+
+def acts(game, todo):
+    """Draws every move once, and says in the list which move each sound goes with, and when it is said"""
+    sys.path.insert(0, str(run.ROOT.parent / "jaime/research/ikemen"))
+    moves = import_module("moves")
+    moves.CHARS = game / "chars"
+    fighters, made = {}, {}
+    for s in todo["sounds"]:
+        act, s["acts"] = s.pop("act"), {}
+        for voice in {s["from"], *s["slots"]}:
+            who = voice.removesuffix("-pt")
+            anims = act.get("own", {}).get(who, act["anims"])
+            name = f"{who}-{anims[0]}"
+            if name not in made:
+                fighters[who] = fighters.get(who) or moves.Fighter(*MOVES[who])
+                data, entry, steps = sheet(fighters[who], anims)
+                made[name] = {"file": f"{name}.webp", **entry}, steps, data
+            ticks = act.get("tick", 0) or sum(t for _, t in made[name][1][:act.get("elem", 1) - 1])
+            s["acts"][voice] = {"move": name, "cue": round(ticks / 60, 3)}
+    todo["moves"] = {name: entry for name, (entry, _, _) in made.items()}
+    return {entry["file"]: data for entry, _, data in made.values()}
 
 
 def setup(game):
@@ -60,6 +115,10 @@ def setup(game):
         data = originals[key(s["id"])]
         s["seconds"], s["ref"] = round(sounds.seconds(data), 3), f"{s['id']}.wav"
         call("PUT", f"/files/{s['ref']}", data)
+    pictures = acts(game, todo)
+    with ThreadPoolExecutor(6) as pool:
+        list(pool.map(lambda f: call("PUT", f"/files/{f[0]}", f[1]), pictures.items()))
+    print(len(pictures), "moves,", sum(map(len, pictures.values())) // 1024, "KB")
     call("PUT", "", json.dumps(todo).encode(), "application/json")
     print(len(todo["sounds"]), "sounds to record ->", run.URL + "/voxscope/callouts")
 
