@@ -229,6 +229,10 @@ studio/
 Create files when first needed. Session file:
 
 ```markdown
+---
+tags: [characters, jah, lora]
+---
+
 # 2026-11-16 #1
 
 - Pod: RTX 4090, Community Cloud, USD 0.34/h, template ComfyUI
@@ -242,6 +246,9 @@ Create files when first needed. Session file:
 ## What didn't work
 ## Next session
 ```
+
+Tags come from the site's one list, `shared/tags.ts` in jaime: at least one, on one line. The session
+files are to be shown on jaime.stream for anyone to read, as studio diaries, so keep out anything private.
 
 Numbers come from me or the billing page, never estimates. Leave blanks and
 ask.
