@@ -36,3 +36,5 @@ About 31 s. Then the fight starts in the same warehouse.
 - Accent: writing Ryo's line in katakana was tried in take 2; "deep voice" had made him sound like an American film star. Marco has yet to hear take 2.
 - A big light brings a big bang. For a soft glow, say so and describe the sound too.
 - The studio page takes films up to 40 MB.
+- A third cut, `ryo-tarkovsky.py` (125 s, no voices, sound made in code): brown until the light brings colour, water and rain indoors. Marco's idea: memories of the family and of the seven during the throw, 8 s at most, black and white and fuzzy.
+- `super-eyes.png` has blue irises. Use `super-eyes-brown.png` (film and super move): Ryo's eyes are dark brown.
