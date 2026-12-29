@@ -1,0 +1,29 @@
+{
+ "name": "last-fare/ryo-game",
+ "note": "Pictures from the game.",
+ "models": {
+  "shots": {
+   "label": "game"
+  }
+ },
+ "concepts": {
+  "roster": {
+   "title": "Select screen, in Ryu's old place"
+  },
+  "moves": {
+   "title": "Stance, Hadouken, Shoryuken, jump kick"
+  },
+  "supers": {
+   "title": "Supers: his eyes, and the big picture of the level 3"
+  },
+  "throws": {
+   "title": "Throws: Ryo on Ken, Ken on Ryo, Ryo on Estela, Bootleg on Ryo"
+  },
+  "entrance": {
+   "title": "Entrances and wins: the bag, the towel, the salute"
+  },
+  "bug": {
+   "title": "Not Ryo: the throw size bug in Estela and Bootleg against old fighters"
+  }
+ }
+}

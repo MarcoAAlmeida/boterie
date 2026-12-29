@@ -7,6 +7,7 @@ ryo-guides/ryo-all/frames.json; <n> is the drawing's place in full-run.json's "d
 one that crouches or lies so that it touches the ground there; one in the air goes where it covers him best.
 """
 import json
+import os
 import sys
 from concurrent.futures import ProcessPoolExecutor
 from importlib import import_module
@@ -65,6 +66,8 @@ def sheet(job):
         rgb[~mine] = 0
         soft = np.array(Image.fromarray((mine * 255).astype(np.uint8)).filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(.6)))
         pic = Image.fromarray(e.moved(np.dstack([rgb, soft]), dx, dy), "RGBA")
+        if "STUDIO_RGBA" in os.environ:  # for the build: the same drawing with its transparent edge
+            pic.save(Path(os.environ["STUDIO_RGBA"]) / f"{file.parent.parent.parent.name}_{name}_{k[0]}-{k[1]}_{t}.png")
         flat = Image.new("RGB", pic.size, BG)
         flat.paste(pic, (0, 0), pic)
         f = out / f"words/frame-{number[k]}/words_{t:05}_.png"
