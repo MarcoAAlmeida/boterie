@@ -213,13 +213,14 @@ studio/
   models.md                 checkpoint names, sources, URLs, sizes
   scripts/fetch-models.sh   bootstrap downloads (runs on the pod)
   scripts/archive-r2.py     archives weights, datasets and picks in R2 (runs locally)
-  scripts/feedback-page.py  local review page, only for sound (section 8)
+  scripts/fighter-sounds.py every sound of a fighter and where it is played; writes characters/sounds/ (runs locally)
   scripts/studio-run.py     puts a run on jaime.stream/studio and reads Marco's marks back (runs locally)
   scripts/studio-send.sh    sends each picture there as it is drawn (runs on the pod, with a token that can only add)
   r2-manifest.json          what is in the R2 archive: key, size, SHA-256
   profiles/sfw.md           prefix + negative per model
   workflows/                <name>.json and <name>.api.json
   sessions/                 one file per session
+  characters/sounds/        the fighters' sounds and the stages' songs: what is ours and what isn't yet
   characters/jah/canon.md   jah's canon: files, look, palette, how it was made
   characters/jah/keep/      curated images, committed
   outputs/<project>/<batch>/ everything else, gitignored; a batch's "name" is "<project>/<batch>"
@@ -313,7 +314,7 @@ Two older objects keep their flat keys, because docs point to them:
 ### Review pages
 
 Everything I review goes on https://jaime.stream/studio (Marco, 2026-12-27): fighters' frames, portraits,
-faces, costumes, covers, scenes. It is private to me, opens on any device, and marks save by
+faces, costumes, covers, scenes, sounds and songs. It is private to me, opens on any device, and marks save by
 themselves, so there is no "Copy all". Never give me a localhost link, a folder or a file path for
 pictures. The code is in jaime (its AGENTS.md, "Studio").
 
@@ -330,8 +331,9 @@ pictures. The code is in jaime (its AGENTS.md, "Studio").
   rejected pictures and old sessions myself on https://jaime.stream/studio; it warns me about accepted pictures not archived this way.
 - Save what I accepted and why I rejected the rest in the character's folder or the session file.
 - Films go there too, as pictures of a `pictures` run: mp4 (H.264) or webm, up to 40 MB each, sent with
-  `studio-run.py send`. Only sound on its own isn't possible yet: use a page of `feedback-page.py`'s kind
-  on a local server, and say that the link opens only on this computer.
+  `studio-run.py send`.
+- Sounds too, the same way: wav, mp3, ogg, flac or m4a, up to 40 MB each, shown as waveforms. Give a sound to compare with as the
+  concept's "reference", and what each file is in the concept's "names".
 
 ### A fighter's frames on the studio page
 
