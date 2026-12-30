@@ -12,7 +12,7 @@
   "dalva": "DAHfKUSefbM",
   "bootleg-dalva": "DAHfKUSpbqo",
   "estela-vidal": "DAHfKYgmdGM",
-  "ryo-nakamura": "DAHfKRCcRmI",
+  "bible": "DAHfKRCcRmI",
   "city-and-landmarks": "DAHfKWOMCqQ",
   "moods-and-key-art": "DAHfKWaUhZg",
   "period-references": "DAHfKb5fqig"
@@ -619,6 +619,34 @@
    "source": "characters/ryo/refs/tupa-seven-1946.jpg",
    "sha256": "819ab726ff42ae91de5968f00e4ad44429c4f7cd43f45fd847a078b9aa083b62",
    "canva": "MAHfKUzkxFA"
+  },
+  {
+   "folder": "1 Characters/Ryo Nakamura",
+   "name": "ryo-wrong-too-neat.png",
+   "source": "characters/ryo/wrong/too-neat.png",
+   "sha256": "564b7fad5e3abfaf52e751c0c89fb6782daf4dfd9fb5cfcdc3d22ea4cf08c504",
+   "canva": "MAHfOyoLmJU"
+  },
+  {
+   "folder": "1 Characters/Ryo Nakamura",
+   "name": "ryo-wrong-rags.png",
+   "source": "characters/ryo/wrong/rags.png",
+   "sha256": "86e5b9abc85f2b870ca7ddfeaa502d0615effd3e6c733547a74afea0d37b94c4",
+   "canva": "MAHfO2kKi68"
+  },
+  {
+   "folder": "1 Characters/Ryo Nakamura",
+   "name": "ryo-wrong-karate-uniform.png",
+   "source": "characters/ryo/wrong/karate-uniform.png",
+   "sha256": "5675096dcf539202dce954f32777e8ef8003fa9d7b1109e24ff99399d1fdb2b7",
+   "canva": "MAHfO7VdPpI"
+  },
+  {
+   "folder": "1 Characters/Ryo Nakamura",
+   "name": "ryo-wrong-calm-release.png",
+   "source": "characters/ryo/wrong/calm-release.png",
+   "sha256": "920741507ef411196cc3f1311833825fd14deff3cb64153390e5ad08c1a36235",
+   "canva": "MAHfOxMPYUI"
   }
  ]
 }

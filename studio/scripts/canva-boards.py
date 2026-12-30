@@ -32,8 +32,9 @@ BOARDS = {
         ("Views (day dress) and early sheet", [[("estela-view-34-left", "Three-quarter"), ("estela-view-profile", "Profile"), ("estela-view-back", "Back"), ("estela-sheet", "Early sheet: hair is off, to be redone")]]),
         ("The newspaper", [[("estela-newsroom", "Newsroom, with Dalva"), ("estela-typewriter", "Typewriter"), ("estela-presses", "Presses")], [("estela-roof-door", "Roof door"), ("estela-roof-star", "Roof, the star"), ("estela-typewriter-smoking", "Writing the column")]]),
         ("Her secret", [[("estela-front-page", "Front page"), ("estela-toast", "Toast with the owner")], [("estela-window", "Window")]])]),
-    "ryo-nakamura": ("Ryo Nakamura", [
-        ("Face and looks", [[("ryo-face-canon", "CANON: compare with this one"), ("ryo-suit", "Suit"), ("ryo-fight", "Fighting look")]]),
+    # "Pulp Fight: the bible": Ryo's old board. Pages 1 to 3 have rules and TBD boxes and were laid out by hand in Canva (rows None).
+    "bible": ("Ryo Nakamura", [
+        ("Who he is", None), ("How he looks", None), ("Right and wrong", None),
         ("Portraits", [[("ryo-bust-calm", "Calm"), ("ryo-bust-win", "Win"), ("ryo-fight-portrait", "Fighting")]]),
         ("Suit sheet", [[("ryo-suit-sheet", "Views, expressions, shirtsleeves")]]),
         ("Fighting sheet", [[("ryo-fight-sheet", "Views")], [("ryo-fight-faces", "Effort, shout, pain")]]),
@@ -51,6 +52,8 @@ BOARDS = {
         ("Japanese immigration", [[("period-mizuno-family-c1906", "Ryo Mizuno and family, c. 1906"), ("period-tupa-seven-1946", "The seven of Tupã, 1946")], [("period-poster-emigration", "Emigration poster, early 20th c."), ("period-stamp-50-years-japan", "Japan, 1958"), ("period-stamps-1958-brazil-block", "Brazil, 1958")]])]),
 }
 
+
+HAND_LAID = ["ryo-face-canon", "ryo-suit", "ryo-fight", "ryo-wrong-too-neat", "ryo-wrong-rags", "ryo-wrong-karate-uniform", "ryo-wrong-calm-release"]
 
 CODE = """const ops = []; const P = describe_page()?.page_id; if (!P) return ops;
 const T = (text, top, left, width, font_size, font_weight) => ops.push(add_text({ page_id: P, text, top, left, width, font_size, color: "#2b2a28", font_weight }));
@@ -77,12 +80,14 @@ def layout(rows):
 
 
 pictures = {Path(p["name"]).stem: p for p in json.loads((STUDIO / "canva-library.json").read_text("utf-8"))["pictures"]}
-used = [n for _, pages in BOARDS.values() for _, rows in pages for row in rows for n, _ in row]
+used = [n for _, pages in BOARDS.values() for _, rows in pages for row in rows or [] for n, _ in row] + HAND_LAID
 assert sorted(used) == sorted(pictures), set(used) ^ set(pictures)  # every picture of the list once
 if len(sys.argv) < 2:
     sys.exit("boards: " + ", ".join(BOARDS))
 name, pages = BOARDS[sys.argv[1]]
 for number, (title, rows) in enumerate(pages, 1):
+    if rows is None:
+        continue
     if len(sys.argv) < 3 or int(sys.argv[2]) == number:
         print(f"// {name}, page {number}: {title}")
         print(CODE % (json.dumps(f"{name}: {title}", ensure_ascii=False), json.dumps(layout(rows), ensure_ascii=False)))
