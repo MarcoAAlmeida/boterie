@@ -1,7 +1,7 @@
 """Builds Ryo Nakamura as a fighter of his own in Pulp Fight, from the drawings Marco accepted. Runs locally, no GPU.
 
 Usage: python -X utf8 studio/scripts/ryo-build.py <Ryu's folder> <folder to write> [--again]
-Run ryo-gather.py first. --again replaces a folder this script wrote before. Moves, sounds and effects are Ryu's (vanilla); that folder is only read.
+Run ryo-gather.py first, and ryo-uniforms.py build after it for the oxblood and black uniforms. --again replaces a folder this script wrote before. Moves, sounds and effects are Ryu's (vanilla); that folder is only read.
 The build stops if one of Ryu's body drawings would be left.
 
 A thrown fighter is shown at the scale in the thrower's animation file: throw-scale.py has the rule our fighters follow.
