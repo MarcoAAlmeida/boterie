@@ -38,6 +38,12 @@ AGENTS.md files; change it in all three at once.
 - **Tasks** live on the Trello board "jaime.stream" (private), one card
   per workstream or task, labelled by repo. The roadmap keeps goals and
   decisions.
+- **Tags**: one list for everything we make, `shared/tags.ts` in jaime. Use
+  only tags on it; to add, rename or drop one, ask Marco and change that file
+  first. Tag at least one when you create a note (`tags: [a, b]` in its front
+  matter), a game (`tags` in `game.json`) or a boterie session file. An
+  untagged or wrongly tagged published note stops jaime's deploy; an
+  untagged game fails jaime-games' tests.
 - **Ignore every archive folder** (`docs/99-archive/`): frozen history,
   not current scope. Do not read, search, cite or act on it, and do not
   edit it, unless asked.
@@ -234,6 +240,10 @@ studio/
 Create files when first needed. Session file:
 
 ```markdown
+---
+tags: [characters, jah, lora]
+---
+
 # 2026-11-16 #1
 
 - Pod: RTX 4090, Community Cloud, USD 0.34/h, template ComfyUI
@@ -247,6 +257,9 @@ Create files when first needed. Session file:
 ## What didn't work
 ## Next session
 ```
+
+Tags come from the site's one list, `shared/tags.ts` in jaime: at least one, on one line. The session
+files are to be shown on jaime.stream for anyone to read, as studio diaries, so keep out anything private.
 
 Numbers come from me or the billing page, never estimates. Leave blanks and
 ask.
