@@ -32,7 +32,8 @@ BOARDS = {
         ("Views (day dress) and early sheet", [[("estela-view-34-left", "Three-quarter"), ("estela-view-profile", "Profile"), ("estela-view-back", "Back"), ("estela-sheet", "Early sheet: hair is off, to be redone")]]),
         ("The newspaper", [[("estela-newsroom", "Newsroom, with Dalva"), ("estela-typewriter", "Typewriter"), ("estela-presses", "Presses")], [("estela-roof-door", "Roof door"), ("estela-roof-star", "Roof, the star"), ("estela-typewriter-smoking", "Writing the column")]]),
         ("Her secret", [[("estela-front-page", "Front page"), ("estela-toast", "Toast with the owner")], [("estela-window", "Window")]])]),
-    # "Pulp Fight: the bible": Ryo's old board. Pages 1 to 3 have rules and TBD boxes and were laid out by hand in Canva (rows None).
+    # "Pulp Fight: the bible": pages 1 to 9 are Ryo, 10 to 13 Estela (by hand), 14 to 18 a copy of the "estela-vidal" board above,
+    # without its early sheet (a TBD box instead). Ryo's old board. Pages 1 to 3 have rules and TBD boxes and were laid out by hand in Canva (rows None).
     "bible": ("Ryo Nakamura", [
         ("Who he is", None), ("How he looks", None), ("Right and wrong", None),
         ("Portraits", [[("ryo-bust-calm", "Calm"), ("ryo-bust-win", "Win"), ("ryo-fight-portrait", "Fighting")]]),
@@ -53,7 +54,8 @@ BOARDS = {
 }
 
 
-HAND_LAID = ["ryo-face-canon", "ryo-suit", "ryo-fight", "ryo-wrong-too-neat", "ryo-wrong-rags", "ryo-wrong-karate-uniform", "ryo-wrong-calm-release"]
+HAND_LAID = ["ryo-face-canon", "ryo-suit", "ryo-fight", "ryo-wrong-too-neat", "ryo-wrong-rags", "ryo-wrong-karate-uniform", "ryo-wrong-calm-release",
+             "estela-fighting", "estela-day", "estela-clothes-skirt", "estela-clothes-evening", "estela-clothes-breeches", "estela-clothes-coat-dress", "estela-wrong-mature", "estela-wrong-cartoon", "estela-wrong-photographic", "estela-wrong-too-young"]
 
 CODE = """const ops = []; const P = describe_page()?.page_id; if (!P) return ops;
 const T = (text, top, left, width, font_size, font_weight) => ops.push(add_text({ page_id: P, text, top, left, width, font_size, color: "#2b2a28", font_weight }));
