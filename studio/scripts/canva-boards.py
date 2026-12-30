@@ -55,7 +55,7 @@ BOARDS = {
 
 
 HAND_LAID = ["ryo-face-canon", "ryo-suit", "ryo-fight", "ryo-wrong-too-neat", "ryo-wrong-rags", "ryo-wrong-karate-uniform", "ryo-wrong-calm-release",
-             "estela-fighting", "estela-day", "estela-clothes-skirt", "estela-clothes-evening", "estela-clothes-breeches", "estela-clothes-coat-dress", "estela-wrong-mature", "estela-wrong-cartoon", "estela-wrong-photographic", "estela-wrong-too-young"]
+             "estela-fighting", "estela-day-no-head", "estela-clothes-skirt", "estela-clothes-evening", "estela-clothes-breeches", "estela-clothes-coat-dress", "estela-wrong-mature", "estela-wrong-cartoon", "estela-wrong-photographic", "estela-wrong-too-young"]
 
 CODE = """const ops = []; const P = describe_page()?.page_id; if (!P) return ops;
 const T = (text, top, left, width, font_size, font_weight) => ops.push(add_text({ page_id: P, text, top, left, width, font_size, color: "#2b2a28", font_weight }));

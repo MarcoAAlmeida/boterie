@@ -657,10 +657,10 @@
   },
   {
    "folder": "1 Characters/Estela Vidal",
-   "name": "estela-day.png",
-   "source": "characters/estela/bible/day.png",
-   "sha256": "a9a4dda32c8f3b62e70ecc9754901ff25746f844052d2f0eb853b3842135b93d",
-   "canva": "MAHfPyurvPc"
+   "name": "estela-day-no-head.png",
+   "source": "characters/estela/bible/day-no-head.png",
+   "sha256": "1941724d5546d529b94a2a37b4f1d51fa22a022a82287eaece062c2845354905",
+   "canva": "MAHfPx80sec"
   },
   {
    "folder": "1 Characters/Estela Vidal",
