@@ -61,9 +61,10 @@ AGENTS.md files; change it in all three at once.
 | `runpod-docs` MCP (`https://docs.runpod.io/mcp`) | Looking up how RunPod works today | No auth. Check here before stating any RunPod fact from memory |
 | ComfyUI HTTP API on the pod | Health and progress checks | `https://<POD_ID>-8188.proxy.runpod.net` |
 | SSH into the pod | Downloading models, finding paths, reading logs | Needs my public key in RunPod settings |
+| `youtube` MCP (local, my user's settings) | The Pulp Fighter channel: uploads, playlists, comments, statistics | See "YouTube" in section 6 |
 | `runpodctl` (optional, local) | `runpodctl send` / `receive` to move files | Only if the MCP and SSH don't cover it |
 
-Both MCP servers are declared in `.mcp.json` at the repo root (project
+The two RunPod MCP servers are declared in `.mcp.json` at the repo root (project
 scope). If `/mcp` shows them disconnected, tell me; don't work around it with
 raw API calls and my API key.
 
@@ -262,7 +263,7 @@ from gone. Two R2 buckets, two jobs:
 
 A published film that no game loads goes under `films/<film>/` and is served at
 `https://games.jaime.stream/media/films/<film>/<file>`. Ask Marco before every upload
-to that bucket. Long story films go on Marco's YouTube channel. Pulp Fight's policy for large
+to that bucket. Long story films go on Marco's YouTube channel (see "YouTube"). Pulp Fight's policy for large
 files is in its AGENTS.md, "Large files".
 
 Never put weights, datasets or raw outputs in `jaime-games-media`, and never
@@ -297,8 +298,28 @@ Two older objects keep their flat keys, because docs point to them:
 - No R2 key on a pod for now. If we want checkpoints uploaded during
   training, use a separate drop-off bucket with a key for that bucket only.
 
+### YouTube
+
+The channel is **Pulp Fighter** (`@pulpfighter-jaime-stream`), created on 2026-12-29 for the
+longer story films. I am new to YouTube: explain its terms and numbers.
+
+- The `youtube` MCP is `pauling-ai/youtube-mcp-server`, installed with uv at commit `611f9878`.
+  It sends files straight from this computer.
+- **Upload only what I asked for, and always as private.** I make videos public myself, in
+  YouTube Studio: the MCP sends only some of a video's settings when it changes its visibility, so
+  the others may be reset.
+- Send the full-quality mp4 from `studio/outputs/`, not the game's webm. YouTube compresses again,
+  so it is never the only copy.
+- Tell me when a film looks realistic: YouTube wants AI content labelled then, and the MCP can't
+  set that label.
+- Claude Code asks me before every upload, edit, playlist change or comment, and the delete tools
+  are blocked. Don't work around either with a script.
+- The sign-in expires every 7 days while the Google app is in "Testing". If calls fail with a
+  sign-in error, use `youtube_auth`: it opens my browser. Use the account that owns the channel.
+
 ## 7. Secrets
 
+- YouTube: the Google app's file and the sign-in are in `~/.youtube-mcp/`, outside every repo.
 - RunPod: hosted MCP with OAuth, so no API key in this repo.
 - `HF_TOKEN`, `CIVITAI_TOKEN`: RunPod secrets for the pod; locally in `.env`
   (gitignored) if a local script needs them.
