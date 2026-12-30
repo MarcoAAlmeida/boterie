@@ -717,6 +717,41 @@
    "source": "characters/estela/bible/wrong-too-young.png",
    "sha256": "a6e2774062d978f03387b0318cb8687b83d80520d007d8cc3186a1ce599f6d2a",
    "canva": "MAHfP0arn2E"
+  },
+  {
+   "folder": "1 Characters/Dalva",
+   "name": "dalva-fighting.png",
+   "source": "characters/nina/bible/fighting.png",
+   "sha256": "68601dcaea0d574b5ce3e9b77c027266eaca8f3c2b972197092ed99e0d40f875",
+   "canva": "MAHfPx8G1p8"
+  },
+  {
+   "folder": "1 Characters/Dalva",
+   "name": "dalva-views.png",
+   "source": "characters/nina/bible/views.png",
+   "sha256": "983785cdbfb865991989b269391997a0edc7fa2b00f7d88ac4de2174687bebc1",
+   "canva": "MAHfP_kxIm8"
+  },
+  {
+   "folder": "1 Characters/Dalva",
+   "name": "dalva-wrong-too-old.png",
+   "source": "characters/nina/bible/wrong-too-old.png",
+   "sha256": "41d2e4dcdcfbf5eddaedf32427e5cb4682fa71ec5b6a8e6d0d758c89dcc10fa7",
+   "canva": "MAHfP-K__4I"
+  },
+  {
+   "folder": "1 Characters/Dalva",
+   "name": "dalva-wrong-brown-hair.png",
+   "source": "characters/nina/bible/wrong-brown-hair.png",
+   "sha256": "011d5b25797056abed7f504380cfe6eb4d9054024b16076c04d11bce525e55ce",
+   "canva": "MAHfP4hlQ2U"
+  },
+  {
+   "folder": "1 Characters/Dalva",
+   "name": "dalva-wrong-lettering.png",
+   "source": "characters/nina/bible/wrong-lettering.png",
+   "sha256": "9f89fcb7ce34f2c0bd1ee201a7f1180333199e272a198c937c647a5623655c72",
+   "canva": "MAHfPyTw570"
   }
  ]
 }
