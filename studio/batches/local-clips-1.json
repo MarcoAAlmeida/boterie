@@ -1,0 +1,41 @@
+{
+ "name": "last-fare/local-clips-1",
+ "note": "Clips made on the laptop with Wan 2.2 TI2V 5B Turbo (Q5_K_S), 4 steps (lcm, sigmas 1,0.9375,0.8333,0.625,0), 1120x640, small decoder taew2_2, from the first picture only. 'rented' is the MiniMax H3 take from ryo-film, made on an RTX PRO 6000.",
+ "models": {
+  "rented": {
+   "label": "RunPod: MiniMax H3, 5 s, with sound"
+  },
+  "laptop-2s": {
+   "label": "Laptop: Wan 2.2 5B Turbo, 2 s"
+  },
+  "laptop-5s": {
+   "label": "Laptop: Wan 2.2 5B Turbo, 5 s"
+  }
+ },
+ "concepts": {
+  "glow": {
+   "title": "The glow: Dalva at the warehouse gate",
+   "reference": "studio/outputs/last-fare/ryo-film/in/ryo-c3-2-first.png",
+   "seed": 20261231,
+   "text": "A woman taxi driver with black wavy hair, a yellow cap and a yellow jacket, seen from behind her shoulder, looks at the warehouse gate at night. The warm light in the gap of the gate flickers and turns blue; the blue swells softly like a lantern being turned up, the high windows glow blue from inside, and a blue strip of light reaches over the wet cobbles to her. She tilts her head a little. The camera creeps slowly forward. A 1950s pulp magazine painting in motion, rich gouache brushstrokes, deep night shadows. Painted look throughout. One unbroken shot, no cuts."
+  },
+  "kata": {
+   "title": "The kata: Ryo in the warehouse",
+   "reference": "studio/outputs/last-fare/ryo-film/in/ryo-c4-first.png",
+   "seed": 20261232,
+   "text": "A lean Japanese man of fifty with a moustache and a white headband, in a white tank top, practises a slow karate kata alone in a warehouse: from the punch he draws his arm back slowly, with control, and settles into a low wide stance with both closed fists at his sides. Bare feet firm on the boards. The lamps hardly swing. The camera moves slowly forward to him. A 1950s pulp magazine painting in motion, rich gouache brushstrokes, deep night shadows. Painted look throughout. One unbroken shot, no cuts."
+  },
+  "deck": {
+   "title": "Ryo with the passengers on deck",
+   "reference": "studio/outputs/last-fare/ryo-ship-1/laptop/deck/20261231.png",
+   "seed": 20261230,
+   "text": "The kneeling man in the waistcoat slowly holds out the tin cup and the little girl in the blanket reaches out and takes it with both hands. He smiles at her. Behind them black smoke drifts from the ship's funnel, the waves roll, and headscarves and clothes stir a little in the sea wind. The camera stays still. A 1950s pulp painting in gouache with visible brushwork that keeps its painted look."
+  },
+  "gangway": {
+   "title": "Ryo helps a family board the ship",
+   "reference": "studio/outputs/last-fare/ryo-ship-1/laptop/gangway/20261230.png",
+   "seed": 20261231,
+   "text": "The man in the dark suit gently leads the mother with the baby on her back one step forward by the arm, and the father and the little boy follow. White steam rises beside the ship and drifts across the night sky, the lamp above the door flickers softly, and the people on the quay shift and look up. The camera stays still. A 1950s pulp painting in gouache with visible brushwork that keeps its painted look."
+  }
+ }
+}

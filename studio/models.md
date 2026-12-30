@@ -154,3 +154,17 @@ Marco's laptop (RTX A1000, 4 GB) draws 1216x832 with stable-diffusion.cpp build 
 
 For moods, city views and trying prompts; neither holds a character. Test: `batches/local-models-1.json`; the write-up is in
 jaime, `research/local-models/1-four-gigabytes/`.
+
+### Short clips on the laptop
+
+Wan 2.2 TI2V 5B Turbo (Apache-2.0) makes a silent clip from one picture: Wan2_2-TI2V-5B-Turbo-Q5_K_S.gguf (hum-ma),
+umt5-xxl-encoder-Q4_K_M.gguf (city96), wan2.2_vae.safetensors (Comfy-Org) for reading the picture, taew2_2.safetensors
+(madebyollin/taehv) for making the frames. `fetch-wan.sh` and `bench_wan.py` in the same folder.
+
+- 1120x640: 2 s (49 frames) takes about 80 s; 5 s (121 frames) about 150 s.
+- Settings: 4 steps, lcm, CFG 1, sigmas `1,0.9375,0.8333,0.625,0` (its training steps with shift 5). In a tiny test, plain euler with the simple
+  scheduler smeared the picture.
+- Decode with `--vae-tiling`. Without it, 121 frames asked for 15 GB and free memory hit zero. Never add `--temporal-tiling`: the contrast
+  jumps in the middle of the clip. The full VAE was heading for about 4 minutes a clip.
+- Good for trying a movement before renting a GPU. Not for final film: Ryo lost his moustache in one clip, and the light that
+  should turn blue never did. Test beside the rented takes: `batches/local-clips-1.json`, studio run `local-clips-1`.
