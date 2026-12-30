@@ -1,0 +1,624 @@
+{
+ "folders": {
+  "1 Characters/Dalva": "FAHfKfKegdE",
+  "1 Characters/Bootleg Dalva": "FAHfKXS_3z8",
+  "1 Characters/Estela Vidal": "FAHfKZrtZ1s",
+  "1 Characters/Ryo Nakamura": "FAHfKXp3rmY",
+  "2 City and landmarks": "FAHfKUhdEL8",
+  "3 Moods and key art": "FAHfKfk_nDY",
+  "4 Period references": "FAHfKaJE014"
+ },
+ "boards": {
+  "dalva": "DAHfKUSefbM",
+  "bootleg-dalva": "DAHfKUSpbqo",
+  "estela-vidal": "DAHfKYgmdGM",
+  "ryo-nakamura": "DAHfKRCcRmI",
+  "city-and-landmarks": "DAHfKWOMCqQ",
+  "moods-and-key-art": "DAHfKWaUhZg",
+  "period-references": "DAHfKb5fqig"
+ },
+ "pictures": [
+  {
+   "folder": "1 Characters/Dalva",
+   "name": "dalva-face.png",
+   "source": "characters/nina/master-black-face.png",
+   "sha256": "80ca7947cc1ceae3f9a0d0f97828f561d191804ef58da9455254185bf5872b7b",
+   "canva": "MAHfKUHB-qw"
+  },
+  {
+   "folder": "1 Characters/Dalva",
+   "name": "dalva-full-figure.png",
+   "source": "characters/nina/master-black-full.png",
+   "sha256": "533906f5050a989390f6ab3c0815a203f0978b7d7c73b2c90b88e2ebbb4ebf20",
+   "canva": "MAHfKU9qpfs"
+  },
+  {
+   "folder": "1 Characters/Dalva",
+   "name": "dalva-face-rank.png",
+   "source": "characters/nina/face/face-rank.png",
+   "sha256": "f43bfa5360be8cec5b41f4fec5596afc0d95a96379032b95b7352a7254bc80a4",
+   "canva": "MAHfKT8dm9Q"
+  },
+  {
+   "folder": "1 Characters/Dalva",
+   "name": "dalva-face-roadblock.png",
+   "source": "characters/nina/face/face-roadblock.png",
+   "sha256": "3519fe9cf2648ac8e5033f88fcdc9d854f21fdb467b064172754fe1f208da1c7",
+   "canva": "MAHfKQFxSa0"
+  },
+  {
+   "folder": "1 Characters/Dalva",
+   "name": "dalva-sheet.png",
+   "source": "characters/nina/sheet.png",
+   "sha256": "f99be97c8b5fd95409753e9adf0a348bf604f2a3ec02991b5afee448c9990e8c",
+   "canva": "MAHfKQymh04"
+  },
+  {
+   "folder": "1 Characters/Bootleg Dalva",
+   "name": "bootleg-blast-street.png",
+   "source": "outputs/last-fare/bootleg-art/s10/blast-street/blast-street_00004_.png",
+   "sha256": "c7fe4d8fd4d1063f8f8151144ab09ed8dad1f79a9d0b9c6be106df9c06c31e95",
+   "canva": "MAHfKf_c9UY"
+  },
+  {
+   "folder": "1 Characters/Bootleg Dalva",
+   "name": "bootleg-bust-calm.png",
+   "source": "outputs/last-fare/bootleg-art-3/s10/bust-calm/bust-calm_00002_.png",
+   "sha256": "088cb5b0f6c68e1697e33f83045a95aed2e31d13e5ba7f64ba7157d95121cf7f",
+   "canva": "MAHfKQLxA5I"
+  },
+  {
+   "folder": "1 Characters/Bootleg Dalva",
+   "name": "bootleg-bust-guard.png",
+   "source": "outputs/last-fare/bootleg-art-3/s10/bust-guard/bust-guard_00002_.png",
+   "sha256": "5fcb03e0dba58b0597c505d08360f9edbbd4ad2605be55f8a41d7f939b6d58a9",
+   "canva": "MAHfKcw1tQE"
+  },
+  {
+   "folder": "1 Characters/Bootleg Dalva",
+   "name": "bootleg-bust-win.png",
+   "source": "outputs/last-fare/bootleg-art-3/s10/bust-win/bust-win_00001_.png",
+   "sha256": "66eb55fa76d8dbb56a38aeae7e73e52a841b9dade87e1ca47fc5dda938757b3e",
+   "canva": "MAHfKckWmVk"
+  },
+  {
+   "folder": "1 Characters/Bootleg Dalva",
+   "name": "bootleg-continue.png",
+   "source": "outputs/last-fare/bootleg-art-2/s10/continue/continue_00002_.png",
+   "sha256": "0bdb0b147258c4c3c5321b4a6b75d4d8345e5314389d0b6cdb4d3a477933d89b",
+   "canva": "MAHfKa9KOVw"
+  },
+  {
+   "folder": "1 Characters/Bootleg Dalva",
+   "name": "bootleg-ending-bar.png",
+   "source": "outputs/last-fare/bootleg-art-4/s3/ending-bar/ending-bar_00001_.png",
+   "sha256": "e57ae5b55dad1beb0bcbc054154c59146c49687c5eb2731f390fa65a619e2596",
+   "canva": "MAHfKcoRUao"
+  },
+  {
+   "folder": "1 Characters/Bootleg Dalva",
+   "name": "bootleg-ending-door.png",
+   "source": "outputs/last-fare/bootleg-art-2/s10/ending-door/ending-door_00002_.png",
+   "sha256": "7f8c9eeb526ff3d39bdbaba3a7ef4f0d3526e5416308c5b66dae2d26987f565b",
+   "canva": "MAHfKZPPHp4"
+  },
+  {
+   "folder": "1 Characters/Bootleg Dalva",
+   "name": "bootleg-face.png",
+   "source": "outputs/last-fare/bootleg-art-3/s10/face/face_00004_.png",
+   "sha256": "2e87d3fa49df159bc9982e59134d388e104e6f38f5d8315b390599d63968ce86",
+   "canva": "MAHfKfng9RQ"
+  },
+  {
+   "folder": "1 Characters/Bootleg Dalva",
+   "name": "bootleg-game-over.png",
+   "source": "outputs/last-fare/bootleg-art-2/s10/game-over/game-over_00004_.png",
+   "sha256": "2829afb0549c002b74e7d2d0b2649830ff33869c3bfd64a4fbcfa6b8e977cc7d",
+   "canva": "MAHfKcKawEw"
+  },
+  {
+   "folder": "1 Characters/Bootleg Dalva",
+   "name": "bootleg-guard-door.png",
+   "source": "outputs/last-fare/bootleg-art/s10/guard-door/guard-door_00001_.png",
+   "sha256": "eeb202e182de1294908adb0cb8db77b7852e6a74a8daa1f241c02e93937a268c",
+   "canva": "MAHfKUT5ln0"
+  },
+  {
+   "folder": "1 Characters/Bootleg Dalva",
+   "name": "bootleg-guard-ring.png",
+   "source": "outputs/last-fare/bootleg-art/s10/guard-ring/guard-ring_00002_.png",
+   "sha256": "23ab4744bf2761cb4ff50bc49a222a7e52da40800dbdc2dfbb3c39002deb8fb4",
+   "canva": "MAHfKZXxkyI"
+  },
+  {
+   "folder": "1 Characters/Bootleg Dalva",
+   "name": "bootleg-kick-bar.png",
+   "source": "outputs/last-fare/bootleg-art/s10/kick-bar/kick-bar_00002_.png",
+   "sha256": "ad05f53819635131cb0542f0a44b93f8a1e7c05de97c0bd0295c4d4ae4d98e72",
+   "canva": "MAHfKfHCPhA"
+  },
+  {
+   "folder": "1 Characters/Bootleg Dalva",
+   "name": "bootleg-knee-rooftop.png",
+   "source": "outputs/last-fare/bootleg-art/s10/knee-rooftop/knee-rooftop_00002_.png",
+   "sha256": "17eca79951a61ae434c466c7c0959459b807e1873c5639ab6ec0862f384af2af",
+   "canva": "MAHfKZStp0c"
+  },
+  {
+   "folder": "1 Characters/Bootleg Dalva",
+   "name": "bootleg-mask.png",
+   "source": "outputs/last-fare/bootleg-art/s10/mask/mask_00001_.png",
+   "sha256": "bd5a0c60dba3dea1fe64aeb8ba63847f2fdf9d9d22eb4103d27f48c87980034b",
+   "canva": "MAHfKX1xTHE"
+  },
+  {
+   "folder": "1 Characters/Bootleg Dalva",
+   "name": "bootleg-select-confirm.png",
+   "source": "outputs/last-fare/bootleg-art-2/s10/select-confirm/select-confirm_00001_.png",
+   "sha256": "000ca6dfa2400e6ec4a7c154b5e0f983fc04524f5c65b5a0aa5e4136560d57ac",
+   "canva": "MAHfKaDcojk"
+  },
+  {
+   "folder": "1 Characters/Bootleg Dalva",
+   "name": "bootleg-spin-stairs.png",
+   "source": "outputs/last-fare/bootleg-art/s10/spin-stairs/spin-stairs_00001_.png",
+   "sha256": "0b873c4c1762583295c59010b2fac8fd6a08b24e7451010469a767255dfb9170",
+   "canva": "MAHfKRtkRDU"
+  },
+  {
+   "folder": "2 City and landmarks",
+   "name": "bootleg-club-alley.png",
+   "source": "outputs/last-fare/bootleg-art-2/s10/stage-alley/stage-alley_00001_.png",
+   "sha256": "c05855872900e6dd8ae0f3cc16e632980d98ef2241c923ccce8707d61604acde",
+   "canva": "MAHfKRok32w"
+  },
+  {
+   "folder": "1 Characters/Bootleg Dalva",
+   "name": "bootleg-super-cut-in.png",
+   "source": "outputs/last-fare/bootleg-art-2/s10/super-cut-in/super-cut-in_00002_.png",
+   "sha256": "feb33c7a5952a750f7d3c1186e345ca4fd7705f9f17cc088f86d2ec17c578c08",
+   "canva": "MAHfKR8hHHo"
+  },
+  {
+   "folder": "1 Characters/Bootleg Dalva",
+   "name": "bootleg-super-kick.png",
+   "source": "outputs/last-fare/bootleg-art-2/s10/super-kick/super-kick_00002_.png",
+   "sha256": "f2b7e3bfae4a5cc90425eb039ee93b311fb715dad543950f8a19e1b775e9d087",
+   "canva": "MAHfKQnE8Bs"
+  },
+  {
+   "folder": "1 Characters/Bootleg Dalva",
+   "name": "bootleg-taxi.png",
+   "source": "outputs/last-fare/bootleg-art/s10/taxi/taxi_00004_.png",
+   "sha256": "8940f58fa28108d7d4f8a64094d9397126ff671e066cfb062dedc1e6c2a232ad",
+   "canva": "MAHfKUGDNQc"
+  },
+  {
+   "folder": "1 Characters/Bootleg Dalva",
+   "name": "bootleg-title.png",
+   "source": "outputs/last-fare/bootleg-art-2/s10/title/title_00002_.png",
+   "sha256": "0571acaf83a205c7f34ce75e8da7ee0c321c0b2b73bee268d8da792c025a1e3d",
+   "canva": "MAHfKTtTv8E"
+  },
+  {
+   "folder": "1 Characters/Bootleg Dalva",
+   "name": "bootleg-versus.png",
+   "source": "outputs/last-fare/bootleg-art-2/s10/versus/versus_00001_.png",
+   "sha256": "780656a1d8426882ecd0e2aeeecc02c77b068561f3775c8c0e2f9a69a2d808a1",
+   "canva": "MAHfKUnTnMY"
+  },
+  {
+   "folder": "1 Characters/Bootleg Dalva",
+   "name": "bootleg-windup-docks.png",
+   "source": "outputs/last-fare/bootleg-art/s10/windup-docks/windup-docks_00001_.png",
+   "sha256": "f3a31c71c3bbfa5f8821d89e35395cd7c9e3da87ef85d1b616fbc599f92a3812",
+   "canva": "MAHfKSEzFR0"
+  },
+  {
+   "folder": "1 Characters/Estela Vidal",
+   "name": "estela-face-canon.png",
+   "source": "characters/estela/picks-3/typewriter.png",
+   "sha256": "3bedf7d4a5a0270f2c46e32ed01da2117240b9fdcb9f2397218ba74d7cae9584",
+   "canva": "MAHfKfXxBso"
+  },
+  {
+   "folder": "1 Characters/Estela Vidal",
+   "name": "estela-portrait.png",
+   "source": "outputs/last-fare/estela-art-people/swap/face/face_00002_.png",
+   "sha256": "f036a6c0596b4d388314988ff9204574b71012fd4305cf0a868d1972d8c7542b",
+   "canva": "MAHfKaU8s-g"
+  },
+  {
+   "folder": "1 Characters/Estela Vidal",
+   "name": "estela-bust-calm.png",
+   "source": "outputs/last-fare/estela-art-people/plain/bust-calm/bust-calm_00001_.png",
+   "sha256": "5269fcdfdacdcc583ceceae77234085f4eace9d1745ea737ce7a482ee1107a6b",
+   "canva": "MAHfKY_uNKE"
+  },
+  {
+   "folder": "1 Characters/Estela Vidal",
+   "name": "estela-bust-win.png",
+   "source": "outputs/last-fare/estela-art-people/plain/bust-win/bust-win_00001_.png",
+   "sha256": "6bc2fb1a9cfdd55ecb8c2c9e916e384d5b8cd0b8f992da9e54221f5f93167533",
+   "canva": "MAHfKUdFzcs"
+  },
+  {
+   "folder": "1 Characters/Estela Vidal",
+   "name": "estela-eyes.png",
+   "source": "outputs/last-fare/estela-art-wide/plain/eyes/eyes_00002_.png",
+   "sha256": "5f0e839db6f6d9d77015f49804f3284d9f1e39c5d97ffcbe7abb808d383ce90d",
+   "canva": "MAHfKf66h_8"
+  },
+  {
+   "folder": "1 Characters/Estela Vidal",
+   "name": "estela-title.png",
+   "source": "outputs/last-fare/estela-art-wide/plain/title/title_00001_.png",
+   "sha256": "d85dc6f4c46cb2265c0f17be1d085f7792105cc568044b1becd51d19fd93f108",
+   "canva": "MAHfKf0sIn4"
+  },
+  {
+   "folder": "1 Characters/Estela Vidal",
+   "name": "estela-newsroom.png",
+   "source": "outputs/last-fare/estela-art-wide/plain/newsroom/newsroom_00002_.png",
+   "sha256": "28ecd69646fe257ff5ab5aef244ec7a13d9ca22081de9ef73ac2030ec28b78e6",
+   "canva": "MAHfKX3M5Bw"
+  },
+  {
+   "folder": "1 Characters/Estela Vidal",
+   "name": "estela-typewriter.png",
+   "source": "outputs/last-fare/estela-art-wide/plain/typewriter/typewriter_00002_.png",
+   "sha256": "80fe2df1b4a69ab46ca887116220552d15a52f51527c6957c2c60e137508ac09",
+   "canva": "MAHfKXRPlnA"
+  },
+  {
+   "folder": "1 Characters/Estela Vidal",
+   "name": "estela-presses.png",
+   "source": "outputs/last-fare/estela-art-wide/plain/presses/presses_00002_.png",
+   "sha256": "b37607384ffcfbced46d89d05a038dc43ff0b13261d424e43dc5b33dc9ee8d00",
+   "canva": "MAHfKZGSkuc"
+  },
+  {
+   "folder": "1 Characters/Estela Vidal",
+   "name": "estela-roof-door.png",
+   "source": "outputs/last-fare/estela-art-wide/plain/roof-door/roof-door_00002_.png",
+   "sha256": "95b387cfdad75cc902088f2efec95c30693e55335248515ede06bbaf906ecdbb",
+   "canva": "MAHfKVqrGfo"
+  },
+  {
+   "folder": "1 Characters/Estela Vidal",
+   "name": "estela-roof-star.png",
+   "source": "outputs/last-fare/estela-art-wide/plain/roof-door/roof-door_00001_.png",
+   "sha256": "42a6dcde65709ee8afa24e945095ae6f2deb5320d67185f8633f05c77d0f1d43",
+   "canva": "MAHfKU7Qo1c"
+  },
+  {
+   "folder": "1 Characters/Estela Vidal",
+   "name": "estela-front-page.png",
+   "source": "outputs/last-fare/estela-art-wide/swap/front-page/front-page_00002_.png",
+   "sha256": "3b478c43fa23b3e482977f118871e6840d8ef65c2dca92ae8e767f92869b17a1",
+   "canva": "MAHfKT48ywA"
+  },
+  {
+   "folder": "1 Characters/Estela Vidal",
+   "name": "estela-toast.png",
+   "source": "outputs/last-fare/estela-art-wide/swap/toast/toast_00001_.png",
+   "sha256": "8abb03c99a9c5b1036ddf6ac40483bf8129ff1d7f99f905a0a6c106fb14d9c73",
+   "canva": "MAHfKRH28jI"
+  },
+  {
+   "folder": "1 Characters/Estela Vidal",
+   "name": "estela-window.png",
+   "source": "outputs/last-fare/estela-art-wide/plain/window/window_00002_.png",
+   "sha256": "76bdebc75a5ba4217646625dcf4d860c8e13e4d1c65a7b90624ea09b2df4844e",
+   "canva": "MAHfKaRmPok"
+  },
+  {
+   "folder": "2 City and landmarks",
+   "name": "estela-newspaper-roof.png",
+   "source": "outputs/last-fare/estela-art-stage/plain/stage-one/stage-one_00001_.png",
+   "sha256": "0c1fcd462a972e5c5c650e667f6ae664786d67e1c3d8560c0a3e64c4d7b21b2a",
+   "canva": "MAHfKRp4LBU"
+  },
+  {
+   "folder": "1 Characters/Estela Vidal",
+   "name": "estela-view-34-left.png",
+   "source": "characters/estela/picks-5/C1.1-34-left.png",
+   "sha256": "8ba93f2c7bff1d065bbdd57b746a88ea66595e3f685af8dd50b52503457a4dbc",
+   "canva": "MAHfKfqHdOo"
+  },
+  {
+   "folder": "1 Characters/Estela Vidal",
+   "name": "estela-view-profile.png",
+   "source": "characters/estela/picks-5/C3.3-profile.png",
+   "sha256": "2fbcfb241db0cfe7c04962ddc0a258acf601b731102a1806895d402a439fca5b",
+   "canva": "MAHfKeZMi4o"
+  },
+  {
+   "folder": "1 Characters/Estela Vidal",
+   "name": "estela-view-back.png",
+   "source": "characters/estela/picks-5/C4.2-back.png",
+   "sha256": "12de4d45e5e5059396180352f1c6ac7242842d40cdb67841bae1a24843092a42",
+   "canva": "MAHfKeAvZvo"
+  },
+  {
+   "folder": "1 Characters/Estela Vidal",
+   "name": "estela-face-sympathy.png",
+   "source": "characters/estela/picks-5/D1.1-sympathy.png",
+   "sha256": "3b206f7c84274b4c5beb7e1ea0b2bd7d331a526dedd6dfb40ec305f9eadc130b",
+   "canva": "MAHfKaADeJQ"
+  },
+  {
+   "folder": "1 Characters/Estela Vidal",
+   "name": "estela-face-sly.png",
+   "source": "characters/estela/picks-5/D2.2-sly.png",
+   "sha256": "b5033ad0506a99c430b424523a984230e7a00f0dedfaf1aed398d9cb0b44b2e5",
+   "canva": "MAHfKd3MpJI"
+  },
+  {
+   "folder": "1 Characters/Estela Vidal",
+   "name": "estela-face-fury.png",
+   "source": "characters/estela/picks-5/D3.3-fury.png",
+   "sha256": "0e33796e31749eba85c3e60b649113e6d1331ccbe94a18039921a3373c32b3f0",
+   "canva": "MAHfKU9S10s"
+  },
+  {
+   "folder": "1 Characters/Estela Vidal",
+   "name": "estela-face-shaken.png",
+   "source": "characters/estela/picks-5/D4.3-shaken.png",
+   "sha256": "62b0353531ecd171edea164ba4dd611ca5f7a59dafc069ba10ec5a595d67f122",
+   "canva": "MAHfKQKWTAg"
+  },
+  {
+   "folder": "1 Characters/Estela Vidal",
+   "name": "estela-typewriter-smoking.png",
+   "source": "characters/estela/picks-5/D5.1-typewriter.png",
+   "sha256": "858f669755dce1517531187d5e6675d191485a4272e0f4acb53b784b25836228",
+   "canva": "MAHfKcinX6k"
+  },
+  {
+   "folder": "1 Characters/Estela Vidal",
+   "name": "estela-sheet.png",
+   "source": "characters/estela/picks-13/sheet-12.png",
+   "sha256": "ba3602413cffea7453502e340739bf4f82af678a2b2e00fff4d3680104ddd756",
+   "canva": "MAHfKWzzLsk"
+  },
+  {
+   "folder": "1 Characters/Ryo Nakamura",
+   "name": "ryo-face-canon.png",
+   "source": "characters/ryo/picks-1/face.png",
+   "sha256": "9a42e2e66b1ff7d4ba361fac684bbefa8366e1d7bafc65d46a0b97bb3febab42",
+   "canva": "MAHfKdr86jk"
+  },
+  {
+   "folder": "1 Characters/Ryo Nakamura",
+   "name": "ryo-suit.png",
+   "source": "characters/ryo/picks-2/suit.png",
+   "sha256": "1944199c62d8084b9a9597d2d894755ec1af23009def5d3d6edcda8c0f31a49b",
+   "canva": "MAHfKeoAwzg"
+  },
+  {
+   "folder": "1 Characters/Ryo Nakamura",
+   "name": "ryo-fight.png",
+   "source": "characters/ryo/picks-3/fight.png",
+   "sha256": "cbd7e7e6c9626d6475a58d4e5157e97c44fab087c8bce30daf2be09b9f8f1da9",
+   "canva": "MAHfKbUTYfs"
+  },
+  {
+   "folder": "1 Characters/Ryo Nakamura",
+   "name": "ryo-suit-sheet.png",
+   "source": "characters/ryo/picks-4/suit-sheet.png",
+   "sha256": "627f194a4fce20d0f2a0cdd122eab91c5616a0c9617ffec090530dad28e0a481",
+   "canva": "MAHfKRQvSMc"
+  },
+  {
+   "folder": "1 Characters/Ryo Nakamura",
+   "name": "ryo-fight-sheet.png",
+   "source": "characters/ryo/picks-4/fight-sheet.png",
+   "sha256": "d2c2be944cf4a5b6a5a3f908395b38894acc8e04c61d7039502df7e5f88f2443",
+   "canva": "MAHfKRNISPA"
+  },
+  {
+   "folder": "1 Characters/Ryo Nakamura",
+   "name": "ryo-fight-faces.png",
+   "source": "characters/ryo/picks-4/fight-faces.png",
+   "sha256": "5561c197f3a918378e024d3cc05d41d097886c5b6f3e7b1982f38189791aa520",
+   "canva": "MAHfKaNPe9A"
+  },
+  {
+   "folder": "1 Characters/Ryo Nakamura",
+   "name": "ryo-fight-portrait.png",
+   "source": "characters/ryo/art/face.png",
+   "sha256": "62ee42cb938a2630677182de619c12cca22e7147868a293978627a4aafd87fd4",
+   "canva": "MAHfKT3cdbg"
+  },
+  {
+   "folder": "1 Characters/Ryo Nakamura",
+   "name": "ryo-bust-calm.png",
+   "source": "characters/ryo/art/bust-calm.png",
+   "sha256": "e9bd5dd1588762af35585950cb7d7b0c67629cc134bec81585cb2b468b89e098",
+   "canva": "MAHfKS0BbYQ"
+  },
+  {
+   "folder": "1 Characters/Ryo Nakamura",
+   "name": "ryo-bust-win.png",
+   "source": "characters/ryo/art/bust-win.png",
+   "sha256": "355d782ed680f6e529b667eeb134dfa931c4166d3b60d8b0fb469935c2486d4e",
+   "canva": "MAHfKQKkt0M"
+  },
+  {
+   "folder": "1 Characters/Ryo Nakamura",
+   "name": "ryo-title.png",
+   "source": "characters/ryo/art/title.png",
+   "sha256": "3638ee929cde55d23f1b8bd5d3c8509e5437cd023f96f2bb0a00ee8f48d2cfe5",
+   "canva": "MAHfKdctuWY"
+  },
+  {
+   "folder": "1 Characters/Ryo Nakamura",
+   "name": "ryo-intro-letter.png",
+   "source": "characters/ryo/art/intro-letter.png",
+   "sha256": "b4f305b475f37bd2130ed4a0d469135f5cb28a9263e88c080db820afb083c4c6",
+   "canva": "MAHfKUXWM_Q"
+  },
+  {
+   "folder": "1 Characters/Ryo Nakamura",
+   "name": "ryo-intro-list.png",
+   "source": "characters/ryo/art/intro-list.png",
+   "sha256": "81b0c4c8d89293db0e0c86269c8cdd4dfe10447b0cf02db514165d2080a56eec",
+   "canva": "MAHfKbNucQE"
+  },
+  {
+   "folder": "1 Characters/Ryo Nakamura",
+   "name": "ryo-intro-seven.png",
+   "source": "characters/ryo/art/intro-seven.png",
+   "sha256": "9fefb22511005f0ba92bcdb6c2bdd63d2375e8cdd5435021582a607d0d03314e",
+   "canva": "MAHfKaAFBcg"
+  },
+  {
+   "folder": "1 Characters/Ryo Nakamura",
+   "name": "ryo-intro-towel.png",
+   "source": "characters/ryo/art/intro-towel.png",
+   "sha256": "0ff6c7c6cb30fb34b84f71ff41bdacbe3767af82d79a15ceec6d01b7214ab3d4",
+   "canva": "MAHfKU7ZyOI"
+  },
+  {
+   "folder": "1 Characters/Ryo Nakamura",
+   "name": "ryo-ending-desk.png",
+   "source": "characters/ryo/art/ending-desk.png",
+   "sha256": "8c099c6f944f70c967dc29c95bd2c4565aa5fdb4863b399c65da522d4809fd9d",
+   "canva": "MAHfKROcTUo"
+  },
+  {
+   "folder": "1 Characters/Ryo Nakamura",
+   "name": "ryo-ending-dock.png",
+   "source": "characters/ryo/art/ending-dock.png",
+   "sha256": "4a7ad4de2f28a5f8bf91fd832e9818b99e632eeee5dcdd763f5543adbb979728",
+   "canva": "MAHfKTgZl9k"
+  },
+  {
+   "folder": "1 Characters/Ryo Nakamura",
+   "name": "ryo-ending-list.png",
+   "source": "characters/ryo/art/ending-list.png",
+   "sha256": "0cf8fdad5b961a2a86e3a2bfad1d0d915ae5536a20c95d76c7393a7c41a87d15",
+   "canva": "MAHfKVjigYE"
+  },
+  {
+   "folder": "1 Characters/Ryo Nakamura",
+   "name": "ryo-super-ball.png",
+   "source": "characters/ryo/art/super-ball.png",
+   "sha256": "b61175eb1a3d8c22e150bb5db86abbbb1ebe7d95827ec63968e3a6ad84f07d64",
+   "canva": "MAHfKZgd9QU"
+  },
+  {
+   "folder": "1 Characters/Ryo Nakamura",
+   "name": "ryo-super-fist.png",
+   "source": "characters/ryo/art/super-fist.png",
+   "sha256": "e516f25db439c94f579557cfa5bbd82e641665b02fb25b962054be72b5448024",
+   "canva": "MAHfKW4Et1Y"
+  },
+  {
+   "folder": "1 Characters/Ryo Nakamura",
+   "name": "ryo-super-eyes-brown.png",
+   "source": "characters/ryo/art/super-eyes-brown.png",
+   "sha256": "11912d3ab2b6f979d21da38530a68b8c4fc2185394a4058a88e0db57017094ab",
+   "canva": "MAHfKWSeDrc"
+  },
+  {
+   "folder": "2 City and landmarks",
+   "name": "ryo-office.png",
+   "source": "characters/ryo/art/office.png",
+   "sha256": "eff2789408fa12b475d4e6ad62007a1d9096e80765d35a982d97aaf21e366fb0",
+   "canva": "MAHfKSYqW68"
+  },
+  {
+   "folder": "2 City and landmarks",
+   "name": "ryo-warehouse.png",
+   "source": "characters/ryo/art/warehouse.png",
+   "sha256": "45943c4f365704ac45b42b05ff66180b26cfde614e4ccca5b233fbd46040aa58",
+   "canva": "MAHfKcS1cyk"
+  },
+  {
+   "folder": "2 City and landmarks",
+   "name": "warehouse-dawn.png",
+   "source": "outputs/last-fare/last-fare-kata-4-plates/v2/c-dawn/c-dawn_00004_.png",
+   "sha256": "17cb4e1c821af1ee8be344a78123fcbd112c6715d6b64ee42d02a2455bc5abd8",
+   "canva": "MAHfKWwmJgA"
+  },
+  {
+   "folder": "3 Moods and key art",
+   "name": "opening-1a.png",
+   "source": "characters/ryo/art/opening-1a.png",
+   "sha256": "3ce5314870bb4bd0216422c0d410a47e5b407913c6f9136b7412868b5f65241a",
+   "canva": "MAHfKc0YfT4"
+  },
+  {
+   "folder": "3 Moods and key art",
+   "name": "opening-2a.png",
+   "source": "characters/ryo/art/opening-2a.png",
+   "sha256": "c4c54a4bbce5db7986c20bc86f96457f177459b80cdc83205b632979173a5b3e",
+   "canva": "MAHfKY6Z8NU"
+  },
+  {
+   "folder": "3 Moods and key art",
+   "name": "opening-4a.png",
+   "source": "characters/ryo/art/opening-4a.png",
+   "sha256": "db32f86e8bff9e915f4e07486622ec29ac5a84d5ef228d5aab2af0fca5d1352f",
+   "canva": "MAHfKZaXqVU"
+  },
+  {
+   "folder": "3 Moods and key art",
+   "name": "opening-5b-gate.png",
+   "source": "characters/ryo/art/opening-5b-gate.png",
+   "sha256": "9b394f64c2ed1098fa170e3801ac026ab39072d805a011b0a13f77212189a7d3",
+   "canva": "MAHfKdPFq4M"
+  },
+  {
+   "folder": "3 Moods and key art",
+   "name": "key-art-kata.png",
+   "source": "outputs/last-fare/last-fare-ikemen-art-2/v2/b-sifu/b-sifu_00008_.png",
+   "sha256": "f940a34e7af0608b24da2e381150bbdd72a07ca545ae17f2f87810c5d0811bd9",
+   "canva": "MAHfKYH_M6k"
+  },
+  {
+   "folder": "3 Moods and key art",
+   "name": "key-art-taxi.png",
+   "source": "outputs/last-fare/last-fare-ikemen-art-1/v2/a-last-fare/a-last-fare_00003_.png",
+   "sha256": "a094e33c9bae13f22c8c76e9c57f9314a09c6e805a420781f6e1662d5c88f040",
+   "canva": "MAHfKXKRc-E"
+  },
+  {
+   "folder": "4 Period references",
+   "name": "period-mizuno-family-c1906.png",
+   "source": "characters/ryo/refs/mizuno-family-c1906.png",
+   "sha256": "c4974c8d23a95022652a8e53bb4477407a9796adaa108f4cbd0417e68e581358",
+   "canva": "MAHfKf6sv_Q"
+  },
+  {
+   "folder": "4 Period references",
+   "name": "period-poster-emigration.jpg",
+   "source": "characters/ryo/refs/poster-emigration.jpg",
+   "sha256": "568f7fb45785976595204e8325917a1f262d1267d79fcb30231f7710c1322066",
+   "canva": "MAHfKfcZn7I"
+  },
+  {
+   "folder": "4 Period references",
+   "name": "period-stamp-50-years-japan.jpg",
+   "source": "characters/ryo/refs/stamp-50-years-japan.jpg",
+   "sha256": "524281edff839efea7f842b915c904372d868e818ff64bc2c39f22140c1530cc",
+   "canva": "MAHfKT4YLaY"
+  },
+  {
+   "folder": "4 Period references",
+   "name": "period-stamps-1958-brazil-block.webp",
+   "source": "characters/ryo/refs/stamps-1958-brazil-block.webp",
+   "sha256": "a13245a4210ca960455df6826a46745b7ffd34c808e87952a821afded45ff194",
+   "canva": "MAHfKaevH9w"
+  },
+  {
+   "folder": "4 Period references",
+   "name": "period-tupa-seven-1946.jpg",
+   "source": "characters/ryo/refs/tupa-seven-1946.jpg",
+   "sha256": "819ab726ff42ae91de5968f00e4ad44429c4f7cd43f45fd847a078b9aa083b62",
+   "canva": "MAHfKUzkxFA"
+  }
+ ]
+}
