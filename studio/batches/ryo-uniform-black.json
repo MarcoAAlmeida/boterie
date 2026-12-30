@@ -1,0 +1,20 @@
+{
+ "name": "last-fare/ryo-uniform-black",
+ "note": "Scripted recolour, no GPU. Not a game screenshot: the stage picture is put together from the game's art.",
+ "models": {
+  "near-black": {
+   "label": "Near-black"
+  },
+  "black": {
+   "label": "Black"
+  }
+ },
+ "concepts": {
+  "on-stage": {
+   "title": "Ryo vs Ryo, night warehouse"
+  },
+  "five-moves": {
+   "title": "Five moves: today above, second uniform below"
+  }
+ }
+}

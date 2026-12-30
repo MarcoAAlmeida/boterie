@@ -1,0 +1,20 @@
+{
+ "name": "last-fare/ryo-uniform-test",
+ "note": "Scripted recolour of Ryo's game drawings, no GPU. Top row: today. Bottom row: second uniform.",
+ "models": {
+  "navy": {
+   "label": "Navy"
+  },
+  "oxblood": {
+   "label": "Oxblood"
+  },
+  "charcoal": {
+   "label": "Charcoal"
+  }
+ },
+ "concepts": {
+  "five-moves": {
+   "title": "Second uniform for Ryo vs Ryo"
+  }
+ }
+}
