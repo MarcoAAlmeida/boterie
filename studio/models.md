@@ -140,3 +140,16 @@ ComfyUI's template: 8 steps, cfg 1, euler/simple, zeroed negative (so SFW wordin
 `h3_image_character_swap_v1.safetensors`, 155,110,448 bytes, https://huggingface.co/akatz-ai/MiniMax-H3-Image-Character-Swap-LoRA, models/loras/.
 SHA-256 `68378574bede5ca9d7d69df8bb8f8d9f7860d07ea45b26d9c67a7babf50d330f`. Picture 1 = pose, Picture 2 = character sheet; strength 1.0, 6 steps, CFG 1.
 Workflow `minimax-h3-character-swap`.
+
+## On the laptop: stable-diffusion.cpp (approved 2026-12-30)
+
+Marco's laptop (RTX A1000, 4 GB) draws 1216x832 with stable-diffusion.cpp build master-1352-400a530, in
+`C:\Users\marco\pub\sd-cpp` (outside the repo). `fetch.sh` there has every address and SHA-256, `bench.py` the settings.
+
+| Model | Files | Settings | Time per picture |
+| --- | --- | --- | --- |
+| SDXL 1.0 base + Pulp Cover Art 0.8 | as above, plus sdxl_vae.safetensors (madebyollin/sdxl-vae-fp16-fix) | dpm++2m karras, CFG 7, 30 steps | about 131 s |
+| Z-Image Turbo (Apache-2.0) | z_image_turbo-Q4_0.gguf (leejet), Qwen3-4B-Instruct-2507-Q4_K_M.gguf (unsloth), ae.safetensors (Comfy-Org/z_image_turbo) | euler, CFG 1, 8 steps; it ignores the negative, so SFW wording must be in the prompt | about 54 s |
+
+For moods, city views and trying prompts; neither holds a character. Test: `batches/local-models-1.json`; the write-up is in
+jaime, `research/local-models/1-four-gigabytes/`.

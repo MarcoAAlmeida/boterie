@@ -1,0 +1,13 @@
+{
+  "name": "last-fare/local-models-1",
+  "note": "Drawn on Marco's laptop (RTX A1000, 4 GB) with stable-diffusion.cpp, same words for both models. The settings and prompts are in jaime, research/local-models/1-four-gigabytes/bench.py.",
+  "models": {
+    "sdxl-pulp": {"label": "SDXL + Pulp Cover Art, about 131 s"},
+    "zimage": {"label": "Z-Image Turbo, about 54 s"}
+  },
+  "concepts": {
+    "cab": {"title": "Dalva in her cab (test, not for use)"},
+    "street": {"title": "Harbour street outside the jazz club (test: could become a mood or city reference)"},
+    "newsroom": {"title": "Estela at the typewriter (test, not for use)"}
+  }
+}
