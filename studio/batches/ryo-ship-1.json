@@ -1,0 +1,23 @@
+{
+ "name": "last-fare/ryo-ship-1",
+ "note": "Drawn on the laptop with MiniMax H3 Image (Q4_K_S), 6 steps, 1792x1024, his suit sheet as the only reference.",
+ "models": {
+  "laptop": {
+   "label": "MiniMax H3 Image on the laptop, about 4 min"
+  }
+ },
+ "concepts": {
+  "gangway": {
+   "title": "Ryo helps a family board the ship",
+   "reference": "studio/characters/ryo/picks-4/suit-sheet.png",
+   "seed": 20261230,
+   "text": "A new scene with the man from the character sheet in <Picture 1>, shown only once. Evening at a harbour, about 1930: he stands on the wooden gangway of a big black-hulled steamship and helps a poor Japanese emigrant family climb aboard. He holds out one hand to steady a mother in a plain dark kimono who carries a sleeping baby on her back, and carries her old wicker suitcase in his other hand. Behind her on the gangway come her husband in a worn jacket and flat cap with a cloth bundle on his shoulder, a small boy holding his father's sleeve, and an old man with a walking stick; more families with trunks and bundles wait on the quay below. The man is exactly the one in <Picture 1>: about fifty, lean, slicked-back black hair, small black moustache, charcoal three-piece suit, white shirt, dark red tie. His face is kind, but his eyes are uneasy. The other people have faces of their own, different from his. One warm lamp above the ship's door against deep petrol-blue dusk, long shadows, steam and mist, ropes and the ship's rail. Wide view, whole figures. A 1950s pulp magazine cover in gouache, visible brushwork, hard light, shapes made of paint and light, no black outlines, no comic-book lines, not a photograph. No letters, no words, no signature, no frame, no grey background."
+  },
+  "deck": {
+   "title": "Ryo with the passengers on deck",
+   "reference": "studio/characters/ryo/picks-4/suit-sheet.png",
+   "seed": 20261231,
+   "text": "A new scene with the man from the character sheet in <Picture 1>, shown only once. On the crowded lower deck of an emigrant steamship at sea, about 1930, at dawn: he kneels on one knee and gives a tin cup of water to a tired little girl wrapped in a blanket, who sits on a trunk beside her mother. Around them poor Japanese emigrant families, men, women and grandparents in plain kimonos, worn jackets and headscarves, sit among wicker suitcases, cloth bundles and coils of rope; a young man leans on the rail and looks at the horizon. The man is exactly the one in <Picture 1>: about fifty, lean, slicked-back black hair, small black moustache, in his charcoal waistcoat and white shirt with rolled-up sleeves and dark red tie. He smiles gently at the girl. The other people have faces of their own, different from his. Low golden light from one side, deep petrol-blue shadows, a black funnel with smoke, lifeboats, mist over the sea. Wide view, whole figures. A 1950s pulp magazine cover in gouache, visible brushwork, hard light, shapes made of paint and light, no black outlines, no comic-book lines, not a photograph. No letters, no words, no signature, no frame, no grey background."
+  }
+ }
+}

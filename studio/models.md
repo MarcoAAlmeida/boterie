@@ -150,6 +150,7 @@ Marco's laptop (RTX A1000, 4 GB) draws 1216x832 with stable-diffusion.cpp build 
 | --- | --- | --- | --- |
 | SDXL 1.0 base + Pulp Cover Art 0.8 | as above, plus sdxl_vae.safetensors (madebyollin/sdxl-vae-fp16-fix) | dpm++2m karras, CFG 7, 30 steps | about 131 s |
 | Z-Image Turbo (Apache-2.0) | z_image_turbo-Q4_0.gguf (leejet), Qwen3-4B-Instruct-2507-Q4_K_M.gguf (unsloth), ae.safetensors (Comfy-Org/z_image_turbo) | euler, CFG 1, 8 steps; it ignores the negative, so SFW wording must be in the prompt | about 54 s |
+| MiniMax H3 Image, with reference pictures | minimax_h3_image_pruned-Q4_K_S.gguf (unsloth), p-h3-image_text_encoder_w4a8 (PrunaAI), minimax_h3_image_vae_fp16 (Comfy-Org); `fetch-h3.sh`, `bench_h3.py` | euler, CFG 1, 6 steps, sigmas minimax-h3-image, 1792x1024 | about 227 s with one reference; free memory fell to 1.3 GB |
 
 For moods, city views and trying prompts; neither holds a character. Test: `batches/local-models-1.json`; the write-up is in
 jaime, `research/local-models/1-four-gigabytes/`.
