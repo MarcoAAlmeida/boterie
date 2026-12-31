@@ -397,9 +397,10 @@ pictures, clips, films, voices, sounds and songs. Older work without one stays a
 - **A link from me** (`https://jaime.stream/studio/<run>?show=<group>/<file>`) means exactly that file: `studio-run.py find "<link>"` gives its path here
   and my mark. Give me such links too when you mean one file.
 - **The Canva icon** on a picture means "for the bible" (Pulp Fight's art bible). It is only a marker, so that we can talk about what to do with that picture:
-  `studio-run.py wishes` lists the marked ones. Don't put anything in Canva because of it; wait for me to say what I want.
+  `studio-run.py wishes` lists the marked ones that aren't in the bible yet. Don't put anything in Canva because of it; wait for me to say what I want.
 - **A number from me** ("41") is a picture of the bible. Every caption there starts with its picture's number, the same on every page:
-  `studio-run.py find 41` gives the file. The numbers are in `studio/canva-library.json` and never change; a new picture gets the next one, in its caption too.
+  `studio-run.py find 41` gives the file and its link in the studio. The numbers are in `studio/canva-library.json` and never change. A new picture gets the next one, in its caption too,
+  and its `studio` address there. Every picture of the bible is in the studio (118, a stock photo, is not); those from no other session are in the session `bible`.
 - **The YouTube and TikTok icons** on a film are my wish list. They upload nothing and are not a yes to upload. `studio-run.py wishes` lists them. When I ask, compare the list
   with what is on the channel (the `youtube` MCP; TikTok has no connection yet, so ask me) and tell me what is missing. Uploading follows "YouTube" in section 6.
 

@@ -5,7 +5,7 @@ Usage: python -X utf8 studio/scripts/studio-run.py create <run> <title> <guides 
        python -X utf8 studio/scripts/studio-run.py send <run> <batch folder/model>     sends pictures, films or sounds that are on this computer
        python -X utf8 studio/scripts/studio-run.py info <run> <file or folder> [...]    says how files were made, for those a machine has sent; send does it itself
        python -X utf8 studio/scripts/studio-run.py find <link or number>               the file a studio link means, on this computer, and Marco's mark on it; or a picture of the bible, by its number there
-       python -X utf8 studio/scripts/studio-run.py wishes                              the films he wants on YouTube or TikTok, and the pictures he marked for the bible
+       python -X utf8 studio/scripts/studio-run.py wishes                              the films he wants on YouTube or TikTok, and the pictures he marked for the bible that aren't in it yet
        python -X utf8 studio/scripts/studio-run.py token <run> <file>                  writes the rented machine's upload token to a file
        python -X utf8 studio/scripts/studio-run.py marks <run> [out.json]
        python -X utf8 studio/scripts/studio-run.py archive <run> [zip ...]             puts the accepted pictures in the R2 archive, and tells the studio
@@ -139,10 +139,15 @@ def here(run, file, hash):
     return [p for p in (ROOT / "studio").rglob("*" + Path(name).suffix) if name.endswith(p.name) and made.md5(p) == hash]
 
 
+def bible():
+    """The pictures sent to Canva; those on the bible's pages have a "studio" address."""
+    return json.loads((ROOT / "studio/canva-library.json").read_text("utf-8"))["pictures"]
+
+
 def find(link):
     if link.isdigit():  # the number in a caption of the bible, in Canva
-        p = next((p for p in json.loads((ROOT / "studio/canva-library.json").read_text("utf-8"))["pictures"] if p["number"] == int(link)), None) or sys.exit(f"the bible has no number {link}")
-        return print(f"{p['number']} · {p['name']} ({p['folder']}), {p['canva']} in Canva\nstudio/{p['source']}{'' if (ROOT / 'studio' / p['source']).exists() else ' (not on this computer)'}")
+        p = next((p for p in bible() if p["number"] == int(link)), None) or sys.exit(f"the bible has no number {link}")
+        return print(f"{p['number']} · {p['name']} ({p['folder']}), {p['canva']} in Canva\nstudio/{p['source']}{'' if (ROOT / 'studio' / p['source']).exists() else ' (not on this computer)'}\n{URL + '/studio/' + p['studio'] if 'studio' in p else 'no address in the studio'}")
     m = re.search(r"/studio/([a-z0-9-]+)\?show=([^&#\s]+)", link) or sys.exit("not a link to one file: https://jaime.stream/studio/<run>?show=<group>/<file>")
     run, file = m[1], "tries/" + urllib.parse.unquote(m[2])
     r = call("GET", run, "", "manage")
@@ -155,8 +160,15 @@ def find(link):
 
 
 def wishes():
+    there = {p["studio"] for p in bible() if "studio" in p}
+    known = 0
     for w in every("/wishes"):
+        if w.get("bible") and f"{w['run']}?show={w['file'].removeprefix('tries/')}" in there:
+            known += 1
+            if not w["youtube"] and not w["tiktok"]:
+                continue
         print(" + ".join(n for n, k in (("YouTube", "youtube"), ("TikTok", "tiktok"), ("For the bible", "bible")) if w.get(k)), f"| {w['verdict'] or 'not marked'} | {URL}/studio/{w['run']}?show={w['file'].removeprefix('tries/')}", f"| {w['note']}" if w["note"] else "")
+    print(known, "marked pictures are in the bible already, so they aren't listed")
 
 
 def png(im):

@@ -24,6 +24,7 @@
    "source": "characters/nina/master-black-face.png",
    "sha256": "80ca7947cc1ceae3f9a0d0f97828f561d191804ef58da9455254185bf5872b7b",
    "canva": "MAHfKUHB-qw",
+   "studio": "bible?show=dalva/001-dalva-face.png",
    "number": 1
   },
   {
@@ -32,6 +33,7 @@
    "source": "characters/nina/master-black-full.png",
    "sha256": "533906f5050a989390f6ab3c0815a203f0978b7d7c73b2c90b88e2ebbb4ebf20",
    "canva": "MAHfKU9qpfs",
+   "studio": "bible?show=dalva/002-dalva-full-figure.png",
    "number": 2
   },
   {
@@ -48,6 +50,7 @@
    "source": "characters/nina/face/face-roadblock.png",
    "sha256": "3519fe9cf2648ac8e5033f88fcdc9d854f21fdb467b064172754fe1f208da1c7",
    "canva": "MAHfKQFxSa0",
+   "studio": "bible?show=dalva/004-dalva-face-roadblock.png",
    "number": 4
   },
   {
@@ -72,6 +75,7 @@
    "source": "outputs/last-fare/bootleg-art-3/s10/bust-calm/bust-calm_00002_.png",
    "sha256": "088cb5b0f6c68e1697e33f83045a95aed2e31d13e5ba7f64ba7157d95121cf7f",
    "canva": "MAHfKQLxA5I",
+   "studio": "bootleg-art?show=bust-calm/s10-bust-calm_00002_.png",
    "number": 7
   },
   {
@@ -80,6 +84,7 @@
    "source": "outputs/last-fare/bootleg-art-3/s10/bust-guard/bust-guard_00002_.png",
    "sha256": "5fcb03e0dba58b0597c505d08360f9edbbd4ad2605be55f8a41d7f939b6d58a9",
    "canva": "MAHfKcw1tQE",
+   "studio": "bootleg-art?show=bust-guard/s10-bust-guard_00002_.png",
    "number": 8
   },
   {
@@ -88,6 +93,7 @@
    "source": "outputs/last-fare/bootleg-art-3/s10/bust-win/bust-win_00001_.png",
    "sha256": "66eb55fa76d8dbb56a38aeae7e73e52a841b9dade87e1ca47fc5dda938757b3e",
    "canva": "MAHfKckWmVk",
+   "studio": "bootleg-art?show=bust-win/s10-bust-win_00001_.png",
    "number": 9
   },
   {
@@ -96,6 +102,7 @@
    "source": "outputs/last-fare/bootleg-art-2/s10/continue/continue_00002_.png",
    "sha256": "0bdb0b147258c4c3c5321b4a6b75d4d8345e5314389d0b6cdb4d3a477933d89b",
    "canva": "MAHfKa9KOVw",
+   "studio": "bootleg-art?show=continue/s10-continue_00002_.png",
    "number": 10
   },
   {
@@ -120,6 +127,7 @@
    "source": "outputs/last-fare/bootleg-art-3/s10/face/face_00004_.png",
    "sha256": "2e87d3fa49df159bc9982e59134d388e104e6f38f5d8315b390599d63968ce86",
    "canva": "MAHfKfng9RQ",
+   "studio": "bootleg-art?show=face/s10-face_00004_.png",
    "number": 13
   },
   {
@@ -128,6 +136,7 @@
    "source": "outputs/last-fare/bootleg-art-2/s10/game-over/game-over_00004_.png",
    "sha256": "2829afb0549c002b74e7d2d0b2649830ff33869c3bfd64a4fbcfa6b8e977cc7d",
    "canva": "MAHfKcKawEw",
+   "studio": "bootleg-art?show=game-over/s10-game-over_00004_.png",
    "number": 14
   },
   {
@@ -144,6 +153,7 @@
    "source": "outputs/last-fare/bootleg-art/s10/guard-ring/guard-ring_00002_.png",
    "sha256": "23ab4744bf2761cb4ff50bc49a222a7e52da40800dbdc2dfbb3c39002deb8fb4",
    "canva": "MAHfKZXxkyI",
+   "studio": "bootleg-art?show=guard-ring/s10-guard-ring_00002_.png",
    "number": 16
   },
   {
@@ -152,6 +162,7 @@
    "source": "outputs/last-fare/bootleg-art/s10/kick-bar/kick-bar_00002_.png",
    "sha256": "ad05f53819635131cb0542f0a44b93f8a1e7c05de97c0bd0295c4d4ae4d98e72",
    "canva": "MAHfKfHCPhA",
+   "studio": "bootleg-art?show=kick-bar/s10-kick-bar_00002_.png",
    "number": 17
   },
   {
@@ -160,6 +171,7 @@
    "source": "outputs/last-fare/bootleg-art/s10/knee-rooftop/knee-rooftop_00002_.png",
    "sha256": "17eca79951a61ae434c466c7c0959459b807e1873c5639ab6ec0862f384af2af",
    "canva": "MAHfKZStp0c",
+   "studio": "bootleg-art?show=knee-rooftop/s10-knee-rooftop_00002_.png",
    "number": 18
   },
   {
@@ -168,6 +180,7 @@
    "source": "outputs/last-fare/bootleg-art/s10/mask/mask_00001_.png",
    "sha256": "bd5a0c60dba3dea1fe64aeb8ba63847f2fdf9d9d22eb4103d27f48c87980034b",
    "canva": "MAHfKX1xTHE",
+   "studio": "bootleg-art?show=mask/s10-mask_00001_.png",
    "number": 19
   },
   {
@@ -184,6 +197,7 @@
    "source": "outputs/last-fare/bootleg-art/s10/spin-stairs/spin-stairs_00001_.png",
    "sha256": "0b873c4c1762583295c59010b2fac8fd6a08b24e7451010469a767255dfb9170",
    "canva": "MAHfKRtkRDU",
+   "studio": "bootleg-art?show=spin-stairs/s10-spin-stairs_00001_.png",
    "number": 21
   },
   {
@@ -192,6 +206,7 @@
    "source": "outputs/last-fare/bootleg-art-2/s10/stage-alley/stage-alley_00001_.png",
    "sha256": "c05855872900e6dd8ae0f3cc16e632980d98ef2241c923ccce8707d61604acde",
    "canva": "MAHfKRok32w",
+   "studio": "bootleg-art?show=stage-alley/s10-stage-alley_00001_.png",
    "number": 22
   },
   {
@@ -200,6 +215,7 @@
    "source": "outputs/last-fare/bootleg-art-2/s10/super-cut-in/super-cut-in_00002_.png",
    "sha256": "feb33c7a5952a750f7d3c1186e345ca4fd7705f9f17cc088f86d2ec17c578c08",
    "canva": "MAHfKR8hHHo",
+   "studio": "bootleg-art?show=super-cut-in/s10-super-cut-in_00002_.png",
    "number": 23
   },
   {
@@ -208,6 +224,7 @@
    "source": "outputs/last-fare/bootleg-art-2/s10/super-kick/super-kick_00002_.png",
    "sha256": "f2b7e3bfae4a5cc90425eb039ee93b311fb715dad543950f8a19e1b775e9d087",
    "canva": "MAHfKQnE8Bs",
+   "studio": "bootleg-art?show=super-kick/s10-super-kick_00002_.png",
    "number": 24
   },
   {
@@ -216,6 +233,7 @@
    "source": "outputs/last-fare/bootleg-art/s10/taxi/taxi_00004_.png",
    "sha256": "8940f58fa28108d7d4f8a64094d9397126ff671e066cfb062dedc1e6c2a232ad",
    "canva": "MAHfKUGDNQc",
+   "studio": "bootleg-art?show=taxi/s10-taxi_00004_.png",
    "number": 25
   },
   {
@@ -240,6 +258,7 @@
    "source": "outputs/last-fare/bootleg-art/s10/windup-docks/windup-docks_00001_.png",
    "sha256": "f3a31c71c3bbfa5f8821d89e35395cd7c9e3da87ef85d1b616fbc599f92a3812",
    "canva": "MAHfKSEzFR0",
+   "studio": "bootleg-art?show=windup-docks/s10-windup-docks_00001_.png",
    "number": 28
   },
   {
@@ -248,6 +267,7 @@
    "source": "characters/estela/picks-3/typewriter.png",
    "sha256": "3bedf7d4a5a0270f2c46e32ed01da2117240b9fdcb9f2397218ba74d7cae9584",
    "canva": "MAHfKfXxBso",
+   "studio": "bible?show=estela/029-estela-face-canon.png",
    "number": 29
   },
   {
@@ -256,6 +276,7 @@
    "source": "outputs/last-fare/estela-art-people/swap/face/face_00002_.png",
    "sha256": "f036a6c0596b4d388314988ff9204574b71012fd4305cf0a868d1972d8c7542b",
    "canva": "MAHfKaU8s-g",
+   "studio": "estela-art?show=face/swap-face_00002_.png",
    "number": 30
   },
   {
@@ -264,6 +285,7 @@
    "source": "outputs/last-fare/estela-art-people/plain/bust-calm/bust-calm_00001_.png",
    "sha256": "5269fcdfdacdcc583ceceae77234085f4eace9d1745ea737ce7a482ee1107a6b",
    "canva": "MAHfKY_uNKE",
+   "studio": "estela-art?show=bust-calm/plain-bust-calm_00001_.png",
    "number": 31
   },
   {
@@ -272,6 +294,7 @@
    "source": "outputs/last-fare/estela-art-people/plain/bust-win/bust-win_00001_.png",
    "sha256": "6bc2fb1a9cfdd55ecb8c2c9e916e384d5b8cd0b8f992da9e54221f5f93167533",
    "canva": "MAHfKUdFzcs",
+   "studio": "estela-art?show=bust-win/plain-bust-win_00001_.png",
    "number": 32
   },
   {
@@ -280,6 +303,7 @@
    "source": "outputs/last-fare/estela-art-wide/plain/eyes/eyes_00002_.png",
    "sha256": "5f0e839db6f6d9d77015f49804f3284d9f1e39c5d97ffcbe7abb808d383ce90d",
    "canva": "MAHfKf66h_8",
+   "studio": "estela-art?show=eyes/plain-eyes_00002_.png",
    "number": 33
   },
   {
@@ -288,6 +312,7 @@
    "source": "outputs/last-fare/estela-art-wide/plain/title/title_00001_.png",
    "sha256": "d85dc6f4c46cb2265c0f17be1d085f7792105cc568044b1becd51d19fd93f108",
    "canva": "MAHfKf0sIn4",
+   "studio": "estela-art?show=title/plain-title_00001_.png",
    "number": 34
   },
   {
@@ -296,6 +321,7 @@
    "source": "outputs/last-fare/estela-art-wide/plain/newsroom/newsroom_00002_.png",
    "sha256": "28ecd69646fe257ff5ab5aef244ec7a13d9ca22081de9ef73ac2030ec28b78e6",
    "canva": "MAHfKX3M5Bw",
+   "studio": "estela-art?show=newsroom/plain-newsroom_00002_.png",
    "number": 35
   },
   {
@@ -304,6 +330,7 @@
    "source": "outputs/last-fare/estela-art-wide/plain/typewriter/typewriter_00002_.png",
    "sha256": "80fe2df1b4a69ab46ca887116220552d15a52f51527c6957c2c60e137508ac09",
    "canva": "MAHfKXRPlnA",
+   "studio": "estela-art?show=typewriter/plain-typewriter_00002_.png",
    "number": 36
   },
   {
@@ -312,6 +339,7 @@
    "source": "outputs/last-fare/estela-art-wide/plain/presses/presses_00002_.png",
    "sha256": "b37607384ffcfbced46d89d05a038dc43ff0b13261d424e43dc5b33dc9ee8d00",
    "canva": "MAHfKZGSkuc",
+   "studio": "estela-art?show=presses/plain-presses_00002_.png",
    "number": 37
   },
   {
@@ -320,6 +348,7 @@
    "source": "outputs/last-fare/estela-art-wide/plain/roof-door/roof-door_00002_.png",
    "sha256": "95b387cfdad75cc902088f2efec95c30693e55335248515ede06bbaf906ecdbb",
    "canva": "MAHfKVqrGfo",
+   "studio": "estela-art?show=roof-door/plain-roof-door_00002_.png",
    "number": 38
   },
   {
@@ -328,6 +357,7 @@
    "source": "outputs/last-fare/estela-art-wide/plain/roof-door/roof-door_00001_.png",
    "sha256": "42a6dcde65709ee8afa24e945095ae6f2deb5320d67185f8633f05c77d0f1d43",
    "canva": "MAHfKU7Qo1c",
+   "studio": "estela-art?show=roof-door/plain-roof-door_00001_.png",
    "number": 39
   },
   {
@@ -336,6 +366,7 @@
    "source": "outputs/last-fare/estela-art-wide/swap/front-page/front-page_00002_.png",
    "sha256": "3b478c43fa23b3e482977f118871e6840d8ef65c2dca92ae8e767f92869b17a1",
    "canva": "MAHfKT48ywA",
+   "studio": "estela-art?show=front-page/swap-front-page_00002_.png",
    "number": 40
   },
   {
@@ -344,6 +375,7 @@
    "source": "outputs/last-fare/estela-art-wide/swap/toast/toast_00001_.png",
    "sha256": "8abb03c99a9c5b1036ddf6ac40483bf8129ff1d7f99f905a0a6c106fb14d9c73",
    "canva": "MAHfKRH28jI",
+   "studio": "estela-art?show=toast/swap-toast_00001_.png",
    "number": 41
   },
   {
@@ -352,6 +384,7 @@
    "source": "outputs/last-fare/estela-art-wide/plain/window/window_00002_.png",
    "sha256": "76bdebc75a5ba4217646625dcf4d860c8e13e4d1c65a7b90624ea09b2df4844e",
    "canva": "MAHfKaRmPok",
+   "studio": "estela-art?show=window/plain-window_00002_.png",
    "number": 42
   },
   {
@@ -360,6 +393,7 @@
    "source": "outputs/last-fare/estela-art-stage/plain/stage-one/stage-one_00001_.png",
    "sha256": "0c1fcd462a972e5c5c650e667f6ae664786d67e1c3d8560c0a3e64c4d7b21b2a",
    "canva": "MAHfKRp4LBU",
+   "studio": "estela-art?show=stage-one/plain-stage-one_00001_.png",
    "number": 43
   },
   {
@@ -368,6 +402,7 @@
    "source": "characters/estela/picks-5/C1.1-34-left.png",
    "sha256": "8ba93f2c7bff1d065bbdd57b746a88ea66595e3f685af8dd50b52503457a4dbc",
    "canva": "MAHfKfqHdOo",
+   "studio": "bible?show=estela/044-estela-view-34-left.png",
    "number": 44
   },
   {
@@ -376,6 +411,7 @@
    "source": "characters/estela/picks-5/C3.3-profile.png",
    "sha256": "2fbcfb241db0cfe7c04962ddc0a258acf601b731102a1806895d402a439fca5b",
    "canva": "MAHfKeZMi4o",
+   "studio": "bible?show=estela/045-estela-view-profile.png",
    "number": 45
   },
   {
@@ -384,6 +420,7 @@
    "source": "characters/estela/picks-5/C4.2-back.png",
    "sha256": "12de4d45e5e5059396180352f1c6ac7242842d40cdb67841bae1a24843092a42",
    "canva": "MAHfKeAvZvo",
+   "studio": "bible?show=estela/046-estela-view-back.png",
    "number": 46
   },
   {
@@ -392,6 +429,7 @@
    "source": "characters/estela/picks-5/D1.1-sympathy.png",
    "sha256": "3b206f7c84274b4c5beb7e1ea0b2bd7d331a526dedd6dfb40ec305f9eadc130b",
    "canva": "MAHfKaADeJQ",
+   "studio": "bible?show=estela/047-estela-face-sympathy.png",
    "number": 47
   },
   {
@@ -400,6 +438,7 @@
    "source": "characters/estela/picks-5/D2.2-sly.png",
    "sha256": "b5033ad0506a99c430b424523a984230e7a00f0dedfaf1aed398d9cb0b44b2e5",
    "canva": "MAHfKd3MpJI",
+   "studio": "bible?show=estela/048-estela-face-sly.png",
    "number": 48
   },
   {
@@ -408,6 +447,7 @@
    "source": "characters/estela/picks-5/D3.3-fury.png",
    "sha256": "0e33796e31749eba85c3e60b649113e6d1331ccbe94a18039921a3373c32b3f0",
    "canva": "MAHfKU9S10s",
+   "studio": "bible?show=estela/049-estela-face-fury.png",
    "number": 49
   },
   {
@@ -416,6 +456,7 @@
    "source": "characters/estela/picks-5/D4.3-shaken.png",
    "sha256": "62b0353531ecd171edea164ba4dd611ca5f7a59dafc069ba10ec5a595d67f122",
    "canva": "MAHfKQKWTAg",
+   "studio": "bible?show=estela/050-estela-face-shaken.png",
    "number": 50
   },
   {
@@ -424,6 +465,7 @@
    "source": "characters/estela/picks-5/D5.1-typewriter.png",
    "sha256": "858f669755dce1517531187d5e6675d191485a4272e0f4acb53b784b25836228",
    "canva": "MAHfKcinX6k",
+   "studio": "bible?show=estela/051-estela-typewriter-smoking.png",
    "number": 51
   },
   {
@@ -440,6 +482,7 @@
    "source": "characters/ryo/picks-1/face.png",
    "sha256": "9a42e2e66b1ff7d4ba361fac684bbefa8366e1d7bafc65d46a0b97bb3febab42",
    "canva": "MAHfKdr86jk",
+   "studio": "ryo-face-1?show=weathered/pulp-weathered_00007_.png",
    "number": 53
   },
   {
@@ -448,6 +491,7 @@
    "source": "characters/ryo/picks-2/suit.png",
    "sha256": "1944199c62d8084b9a9597d2d894755ec1af23009def5d3d6edcda8c0f31a49b",
    "canva": "MAHfKeoAwzg",
+   "studio": "ryo-outfits-1?show=suit/h3-suit_00002_.png",
    "number": 54
   },
   {
@@ -456,6 +500,7 @@
    "source": "characters/ryo/picks-3/fight.png",
    "sha256": "cbd7e7e6c9626d6475a58d4e5157e97c44fab087c8bce30daf2be09b9f8f1da9",
    "canva": "MAHfKbUTYfs",
+   "studio": "ryo-fight-2?show=fight-worn/h3-fight-worn_00001_.png",
    "number": 55
   },
   {
@@ -464,6 +509,7 @@
    "source": "characters/ryo/picks-4/suit-sheet.png",
    "sha256": "627f194a4fce20d0f2a0cdd122eab91c5616a0c9617ffec090530dad28e0a481",
    "canva": "MAHfKRQvSMc",
+   "studio": "ryo-sheet-1?show=suit-sheet/joined-suit-sheet_00001_.png",
    "number": 56
   },
   {
@@ -472,6 +518,7 @@
    "source": "characters/ryo/picks-4/fight-sheet.png",
    "sha256": "d2c2be944cf4a5b6a5a3f908395b38894acc8e04c61d7039502df7e5f88f2443",
    "canva": "MAHfKRNISPA",
+   "studio": "ryo-sheet-1?show=fight-sheet/h3-fight-sheet_00003_.png",
    "number": 57
   },
   {
@@ -480,6 +527,7 @@
    "source": "characters/ryo/picks-4/fight-faces.png",
    "sha256": "5561c197f3a918378e024d3cc05d41d097886c5b6f3e7b1982f38189791aa520",
    "canva": "MAHfKaNPe9A",
+   "studio": "ryo-faces-1?show=fight-faces/h3-fight-faces_00003_.png",
    "number": 58
   },
   {
@@ -488,6 +536,7 @@
    "source": "characters/ryo/art/face.png",
    "sha256": "62ee42cb938a2630677182de619c12cca22e7147868a293978627a4aafd87fd4",
    "canva": "MAHfKT3cdbg",
+   "studio": "ryo-art-1?show=face/r1-face_00001_.png",
    "number": 59
   },
   {
@@ -496,6 +545,7 @@
    "source": "characters/ryo/art/bust-calm.png",
    "sha256": "e9bd5dd1588762af35585950cb7d7b0c67629cc134bec81585cb2b468b89e098",
    "canva": "MAHfKS0BbYQ",
+   "studio": "ryo-art-1?show=bust-calm/r1-bust-calm_00002_.png",
    "number": 60
   },
   {
@@ -504,6 +554,7 @@
    "source": "characters/ryo/art/bust-win.png",
    "sha256": "355d782ed680f6e529b667eeb134dfa931c4166d3b60d8b0fb469935c2486d4e",
    "canva": "MAHfKQKkt0M",
+   "studio": "ryo-art-1?show=bust-win/r1-bust-win_00002_.png",
    "number": 61
   },
   {
@@ -512,6 +563,7 @@
    "source": "characters/ryo/art/title.png",
    "sha256": "3638ee929cde55d23f1b8bd5d3c8509e5437cd023f96f2bb0a00ee8f48d2cfe5",
    "canva": "MAHfKdctuWY",
+   "studio": "ryo-art-1?show=title/r1-title_00001_.png",
    "number": 62
   },
   {
@@ -520,6 +572,7 @@
    "source": "characters/ryo/art/intro-letter.png",
    "sha256": "b4f305b475f37bd2130ed4a0d469135f5cb28a9263e88c080db820afb083c4c6",
    "canva": "MAHfKUXWM_Q",
+   "studio": "ryo-art-1?show=intro-letter/r1-intro-letter_00001_.png",
    "number": 63
   },
   {
@@ -528,6 +581,7 @@
    "source": "characters/ryo/art/intro-list.png",
    "sha256": "81b0c4c8d89293db0e0c86269c8cdd4dfe10447b0cf02db514165d2080a56eec",
    "canva": "MAHfKbNucQE",
+   "studio": "ryo-art-1?show=intro-list/r1-intro-list_00001_.png",
    "number": 64
   },
   {
@@ -536,6 +590,7 @@
    "source": "characters/ryo/art/intro-seven.png",
    "sha256": "9fefb22511005f0ba92bcdb6c2bdd63d2375e8cdd5435021582a607d0d03314e",
    "canva": "MAHfKaAFBcg",
+   "studio": "ryo-art-1?show=intro-seven/r1-intro-seven_00001_.png",
    "number": 65
   },
   {
@@ -544,6 +599,7 @@
    "source": "characters/ryo/art/intro-towel.png",
    "sha256": "0ff6c7c6cb30fb34b84f71ff41bdacbe3767af82d79a15ceec6d01b7214ab3d4",
    "canva": "MAHfKU7ZyOI",
+   "studio": "ryo-art-1?show=intro-towel/r1-intro-towel_00001_.png",
    "number": 66
   },
   {
@@ -552,6 +608,7 @@
    "source": "characters/ryo/art/ending-desk.png",
    "sha256": "8c099c6f944f70c967dc29c95bd2c4565aa5fdb4863b399c65da522d4809fd9d",
    "canva": "MAHfKROcTUo",
+   "studio": "ryo-art-1?show=ending-desk/r1-ending-desk_00002_.png",
    "number": 67
   },
   {
@@ -560,6 +617,7 @@
    "source": "characters/ryo/art/ending-dock.png",
    "sha256": "4a7ad4de2f28a5f8bf91fd832e9818b99e632eeee5dcdd763f5543adbb979728",
    "canva": "MAHfKTgZl9k",
+   "studio": "ryo-art-1?show=ending-dock/r1-ending-dock_00001_.png",
    "number": 68
   },
   {
@@ -568,6 +626,7 @@
    "source": "characters/ryo/art/ending-list.png",
    "sha256": "0cf8fdad5b961a2a86e3a2bfad1d0d915ae5536a20c95d76c7393a7c41a87d15",
    "canva": "MAHfKVjigYE",
+   "studio": "ryo-art-1?show=ending-list/r1-ending-list_00001_.png",
    "number": 69
   },
   {
@@ -576,6 +635,7 @@
    "source": "characters/ryo/art/super-ball.png",
    "sha256": "b61175eb1a3d8c22e150bb5db86abbbb1ebe7d95827ec63968e3a6ad84f07d64",
    "canva": "MAHfKZgd9QU",
+   "studio": "ryo-art-1?show=super-ball/r1-super-ball_00001_.png",
    "number": 70
   },
   {
@@ -584,6 +644,7 @@
    "source": "characters/ryo/art/super-fist.png",
    "sha256": "e516f25db439c94f579557cfa5bbd82e641665b02fb25b962054be72b5448024",
    "canva": "MAHfKW4Et1Y",
+   "studio": "ryo-art-1?show=super-fist/r1-super-fist_00003_.png",
    "number": 71
   },
   {
@@ -592,6 +653,7 @@
    "source": "characters/ryo/art/super-eyes-brown.png",
    "sha256": "11912d3ab2b6f979d21da38530a68b8c4fc2185394a4058a88e0db57017094ab",
    "canva": "MAHfKWSeDrc",
+   "studio": "bible?show=ryo/072-ryo-super-eyes-brown.png",
    "number": 72
   },
   {
@@ -600,6 +662,7 @@
    "source": "characters/ryo/art/office.png",
    "sha256": "eff2789408fa12b475d4e6ad62007a1d9096e80765d35a982d97aaf21e366fb0",
    "canva": "MAHfKSYqW68",
+   "studio": "ryo-art-2?show=office-c/r2-office-c_00001_.png",
    "number": 73
   },
   {
@@ -608,6 +671,7 @@
    "source": "characters/ryo/art/warehouse.png",
    "sha256": "45943c4f365704ac45b42b05ff66180b26cfde614e4ccca5b233fbd46040aa58",
    "canva": "MAHfKcS1cyk",
+   "studio": "ryo-art-1?show=inside-a/r1-inside-a_00002_.png",
    "number": 74
   },
   {
@@ -616,6 +680,7 @@
    "source": "outputs/last-fare/last-fare-kata-4-plates/v2/c-dawn/c-dawn_00004_.png",
    "sha256": "17cb4e1c821af1ee8be344a78123fcbd112c6715d6b64ee42d02a2455bc5abd8",
    "canva": "MAHfKWwmJgA",
+   "studio": "ryu-artwork?show=6-story-stage/now-warehouse_00001_.png",
    "number": 75
   },
   {
@@ -624,6 +689,7 @@
    "source": "characters/ryo/art/opening-1a.png",
    "sha256": "3ce5314870bb4bd0216422c0d410a47e5b407913c6f9136b7412868b5f65241a",
    "canva": "MAHfKc0YfT4",
+   "studio": "ryo-art-1?show=1a-a/r1-1a-a_00001_.png",
    "number": 76
   },
   {
@@ -632,6 +698,7 @@
    "source": "characters/ryo/art/opening-2a.png",
    "sha256": "c4c54a4bbce5db7986c20bc86f96457f177459b80cdc83205b632979173a5b3e",
    "canva": "MAHfKY6Z8NU",
+   "studio": "ryo-art-2?show=2a/r2-2a_00003_.png",
    "number": 77
   },
   {
@@ -640,6 +707,7 @@
    "source": "characters/ryo/art/opening-4a.png",
    "sha256": "db32f86e8bff9e915f4e07486622ec29ac5a84d5ef228d5aab2af0fca5d1352f",
    "canva": "MAHfKZaXqVU",
+   "studio": "ryo-art-2?show=4a/r2-4a_00003_.png",
    "number": 78
   },
   {
@@ -648,6 +716,7 @@
    "source": "characters/ryo/art/opening-5b-gate.png",
    "sha256": "9b394f64c2ed1098fa170e3801ac026ab39072d805a011b0a13f77212189a7d3",
    "canva": "MAHfKdPFq4M",
+   "studio": "ryo-art-2?show=5b/r2-5b_00001_.png",
    "number": 79
   },
   {
@@ -656,6 +725,7 @@
    "source": "outputs/last-fare/last-fare-ikemen-art-2/v2/b-sifu/b-sifu_00008_.png",
    "sha256": "f940a34e7af0608b24da2e381150bbdd72a07ca545ae17f2f87810c5d0811bd9",
    "canva": "MAHfKYH_M6k",
+   "studio": "bible?show=moods/080-key-art-kata.png",
    "number": 80
   },
   {
@@ -664,6 +734,7 @@
    "source": "outputs/last-fare/last-fare-ikemen-art-1/v2/a-last-fare/a-last-fare_00003_.png",
    "sha256": "a094e33c9bae13f22c8c76e9c57f9314a09c6e805a420781f6e1662d5c88f040",
    "canva": "MAHfKXKRc-E",
+   "studio": "bible?show=moods/081-key-art-taxi.png",
    "number": 81
   },
   {
@@ -672,6 +743,7 @@
    "source": "characters/ryo/refs/mizuno-family-c1906.png",
    "sha256": "c4974c8d23a95022652a8e53bb4477407a9796adaa108f4cbd0417e68e581358",
    "canva": "MAHfKf6sv_Q",
+   "studio": "bible?show=moods/082-period-mizuno-family-c1906.png",
    "number": 82
   },
   {
@@ -680,6 +752,7 @@
    "source": "characters/ryo/refs/poster-emigration.jpg",
    "sha256": "568f7fb45785976595204e8325917a1f262d1267d79fcb30231f7710c1322066",
    "canva": "MAHfKfcZn7I",
+   "studio": "bible?show=moods/083-period-poster-emigration.jpg",
    "number": 83
   },
   {
@@ -688,6 +761,7 @@
    "source": "characters/ryo/refs/stamp-50-years-japan.jpg",
    "sha256": "524281edff839efea7f842b915c904372d868e818ff64bc2c39f22140c1530cc",
    "canva": "MAHfKT4YLaY",
+   "studio": "bible?show=moods/084-period-stamp-50-years-japan.jpg",
    "number": 84
   },
   {
@@ -696,6 +770,7 @@
    "source": "characters/ryo/refs/stamps-1958-brazil-block.webp",
    "sha256": "a13245a4210ca960455df6826a46745b7ffd34c808e87952a821afded45ff194",
    "canva": "MAHfKaevH9w",
+   "studio": "bible?show=moods/085-period-stamps-1958-brazil-block.webp",
    "number": 85
   },
   {
@@ -704,6 +779,7 @@
    "source": "characters/ryo/refs/tupa-seven-1946.jpg",
    "sha256": "819ab726ff42ae91de5968f00e4ad44429c4f7cd43f45fd847a078b9aa083b62",
    "canva": "MAHfKUzkxFA",
+   "studio": "bible?show=moods/086-period-tupa-seven-1946.jpg",
    "number": 86
   },
   {
@@ -712,6 +788,7 @@
    "source": "characters/ryo/wrong/too-neat.png",
    "sha256": "564b7fad5e3abfaf52e751c0c89fb6782daf4dfd9fb5cfcdc3d22ea4cf08c504",
    "canva": "MAHfOyoLmJU",
+   "studio": "ryo-outfits-1?show=fight/h3-fight_00003_.png",
    "number": 87
   },
   {
@@ -720,6 +797,7 @@
    "source": "characters/ryo/wrong/rags.png",
    "sha256": "86e5b9abc85f2b870ca7ddfeaa502d0615effd3e6c733547a74afea0d37b94c4",
    "canva": "MAHfO2kKi68",
+   "studio": "bible?show=ryo/088-ryo-wrong-rags.png",
    "number": 88
   },
   {
@@ -728,6 +806,7 @@
    "source": "characters/ryo/wrong/karate-uniform.png",
    "sha256": "5675096dcf539202dce954f32777e8ef8003fa9d7b1109e24ff99399d1fdb2b7",
    "canva": "MAHfO7VdPpI",
+   "studio": "bible?show=ryo/089-ryo-wrong-karate-uniform.png",
    "number": 89
   },
   {
@@ -736,6 +815,7 @@
    "source": "characters/ryo/wrong/calm-release.png",
    "sha256": "920741507ef411196cc3f1311833825fd14deff3cb64153390e5ad08c1a36235",
    "canva": "MAHfOxMPYUI",
+   "studio": "bible?show=ryo/090-ryo-wrong-calm-release.png",
    "number": 90
   },
   {
@@ -744,6 +824,7 @@
    "source": "characters/estela/bible/fighting.png",
    "sha256": "bcf1143868d2db7081518b6684ce7b84c83022b9673990c5febcf354db442f29",
    "canva": "MAHfPwBgY-c",
+   "studio": "bible?show=estela/091-estela-fighting.png",
    "number": 91
   },
   {
@@ -752,6 +833,7 @@
    "source": "characters/estela/bible/day-no-head.png",
    "sha256": "1941724d5546d529b94a2a37b4f1d51fa22a022a82287eaece062c2845354905",
    "canva": "MAHfPx80sec",
+   "studio": "bible?show=estela/092-estela-day-no-head.png",
    "number": 92
   },
   {
@@ -760,6 +842,7 @@
    "source": "characters/estela/bible/clothes-skirt.png",
    "sha256": "81c01ad8371a95e7b7214aee5d24b0555f7fd05dcd90853e284787cc9aca2ed1",
    "canva": "MAHfP-gT5a4",
+   "studio": "bible?show=estela/093-estela-clothes-skirt.png",
    "number": 93
   },
   {
@@ -768,6 +851,7 @@
    "source": "characters/estela/bible/clothes-evening.png",
    "sha256": "d9b048cc9a86d8e6e31f54fec6b0af66eba937888c9eea83c327089c0b1fef8b",
    "canva": "MAHfP3RE4Ts",
+   "studio": "bible?show=estela/094-estela-clothes-evening.png",
    "number": 94
   },
   {
@@ -776,6 +860,7 @@
    "source": "characters/estela/bible/clothes-breeches.png",
    "sha256": "dc9539d4d08d993772c6f96df8f7a4d43f10dc8dec4ce4c3cb27c5f2acd6e875",
    "canva": "MAHfPwc8gbQ",
+   "studio": "bible?show=estela/095-estela-clothes-breeches.png",
    "number": 95
   },
   {
@@ -784,6 +869,7 @@
    "source": "characters/estela/bible/clothes-coat-dress.png",
    "sha256": "ba4e5b8c910d1ee020c63b74f767110472104624e49a0083c1dda358b17f4437",
    "canva": "MAHfP1zx5po",
+   "studio": "bible?show=estela/096-estela-clothes-coat-dress.png",
    "number": 96
   },
   {
@@ -792,6 +878,7 @@
    "source": "characters/estela/bible/wrong-mature.png",
    "sha256": "3a5a7f2d442cb19f11b2622def8b94fe0859115c7f01b27704dcb9d5100d9327",
    "canva": "MAHfP2Nly88",
+   "studio": "bible?show=estela/097-estela-wrong-mature.png",
    "number": 97
   },
   {
@@ -800,6 +887,7 @@
    "source": "characters/estela/bible/wrong-cartoon.png",
    "sha256": "50d7210bd813178f1df41ac511f86c3974a2bacf1390844a40877cdc4889c589",
    "canva": "MAHfPzib_AM",
+   "studio": "bible?show=estela/098-estela-wrong-cartoon.png",
    "number": 98
   },
   {
@@ -808,6 +896,7 @@
    "source": "characters/estela/bible/wrong-photographic.png",
    "sha256": "3f70703fa9c7c8293b51ab588148e55eb19d8a4e1c5a4a4992393a426c9bf382",
    "canva": "MAHfP7ZITyA",
+   "studio": "bible?show=estela/099-estela-wrong-photographic.png",
    "number": 99
   },
   {
@@ -816,6 +905,7 @@
    "source": "characters/estela/bible/wrong-too-young.png",
    "sha256": "a6e2774062d978f03387b0318cb8687b83d80520d007d8cc3186a1ce599f6d2a",
    "canva": "MAHfP0arn2E",
+   "studio": "bible?show=estela/100-estela-wrong-too-young.png",
    "number": 100
   },
   {
@@ -824,6 +914,7 @@
    "source": "characters/nina/bible/fighting.png",
    "sha256": "68601dcaea0d574b5ce3e9b77c027266eaca8f3c2b972197092ed99e0d40f875",
    "canva": "MAHfPx8G1p8",
+   "studio": "bible?show=dalva/101-dalva-fighting.png",
    "number": 101
   },
   {
@@ -832,6 +923,7 @@
    "source": "characters/nina/bible/views.png",
    "sha256": "983785cdbfb865991989b269391997a0edc7fa2b00f7d88ac4de2174687bebc1",
    "canva": "MAHfP_kxIm8",
+   "studio": "bible?show=dalva/102-dalva-views.png",
    "number": 102
   },
   {
@@ -840,6 +932,7 @@
    "source": "characters/nina/bible/wrong-too-old.png",
    "sha256": "41d2e4dcdcfbf5eddaedf32427e5cb4682fa71ec5b6a8e6d0d758c89dcc10fa7",
    "canva": "MAHfP-K__4I",
+   "studio": "bible?show=dalva/103-dalva-wrong-too-old.png",
    "number": 103
   },
   {
@@ -848,6 +941,7 @@
    "source": "characters/nina/bible/wrong-brown-hair.png",
    "sha256": "011d5b25797056abed7f504380cfe6eb4d9054024b16076c04d11bce525e55ce",
    "canva": "MAHfP4hlQ2U",
+   "studio": "bible?show=dalva/104-dalva-wrong-brown-hair.png",
    "number": 104
   },
   {
@@ -856,6 +950,7 @@
    "source": "characters/nina/bible/wrong-lettering.png",
    "sha256": "9f89fcb7ce34f2c0bd1ee201a7f1180333199e272a198c937c647a5623655c72",
    "canva": "MAHfPyTw570",
+   "studio": "bible?show=dalva/105-dalva-wrong-lettering.png",
    "number": 105
   },
   {
@@ -864,6 +959,7 @@
    "source": "characters/nina/bible/bootleg/fighting.png",
    "sha256": "94729f9c17944c129a2613eb691904cce2734fa9d24009fc1c295ce363d175f7",
    "canva": "MAHfQKXVgqM",
+   "studio": "bible?show=bootleg/106-bootleg-fighting.png",
    "number": 106
   },
   {
@@ -872,6 +968,7 @@
    "source": "characters/nina/bible/bootleg/wrong-fire.png",
    "sha256": "714f1b12a51eddfef5f0b56f6bc87cfe0892e301f20123aaa811ce5a45796d03",
    "canva": "MAHfQP7tC9M",
+   "studio": "bible?show=bootleg/107-bootleg-wrong-fire.png",
    "number": 107
   },
   {
@@ -880,6 +977,7 @@
    "source": "characters/nina/bible/bootleg/wrong-long-coat.png",
    "sha256": "b1fde804141e63c914f19c3379334705a5e80007551b45059975a66e8d0ff5de",
    "canva": "MAHfQGkcXzc",
+   "studio": "bible?show=bootleg/108-bootleg-wrong-long-coat.png",
    "number": 108
   },
   {
@@ -888,6 +986,7 @@
    "source": "characters/nina/bible/bootleg/wrong-red-boots.png",
    "sha256": "3e420ca17ff7ddff2665a15612f91a7898dcd67462ea8dae580ca991ff482486",
    "canva": "MAHfQHlCSks",
+   "studio": "bible?show=bootleg/109-bootleg-wrong-red-boots.png",
    "number": 109
   },
   {
@@ -896,6 +995,7 @@
    "source": "characters/nina/bible/bootleg/wrong-hat.png",
    "sha256": "36906575706e49b6afabc28380fed377ace5478b516e891e5b6aec4860aaeced",
    "canva": "MAHfQHJj2pw",
+   "studio": "bible?show=bootleg/110-bootleg-wrong-hat.png",
    "number": 110
   },
   {
@@ -904,6 +1004,7 @@
    "source": "characters/nina/bible/bootleg/scene-alley.png",
    "sha256": "f51dc6da1c373ae29ebf697c2c550efb8d9959eb9e47325ec55386521a22a541",
    "canva": "MAHfQHBp9t8",
+   "studio": "bible?show=bootleg/111-bootleg-scene-alley.png",
    "number": 111
   },
   {
@@ -912,6 +1013,7 @@
    "source": "characters/nina/bible/bootleg/scene-door.png",
    "sha256": "c7d1671afa37ec3dcde41227e34af4370181ed29cdd2bf50d97c0dc69d03b888",
    "canva": "MAHfQJPvR5M",
+   "studio": "bible?show=bootleg/112-bootleg-scene-door.png",
    "number": 112
   },
   {
@@ -920,6 +1022,7 @@
    "source": "characters/oscar/bible/arms.png",
    "sha256": "0a144c96e132f4230cfe5c668c811b857b98d48a736d81fe2762f40da80aae9b",
    "canva": "MAHfQb6LTOI",
+   "studio": "bible?show=oscar/113-oscar-tbd-arms.png",
    "number": 113
   },
   {
@@ -928,6 +1031,7 @@
    "source": "characters/oscar/bible/hat.png",
    "sha256": "3ca5c8a6ba48481807752c17cfa80c7bbce9bd3a58c4ecdd64400eace7b66324",
    "canva": "MAHfQeY2_8c",
+   "studio": "bible?show=oscar/114-oscar-tbd-hat.png",
    "number": 114
   },
   {
@@ -936,6 +1040,7 @@
    "source": "characters/oscar/bible/stance.png",
    "sha256": "ff17d31e06491e778b25843e78b868bfba4ee5fa5b8b7ee54b17ddd221c9e20b",
    "canva": "MAHfQS-LZ1o",
+   "studio": "bible?show=oscar/115-oscar-tbd-stance.png",
    "number": 115
   },
   {
@@ -944,6 +1049,7 @@
    "source": "characters/oscar/bible/kick.png",
    "sha256": "fc853562179237bd8a423805461270d92dd8c04534f15832b3741c08d4613640",
    "canva": "MAHfQbP91_s",
+   "studio": "bible?show=oscar/116-oscar-tbd-kick.png",
    "number": 116
   },
   {
@@ -952,6 +1058,7 @@
    "source": "characters/oscar/bible/taunt.png",
    "sha256": "60218522012fc61dd841fc75b2c4f334f19c9e52385d25cdb839df019590110a",
    "canva": "MAHfQbZcY5k",
+   "studio": "bible?show=oscar/117-oscar-tbd-taunt.png",
    "number": 117
   },
   {
@@ -963,10 +1070,13 @@
    "number": 118
   },
   {"folder": "2 City and landmarks", "name": "landmark-matarazzo.jpg", "source": "refs/city/landmark-matarazzo.jpg", "sha256": "f4d7d329b1c7590ccdd4ee1373b4cd68d7416990e23d97507926e73ae0df2096", "canva": "MAHfQudLqcM",
+   "studio": "bible?show=places/119-landmark-matarazzo.jpg",
    "number": 119},
   {"folder": "2 City and landmarks", "name": "landmark-theatro.jpg", "source": "refs/city/landmark-theatro.jpg", "sha256": "3c70dea7539662c933d536f1b9fe524c6a3893ca2aead8ca895706f3465e9bcd", "canva": "MAHfQvQamXQ",
+   "studio": "bible?show=places/120-landmark-theatro.jpg",
    "number": 120},
   {"folder": "2 City and landmarks", "name": "landmark-viaduto-b.jpg", "source": "refs/city/landmark-viaduto-b.jpg", "sha256": "46b49c8faded066e5b49bbd28bac1b2fbed65a86976d0f1bfe00f035067a09c3", "canva": "MAHfQvXqWBU",
+   "studio": "bible?show=places/121-landmark-viaduto-b.jpg",
    "number": 121}
  ]
 }
