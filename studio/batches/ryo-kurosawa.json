@@ -1,0 +1,88 @@
+{
+ "name": "last-fare/ryo-kurosawa",
+ "note": "Dalva learns the Hadouken.",
+ "batches_per_cell": 1,
+ "batch_size": 1,
+ "steps": 20,
+ "sampler": "res_multistep",
+ "scheduler": "simple",
+ "width": 1344,
+ "height": 768,
+ "seed_base": 20261230,
+ "prefix": "",
+ "negative": "",
+ "models": {
+  "take": {
+   "ckpt": "-",
+   "cfg": 1.0,
+   "label": "take"
+  }
+ },
+ "concepts": {
+  "c1": {
+   "title": "Clip 1: He shows her the move",
+   "reference": "studio/outputs/last-fare/ryo-kurosawa/K/1.png",
+   "text": "The man: Japanese, about fifty, lean, moustache, white headband, white tank top. The woman: black wavy hair, peaked cap, fitted jacket, dark trousers, black gloves. For a moment both stand motionless. Then the woman lowers her fists. The man turns to her, draws both hands back to his hip and slowly pushes them forward to show her: both arms stretched, the wrists touching, both palms open, the upper hand with its fingers up and the lower hand with its fingers down. The hands follow the first and the last picture exactly, five fingers on each hand. No light comes out of the hands. "
+  },
+  "c2": {
+   "title": "Clip 2: She copies it: nothing",
+   "reference": "studio/outputs/last-fare/ryo-kurosawa/K/2.png",
+   "text": "The man: Japanese, about fifty, lean, moustache, white headband, white tank top. The woman: black wavy hair, peaked cap, fitted jacket, dark trousers, black gloves. The man lowers his arms and stands still. The woman steps into the same lunge and pushes her gloved hands forward like him: both arms stretched, the wrists touching, both palms open, the upper hand with its fingers up and the lower hand with its fingers down. Nothing happens. She looks at her empty hands and says one word in Brazilian Portuguese, dry and low, almost to herself: <d>[Portuguese] Nada.</d> The hands follow the first and the last picture exactly, five fingers on each hand. No light comes out of the hands. "
+  },
+  "c3": {
+   "title": "Clip 3: She gathers",
+   "reference": "studio/outputs/last-fare/ryo-kurosawa/K/3.png",
+   "text": "The woman: black wavy hair, peaked cap, fitted jacket, dark trousers, black gloves. She breathes in, turns her body and draws both hands back beside her ribs, one above the other, the palms facing each other as if holding a ball. A tiny white spark flickers between them. The hands follow the first and the last picture exactly, five fingers on each hand. "
+  },
+  "c4": {
+   "title": "Clip 4: Her eyes",
+   "reference": "studio/outputs/last-fare/ryo-kurosawa/K/4.png",
+   "text": "The woman: black wavy hair, peaked cap, fitted jacket, dark trousers, black gloves. She turns her face to us. The spark goes out. Her eyes look straight at us."
+  },
+  "c5": {
+   "title": "Clip 5: The light answers",
+   "reference": "studio/outputs/last-fare/ryo-kurosawa/K/5.png",
+   "text": "The woman: black wavy hair, peaked cap, fitted jacket, dark trousers, black gloves. Her eyes harden. She stands in a wide stance, both hands beside her ribs at the left, one above the other, and between the palms a ball of electric blue light grows, small at first, then strong, and lights her from the side. It is the only colour. The man stands behind her at the right and watches. The hands follow the first and the last picture exactly, five fingers on each hand. "
+  },
+  "c6": {
+   "title": "Clip 6: The Hadouken",
+   "reference": "studio/outputs/last-fare/ryo-kurosawa/K/6.png",
+   "text": "The woman: black wavy hair, peaked cap, fitted jacket, dark trousers, black gloves. She turns, steps forward and thrusts the ball away with a shout: both arms stretched, the wrists touching, both palms open, the upper hand with its fingers up and the lower hand with its fingers down. The blue light blazes up in front of her palms and throws hard rays. Far behind her the man lifts his arms before his eyes. The hands follow the first and the last picture exactly, five fingers on each hand. "
+  },
+  "c7": {
+   "title": "Clip 7: Silence",
+   "reference": "studio/outputs/last-fare/ryo-kurosawa/K/7.png",
+   "text": "The man: Japanese, about fifty, lean, moustache, white headband, white tank top. The woman: black wavy hair, peaked cap, fitted jacket, dark trousers, black gloves. The blue light goes out and only black and white is left. She lowers her arms slowly, thin steam rises from her gloves. The man lets his arms sink, walks a few steps towards her and stops. The lamp sways."
+  },
+  "c8": {
+   "title": "Clip 8: Ryo speaks",
+   "reference": "studio/outputs/last-fare/ryo-kurosawa/K/8.png",
+   "text": "The man: Japanese, about fifty, lean, moustache, white headband, white tank top. The man looks at the woman for a long moment and then says quietly, once: <d>[Japanese] クアレンタ… エウ・エラ・ウン・デーレス。</d> His lips move with the words, then his mouth closes. The speaker is a native Japanese man from Osaka, fifty years old, who learned Portuguese late: a slightly hoarse, dry tenor voice, not deep, with Japanese rhythm, every syllable short and equally long, flat intonation, clipped at the end. Never an American or Brazilian voice; dignified, never comic."
+  },
+  "n1": {
+   "title": "New clip: Ryo asks",
+   "reference": "studio/outputs/last-fare/ryo-kurosawa/K/8.png",
+   "text": "The man: Japanese, about fifty, lean, moustache, white headband, white tank top. The man looks calmly and closely at the woman. After one second he asks her quietly, once: <d>[Japanese] センチ・ハイヴァ？</d> His lips move with the words, then his mouth closes and he waits for her answer, eyes on her. The speaker is a native Japanese man from Osaka, fifty years old, who learned Portuguese late: a slightly hoarse, dry tenor voice, not deep, with Japanese rhythm, every syllable short and equally long, rising a little at the end as a question. Never an American or Brazilian voice; dignified, never comic."
+  },
+  "n2": {
+   "title": "New clip: Her eyes, open to strained",
+   "reference": "studio/outputs/last-fare/ryo-kurosawa/K/eyes.png",
+   "text": "An extreme close-up of a woman's eyes. At first they are open and calm. Then something hurts her: a small twitch, the eyelids tighten little by little, the eyebrows press down and together, folds appear between them, the eyes grow wet and tremble with held-back anger. She does not blink more than once and keeps looking straight at us."
+  },
+  "n3": {
+   "title": "New clip: The throw pushes her back",
+   "reference": "studio/outputs/last-fare/ryo-kurosawa/K/recoil.png",
+   "text": "The woman: black wavy hair, peaked cap, fitted jacket, dark trousers, black gloves. The ball of blue light bursts out of her hands and shoots away to the right like a cannon shot, very fast, with a long blue trail. The recoil hits her at the same moment: her whole body is thrown backwards, both feet slide back over the planks and throw up dust, her knees bend, her jacket and hair fly back, and she fights to stay on her feet with both arms still stretched forward. The hands follow the first and the last picture exactly, five fingers on each hand. "
+  },
+  "n5": {
+   "title": "New clip: The throw from the front",
+   "reference": "studio/outputs/last-fare/ryo-kurosawa/K/front-last.png",
+   "text": "The woman: black wavy hair, peaked cap, fitted jacket, dark trousers, black gloves. She thrusts both palms at us and the ball of blue light shoots straight at the camera, growing very fast, until its white and blue glare fills the whole picture. Behind it the recoil throws her backwards, away from us: her feet slide back over the planks, her jacket and hair fly, she grows smaller. The hands follow the first and the last picture exactly, five fingers on each hand. "
+  },
+  "whole": {
+   "title": "The whole film",
+   "reference": "studio/outputs/last-fare/ryo-kurosawa/K/6.png",
+   "text": "-"
+  }
+ }
+}

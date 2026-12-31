@@ -1,0 +1,33 @@
+{
+ "name": "last-fare/ryo-kurosawa-5",
+ "workflow": "studio/workflows/minimax-h3-image-edit-3img.api.json",
+ "note": "Kurosawa film: the pictures that link the clips.",
+ "batches_per_cell": 4,
+ "batch_size": 1,
+ "steps": 6,
+ "sampler": "euler",
+ "scheduler": "simple",
+ "width": 1792,
+ "height": 1024,
+ "seed_base": 20261730,
+ "same_seeds": false,
+ "prefix": "",
+ "negative": "",
+ "front": true,
+ "models": {
+  "round5": {
+   "ckpt": "-",
+   "cfg": 1.0,
+   "label": "round5"
+  }
+ },
+ "concepts": {
+  "k0": {
+   "title": "Link 0: They face each other",
+   "reference": "studio/outputs/last-fare/ryo-kurosawa/guide/room-two.png",
+   "reference2": "studio/characters/ryo/picks-4/fight-sheet.png",
+   "reference3": "studio/outputs/last-fare/ryo-guides/dalva.png",
+   "text": "Repaint <Picture 1> as one painting. Keep its camera, the whole warehouse, gate, windows, lamps, barrels and floor exactly, and keep the two people exactly where they are, in the same pose and at the same SMALL size: they are small in the big hall, much lower than the gate, about twice as high as a barrel. At the left the woman, at the right the man, both in a fighting guard, facing each other, very still. Lamplight falls on them and each has a long shadow on the floor. Rain falls outside the gate and the windows. The man is the man of <Picture 2>: Japanese, about fifty, lean and wiry, narrow shoulders, small black moustache, messy black hair, a white cotton towel band round his forehead knotted at the back with two long ends, white sleeveless undershirt, black sash, wide off-white linen trousers, white wraps on his wrists, bare feet. The woman is the woman of <Picture 3>, the same face: black 1950s waves, peaked cap with a black visor, fitted jacket with brass buttons, white collar, long dark trousers, black gloves. Exactly two people. A black and white film still, painted like a 1950s pulp magazine cover in black, white and grey gouache: visible brushwork, deep blacks, hard lamplight, long shadows, rain falling in the dark behind the open gate and windows. Not a photograph, no comic-book lines. No letters, no signature, no frame. No colour at all, only black, white and grey."
+  }
+ }
+}

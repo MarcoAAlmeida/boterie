@@ -1,0 +1,33 @@
+{
+ "name": "last-fare/ryo-kurosawa-9",
+ "workflow": "studio/workflows/minimax-h3-image-edit-3img.api.json",
+ "note": "Kurosawa film: the pictures that link the clips.",
+ "batches_per_cell": 4,
+ "batch_size": 1,
+ "steps": 6,
+ "sampler": "euler",
+ "scheduler": "simple",
+ "width": 1024,
+ "height": 1792,
+ "seed_base": 20262130,
+ "same_seeds": false,
+ "prefix": "",
+ "negative": "",
+ "front": true,
+ "models": {
+  "round9": {
+   "ckpt": "-",
+   "cfg": 1.0,
+   "label": "round9"
+  }
+ },
+ "concepts": {
+  "front": {
+   "title": "New: the throw from the front (tall)",
+   "reference": "studio/outputs/last-fare/ryo-kurosawa/guide/front.png",
+   "reference2": "studio/outputs/last-fare/ryo-kurosawa/K/0.png",
+   "reference3": "studio/outputs/last-fare/ryo-guides/dalva.png",
+   "text": "A tall upright picture. Replace the man of <Picture 1> with the woman of <Picture 3>: she faces us, and pushes both open hands straight at the camera, with the exact pose, stance and hands of <Picture 1>: wrists together, both palms open to us, the upper hand with its fingers pointing up, the lower hand with its fingers pointing down, the hands large and near, strongly foreshortened. Between her palms and us blazes a round ball of electric blue light, as big as her head, that lights her gloves, jacket and face blue from the front. She shouts, eyes hard. The woman is the woman of <Picture 3>, the same face: black 1950s waves, peaked cap with a black visor, fitted jacket with brass buttons, white collar, long dark trousers, black gloves. The camera is low in the middle of the hall and looks up at her. Behind her the big warehouse of <Picture 2>: the open gate with rain, high windows, roof beams above, planks below. She is alone in the picture. A black and white film still, painted like a 1950s pulp magazine cover in black, white and grey gouache: visible brushwork, deep blacks, hard lamplight, long shadows, rain falling in the dark behind the open gate and windows. Not a photograph, no comic-book lines. No letters, no signature, no frame. Everything is black, white and grey except one thing: the ball of light and its glow are a brilliant electric blue, the only colour in the picture."
+  }
+ }
+}

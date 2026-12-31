@@ -1,0 +1,40 @@
+{
+ "name": "last-fare/ryo-kurosawa-8",
+ "workflow": "studio/workflows/minimax-h3-image-edit-3img.api.json",
+ "note": "Kurosawa film: the pictures that link the clips.",
+ "batches_per_cell": 4,
+ "batch_size": 1,
+ "steps": 6,
+ "sampler": "euler",
+ "scheduler": "simple",
+ "width": 1792,
+ "height": 1024,
+ "seed_base": 20262030,
+ "same_seeds": false,
+ "prefix": "",
+ "negative": "",
+ "front": true,
+ "models": {
+  "round8": {
+   "ckpt": "-",
+   "cfg": 1.0,
+   "label": "round8"
+  }
+ },
+ "concepts": {
+  "eyes": {
+   "title": "New: her eyes, strained",
+   "reference": "studio/outputs/last-fare/ryo-kurosawa/guide/eyes-open.png",
+   "reference2": "studio/characters/nina/sheet/face-wary.png",
+   "reference3": "studio/outputs/last-fare/ryo-guides/dalva.png",
+   "text": "Keep <Picture 1>: the same extreme close-up, the same framing, the same two eyes in the same places, the same visor, eyebrows, black hair, light and brushwork. Only her expression changes: she is under great strain, anger and pain held back. The eyelids are pressed half together, the lower lids pushed up and tight, the eyebrows drawn hard down and together with two deep folds between them, fine creases under the eyes, the eyes wet and shining, one tear standing at the edge of one lower lid. She still looks straight at us. A black and white film still, painted like a 1950s pulp magazine cover in black, white and grey gouache: visible brushwork, deep blacks, hard lamplight, long shadows, rain falling in the dark behind the open gate and windows. Not a photograph, no comic-book lines. No letters, no signature, no frame. No colour at all, only black, white and grey."
+  },
+  "recoil": {
+   "title": "New: the throw pushes her back",
+   "reference": "studio/outputs/last-fare/ryo-kurosawa/guide/recoil.png",
+   "reference2": "studio/outputs/last-fare/ryo-kurosawa/guide/burst.png",
+   "reference3": "studio/outputs/last-fare/ryo-guides/dalva.png",
+   "text": "Repaint <Picture 1> as a painted film still in the place and style of <Picture 2>. Keep the camera and the composition of <Picture 1>: the whole woman at the left, from cap to shoes, seen from the side, and far away at the right the ball of light. She has just thrown the ball and its force pushes her backwards: her body leans back, both feet slide backwards over the planks and leave two streaks of dust, her knees are bent, her jacket and her black hair are blown back. Both arms are still stretched forward, wrists together, palms open to the right, the upper hand with its fingers up and the lower hand with its fingers down, exactly as in <Picture 1>. Her hands are empty. The ball of electric blue light flies away at the far right and leaves a long straight blue trail through the air. The woman is the woman of <Picture 3>, the same face: black 1950s waves, peaked cap with a black visor, fitted jacket with brass buttons, white collar, long dark trousers, black gloves. Behind her the long dark brick wall with pillars, crates, a window and one hanging tin lamp of <Picture 2>. She is alone in the picture. A black and white film still, painted like a 1950s pulp magazine cover in black, white and grey gouache: visible brushwork, deep blacks, hard lamplight, long shadows, rain falling in the dark behind the open gate and windows. Not a photograph, no comic-book lines. No letters, no signature, no frame. Everything is black, white and grey except one thing: the ball of light and its glow are a brilliant electric blue, the only colour in the picture."
+  }
+ }
+}

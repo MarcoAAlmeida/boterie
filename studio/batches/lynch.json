@@ -1,0 +1,15 @@
+{
+ "name": "last-fare/lynch",
+ "note": "Made by studio/scripts/lynch.py from material we already had; nothing here is drawn on a rented machine.",
+ "models": {
+  "cut1": {
+   "label": "First cut, vertical, 69 s"
+  }
+ },
+ "concepts": {
+  "film": {
+   "title": "David Lynch: \"Nada.\"",
+   "text": "-"
+  }
+ }
+}

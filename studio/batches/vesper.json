@@ -1,0 +1,6 @@
+{
+ "name": "last-fare/vesper",
+ "note": "Made by studio/scripts/vesper.py and vesper-2.py from material we already had; nothing here is drawn on a rented machine. The story: studio/characters/story.md.",
+ "models": {"clip-a": {"label": "NEW, clip 1: Nunca aconteceu, 91 s"}, "clip-b": {"label": "NEW, clip 2: Quarenta, 103 s"}, "cut1": {"label": "First cut, whole, 3 min"}},
+ "concepts": {"film": {"title": "David Lynch: \"Vésper\", the backstory", "text": "-"}}
+}

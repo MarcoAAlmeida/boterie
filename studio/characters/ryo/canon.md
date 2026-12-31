@@ -51,3 +51,8 @@ Started 2026-12-28. **His face is `picks-1/face.png`** (run 1, Weathered 7, appr
 - **Estela is the style target for the whole game**, "so far": she matches best what Marco wants. A stage has to match the characters, as if one hand had painted both.
 - The game's older characters and stages are pixel art, which he finds lovely; the art changes "little by little". So the port warehouse (issue 2) and Ryo's stage are painted pulp like Estela, not pixel art and not line comics.
 - **Pulp scenarios** (Marco): places painted like the background of a pulp magazine cover. The target is Estela herself, not her stage: he isn't sure her roof is right yet and it may be reworked.
+
+## The story behind it all
+- See `../story.md` (Marco, 2026-12-30): the forty men on the ship, the newspaper's owner, why Dalva was silenced.
+- He survived, counted among the dead; he had been an agent who brought people here, was cheated too, and feels guilt.
+- Ryo Master sent Dalva the anonymous tip; Evil Ryo is one of the Seven. This replaces "will be members of the gang" above for Master Ryu.

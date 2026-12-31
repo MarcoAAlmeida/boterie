@@ -59,3 +59,6 @@ Started 2026-12-26. No master image yet: the four picks below show slightly diff
 - Moves accepted: slash (C2.2), fall (C6.1), stance (D1.2), all four-frame sheets with recoloured guides. Rejected: every large
   single figure but the stance; the kick ("almost there, movement lacks the breadth of original": in frame 4 her leg stays up).
 - LoRA v1: trigger `estelavidal`, 27 targets (`scripts/make-dataset-estela.py`, `training/estela-v1.yaml`). Then `estela-7-moves`.
+
+## The story behind it all
+- See `../story.md` (Marco, 2026-12-30): the forty men on the ship, the newspaper's owner, why Dalva was silenced.

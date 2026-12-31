@@ -1,0 +1,61 @@
+{
+ "name": "last-fare/ryo-kurosawa-4",
+ "workflow": "studio/workflows/minimax-h3-image-edit-3img.api.json",
+ "note": "Kurosawa film: the pictures that link the clips.",
+ "batches_per_cell": 4,
+ "batch_size": 1,
+ "steps": 6,
+ "sampler": "euler",
+ "scheduler": "simple",
+ "width": 1792,
+ "height": 1024,
+ "seed_base": 20261630,
+ "same_seeds": false,
+ "prefix": "",
+ "negative": "",
+ "front": true,
+ "models": {
+  "round4": {
+   "ckpt": "-",
+   "cfg": 1.0,
+   "label": "round4"
+  }
+ },
+ "concepts": {
+  "k1": {
+   "title": "Link 1: He shows her the move",
+   "reference": "studio/outputs/last-fare/ryo-kurosawa-2/round2/k1/k1_00001_.png",
+   "reference2": "studio/outputs/last-fare/ryo-kurosawa/guide/hands.png",
+   "reference3": "studio/characters/ryo/picks-4/fight-sheet.png",
+   "text": "Keep <Picture 1> exactly: the same camera, the woman's dark shoulder at the left, the man, his face, stance, the wall, the lamps. Only his hands change, to the pose of the hands of <Picture 2>, seen from the front. The hands are the most important thing in the picture, the classic Hadouken: both arms stretched forward, the two wrists touching each other, both palms open towards the target; the upper hand has its fingers pointing UP, the lower hand is turned over and has its fingers pointing DOWN, so that the two hands open like a flower. No light. A black and white film still, painted like a 1950s pulp magazine cover in black, white and grey gouache: visible brushwork, deep blacks, hard lamplight, long shadows, rain falling in the dark behind the open gate and windows. Not a photograph, no comic-book lines. No letters, no signature, no frame. No colour at all, only black, white and grey."
+  },
+  "k1side": {
+   "title": "Link 1: He shows her the move, from the side",
+   "reference": "studio/outputs/last-fare/ryo-kurosawa/guide/throw-left.png",
+   "reference2": "studio/outputs/last-fare/ryo-kurosawa/K/0.png",
+   "reference3": "studio/outputs/last-fare/ryo-guides/dalva.png",
+   "text": "Keep the man of <Picture 1> with his exact pose, arms and hands, and the camera. There is no ball of light, no rays and no glow at all: his hands are empty, his mouth is closed and his face calm. The hands are the most important thing in the picture, the classic Hadouken: both arms stretched forward, the two wrists touching each other, both palms open towards the target; the upper hand has its fingers pointing UP, the lower hand is turned over and has its fingers pointing DOWN, so that the two hands open like a flower. The place is the warehouse of <Picture 2>, seen from another side: only its long dark brick side wall with crates, iron pillars, roof beams and one hanging tin lamp, no gate. At the left, three steps in front of him, stands the woman and watches his hands. The woman is the woman of <Picture 3>, the same face: black 1950s waves, peaked cap with a black visor, fitted jacket with brass buttons, white collar, long dark trousers, black gloves. A black and white film still, painted like a 1950s pulp magazine cover in black, white and grey gouache: visible brushwork, deep blacks, hard lamplight, long shadows, rain falling in the dark behind the open gate and windows. Not a photograph, no comic-book lines. No letters, no signature, no frame. No colour at all, only black, white and grey."
+  },
+  "k2": {
+   "title": "Link 2: She copies it: nothing",
+   "reference": "studio/outputs/last-fare/ryo-kurosawa-2/round2/k2/k2_00003_.png",
+   "reference2": "studio/outputs/last-fare/ryo-kurosawa/guide/hands.png",
+   "reference3": "studio/outputs/last-fare/ryo-guides/dalva.png",
+   "text": "Keep <Picture 1> exactly: the same camera, the man's dark shoulder and headband at the right, the woman, her cap, stance, the floor, the lamps. Only her gloved hands change, to the pose of the hands of <Picture 2>. The hands are the most important thing in the picture, the classic Hadouken: both arms stretched forward, the two wrists touching each other, both palms open towards the target; the upper hand has its fingers pointing UP, the lower hand is turned over and has its fingers pointing DOWN, so that the two hands open like a flower. No light. She looks at her empty hands, disappointed. A black and white film still, painted like a 1950s pulp magazine cover in black, white and grey gouache: visible brushwork, deep blacks, hard lamplight, long shadows, rain falling in the dark behind the open gate and windows. Not a photograph, no comic-book lines. No letters, no signature, no frame. No colour at all, only black, white and grey."
+  },
+  "k3": {
+   "title": "Link 3: She gathers",
+   "reference": "studio/outputs/last-fare/ryo-kurosawa/guide/gather.png",
+   "reference2": "studio/outputs/last-fare/ryo-kurosawa/K/3.png",
+   "reference3": "studio/outputs/last-fare/ryo-guides/dalva.png",
+   "text": "Replace the man of <Picture 1> with the woman of <Picture 3>. Keep the exact pose, the arms and the hands of <Picture 1>: body leaning forward, both hands drawn back beside her body at the left, one above the other, the palms facing each other with a space between them as if holding a ball. A tiny weak white spark in that space. The woman is the woman of <Picture 3>, the same face: black 1950s waves, peaked cap with a black visor, fitted jacket with brass buttons, white collar, long dark trousers, black gloves. Her cap is on, black gloves on both hands. The camera is low and close and looks up a little. Behind her the dark warehouse of <Picture 2> with roof beams, a brick wall and one tin lamp. She is alone. A black and white film still, painted like a 1950s pulp magazine cover in black, white and grey gouache: visible brushwork, deep blacks, hard lamplight, long shadows, rain falling in the dark behind the open gate and windows. Not a photograph, no comic-book lines. No letters, no signature, no frame. No colour at all, only black, white and grey."
+  },
+  "k6": {
+   "title": "Link 6: The Hadouken",
+   "reference": "studio/outputs/last-fare/ryo-kurosawa/guide/throw.png",
+   "reference2": "studio/outputs/last-fare/ryo-kurosawa/K/0.png",
+   "reference3": "studio/outputs/last-fare/ryo-guides/dalva.png",
+   "text": "Replace the man of <Picture 1> with the woman of <Picture 3>. Keep the camera, the exact pose, both arms, both hands and the ball of light of <Picture 1>. The hands are the most important thing in the picture, the classic Hadouken: both arms stretched forward, the two wrists touching each other, both palms open towards the target; the upper hand has its fingers pointing UP, the lower hand is turned over and has its fingers pointing DOWN, so that the two hands open like a flower. The ball blazes in front of the palms. She shouts. The woman is the woman of <Picture 3>, the same face: black 1950s waves, peaked cap with a black visor, fitted jacket with brass buttons, white collar, long dark trousers, black gloves. Her cap is on, black gloves on both hands. The place is the warehouse of <Picture 2>, seen from another side: only its long dark brick side wall with crates, iron pillars, roof beams and one hanging tin lamp, no gate. Far behind her at the left, small, the man of <Picture 2> shields his eyes with one arm. A black and white film still, painted like a 1950s pulp magazine cover in black, white and grey gouache: visible brushwork, deep blacks, hard lamplight, long shadows, rain falling in the dark behind the open gate and windows. Not a photograph, no comic-book lines. No letters, no signature, no frame. Everything is black, white and grey except one thing: the ball of light and its glow are a brilliant electric blue, the only colour in the picture."
+  }
+ }
+}

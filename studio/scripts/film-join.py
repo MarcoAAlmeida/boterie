@@ -46,7 +46,7 @@ def main(out, *takes):
     write(out, frames, sound)
 
 
-def write(out, frames, sound, fade=True):
+def write(out, frames, sound, fade=True, crf=17, preset="slow"):
     a, b, n = round(FADE_IN * FPS), round(FADE_OUT * FPS), len(frames)
     level = lambda i: min(1, i / a, (n - 1 - i) / b) if fade else 1
     t = np.arange(sound.shape[1]) / RATE
@@ -54,7 +54,7 @@ def write(out, frames, sound, fade=True):
     h, w = frames[0].shape[:2]
     Path(out).parent.mkdir(parents=True, exist_ok=True)
     with av.open(out, "w", options={"movflags": "faststart"}) as c:
-        v = c.add_stream("libx264", rate=FPS, options={"crf": "17", "preset": "slow"})
+        v = c.add_stream("libx264", rate=FPS, options={"crf": str(crf), "preset": preset})
         v.width, v.height, v.pix_fmt = w, h, "yuv420p"
         s = c.add_stream("aac", rate=RATE, layout="stereo")
         s.bit_rate = 192000

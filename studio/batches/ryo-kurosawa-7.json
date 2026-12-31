@@ -1,0 +1,33 @@
+{
+ "name": "last-fare/ryo-kurosawa-7",
+ "workflow": "studio/workflows/minimax-h3-image-edit-3img.api.json",
+ "note": "Kurosawa film: the pictures that link the clips.",
+ "batches_per_cell": 4,
+ "batch_size": 1,
+ "steps": 6,
+ "sampler": "euler",
+ "scheduler": "simple",
+ "width": 1792,
+ "height": 1024,
+ "seed_base": 20261930,
+ "same_seeds": false,
+ "prefix": "",
+ "negative": "",
+ "front": true,
+ "models": {
+  "round7": {
+   "ckpt": "-",
+   "cfg": 1.0,
+   "label": "round7"
+  }
+ },
+ "concepts": {
+  "k5": {
+   "title": "Link 5: The light answers",
+   "reference": "studio/outputs/last-fare/ryo-kurosawa/K/3.png",
+   "reference2": "studio/outputs/last-fare/ryo-kurosawa/guide/hands.png",
+   "reference3": "studio/outputs/last-fare/ryo-guides/dalva.png",
+   "text": "Keep <Picture 1> exactly: the same woman, pose, arms, hands, gloves, camera, wall and lamp. Only this changes: between her two palms now burns one strong round ball of electric blue light, as big as her head; it lights her gloves, jacket, chin and visor blue from the side; her teeth are clenched and her eyes hard and determined. A black and white film still, painted like a 1950s pulp magazine cover in black, white and grey gouache: visible brushwork, deep blacks, hard lamplight, long shadows, rain falling in the dark behind the open gate and windows. Not a photograph, no comic-book lines. No letters, no signature, no frame. Everything is black, white and grey except one thing: the ball of light and its glow are a brilliant electric blue, the only colour in the picture."
+  }
+ }
+}

@@ -1,0 +1,82 @@
+{
+ "name": "last-fare/ryo-kurosawa-1",
+ "workflow": "studio/workflows/minimax-h3-image-edit-3img.api.json",
+ "note": "Kurosawa film: the pictures that link the clips.",
+ "batches_per_cell": 4,
+ "batch_size": 1,
+ "steps": 6,
+ "sampler": "euler",
+ "scheduler": "simple",
+ "width": 1792,
+ "height": 1024,
+ "seed_base": 20261330,
+ "same_seeds": false,
+ "prefix": "",
+ "negative": "",
+ "front": true,
+ "models": {
+  "link": {
+   "ckpt": "-",
+   "cfg": 1.0,
+   "label": "link"
+  }
+ },
+ "concepts": {
+  "k1": {
+   "title": "Link 1: He shows her the move",
+   "reference": "studio/outputs/last-fare/ryo-kurosawa/K/0.png",
+   "reference2": "studio/characters/ryo/picks-4/fight-sheet.png",
+   "reference3": "studio/outputs/last-fare/ryo-guides/dalva.png",
+   "text": "The same night, the same moment, the same warehouse and the same two people as in <Picture 1>: same clothes, same faces, same two hanging tin lamps, same plank floor. But the camera has moved to a completely new place: it is now at the right side, close to the man. In the big foreground at the right the man, seen from the side from the knees up, in a deep lunge, pushes both open palms forward to the left, wrists together; there is no light in his hands. Behind him, smaller, in the middle of the room, the woman watches him closely. At the back a dark brick wall with crates and barrels. The man is the man of <Picture 2>: Japanese, about fifty, lean and wiry, narrow shoulders, small black moustache, messy black hair, a white cotton towel band round his forehead knotted at the back with two long ends, white sleeveless undershirt, black sash, wide off-white linen trousers, white wraps on his wrists, bare feet. The woman is the woman of <Picture 3>, the same face: black 1950s waves, peaked cap with a black visor, fitted jacket with brass buttons, white collar, long dark trousers, black gloves. They are both of normal human size, she a little taller than he. Exactly two people, nobody else. A black and white film still, painted like a 1950s pulp magazine cover in black, white and grey gouache: visible brushwork, deep blacks, hard lamplight, long shadows, rain falling in the dark behind the open gate and windows. Not a photograph, no comic-book lines. No letters, no signature, no frame. No colour at all, only black, white and grey."
+  },
+  "k2": {
+   "title": "Link 2: She copies it: nothing",
+   "reference": "studio/outputs/last-fare/ryo-kurosawa/K/0.png",
+   "reference2": "studio/characters/ryo/picks-4/fight-sheet.png",
+   "reference3": "studio/outputs/last-fare/ryo-guides/dalva.png",
+   "text": "The same night, the same moment, the same warehouse and the same two people as in <Picture 1>: same clothes, same faces, same two hanging tin lamps, same plank floor. But the camera has moved to a completely new place: it is now at the left side, close to the woman. In the big foreground at the left the woman, seen from the side from the knees up, in the same deep lunge, pushes both open gloved palms forward to the right, wrists together; her hands are empty, there is no light. She looks at her hands, disappointed. Behind her, smaller, the man stands with folded arms and watches. The man is the man of <Picture 2>: Japanese, about fifty, lean and wiry, narrow shoulders, small black moustache, messy black hair, a white cotton towel band round his forehead knotted at the back with two long ends, white sleeveless undershirt, black sash, wide off-white linen trousers, white wraps on his wrists, bare feet. The woman is the woman of <Picture 3>, the same face: black 1950s waves, peaked cap with a black visor, fitted jacket with brass buttons, white collar, long dark trousers, black gloves. They are both of normal human size, she a little taller than he. Exactly two people, nobody else. A black and white film still, painted like a 1950s pulp magazine cover in black, white and grey gouache: visible brushwork, deep blacks, hard lamplight, long shadows, rain falling in the dark behind the open gate and windows. Not a photograph, no comic-book lines. No letters, no signature, no frame. No colour at all, only black, white and grey."
+  },
+  "k3": {
+   "title": "Link 3: She gathers",
+   "reference": "studio/outputs/last-fare/ryo-kurosawa/K/0.png",
+   "reference2": "studio/characters/ryo/picks-4/fight-sheet.png",
+   "reference3": "studio/outputs/last-fare/ryo-guides/dalva.png",
+   "text": "The same night, the same moment, the same warehouse and the same two people as in <Picture 1>: same clothes, same faces, same two hanging tin lamps, same plank floor. But the camera has moved to a completely new place: it is now in front of the woman, at the height of her waist. She faces us, leaning forward, seen from the thighs up, both open gloved hands drawn back at her hip at one side, one above the other as if holding a ball, eyes fixed on something far away, very concentrated. A tiny weak white spark between her hands. Far behind her, out of focus, the man and the gate. The man is the man of <Picture 2>: Japanese, about fifty, lean and wiry, narrow shoulders, small black moustache, messy black hair, a white cotton towel band round his forehead knotted at the back with two long ends, white sleeveless undershirt, black sash, wide off-white linen trousers, white wraps on his wrists, bare feet. The woman is the woman of <Picture 3>, the same face: black 1950s waves, peaked cap with a black visor, fitted jacket with brass buttons, white collar, long dark trousers, black gloves. They are both of normal human size, she a little taller than he. Exactly two people, nobody else. A black and white film still, painted like a 1950s pulp magazine cover in black, white and grey gouache: visible brushwork, deep blacks, hard lamplight, long shadows, rain falling in the dark behind the open gate and windows. Not a photograph, no comic-book lines. No letters, no signature, no frame. No colour at all, only black, white and grey."
+  },
+  "k4": {
+   "title": "Link 4: Her eyes",
+   "reference": "studio/outputs/last-fare/ryo-kurosawa/K/0.png",
+   "reference2": "studio/characters/ryo/picks-4/fight-sheet.png",
+   "reference3": "studio/outputs/last-fare/ryo-guides/dalva.png",
+   "text": "The same night, the same moment, the same warehouse and the same two people as in <Picture 1>: same clothes, same faces, same two hanging tin lamps, same plank floor. But the camera has moved to a completely new place: an extreme close-up of the woman's face, very wide picture: only her eyes, eyebrows, the black visor of her cap above them and a strand of hair. She looks straight at us, hurt and resolved. Human dark eyes with a small highlight. The background is black. The woman is the woman of <Picture 3>, the same face: black 1950s waves, peaked cap with a black visor, fitted jacket with brass buttons, white collar, long dark trousers, black gloves. A black and white film still, painted like a 1950s pulp magazine cover in black, white and grey gouache: visible brushwork, deep blacks, hard lamplight, long shadows, rain falling in the dark behind the open gate and windows. Not a photograph, no comic-book lines. No letters, no signature, no frame. No colour at all, only black, white and grey."
+  },
+  "k5": {
+   "title": "Link 5: The light answers",
+   "reference": "studio/outputs/last-fare/ryo-kurosawa/K/0.png",
+   "reference2": "studio/characters/ryo/picks-4/fight-sheet.png",
+   "reference3": "studio/outputs/last-fare/ryo-guides/dalva.png",
+   "text": "The same night, the same moment, the same warehouse and the same two people as in <Picture 1>: same clothes, same faces, same two hanging tin lamps, same plank floor. But the camera has moved to a completely new place: it lies on the floor in front of the woman and looks up at her steeply, roof beams and the two lamps high above her. She leans forward in a wide stance, both open gloved hands drawn back at her hip, one above the other, and between them burns a strong ball of electric blue light that lights her face, jacket and visor from below. Her teeth are clenched. The man is behind her, smaller, astonished. The man is the man of <Picture 2>: Japanese, about fifty, lean and wiry, narrow shoulders, small black moustache, messy black hair, a white cotton towel band round his forehead knotted at the back with two long ends, white sleeveless undershirt, black sash, wide off-white linen trousers, white wraps on his wrists, bare feet. The woman is the woman of <Picture 3>, the same face: black 1950s waves, peaked cap with a black visor, fitted jacket with brass buttons, white collar, long dark trousers, black gloves. They are both of normal human size, she a little taller than he. Exactly two people, nobody else. A black and white film still, painted like a 1950s pulp magazine cover in black, white and grey gouache: visible brushwork, deep blacks, hard lamplight, long shadows, rain falling in the dark behind the open gate and windows. Not a photograph, no comic-book lines. No letters, no signature, no frame. Everything is black, white and grey except one thing: the ball of light and its glow are a brilliant electric blue, the only colour in the picture."
+  },
+  "k6": {
+   "title": "Link 6: The Hadouken",
+   "reference": "studio/outputs/last-fare/ryo-kurosawa/K/0.png",
+   "reference2": "studio/characters/ryo/picks-4/fight-sheet.png",
+   "reference3": "studio/outputs/last-fare/ryo-guides/dalva.png",
+   "text": "The same night, the same moment, the same warehouse and the same two people as in <Picture 1>: same clothes, same faces, same two hanging tin lamps, same plank floor. But the camera has moved to a completely new place: it is straight in front of her at chest height. She thrusts both open palms directly at us, wrists together, arms stretched, shouting, and a huge blazing ball of electric blue light flies towards us and fills the middle of the picture, very near, with strong depth. Behind her at the left, smaller, the man shields his eyes with one arm. Dust and drops of water fly. The man is the man of <Picture 2>: Japanese, about fifty, lean and wiry, narrow shoulders, small black moustache, messy black hair, a white cotton towel band round his forehead knotted at the back with two long ends, white sleeveless undershirt, black sash, wide off-white linen trousers, white wraps on his wrists, bare feet. The woman is the woman of <Picture 3>, the same face: black 1950s waves, peaked cap with a black visor, fitted jacket with brass buttons, white collar, long dark trousers, black gloves. They are both of normal human size, she a little taller than he. Exactly two people, nobody else. A black and white film still, painted like a 1950s pulp magazine cover in black, white and grey gouache: visible brushwork, deep blacks, hard lamplight, long shadows, rain falling in the dark behind the open gate and windows. Not a photograph, no comic-book lines. No letters, no signature, no frame. Everything is black, white and grey except one thing: the ball of light and its glow are a brilliant electric blue, the only colour in the picture."
+  },
+  "k7": {
+   "title": "Link 7: Silence",
+   "reference": "studio/outputs/last-fare/ryo-kurosawa/K/0.png",
+   "reference2": "studio/characters/ryo/picks-4/fight-sheet.png",
+   "reference3": "studio/outputs/last-fare/ryo-guides/dalva.png",
+   "text": "The same night, the same moment, the same warehouse and the same two people as in <Picture 1>: same clothes, same faces, same two hanging tin lamps, same plank floor. But the camera has moved to a completely new place: it hangs high under the roof beside a tin lamp and looks steeply down on the big empty plank floor. Far below, small, the woman stands with her arms lowered, thin steam rising from her gloves; two steps from her the man stands and looks at her. Their long shadows cross the floor. The man is the man of <Picture 2>: Japanese, about fifty, lean and wiry, narrow shoulders, small black moustache, messy black hair, a white cotton towel band round his forehead knotted at the back with two long ends, white sleeveless undershirt, black sash, wide off-white linen trousers, white wraps on his wrists, bare feet. The woman is the woman of <Picture 3>, the same face: black 1950s waves, peaked cap with a black visor, fitted jacket with brass buttons, white collar, long dark trousers, black gloves. They are both of normal human size, she a little taller than he. Exactly two people, nobody else. A black and white film still, painted like a 1950s pulp magazine cover in black, white and grey gouache: visible brushwork, deep blacks, hard lamplight, long shadows, rain falling in the dark behind the open gate and windows. Not a photograph, no comic-book lines. No letters, no signature, no frame. No colour at all, only black, white and grey."
+  },
+  "k8": {
+   "title": "Link 8: His face",
+   "reference": "studio/outputs/last-fare/ryo-kurosawa/K/0.png",
+   "reference2": "studio/characters/ryo/picks-4/fight-sheet.png",
+   "reference3": "studio/outputs/last-fare/ryo-guides/dalva.png",
+   "text": "The same night, the same moment, the same warehouse and the same two people as in <Picture 1>: same clothes, same faces, same two hanging tin lamps, same plank floor. But the camera has moved to a completely new place: it looks over the shoulder of the woman, who is a dark blurred shape at the left edge seen from behind. The man's face and shoulders are close to us and sharp, turned to her, moved, serious, mouth closed, eyes on hers. Behind him, out of focus, the gate with rain and a lamp. The man is the man of <Picture 2>: Japanese, about fifty, lean and wiry, narrow shoulders, small black moustache, messy black hair, a white cotton towel band round his forehead knotted at the back with two long ends, white sleeveless undershirt, black sash, wide off-white linen trousers, white wraps on his wrists, bare feet. The woman is the woman of <Picture 3>, the same face: black 1950s waves, peaked cap with a black visor, fitted jacket with brass buttons, white collar, long dark trousers, black gloves. They are both of normal human size, she a little taller than he. Exactly two people, nobody else. A black and white film still, painted like a 1950s pulp magazine cover in black, white and grey gouache: visible brushwork, deep blacks, hard lamplight, long shadows, rain falling in the dark behind the open gate and windows. Not a photograph, no comic-book lines. No letters, no signature, no frame. No colour at all, only black, white and grey."
+  }
+ }
+}

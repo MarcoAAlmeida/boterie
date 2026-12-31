@@ -67,3 +67,6 @@ Picked by Marco on 2026-12-06: `ref-face-01.png`, from `outputs/dead-air/dead-ai
 - How she is drawn: King's frames recoloured as Dalva, four consecutive frames on one sheet
   (`scripts/ikemen-guides.py`). Single frames were all rejected (Marco, 2026-12-26).
 - Research: jaime, `research/ikemen/`. The game is played locally only.
+
+## The story behind it all
+- See `../story.md` (Marco, 2026-12-30): the forty men on the ship, the newspaper's owner, why Dalva was silenced.

@@ -1,0 +1,47 @@
+{
+ "name": "last-fare/ryo-kurosawa-3",
+ "workflow": "studio/workflows/minimax-h3-image-edit-3img.api.json",
+ "note": "Kurosawa film: the pictures that link the clips.",
+ "batches_per_cell": 4,
+ "batch_size": 1,
+ "steps": 6,
+ "sampler": "euler",
+ "scheduler": "simple",
+ "width": 1792,
+ "height": 1024,
+ "seed_base": 20261530,
+ "same_seeds": false,
+ "prefix": "",
+ "negative": "",
+ "front": true,
+ "models": {
+  "round3": {
+   "ckpt": "-",
+   "cfg": 1.0,
+   "label": "round3"
+  }
+ },
+ "concepts": {
+  "k6": {
+   "title": "Link 6: The Hadouken",
+   "reference": "studio/outputs/last-fare/ryo-kurosawa/K/0.png",
+   "reference2": "studio/characters/ryo/picks-4/hadouken-hands.png",
+   "reference3": "studio/outputs/last-fare/ryo-guides/dalva.png",
+   "text": "The same night, the same moment, the same warehouse and the same two people as in <Picture 1>: same clothes, same faces, same two hanging tin lamps, same plank floor. But the camera has moved to a completely new place: it is straight in front of her, low, and she throws at us. Her arms are stretched towards the camera with both open gloved palms side by side, wrists together, as at the right of <Picture 2>, strongly foreshortened, the palms huge and near. In front of her palms one enormous blazing ball of electric blue light flies at us, so near that it is cut by the lower edge of the picture. Above it her shouting face under the cap. Blue light on everything near. Far behind her at the right, small, the man shields his eyes with one arm. The man is the man of <Picture 1>: Japanese, about fifty, lean and wiry, narrow shoulders, small black moustache, messy black hair, a white cotton towel band round his forehead knotted at the back with two long ends, white sleeveless undershirt, black sash, wide off-white linen trousers, white wraps on his wrists, bare feet. The woman is the woman of <Picture 3>, the same face: black 1950s waves, peaked cap with a black visor, fitted jacket with brass buttons, white collar, long dark trousers, black gloves. They are both of normal human size, she a little taller than he. Exactly two people, nobody else. A black and white film still, painted like a 1950s pulp magazine cover in black, white and grey gouache: visible brushwork, deep blacks, hard lamplight, long shadows, rain falling in the dark behind the open gate and windows. Not a photograph, no comic-book lines. No letters, no signature, no frame. Everything is black, white and grey except one thing: the ball of light and its glow are a brilliant electric blue, the only colour in the picture."
+  },
+  "k4": {
+   "title": "Link 4: Her eyes",
+   "reference": "studio/characters/nina/sheet/face-wary.png",
+   "reference2": "studio/outputs/last-fare/ryo-kurosawa/K/3.png",
+   "reference3": "studio/outputs/last-fare/ryo-guides/dalva.png",
+   "text": "An extreme close-up of the face of the woman of <Picture 1>, very wide picture: only her two eyes, her arched black eyebrows, the bridge of her nose, the edge of the black visor above and black waves of hair at both sides. She looks straight at us, hurt and resolved, brows a little drawn together. Normal human dark eyes, each with one small highlight. Only her face is in the picture: no lamps, no room, no second person. Painted like <Picture 2>. A black and white film still, painted like a 1950s pulp magazine cover in black, white and grey gouache: visible brushwork, deep blacks, hard lamplight, long shadows, rain falling in the dark behind the open gate and windows. Not a photograph, no comic-book lines. No letters, no signature, no frame. No colour at all, only black, white and grey."
+  },
+  "k5": {
+   "title": "Link 5: The light answers",
+   "reference": "studio/outputs/last-fare/ryo-kurosawa/K/3.png",
+   "reference2": "studio/characters/ryo/picks-4/fight-sheet.png",
+   "reference3": "studio/outputs/last-fare/ryo-guides/dalva.png",
+   "text": "Keep <Picture 1>: the same woman, the same low camera looking up at her, the same gloves, roof beams, lamp and gate. Only this changes: between her two open hands now burns one strong round ball of electric blue light, as big as her head; it lights her gloves, jacket, chin and visor blue from below; her teeth are clenched and her eyes are hard and determined. A black and white film still, painted like a 1950s pulp magazine cover in black, white and grey gouache: visible brushwork, deep blacks, hard lamplight, long shadows, rain falling in the dark behind the open gate and windows. Not a photograph, no comic-book lines. No letters, no signature, no frame. Everything is black, white and grey except one thing: the ball of light and its glow are a brilliant electric blue, the only colour in the picture."
+  }
+ }
+}

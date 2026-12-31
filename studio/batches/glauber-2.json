@@ -1,0 +1,18 @@
+{
+ "name": "last-fare/glauber-2",
+ "note": "Made by studio/scripts/glauber-2.py from material we already had; nothing here is drawn on a rented machine.",
+ "models": {
+  "cordel": {
+   "label": "NEW: the plain cordel, 63 s"
+  },
+  "cut1": {
+   "label": "First cut, the riddle, 65 s"
+  }
+ },
+ "concepts": {
+  "film": {
+   "title": "Glauber Rocha 2: \"A Peleja da Gaúcha com o Homem da Luz\"",
+   "text": "-"
+  }
+ }
+}

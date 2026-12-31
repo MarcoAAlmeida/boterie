@@ -1,0 +1,33 @@
+{
+ "name": "last-fare/ryo-kurosawa-6",
+ "workflow": "studio/workflows/minimax-h3-image-edit-3img.api.json",
+ "note": "Kurosawa film: the pictures that link the clips.",
+ "batches_per_cell": 4,
+ "batch_size": 1,
+ "steps": 6,
+ "sampler": "euler",
+ "scheduler": "simple",
+ "width": 1792,
+ "height": 1024,
+ "seed_base": 20261830,
+ "same_seeds": false,
+ "prefix": "",
+ "negative": "",
+ "front": true,
+ "models": {
+  "round6": {
+   "ckpt": "-",
+   "cfg": 1.0,
+   "label": "round6"
+  }
+ },
+ "concepts": {
+  "k3": {
+   "title": "Link 3: She gathers",
+   "reference": "studio/outputs/last-fare/ryo-kurosawa/guide/gather.png",
+   "reference2": "studio/outputs/last-fare/ryo-kurosawa/room.png",
+   "reference3": "studio/outputs/last-fare/ryo-guides/dalva.png",
+   "text": "Replace the man of <Picture 1> with the woman of <Picture 3>. Keep the exact pose of <Picture 1>: the body, the head turned to the right, both arms and above all both hands. Both hands are drawn back beside her body at the left of the picture, at the height of her ribs, one hand above the other, the palms facing each other with a space between them, fingers spread, as if holding a ball. Between the palms only one tiny weak white spark. The woman is the woman of <Picture 3>, the same face: black 1950s waves, peaked cap with a black visor, fitted jacket with brass buttons, white collar, long dark trousers, black gloves. Black gloves on both hands. The camera is low and looks up a little. Behind her the dark warehouse of <Picture 2>: brick side wall, iron pillar, roof beams, one tin lamp. She is alone in the picture, her face tense and concentrated. A black and white film still, painted like a 1950s pulp magazine cover in black, white and grey gouache: visible brushwork, deep blacks, hard lamplight, long shadows, rain falling in the dark behind the open gate and windows. Not a photograph, no comic-book lines. No letters, no signature, no frame. No colour at all, only black, white and grey."
+  }
+ }
+}

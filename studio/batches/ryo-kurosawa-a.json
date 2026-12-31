@@ -1,0 +1,33 @@
+{
+ "name": "last-fare/ryo-kurosawa-a",
+ "workflow": "studio/workflows/minimax-h3-image-edit-3img.api.json",
+ "note": "Kurosawa film: the pictures that link the clips.",
+ "batches_per_cell": 4,
+ "batch_size": 1,
+ "steps": 6,
+ "sampler": "euler",
+ "scheduler": "simple",
+ "width": 1024,
+ "height": 1792,
+ "seed_base": 20262230,
+ "same_seeds": false,
+ "prefix": "",
+ "negative": "",
+ "front": true,
+ "models": {
+  "round10": {
+   "ckpt": "-",
+   "cfg": 1.0,
+   "label": "round10"
+  }
+ },
+ "concepts": {
+  "front": {
+   "title": "New: the throw from the front, the ball before her hands (tall)",
+   "reference": "studio/outputs/last-fare/ryo-kurosawa/guide/front-ball.png",
+   "reference2": "studio/outputs/last-fare/ryo-kurosawa/K/0.png",
+   "reference3": "studio/outputs/last-fare/ryo-guides/dalva.png",
+   "text": "Keep <Picture 1>: the same woman, face, shout, pose, camera, room, floor and the same two black-gloved hands with the palms open to us, the upper hand with its fingers up, the lower hand with its fingers down. There is exactly one ball of electric blue light and it is in the very foreground, nearer to us than her hands, where it is in <Picture 1>: it floats in front of her two palms and hides the place where her wrists meet; her fingers spread out behind it, above and below. It lights her gloves, jacket and face blue from the front. Behind her hands there is no second light, only her arms and her jacket with lapels, collar and brass buttons. The woman is the woman of <Picture 3>, the same face: black 1950s waves, peaked cap with a black visor, fitted jacket with brass buttons, white collar, long dark trousers, black gloves. A black and white film still, painted like a 1950s pulp magazine cover in black, white and grey gouache: visible brushwork, deep blacks, hard lamplight, long shadows, rain falling in the dark behind the open gate and windows. Not a photograph, no comic-book lines. No letters, no signature, no frame. Everything is black, white and grey except one thing: the ball of light and its glow are a brilliant electric blue, the only colour in the picture."
+  }
+ }
+}

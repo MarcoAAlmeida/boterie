@@ -33,6 +33,11 @@ for r in h.values():
   f=${st#* }
   [ "${st%% *}" = success ] && [ "$f" != - ] || { say "TAKE FAILED $t: $st"; tail -5 comfy.log; continue; }
   p=${t%-*}; n=${t##*-}; mkdir -p "out/$p"; cp "$M/output/$f" "out/$p/$n.mp4.part" && mv "out/$p/$n.mp4.part" "out/$p/$n.mp4"; ok=$((ok+1))
+  # chained clips: the real last frame of this take is the first picture of the next clip
+  [ -f "$JOBS/next-$p" ] && python3 -c 'import av,sys
+f=None
+for f in av.open(sys.argv[1]).decode(video=0): pass
+f.to_image().save(sys.argv[2])' "out/$p/$n.mp4" "$JOBS/in/$(cat "$JOBS/next-$p")" && say "chained to $(cat "$JOBS/next-$p")"
   for i in 1 2 3; do
     code=$(curl -s -o /dev/null -w '%{http_code}' -m 180 -X PUT -H @"$HEAD" -H 'Content-Type: video/mp4' -A studio-send/1 --data-binary @"out/$p/$n.mp4" "https://jaime.stream/api/studio/runs/$RUN/files/tries/$p/take-$n.mp4")
     case $code in 200|201) break;; esac; sleep 5
