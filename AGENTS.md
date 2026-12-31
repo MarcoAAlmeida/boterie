@@ -396,6 +396,10 @@ pictures, clips, films, voices, sounds and songs. Older work without one stays a
 - **`NO RECIPE: <file>`** from either of them means the job isn't finished: add the note and run `info` again.
 - **A link from me** (`https://jaime.stream/studio/<run>?show=<group>/<file>`) means exactly that file: `studio-run.py find "<link>"` gives its path here
   and my mark. Give me such links too when you mean one file.
+- **The Canva icon** on a picture means "for the bible" (Pulp Fight's art bible). It is only a marker, so that we can talk about what to do with that picture:
+  `studio-run.py wishes` lists the marked ones. Don't put anything in Canva because of it; wait for me to say what I want.
+- **A number from me** ("41") is a picture of the bible. Every caption there starts with its picture's number, the same on every page:
+  `studio-run.py find 41` gives the file. The numbers are in `studio/canva-library.json` and never change; a new picture gets the next one, in its caption too.
 - **The YouTube and TikTok icons** on a film are my wish list. They upload nothing and are not a yes to upload. `studio-run.py wishes` lists them. When I ask, compare the list
   with what is on the channel (the `youtube` MCP; TikTok has no connection yet, so ask me) and tell me what is missing. Uploading follows "YouTube" in section 6.
 
