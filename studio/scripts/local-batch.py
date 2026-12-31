@@ -4,6 +4,7 @@ The second try of a shot follows the first, because ComfyUI remembers the words 
 import ctypes, json, shutil, subprocess, sys, time, urllib.request
 from pathlib import Path
 from PIL import Image
+import made
 ROOT = Path(__file__).resolve().parents[2]; C = Path.home() / "pub/comfyui-0.45"; U = "http://127.0.0.1:8199"
 b = json.loads(Path(sys.argv[1]).read_text("utf-8")); run, only = sys.argv[2], sys.argv[3:]; model = next(iter(b["models"])); out = ROOT / "studio/outputs" / b["name"] / model
 flow = json.loads((ROOT / b["workflow"]).read_text("utf-8"))
@@ -35,6 +36,7 @@ def draw(name, c, n):
     print(json.dumps({"shot": name, "try": n, "seed": seed, "refs": len(refs), "seconds": round(time.time() - start), "ram_free_lowest": round(low, 1), "status": h[pid]["status"]["status_str"]}), flush=True)
     if not img: print([m[1].get("exception_message", "")[:300] for m in h[pid]["status"]["messages"] if m[0] == "execution_error"], flush=True); return
     dest.parent.mkdir(parents=True, exist_ok=True); shutil.copy(C / "output" / img[0]["subfolder"] / img[0]["filename"], dest); Image.open(dest).verify()
+    made.note(dest, refs=[ROOT / r for r in refs], meta={"Time": f"{time.time() - start:.0f} s", "Made on": "laptop"})
     r = subprocess.run([sys.executable, "-X", "utf8", str(ROOT / "studio/scripts/studio-run.py"), "send", run, str(out)], capture_output=True, text=True); print("  ", (r.stdout or r.stderr).strip()[-120:], flush=True)
 for name, c in b["concepts"].items():
     if not only or name in only:

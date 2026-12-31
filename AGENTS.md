@@ -179,7 +179,8 @@ Each session follows these steps. Say which step we're on.
 5. Harvest. Before the pod goes away: download the kept images and the
    workflow (UI JSON and API export) to my machine, into `studio/`. Use the
    file browser, SSH/scp, or `runpodctl receive`. Confirm the files exist
-   locally. After a training run, or when a batch has picks worth keeping,
+   locally, then send their recipes: `studio-run.py info <run> <folder>`
+   (section 8, "Recipes"). After a training run, or when a batch has picks worth keeping,
    archive them in R2 too (section 6, "R2 archive").
 6. Shut down. Terminate (or stop, if we agreed to keep it) with my yes. Then
    list pods and volumes to prove nothing is left billing.
@@ -225,6 +226,7 @@ studio/
   scripts/pulp-fight-font.py turns a font file into a drawn font for Pulp Fight, with gradient and outline (runs locally)
   scripts/pulp-fight-song.py makes a song ready for Pulp Fight: trims silence, lowers the volume, adds fades (runs locally)
   scripts/studio-run.py     puts a run on jaime.stream/studio and reads Marco's marks back (runs locally)
+  scripts/made.py           how a file was made: its recipe, for the studio's info window (runs locally)
   scripts/studio-send.sh    sends each picture there as it is drawn (runs on the pod, with a token that can only add)
   r2-manifest.json          what is in the R2 archive: key, size, SHA-256
   profiles/sfw.md           prefix + negative per model
@@ -376,6 +378,26 @@ pictures. The code is in jaime (its AGENTS.md, "Studio").
   `studio-run.py send`.
 - Sounds too, the same way: wav, mp3, ogg, flac or m4a, up to 40 MB each, shown as waveforms. Give a sound to compare with as the
   concept's "reference", and what each file is in the concept's "names".
+
+### Recipes, links and channels
+
+**Everything we make must carry its recipe** (Marco, 2026-12-31), so that its info icon on the studio page
+can show how it was made: models and LoRAs, reference pictures, prompt, seed and settings. This covers
+pictures, clips, films, voices, sounds and songs. Older work without one stays as it is.
+
+- **From ComfyUI:** the recipe is inside the file. Don't lose it: Pillow, ffmpeg and PyAV drop it when they save
+  the file again. Keep the original, or note the new one.
+- **Anything else** (joined, cut, resized, drawn or recorded by a script, or from another tool): the script that writes the file calls
+  `made.note(...)` from `studio/scripts/made.py` when it is finished. Its first lines show how. A new script does this from the start.
+  - A joined film names its takes, in order, as `parts`. Send the takes to the studio too: then each one is a link. `film-join.py` does the naming.
+  - A montage has its source script, which `note` adds by itself. Commit the script before making the final version, so its commit is right.
+  - A smaller copy for the page: `copy_of`, the full-quality film.
+- **Sending it:** `studio-run.py send` sends the recipe with the file. For files that a pod has sent, run `studio-run.py info <run> <folder>` after the harvest.
+- **`NO RECIPE: <file>`** from either of them means the job isn't finished: add the note and run `info` again.
+- **A link from me** (`https://jaime.stream/studio/<run>?show=<group>/<file>`) means exactly that file: `studio-run.py find "<link>"` gives its path here
+  and my mark. Give me such links too when you mean one file.
+- **The YouTube and TikTok icons** on a film are my wish list. They upload nothing and are not a yes to upload. `studio-run.py wishes` lists them. When I ask, compare the list
+  with what is on the channel (the `youtube` MCP; TikTok has no connection yet, so ask me) and tell me what is missing. Uploading follows "YouTube" in section 6.
 
 ### A fighter's frames on the studio page
 

@@ -436,6 +436,7 @@ def join():
             p.sample_rate, p.pts = RATE, i
             c.mux(a.encode(p))
         c.mux(a.encode())
+    import_module("made").note(OUT / "film.mp4", workflow="montage of a recorded fight")
     print("pictures", k, "of", total, f"{(OUT / 'film.mp4').stat().st_size / 1e6:.1f} MB")
 
 

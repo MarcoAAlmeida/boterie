@@ -8,6 +8,8 @@ import sys
 import av
 from PIL import Image
 
+import made
+
 W, H, GAME = 1080, 1920, 608
 
 
@@ -31,6 +33,7 @@ def main(source, out):
                 g.pts, g.time_base = f.pts, f.time_base
                 o.mux(new.encode(g))
         o.mux(new.encode(None))
+    made.note(out, parts=[(source, None, "the recorded fight")])
 
 
 main(*sys.argv[1:3])

@@ -11,10 +11,14 @@ from pathlib import Path
 import av
 import numpy as np
 
+import made
+
+PARTS = []  # what has been read since the last film was written: its recipe
 FPS, RATE, FADE_IN, FADE_OUT, SOFT = 24, 48000, 1.0, 2.0, .03  # seconds; SOFT hides the click where two sounds meet
 
 
 def read(path, drop):
+    PARTS.append((path, None, f"without its first {drop} pictures" if drop else None))
     with av.open(path) as c:
         frames = [f.to_ndarray(format="rgb24") for f in c.decode(video=0)]
     with av.open(path) as c:
@@ -65,6 +69,8 @@ def write(out, frames, sound, fade=True):
             p.sample_rate, p.pts, p.time_base = RATE, i, Fraction(1, RATE)
             c.mux(s.encode(p))
         c.mux(s.encode())
+    made.note(out, parts=list(dict.fromkeys(PARTS)))
+    PARTS.clear()
     print(f"{out}: {n / FPS:.1f} s, {Path(out).stat().st_size / 1e6:.1f} MB")
 
 

@@ -13,6 +13,8 @@ import av
 import numpy as np
 from PIL import Image, ImageDraw
 
+import made
+
 W, H, SMALL, EDGE = 1080, 1920, (540, 304), 28
 GLIDE, LOOSE = 12, 100  # ticks; pixels of the 1920 wide recording
 
@@ -55,6 +57,7 @@ def main(source, out, who):
                 g.pts, g.time_base, n = f.pts, f.time_base, n + 1
                 o.mux(new.encode(g))
         o.mux(new.encode(None))
+    made.note(out, parts=[(source, None, "the recorded fight")])
 
 
 if __name__ == "__main__":

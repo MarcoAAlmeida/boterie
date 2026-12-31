@@ -3,6 +3,9 @@
 Usage: python -X utf8 studio/scripts/studio-run.py create <run> <title> <guides folder with frames.json> <fighter folder> [original's folder] [zoom]
        python -X utf8 studio/scripts/studio-run.py pictures <run> <title> <batch.json> [...]   a run of any other pictures, films or sounds: faces, covers, voices
        python -X utf8 studio/scripts/studio-run.py send <run> <batch folder/model>     sends pictures, films or sounds that are on this computer
+       python -X utf8 studio/scripts/studio-run.py info <run> <file or folder> [...]    says how files were made, for those a machine has sent; send does it itself
+       python -X utf8 studio/scripts/studio-run.py find <link>                         the file a studio link means, on this computer, and Marco's mark on it
+       python -X utf8 studio/scripts/studio-run.py wishes                              the films he wants on YouTube or TikTok
        python -X utf8 studio/scripts/studio-run.py token <run> <file>                  writes the rented machine's upload token to a file
        python -X utf8 studio/scripts/studio-run.py marks <run> [out.json]
        python -X utf8 studio/scripts/studio-run.py archive <run> [zip ...]             puts the accepted pictures in the R2 archive, and tells the studio
@@ -12,6 +15,7 @@ zoom: how many of the fighter's pixels one of the original's pixels is (3.7 unle
 pictures: any batches of bulk.py. A concept is a group ("title", "reference", "reference2"); a model is a variant, shown by its
 "label" on every picture. "names" in a concept says what to call a file: {"<model>-<file>": "<name>"}. Batches that share a concept name share the group. Run it before the pod: it also checks the names.
 Needs STUDIO_SECRET (in .env, the same as jaime's). STUDIO_URL chooses another site, such as http://127.0.0.1:8788.
+info: the recipe comes from made.py. A file is known by its bytes, so its name here doesn't matter. "NO RECIPE" means that nothing says how it was made: fix that.
 archive: only the accepted pictures that aren't archived yet, as images/studio/<run>/<hash>.zip. A zip given here is one that is already in
 the archive (its SHA-256 is in r2-manifest.json): pictures found in it, byte for byte, aren't stored twice. Commit r2-manifest.json afterwards.
 The token can only add pictures to its run; studio-send.sh uses it on the machine.
@@ -32,6 +36,8 @@ import zipfile
 from concurrent.futures import ThreadPoolExecutor
 from importlib import import_module
 from pathlib import Path
+
+import made
 
 ROOT = Path(__file__).resolve().parents[2]
 SOUNDS = (".wav", ".mp3", ".ogg", ".flac", ".m4a")
@@ -75,6 +81,79 @@ def send(run, files):
     with ThreadPoolExecutor(8) as pool:
         new = sum(pool.map(lambda f: call("PUT", run, "/files/" + urllib.parse.quote(f[0]), "add", f[1], "application/octet-stream")["saved"], files))
     print(new, "sent,", len(files) - new, "already there")
+
+
+def hashes(run):
+    """{MD5: the file in the studio}"""
+    return {h: f for f, h in call("GET", run, "/hashes", "manage").items()}
+
+
+def info(run, paths):
+    """Tells the studio how these files were made. They are there already."""
+    paths = [f for p in map(Path, paths) for f in (sorted(p.rglob("*")) if p.is_dir() else [p]) if f.suffix in SENT]
+    with ThreadPoolExecutor(8) as pool:
+        there, mine = hashes(run), dict(zip(paths, pool.map(made.md5, paths)))
+        todo = {there[h]: p for p, h in mine.items() if h in there}
+        recipes = {f: made.recipe(p) for f, p in todo.items()}
+        # the takes of a joined film: in this run, or else in another one
+        parts = [p for i, _ in recipes.values() for p in i.get("parts", [])]
+        where, missing = {h: (run, f) for h, f in there.items()}, {p["md5"] for p in parts} - set(there)
+        if missing:
+            others = [r["run"] for r in every("/runs") if r["run"] != run]
+            for r, found in zip(others, pool.map(hashes, others)):
+                where |= {h: (r, found[h]) for h in missing & set(found) if h not in where}
+        for p in parts:
+            if at := where.get(p.pop("md5")):
+                p["run"], p["file"] = at
+        pictures = {}
+        for i, _ in recipes.values():
+            refs = []
+            for r in i.get("refs", []):
+                if (ROOT / r).is_file() and (ROOT / r).stat().st_size < 10 << 20:  # the most the studio takes
+                    data, kind = (ROOT / r).read_bytes(), Path(r).suffix.lower().replace("jpeg", "jpg")
+                    pictures[f"refs/{hashlib.sha256(data).hexdigest()[:16]}{kind}"] = data
+                    refs.append({"label": Path(r).stem, "file": f"refs/{hashlib.sha256(data).hexdigest()[:16]}{kind}"})
+                else:
+                    refs.append({"label": Path(r).stem})
+            if refs:
+                i["refs"] = [{k: v for k, v in r.items() if v} for r in refs]
+        list(pool.map(lambda f: call("PUT", run, "/files/" + urllib.parse.quote(f[0]), "add", f[1], "application/octet-stream"), pictures.items()))
+        list(pool.map(lambda f: call("PUT", run, "/info/" + urllib.parse.quote(f), "manage", json.dumps(recipes[f][0]).encode()), [f for f in recipes if recipes[f][1]]))
+    for f, (_, known) in recipes.items():
+        if not known:
+            print("NO RECIPE:", todo[f])
+    lost = sum("file" not in p for p in parts)
+    print(sum(k for _, k in recipes.values()), "recipes sent" + (f", {len(paths) - len(todo)} files aren't in this run" if len(paths) > len(todo) else "") + (f", {lost} parts aren't in the studio, so they have no link" if lost else ""))
+
+
+def every(path):
+    """Asks about all the runs"""
+    r = urllib.request.Request(f"{URL}/api/studio{path}", headers={"Authorization": f"Bearer {token('manage', '*')}", "User-Agent": "studio-run/1"})
+    with urllib.request.urlopen(r, timeout=60) as a:
+        return json.load(a)
+
+
+def here(run, file, hash):
+    """The copies of a studio file on this computer, by their bytes"""
+    name = file.rsplit("/", 1)[1]
+    return [p for p in (ROOT / "studio").rglob("*" + Path(name).suffix) if name.endswith(p.name) and made.md5(p) == hash]
+
+
+def find(link):
+    m = re.search(r"/studio/([a-z0-9-]+)\?show=([^&#\s]+)", link) or sys.exit("not a link to one file: https://jaime.stream/studio/<run>?show=<group>/<file>")
+    run, file = m[1], "tries/" + urllib.parse.unquote(m[2])
+    r = call("GET", run, "", "manage")
+    if file not in r["tries"]:
+        sys.exit(f"{file} isn't in {run} any more")
+    group = next((g["title"] for g in r["manifest"].get("groups", []) if g["id"] == file.split("/")[1]), file.split("/")[1])
+    mark = next((k for k in r["marks"] if k["item"] == file.replace("tries/", "picture/", 1) or k["pick"] == file), {})
+    print(f"{r['manifest']['title']} > {group}: {file}\n{mark.get('verdict') or 'not marked'}{', wanted on YouTube' if mark.get('youtube') else ''}{', wanted on TikTok' if mark.get('tiktok') else ''}{': ' + mark['note'] if mark.get('note') else ''}")
+    print("\n".join(p.relative_to(ROOT).as_posix() for p in here(run, file, call("GET", run, "/hashes", "manage")[file])) or "not on this computer")
+
+
+def wishes():
+    for w in every("/wishes"):
+        print(" + ".join(n for n, k in (("YouTube", "youtube"), ("TikTok", "tiktok")) if w[k]), f"| {w['verdict'] or 'not marked'} | {URL}/studio/{w['run']}?show={w['file'].removeprefix('tries/')}", f"| {w['note']}" if w["note"] else "")
 
 
 def png(im):
@@ -140,7 +219,7 @@ def pictures(run, title, *batches):
             c, concept = named("concept", c), concept if isinstance(concept, dict) else {}
             g = groups.setdefault(c, {"id": c, "title": concept.get("title", c), "note": "", "refs": [], "variants": [], "names": {}})
             g["names"] |= concept.get("names", {})
-            g["note"] = " ".join(filter(None, [g["note"], b.get("note") if b.get("note") not in g["note"] else "", concept.get("note")]))
+            g["note"] = " ".join(filter(None, [g["note"], b["note"] if b.get("note") and b["note"] not in g["note"] else "", concept.get("note")]))
             for key, label in (("reference", "Reference"), ("reference2", "Reference 2")):
                 if r := concept.get(key) or (b.get(key) if key == "reference" else None):
                     data, kind = (ROOT / r).read_bytes(), Path(r).suffix.lower().replace("jpeg", "jpg")
@@ -195,14 +274,21 @@ def archive(run, *zips):
 
 
 def main():
+    if sys.argv[1:] == ["wishes"]:
+        return wishes()
     what, run, *rest = sys.argv[1:]
-    if what == "create":
+    if what == "find":
+        find(run)
+    elif what == "info":
+        info(run, rest)
+    elif what == "create":
         create(run, *rest)
     elif what == "pictures":
         pictures(run, *rest)
     elif what == "send":
         folder = Path(rest[0])
         send(run, [(f"tries/{f.parent.name.removeprefix('frame-')}/{folder.name}-{f.name}", f.read_bytes()) for f in sorted(folder.glob("*/*")) if f.suffix in SENT])
+        info(run, [folder])
     elif what == "token":
         Path(rest[0]).write_text(token("add", run), "utf-8")
     elif what == "archive":
