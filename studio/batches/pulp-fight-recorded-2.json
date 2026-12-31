@@ -1,0 +1,22 @@
+{
+ "name": "pulp-fight/recorded-2",
+ "note": "Recorded from the game with OBS Studio, started and stopped by a script. The computer plays both sides, at level 6 of 8.",
+ "models": {
+  "obs": {
+   "label": "36 s at 60 frames a second"
+  },
+  "black": {
+   "label": "NEW: black bands, no text"
+  }
+ },
+ "concepts": {
+  "horizontal": {
+   "title": "Bootleg Dalva against Ryo, horizontal: the original recording, 1280x720",
+   "text": "-"
+  },
+  "vertical": {
+   "title": "The same fight, vertical: for YouTube Shorts, 1080x1920",
+   "text": "-"
+  }
+ }
+}

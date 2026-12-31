@@ -1,0 +1,15 @@
+{
+ "name": "pulp-fight/recorded-1",
+ "note": "Recorded from the game with OBS Studio, started and stopped by a script. The computer plays both sides, at level 6 of 8.",
+ "models": {
+  "obs": {
+   "label": "First recording, 64 s, 720p at 60 frames a second"
+  }
+ },
+ "concepts": {
+  "round": {
+   "title": "One round: Dalva against Estela, on the newspaper's roof",
+   "text": "-"
+  }
+ }
+}
