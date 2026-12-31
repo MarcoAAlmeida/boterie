@@ -168,3 +168,13 @@ umt5-xxl-encoder-Q4_K_M.gguf (city96), wan2.2_vae.safetensors (Comfy-Org) for re
   jumps in the middle of the clip. The full VAE was heading for about 4 minutes a clip.
 - Good for trying a movement before renting a GPU. Not for final film: Ryo lost his moustache in one clip, and the light that
   should turn blue never did. Test beside the rented takes: `batches/local-clips-1.json`, studio run `local-clips-1`.
+
+### MiniMax H3 video on the laptop, the same as on RunPod
+
+On 2026-12-30 the laptop made clip 3 of the Kurosawa film again with RunPod's four files (54 GB, `fetch-h3-video.sh`), prompt, two pictures,
+seed, sampler, 20 steps, 1344x768 and 124 frames (`bench_h3video.py`). Side by side it is nearly the same clip: same face, movement, camera and
+sound length. Studio run `kurosawa-c3-laptop`, `batches/kurosawa-c3-laptop.json`.
+
+- Time: 2 h 45 min (7 min 45 s a step, 9 min for the frames), against about 4 min on RunPod.
+- Settings that matter: `--rng cpu` (the same noise as ComfyUI), `--vae-tiling`, `--max-ram 2.5`. With 5 GB and Firefox open, free memory ran out.
+- Close Firefox, keep it plugged in with the lid open. The script stops itself under 0.4 GB free, and nothing is saved before the end.

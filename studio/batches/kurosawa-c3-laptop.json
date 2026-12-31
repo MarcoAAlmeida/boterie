@@ -1,0 +1,23 @@
+{
+ "name": "last-fare/kurosawa-c3-laptop",
+ "note": "Clip 3 of the Kurosawa film made again on the laptop: same four MiniMax H3 files, prompt, first and last picture, seed 20261232, res_multistep, simple, 20 steps, 1344x768, 124 frames. Only the program differs: stable-diffusion.cpp master-1352-400a530 instead of ComfyUI. 9876 s.",
+ "models": {
+  "both": {
+   "label": "Side by side: RunPod left, laptop right (no sound)"
+  },
+  "rented": {
+   "label": "RunPod: MiniMax H3, ComfyUI, about 4 min"
+  },
+  "laptop": {
+   "label": "Laptop: same model and settings, 2 h 45 min"
+  }
+ },
+ "concepts": {
+  "c3": {
+   "title": "Clip 3: She gathers",
+   "reference": "studio/outputs/last-fare/ryo-kurosawa/K/3.png",
+   "seed": 20261232,
+   "text": "The woman: black wavy hair, peaked cap, fitted jacket, dark trousers, black gloves. She breathes in, turns her body and draws both hands back beside her ribs, one above the other, the palms facing each other as if holding a ball. A tiny white spark flickers between them. The hands follow the first and the last picture exactly, five fingers on each hand. "
+  }
+ }
+}
