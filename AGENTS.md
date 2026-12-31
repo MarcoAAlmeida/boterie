@@ -393,6 +393,10 @@ pictures, clips, films, voices, sounds and songs. Older work without one stays a
   - A montage has its source script, which `note` adds by itself. Commit the script before making the final version, so its commit is right.
   - A smaller copy for the page: `copy_of`, the full-quality film.
 - **Sending it:** `studio-run.py send` sends the recipe with the file. For files that a pod has sent, run `studio-run.py info <run> <folder>` after the harvest.
+- **Tags and characters:** every new batch file has `"tags"` (from jaime's `shared/tags.ts` only) and `"characters"` (`ryo`, `estela`, `dalva`, `bootleg`, `oscar`, `king`…, lower case; `[]` for nobody).
+  All its files get them; a concept can have its own. A fighter's frames get them from `create --tags= --characters=`. **`NO TAGS`** means the job isn't finished: add them and run the command again, or use `studio-run.py tag`.
+- **Before drawing something, look for what exists:** `studio-run.py search ryo kick`, with `state=accepted` or `kind=film` if useful. It finds single files by name, session, tag, character or prompt,
+  in the session `bible` and every session after it; older ones only once `studio-run.py index <run>` has put them in. A result that says `rejected, for the bible` is an example of what not to do: never use it as a reference.
 - **`NO RECIPE: <file>`** from either of them means the job isn't finished: add the note and run `info` again.
 - **A link from me** (`https://jaime.stream/studio/<run>?show=<group>/<file>`) means exactly that file: `studio-run.py find "<link>"` gives its path here
   and my mark. Give me such links too when you mean one file.
@@ -415,7 +419,7 @@ One batch of drawings is a run, with a name such as `<character>-full`. It needs
 
 Steps:
 
-1. `studio-run.py create <run> "<title>" <guides> <fighter folder> [original's folder] [zoom]`.
+1. `studio-run.py create <run> "<title>" <guides> <fighter folder> [original's folder] [zoom] --tags=a,b --characters=ryo`.
    `zoom` is how many of the fighter's pixels one of the original's pixels is. Work it out for each
    pair: a wrong one shows the original too big or too small.
 2. `studio-run.py token <run> <file>` writes the pod's upload token. Copy it and `studio-send.sh` to

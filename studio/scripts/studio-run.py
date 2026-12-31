@@ -1,11 +1,14 @@
 """Puts a fighter's run on the review page (jaime.stream/studio), and reads Marco's marks back. Runs locally.
 
-Usage: python -X utf8 studio/scripts/studio-run.py create <run> <title> <guides folder with frames.json> <fighter folder> [original's folder] [zoom]
+Usage: python -X utf8 studio/scripts/studio-run.py create <run> <title> <guides folder with frames.json> <fighter folder> [original's folder] [zoom] --tags=a,b --characters=ryo
        python -X utf8 studio/scripts/studio-run.py pictures <run> <title> <batch.json> [...]   a run of any other pictures, films or sounds: faces, covers, voices
        python -X utf8 studio/scripts/studio-run.py send <run> <batch folder/model>     sends pictures, films or sounds that are on this computer
        python -X utf8 studio/scripts/studio-run.py info <run> <file or folder> [...]    says how files were made, for those a machine has sent; send does it itself
        python -X utf8 studio/scripts/studio-run.py find <link or number>               the file a studio link means, on this computer, and Marco's mark on it; or a picture of the bible, by its number there
        python -X utf8 studio/scripts/studio-run.py wishes                              the films he wants on YouTube or TikTok, and the pictures he marked for the bible that aren't in it yet
+       python -X utf8 studio/scripts/studio-run.py search <words> [...] [kind=film] [state=accepted]   the files whose name, session, tags, characters or prompt have every word
+       python -X utf8 studio/scripts/studio-run.py tag <run> <a,b> [characters] [group ...]   sets the tags of a session, or of some of its groups; "-" for no characters
+       python -X utf8 studio/scripts/studio-run.py index <run>                         puts a session from before the search in it, or repairs one
        python -X utf8 studio/scripts/studio-run.py token <run> <file>                  writes the rented machine's upload token to a file
        python -X utf8 studio/scripts/studio-run.py marks <run> [out.json]
        python -X utf8 studio/scripts/studio-run.py archive <run> [zip ...]             puts the accepted pictures in the R2 archive, and tells the studio
@@ -14,6 +17,8 @@ guides: frames.json may give a drawing's identical copies ("same": [[group, item
 zoom: how many of the fighter's pixels one of the original's pixels is (3.7 unless given).
 pictures: any batches of bulk.py. A concept is a group ("title", "reference", "reference2"); a model is a variant, shown by its
 "label" on every picture. "names" in a concept says what to call a file: {"<model>-<file>": "<name>"}. Batches that share a concept name share the group. Run it before the pod: it also checks the names.
+tags, characters: lists in the batch file, such as "tags": ["pulp-fight", "story"], "characters": ["ryo"]. Every file has them; a concept can have its own, [] for none.
+Tags are those of jaime's shared/tags.ts only: the studio refuses others. "NO TAGS" means the job isn't finished: add them and run the command again.
 Needs STUDIO_SECRET (in .env, the same as jaime's). STUDIO_URL chooses another site, such as http://127.0.0.1:8788.
 info: the recipe comes from made.py. A file is known by its bytes, so its name here doesn't matter. "NO RECIPE" means that nothing says how it was made: fix that.
 archive: only the accepted pictures that aren't archived yet, as images/studio/<run>/<hash>.zip. A zip given here is one that is already in
@@ -70,7 +75,11 @@ def call(method, run, path, scope, body=None, kind="application/json", read=json
                 return read(a)
         except urllib.error.HTTPError as e:
             if e.code < 500 or tries == 3:
-                sys.exit(f"{method} {path}: HTTP {e.code}")
+                try:
+                    why = json.load(e).get("message", "")
+                except ValueError:
+                    why = ""
+                sys.exit(f"{method} {path}: HTTP {e.code} {why}")
         except OSError as e:
             if tries == 3:
                 sys.exit(f"{method} {path}: {e}")
@@ -171,13 +180,51 @@ def wishes():
     print(known, "marked pictures are in the bible already, so they aren't listed")
 
 
+def search(*words):
+    given = dict(w.split("=", 1) for w in words if w.startswith(("kind=", "state=")))
+    q = " ".join(w for w in words if not w.startswith(("kind=", "state=")))
+    r = every("/search?" + urllib.parse.urlencode({"q": q, "limit": 50, **given}))
+    for f in r["files"]:
+        print(f"{f['state']}{', for the bible' if f['bible'] else ''} | {f['kind']} | {f['name']} | {f['runTitle']} | {', '.join(f['characters'] + f['tags'])} | {URL}/studio/{f['run']}?show={f['file'].removeprefix('tries/')}")
+    print(f"{r['total']} found" + (f", the first {len(r['files'])} shown: add a word" if r["total"] > len(r["files"]) else ""))
+
+
+def listed(text):
+    return [w for w in text.split(",") if w and w != "-"]
+
+
+def put_manifest(run, m):
+    """Sends it, and says which groups have no tags"""
+    call("PUT", run, "/manifest", "manage", json.dumps(m).encode())
+    if bare := [] if m.get("tags") else [g["id"] for g in m.get("groups", []) if not g.get("tags")]:
+        print("NO TAGS:", run, "(" + ", ".join(bare) + ")")
+    elif not m.get("tags") and not m.get("groups"):
+        print("NO TAGS:", run)
+
+
+def index(run):
+    r = call("PUT", run, "", "manage", b"")
+    print(r["files"], "files are in the search,", r["recipes"], "old recipes moved")
+
+
+def tag(run, tags, characters="-", *groups):
+    m = call("GET", run, "", "manage")["manifest"]
+    known = {g["id"]: g for g in m.get("groups", [])}
+    if wrong := [g for g in groups if g not in known]:
+        sys.exit(f"{run} has no group {', '.join(wrong)}: it has {', '.join(known) or 'none'}")
+    for x in [known[g] for g in groups] or [m]:
+        x["tags"], x["characters"] = listed(tags), listed(characters)
+    put_manifest(run, m)
+    index(run)
+
+
 def png(im):
     b = io.BytesIO()
     im.save(b, "PNG")
     return b.getvalue()
 
 
-def create(run, title, guides, fighter, original=None, zoom=3.7):
+def create(run, title, guides, fighter, original=None, zoom=3.7, tags="", characters=""):
     zoom = float(zoom)
     sys.path[:0] = [str(ROOT / "studio/scripts"), str(ROOT.parent / "jaime/research/ikemen")]
     from character import Character
@@ -215,8 +262,8 @@ def create(run, title, guides, fighter, original=None, zoom=3.7):
     if rest := [d["id"] for d in drawings if d["id"] not in shown]:  # nothing may be left out of the review
         moves.append({"id": "rest", "title": "Drawings in no move", "note": "", "frames": [{"drawing": n, "ticks": 20} for n in rest]})
     send(run, files)
-    call("PUT", run, "/manifest", "manage", json.dumps({"title": title, "createdAt": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
-                                                         "drawings": drawings, "moves": moves}).encode())
+    put_manifest(run, {"title": title, "createdAt": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
+                       "tags": listed(tags), "characters": listed(characters), "drawings": drawings, "moves": moves})
     print(len(drawings), "drawings,", len(moves), "moves,", len(rest), "in no move ->", f"{URL}/studio/{run}")
 
 
@@ -234,6 +281,8 @@ def pictures(run, title, *batches):
             c, concept = named("concept", c), concept if isinstance(concept, dict) else {}
             g = groups.setdefault(c, {"id": c, "title": concept.get("title", c), "note": "", "refs": [], "variants": [], "names": {}})
             g["names"] |= concept.get("names", {})
+            for key in ("tags", "characters"):
+                g[key] = list(dict.fromkeys([*g.get(key, []), *concept.get(key, b.get(key, []))]))
             g["note"] = " ".join(filter(None, [g["note"], b["note"] if b.get("note") and b["note"] not in g["note"] else "", concept.get("note")]))
             for key, label in (("reference", "Reference"), ("reference2", "Reference 2")):
                 if r := concept.get(key) or (b.get(key) if key == "reference" else None):
@@ -249,8 +298,8 @@ def pictures(run, title, *batches):
                     sys.exit(f"model '{m}' is in two batches of the concept '{c}': rename one")
                 g["variants"].append({"id": m, "label": model.get("label", m)})
     send(run, list(files.items()))
-    call("PUT", run, "/manifest", "manage", json.dumps({"kind": "pictures", "title": title, "createdAt": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
-                                                         "drawings": [], "moves": [], "groups": list(groups.values())}).encode())
+    put_manifest(run, {"kind": "pictures", "title": title, "createdAt": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
+                       "drawings": [], "moves": [], "groups": list(groups.values())})
     print(len(groups), "groups,", sum(len(g["variants"]) for g in groups.values()), "variants ->", f"{URL}/studio/{run}")
 
 
@@ -291,13 +340,20 @@ def archive(run, *zips):
 def main():
     if sys.argv[1:] == ["wishes"]:
         return wishes()
+    if sys.argv[1:2] == ["search"]:
+        return search(*sys.argv[2:])
     what, run, *rest = sys.argv[1:]
     if what == "find":
         find(run)
     elif what == "info":
         info(run, rest)
     elif what == "create":
-        create(run, *rest)
+        flags = dict(a[2:].split("=", 1) for a in rest if a.startswith(("--tags=", "--characters=")))
+        create(run, *(a for a in rest if not a.startswith(("--tags=", "--characters="))), **flags)
+    elif what == "tag":
+        tag(run, *rest)
+    elif what == "index":
+        index(run)
     elif what == "pictures":
         pictures(run, *rest)
     elif what == "send":
