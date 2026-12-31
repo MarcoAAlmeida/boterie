@@ -32,8 +32,8 @@ BOARDS = {
         ("Views (day dress) and early sheet", [[("estela-view-34-left", "Three-quarter"), ("estela-view-profile", "Profile"), ("estela-view-back", "Back"), ("estela-sheet", "Early sheet: hair is off, to be redone")]]),
         ("The newspaper", [[("estela-newsroom", "Newsroom, with Dalva"), ("estela-typewriter", "Typewriter"), ("estela-presses", "Presses")], [("estela-roof-door", "Roof door"), ("estela-roof-star", "Roof, the star"), ("estela-typewriter-smoking", "Writing the column")]]),
         ("Her secret", [[("estela-front-page", "Front page"), ("estela-toast", "Toast with the owner")], [("estela-window", "Window")]])]),
-    # "Pulp Fight: the bible": page 1 opens part 1, Characters: 2 to 10 Ryo, 11 to 14 Estela (by hand), 15 to 19 a copy of the "estela-vidal" board above, 20 to 23 Dalva, 24 to 28 Bootleg Dalva, 29 to 30 Óscar (placeholders); page 31 opens part 2, Places: 32 the bar, 33 to 34 the newspaper (all by hand),
-    # without its early sheet (a TBD box instead). Ryo's old board. Pages 1 to 3 have rules and TBD boxes and were laid out by hand in Canva (rows None).
+    # "Pulp Fight: the bible": page 1 opens part 1, Characters: 2 to 10 Ryo, 11 to 14 Estela (by hand), 15 to 19 a copy of the "estela-vidal" board above, 20 to 23 Dalva, 24 to 28 Bootleg Dalva, 29 to 30 Óscar (placeholders); page 31 opens part 2, Places: 32 the bar, 33 to 34 the newspaper, 35 the port warehouse (all by hand),
+    # without its early sheet (a TBD box instead). Ryo's old board. Pages 2 to 4 have rules and TBD boxes and were laid out by hand in Canva (rows None).
     "bible": ("Ryo Nakamura", [
         ("Who he is", None), ("How he looks", None), ("Right and wrong", None),
         ("Portraits", [[("ryo-bust-calm", "Calm"), ("ryo-bust-win", "Win"), ("ryo-fight-portrait", "Fighting")]]),
