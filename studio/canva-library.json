@@ -752,6 +752,55 @@
    "source": "characters/nina/bible/wrong-lettering.png",
    "sha256": "9f89fcb7ce34f2c0bd1ee201a7f1180333199e272a198c937c647a5623655c72",
    "canva": "MAHfPyTw570"
+  },
+  {
+   "folder": "1 Characters/Bootleg Dalva",
+   "name": "bootleg-fighting.png",
+   "source": "characters/nina/bible/bootleg/fighting.png",
+   "sha256": "94729f9c17944c129a2613eb691904cce2734fa9d24009fc1c295ce363d175f7",
+   "canva": "MAHfQKXVgqM"
+  },
+  {
+   "folder": "1 Characters/Bootleg Dalva",
+   "name": "bootleg-wrong-fire.png",
+   "source": "characters/nina/bible/bootleg/wrong-fire.png",
+   "sha256": "714f1b12a51eddfef5f0b56f6bc87cfe0892e301f20123aaa811ce5a45796d03",
+   "canva": "MAHfQP7tC9M"
+  },
+  {
+   "folder": "1 Characters/Bootleg Dalva",
+   "name": "bootleg-wrong-long-coat.png",
+   "source": "characters/nina/bible/bootleg/wrong-long-coat.png",
+   "sha256": "b1fde804141e63c914f19c3379334705a5e80007551b45059975a66e8d0ff5de",
+   "canva": "MAHfQGkcXzc"
+  },
+  {
+   "folder": "1 Characters/Bootleg Dalva",
+   "name": "bootleg-wrong-red-boots.png",
+   "source": "characters/nina/bible/bootleg/wrong-red-boots.png",
+   "sha256": "3e420ca17ff7ddff2665a15612f91a7898dcd67462ea8dae580ca991ff482486",
+   "canva": "MAHfQHlCSks"
+  },
+  {
+   "folder": "1 Characters/Bootleg Dalva",
+   "name": "bootleg-wrong-hat.png",
+   "source": "characters/nina/bible/bootleg/wrong-hat.png",
+   "sha256": "36906575706e49b6afabc28380fed377ace5478b516e891e5b6aec4860aaeced",
+   "canva": "MAHfQHJj2pw"
+  },
+  {
+   "folder": "1 Characters/Bootleg Dalva",
+   "name": "bootleg-scene-alley.png",
+   "source": "characters/nina/bible/bootleg/scene-alley.png",
+   "sha256": "f51dc6da1c373ae29ebf697c2c550efb8d9959eb9e47325ec55386521a22a541",
+   "canva": "MAHfQHBp9t8"
+  },
+  {
+   "folder": "1 Characters/Bootleg Dalva",
+   "name": "bootleg-scene-door.png",
+   "source": "characters/nina/bible/bootleg/scene-door.png",
+   "sha256": "c7d1671afa37ec3dcde41227e34af4370181ed29cdd2bf50d97c0dc69d03b888",
+   "canva": "MAHfQJPvR5M"
   }
  ]
 }
