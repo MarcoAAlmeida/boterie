@@ -248,7 +248,7 @@ def pages(game):
         "dalva-effects": ("Effects only Dalva and Bootleg have", [r for r in all_of["Dalva"] if not is_voice(r) and r["sha256"] not in both]),
         "ryo-effects": ("Effects only Ryo has", [r for r in all_of["Ryo"] if not is_voice(r) and r["sha256"] not in both]),
     }
-    songs = [("cheeky-shuffle.mp3", game / "sound/cheeky-shuffle.mp3", "The cheeky shuffle: every stage and menu"),
+    songs = [("jazz-drums.mp3", game / "sound/jazz-drums.mp3", "Jazz Drums: every stage, versus, victory and continue"),
              ("ryuwin.mp3", chars / "Ryo/ryuwin.mp3", "Ryo wins (from Ryu's folder)")]
     out, concepts = ROOT / "studio/outputs/pulp-fight/sounds-1", {}
     order = list(KINDS)

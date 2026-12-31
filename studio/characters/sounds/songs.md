@@ -2,7 +2,12 @@
 
 Checked on 2026-12-29 in `pub/pulp-fight`.
 
-**There is one song.** "The cheeky shuffle" (ours, made with ACE-Step, 1:35) plays on all 20 stages, in the menus, on the versus and victory screens and at "continue".
+**There are three songs**, all from Pixabay (updated 2026-12-30):
+
+- "Jazz Drums" by aktasok, 0:54, the default: all 20 stages, versus, victory and "continue". It replaced "The cheeky shuffle" (ours, made with ACE-Step), which Marco had removed.
+- "The Best Jazz Club In New Orleans" by Paolo Argento: the main menu and the credits.
+- "Suspenseful Jazz - Film Noir Music" by Sonican: the selection screen.
+
 A stage gets its own with `music = "<file>"` in its `roster.toml` entry, after the file is in `game/sound/` and has a `[[song]]` entry with its author.
 
 ## Stages
@@ -11,26 +16,26 @@ A stage gets its own with `music = "<file>"` in its `roster.toml` entry, after t
 
 | Stage | File | Whose fight | Now | Before |
 | --- | --- | --- | --- | --- |
-| Warehouse at dawn (ours) | pulp-dawn | Dalva (web), Ryo Nakamura, Ryu | cheeky-shuffle | Street Fighter 5 - Ryus Theme (SFV OST).mp3 |
-| Newspaper roof (ours) | pulp-roof | Sakura, Ken | cheeky-shuffle | SFEX Blair Theme.mp3 |
-| The newspaper roof (ours) | estela-roof | Estela Vidal, Mature | cheeky-shuffle | SFEX Blair Theme.mp3 |
-| Behind the club (ours) | bootleg-alley | Bootleg Dalva, Yuri | cheeky-shuffle | none |
-| Mountainside Temple | kfm | Dalva | cheeky-shuffle | kfm.mid |
-| South Beach | KOFXI_South_Beach_Stage | King | cheeky-shuffle | KOF XI OST - King.mp3 |
-| Chun-Li's Stage (Chinese Rumble) | chunlistage | Chun-Li | cheeky-shuffle | chunli.mp3 |
-| Mikonos Island | MikonosIsland_Zoom | Cammy | cheeky-shuffle | STREET FIGHTER V - Cammy Theme.mp3 |
-| Street Brawl | STREET_BRAWL | Poison | cheeky-shuffle | STREET_BRAWL.mp3 |
-| Mai's Stage | FFSP_Mai_Stage_Wide | Mai | cheeky-shuffle | FFSP_Mai_Theme.mp3 |
-| Happy Birthday Eliza! | birthday-wide-cps | Eliza | cheeky-shuffle | The Theme Of Eliza Masters.mp3 |
-| Garnet Sky | sfex-sky | Blair | cheeky-shuffle | SFEX Blair Theme.mp3 |
-| Worth of my Fists | YDA_CVS_Gouki | Akuma | cheeky-shuffle | Street Fighter Alpha 2 - Akuma Theme.mp3 |
-| Training Room 720 | stage0-720 |  | cheeky-shuffle | none |
-| Training Room | stage0 |  | cheeky-shuffle | none |
-| Training Stage | stage1 |  | cheeky-shuffle | none |
-| Training Stage Z | stageZ |  | cheeky-shuffle | none |
-| Interactive Training Stage | interactivestage |  | cheeky-shuffle | none |
-| Third Heights | stage3d |  | cheeky-shuffle | none |
-| Third Heights (outline) | stage3d_outline |  | cheeky-shuffle | none |
+| Warehouse at dawn (ours) | pulp-dawn | Dalva (web), Ryo Nakamura, Ryu | jazz-drums | Street Fighter 5 - Ryus Theme (SFV OST).mp3 |
+| Newspaper roof (ours) | pulp-roof | Sakura, Ken | jazz-drums | SFEX Blair Theme.mp3 |
+| The newspaper roof (ours) | estela-roof | Estela Vidal, Mature | jazz-drums | SFEX Blair Theme.mp3 |
+| Behind the club (ours) | bootleg-alley | Bootleg Dalva, Yuri | jazz-drums | none |
+| Mountainside Temple | kfm | Dalva | jazz-drums | kfm.mid |
+| South Beach | KOFXI_South_Beach_Stage | King | jazz-drums | KOF XI OST - King.mp3 |
+| Chun-Li's Stage (Chinese Rumble) | chunlistage | Chun-Li | jazz-drums | chunli.mp3 |
+| Mikonos Island | MikonosIsland_Zoom | Cammy | jazz-drums | STREET FIGHTER V - Cammy Theme.mp3 |
+| Street Brawl | STREET_BRAWL | Poison | jazz-drums | STREET_BRAWL.mp3 |
+| Mai's Stage | FFSP_Mai_Stage_Wide | Mai | jazz-drums | FFSP_Mai_Theme.mp3 |
+| Happy Birthday Eliza! | birthday-wide-cps | Eliza | jazz-drums | The Theme Of Eliza Masters.mp3 |
+| Garnet Sky | sfex-sky | Blair | jazz-drums | SFEX Blair Theme.mp3 |
+| Worth of my Fists | YDA_CVS_Gouki | Akuma | jazz-drums | Street Fighter Alpha 2 - Akuma Theme.mp3 |
+| Training Room 720 | stage0-720 |  | jazz-drums | none |
+| Training Room | stage0 |  | jazz-drums | none |
+| Training Stage | stage1 |  | jazz-drums | none |
+| Training Stage Z | stageZ |  | jazz-drums | none |
+| Interactive Training Stage | interactivestage |  | jazz-drums | none |
+| Third Heights | stage3d |  | jazz-drums | none |
+| Third Heights (outline) | stage3d_outline |  | jazz-drums | none |
 
 ## Other music
 
