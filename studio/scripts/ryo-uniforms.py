@@ -6,7 +6,8 @@ Run build again after ryo-build.py, which writes a Ryo with the white uniform on
 
 His drawings are full colour, so a palette can't change them. Each uniform is a second set of the drawings in the same
 sprite file, at group + 20000 (oxblood) or + 30000 (black). Ryo.cns lists them as RemapPresets, and state 5900 puts the
-chosen one on at the start of each round. A picture used in several places is stored once.
+chosen one on at the start of each round. The menus don't run his code, so Ryo.air has the two moves they show in each
+uniform. A picture used in several places is stored once.
 """
 import hashlib
 import io
@@ -27,6 +28,7 @@ import ikemen_sff  # noqa: E402
 ROOT = Path(__file__).resolve().parents[2]
 RYO = ROOT.parent / "pulp-fight/game/chars/Ryo"
 UNIFORMS = {"oxblood": (20000, ((34, 8, 10), (150, 58, 52))), "black": (30000, ((4, 4, 6), (48, 48, 52)))}
+MENU_MOVES = (0, 181)  # standing, and chosen: data/ikemen1/system.def, face.anim and face.done.anim
 JOKES = {7688, 7689, 9021, 19030}  # left out of the game by ryo-build.py
 BONES = (9010, 1)  # the skeleton of an electric shock stays white
 SLITS = {(235, 3), (356, 3), (5130, 0)}  # trousers seen between the tails of the sash, too dark for the general rule
@@ -180,6 +182,22 @@ def once(text, pattern, new):
     return text
 
 
+def menu_moves(air, body):
+    """The moves the menus show, in the other uniforms. Presets work only in a match; the game's uniforms.lua plays these."""
+    out = []
+    for add, _ in UNIFORMS.values():
+        for move in MENU_MOVES:
+            frames = re.search(rf"^\[Begin Action {move}\][^\n]*\n(?s:(.*?))(?=^\[|\Z)", air, re.M)[1]
+            out += ["", f"[Begin Action {move + add}]"]
+            for line in frames.splitlines():
+                if m := re.match(r"(\d+),(\d+)(,.*)", line):
+                    g, i = int(m[1]), int(m[2])
+                    out.append(f"{g + add * ((g, i) in body)},{i}{m[3]}")
+                elif line.strip().lower() == "loopstart":
+                    out.append(line)
+    return NL.join(out) + NL
+
+
 def code(name):
     f = RYO / "Ryo.def"
     s = f.read_bytes().decode("latin-1")
@@ -198,6 +216,9 @@ def code(name):
     s = f.read_bytes().decode("latin-1").split(MARK)[0].rstrip()
     sets = [l for u, (add, _) in UNIFORMS.items() for l in ("", f"[RemapPreset {u}]", *(f"{g},{i} = {g + add},{i}" for g, i in name))]
     f.write_bytes((s + NL * 2 + MARK + NL.join(sets) + NL).encode("latin-1"))
+    f = RYO / "Ryo.air"
+    s = f.read_bytes().decode("utf-8").split(MARK)[0].rstrip()
+    f.write_bytes((s + NL * 2 + MARK + menu_moves(s, set(name))).encode("utf-8"))
     # an effect asked for palette 7; all were the same, and there are only as many as uniforms now
     f = RYO / "states/ryuhelper.st"
     s = f.read_bytes().decode("latin-1")
