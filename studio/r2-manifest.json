@@ -43,6 +43,18 @@
       "source": "bootleg-pictures.zip",
       "verified": "2026-12-27"
     },
+    "images/studio/bible/42a366ab694e537e.zip": {
+      "bytes": 29599085,
+      "sha256": "42a366ab694e537e9b78dff6fca53bbe3df4663362c54a18899c46fb53833cee",
+      "source": "pictures.zip",
+      "verified": "2026-12-31"
+    },
+    "images/studio/estela-art/b57939389eb47af6.zip": {
+      "bytes": 32206012,
+      "sha256": "b57939389eb47af699c7b3a2b4e2b865321f885be014fe498a3a60ea3a04b178",
+      "source": "pictures.zip",
+      "verified": "2026-12-31"
+    },
     "images/studio/ryo-art-1/9945a7fac237aa92.zip": {
       "bytes": 38760868,
       "sha256": "9945a7fac237aa929bd2985d22464957e5b8ea3b72cff6bffea3feaab5616ef7",
