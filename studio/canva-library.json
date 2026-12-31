@@ -801,6 +801,48 @@
    "source": "characters/nina/bible/bootleg/scene-door.png",
    "sha256": "c7d1671afa37ec3dcde41227e34af4370181ed29cdd2bf50d97c0dc69d03b888",
    "canva": "MAHfQJPvR5M"
+  },
+  {
+   "folder": "1 Characters/Oscar",
+   "name": "oscar-tbd-arms.png",
+   "source": "characters/oscar/bible/arms.png",
+   "sha256": "0a144c96e132f4230cfe5c668c811b857b98d48a736d81fe2762f40da80aae9b",
+   "canva": "MAHfQb6LTOI"
+  },
+  {
+   "folder": "1 Characters/Oscar",
+   "name": "oscar-tbd-hat.png",
+   "source": "characters/oscar/bible/hat.png",
+   "sha256": "3ca5c8a6ba48481807752c17cfa80c7bbce9bd3a58c4ecdd64400eace7b66324",
+   "canva": "MAHfQeY2_8c"
+  },
+  {
+   "folder": "1 Characters/Oscar",
+   "name": "oscar-tbd-stance.png",
+   "source": "characters/oscar/bible/stance.png",
+   "sha256": "ff17d31e06491e778b25843e78b868bfba4ee5fa5b8b7ee54b17ddd221c9e20b",
+   "canva": "MAHfQS-LZ1o"
+  },
+  {
+   "folder": "1 Characters/Oscar",
+   "name": "oscar-tbd-kick.png",
+   "source": "characters/oscar/bible/kick.png",
+   "sha256": "fc853562179237bd8a423805461270d92dd8c04534f15832b3741c08d4613640",
+   "canva": "MAHfQbP91_s"
+  },
+  {
+   "folder": "1 Characters/Oscar",
+   "name": "oscar-tbd-taunt.png",
+   "source": "characters/oscar/bible/taunt.png",
+   "sha256": "60218522012fc61dd841fc75b2c4f334f19c9e52385d25cdb839df019590110a",
+   "canva": "MAHfQbZcY5k"
+  },
+  {
+   "folder": "1 Characters/Oscar",
+   "name": "oscar-tbd-bar.jpg",
+   "source": "stock preview from Marco, reference only, not in the repo",
+   "sha256": "3675ad325a2d74de9de1ca9853f8a0dba4133bf3fc2ba8a820c7759124cdd15c",
+   "canva": "MAHfQbO3xmg"
   }
  ]
 }

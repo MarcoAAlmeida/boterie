@@ -32,7 +32,7 @@ BOARDS = {
         ("Views (day dress) and early sheet", [[("estela-view-34-left", "Three-quarter"), ("estela-view-profile", "Profile"), ("estela-view-back", "Back"), ("estela-sheet", "Early sheet: hair is off, to be redone")]]),
         ("The newspaper", [[("estela-newsroom", "Newsroom, with Dalva"), ("estela-typewriter", "Typewriter"), ("estela-presses", "Presses")], [("estela-roof-door", "Roof door"), ("estela-roof-star", "Roof, the star"), ("estela-typewriter-smoking", "Writing the column")]]),
         ("Her secret", [[("estela-front-page", "Front page"), ("estela-toast", "Toast with the owner")], [("estela-window", "Window")]])]),
-    # "Pulp Fight: the bible": pages 1 to 9 are Ryo, 10 to 13 Estela (by hand), 14 to 18 a copy of the "estela-vidal" board above, 19 to 22 Dalva (by hand), 23 to 27 Bootleg Dalva (by hand),
+    # "Pulp Fight: the bible": pages 1 to 9 are Ryo, 10 to 13 Estela (by hand), 14 to 18 a copy of the "estela-vidal" board above, 19 to 22 Dalva (by hand), 23 to 27 Bootleg Dalva (by hand), 28 to 30 Óscar and his bar (by hand, placeholders),
     # without its early sheet (a TBD box instead). Ryo's old board. Pages 1 to 3 have rules and TBD boxes and were laid out by hand in Canva (rows None).
     "bible": ("Ryo Nakamura", [
         ("Who he is", None), ("How he looks", None), ("Right and wrong", None),
@@ -54,7 +54,7 @@ BOARDS = {
 }
 
 
-HAND_LAID = ["ryo-face-canon", "ryo-suit", "ryo-fight", "ryo-wrong-too-neat", "ryo-wrong-rags", "ryo-wrong-karate-uniform", "ryo-wrong-calm-release",
+HAND_LAID = ["oscar-tbd-arms", "oscar-tbd-hat", "oscar-tbd-stance", "oscar-tbd-kick", "oscar-tbd-taunt", "oscar-tbd-bar", "ryo-face-canon", "ryo-suit", "ryo-fight", "ryo-wrong-too-neat", "ryo-wrong-rags", "ryo-wrong-karate-uniform", "ryo-wrong-calm-release",
              "estela-fighting", "estela-day-no-head", "estela-clothes-skirt", "estela-clothes-evening", "estela-clothes-breeches", "estela-clothes-coat-dress", "estela-wrong-mature", "estela-wrong-cartoon", "estela-wrong-photographic", "estela-wrong-too-young", "dalva-fighting", "dalva-views", "dalva-wrong-too-old", "dalva-wrong-brown-hair", "dalva-wrong-lettering", "bootleg-fighting", "bootleg-wrong-fire", "bootleg-wrong-long-coat", "bootleg-wrong-red-boots", "bootleg-wrong-hat", "bootleg-scene-alley", "bootleg-scene-door"]
 
 CODE = """const ops = []; const P = describe_page()?.page_id; if (!P) return ops;
