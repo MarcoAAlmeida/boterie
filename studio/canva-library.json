@@ -843,6 +843,9 @@
    "source": "stock preview from Marco, reference only, not in the repo",
    "sha256": "3675ad325a2d74de9de1ca9853f8a0dba4133bf3fc2ba8a820c7759124cdd15c",
    "canva": "MAHfQbO3xmg"
-  }
+  },
+  {"folder": "2 City and landmarks", "name": "landmark-matarazzo.jpg", "source": "refs/city/landmark-matarazzo.jpg", "sha256": "f4d7d329b1c7590ccdd4ee1373b4cd68d7416990e23d97507926e73ae0df2096", "canva": "MAHfQudLqcM"},
+  {"folder": "2 City and landmarks", "name": "landmark-theatro.jpg", "source": "refs/city/landmark-theatro.jpg", "sha256": "3c70dea7539662c933d536f1b9fe524c6a3893ca2aead8ca895706f3465e9bcd", "canva": "MAHfQvQamXQ"},
+  {"folder": "2 City and landmarks", "name": "landmark-viaduto-b.jpg", "source": "refs/city/landmark-viaduto-b.jpg", "sha256": "46b49c8faded066e5b49bbd28bac1b2fbed65a86976d0f1bfe00f035067a09c3", "canva": "MAHfQvXqWBU"}
  ]
 }
