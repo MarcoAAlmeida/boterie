@@ -56,6 +56,7 @@ The owner and the politicians are backstory characters without a full canon yet:
 
 ## How we work on the look (Marco, 2026-12-30)
 - Nothing about how places look is official yet, nor anything else: we are building it together. The goal is one harmonised visual identity, so current looks, such as the warehouse's, may change.
+- Places stay painted when Bootleg Dalva fights in them, so that she stands out more. (2026-12-31)
 
 ## The city and the period (Marco, 2026-12-30)
 - The city is invented and stays unnamed: players know it as "A Cidade" in Portuguese. We may copy features of real landmarks, but nothing so unique that it gives away a town (no Cristo Redentor).

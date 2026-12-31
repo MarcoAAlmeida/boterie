@@ -32,8 +32,11 @@ BOARDS = {
         ("Views (day dress) and early sheet", [[("estela-view-34-left", "Three-quarter"), ("estela-view-profile", "Profile"), ("estela-view-back", "Back"), ("estela-sheet", "Early sheet: hair is off, to be redone")]]),
         ("The newspaper", [[("estela-newsroom", "Newsroom, with Dalva"), ("estela-typewriter", "Typewriter"), ("estela-presses", "Presses")], [("estela-roof-door", "Roof door"), ("estela-roof-star", "Roof, the star"), ("estela-typewriter-smoking", "Writing the column")]]),
         ("Her secret", [[("estela-front-page", "Front page"), ("estela-toast", "Toast with the owner")], [("estela-window", "Window")]])]),
-    # "Pulp Fight: the bible": page 1 opens part 1, Characters: 2 to 10 Ryo, 11 to 14 Estela (by hand), 15 to 19 a copy of the "estela-vidal" board above, 20 to 23 Dalva, 24 to 28 Bootleg Dalva, 29 to 30 Óscar (placeholders); page 31 opens part 2, Places: 32 the city, 33 its landmarks, 34 the bar, 35 to 36 the newspaper, 37 the port warehouse, 38 places to come; page 39 opens part 3, Moods and period: 40 light and colour, 41 the two styles, 42 period (all by hand),
-    # without its early sheet (a TBD box instead). Ryo's old board. Pages 2 to 4 have rules and TBD boxes and were laid out by hand in Canva (rows None).
+    # "Pulp Fight: the bible", in three parts. Page 1 opens Moods and period: 2 light and colour, 3 the two styles, 4 period.
+    # Page 5 opens Places: 6 the city, 7 its landmarks, 8 the bar, 9 to 10 the newspaper, 11 the port warehouse, 12 places to come.
+    # Page 13 opens Characters: 14 to 22 Ryo, 23 to 26 Estela, 27 to 31 a copy of the "estela-vidal" board above without its early sheet
+    # (a TBD box instead), 32 to 35 Dalva, 36 to 40 Bootleg Dalva, 41 to 42 Óscar (placeholders). Laid out by hand in Canva, except
+    # 27 to 31 and the Ryo pages below that have rows (rows None = by hand).
     "bible": ("Ryo Nakamura", [
         ("Who he is", None), ("How he looks", None), ("Right and wrong", None),
         ("Portraits", [[("ryo-bust-calm", "Calm"), ("ryo-bust-win", "Win"), ("ryo-fight-portrait", "Fighting")]]),
