@@ -2,6 +2,15 @@
  "name": "pulp-fight/recorded-3",
  "note": "Recorded from the game at 1080p, with both fighters' positions saved 60 times a second. The camera is made in the edit.",
  "models": {
+  "wong-pt-1": {
+   "label": "Wong Kar-wai, in Portuguese, with the band"
+  },
+  "wong-1": {
+   "label": "In the manner of Wong Kar-wai, vertical, 40 s"
+  },
+  "tarkovsky-1": {
+   "label": "In the manner of Tarkovsky, wide, 50 s"
+  },
   "take-1c": {
    "label": "Take 1 with the ending: \"bad day at work...\", 43 s"
   },
@@ -10,6 +19,14 @@
   }
  },
  "concepts": {
+  "wong": {
+   "title": "The same match in the manner of Wong Kar-wai, vertical",
+   "text": "-"
+  },
+  "tarkovsky": {
+   "title": "The same match in the manner of Andrei Tarkovsky, wide",
+   "text": "-"
+  },
   "follow": {
    "title": "Bootleg Dalva against Ryo, vertical: the camera follows one fighter, the whole fight in the corner",
    "text": "-"
