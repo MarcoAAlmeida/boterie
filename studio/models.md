@@ -178,3 +178,17 @@ sound length. Studio run `kurosawa-c3-laptop`, `batches/kurosawa-c3-laptop.json`
 - Time: 2 h 45 min (7 min 45 s a step, 9 min for the frames), against about 4 min on RunPod.
 - Settings that matter: `--rng cpu` (the same noise as ComfyUI), `--vae-tiling`, `--max-ram 2.5`. With 5 GB and Firefox open, free memory ran out.
 - Close Firefox, keep it plugged in with the lid open. The script stops itself under 0.4 GB free, and nothing is saved before the end.
+
+## MiniMax H3 Image on the laptop, the same as on RunPod (2026-12-31)
+
+ComfyUI 0.45.0 in `~/pub/comfyui-0.45` (`start.cmd`, http://127.0.0.1:8199), torch 2.16.0+cu132 in `.venv-cu132`, RTX A1000 4 GB. **Needs NVIDIA driver 580 or newer** (597.30 installed): with
+573.44 the text reader ran out of memory and the model's int8 attention could not start. Files: minimax_h3_image_pruned_int8_convrot (20.98 GB), qwen3vl_32b_minimax_h3_nvfp4_awq (15.69 GB),
+minimax_h3_image_vae_fp16, all from Comfy-Org/MiniMax-H3-Image, SHA-256 checked, kept in `~/pub/sd-cpp/models`. `studio/scripts/local-replay.py` draws a rented picture again from the recipe stored in it.
+
+| Still, 1792x1024, 3 references, 6 steps | Rented files (B) | Q4_K_S and small text reader in stable-diffusion.cpp (A) |
+| --- | --- | --- |
+| k6, The Hadouken | 882 s, drawing 196 s; mean difference from the rented still 16.9 of 255 | 572 s, drawing 513 s; 50.9 |
+| k1, He shows her the move | 825 s, drawing 172 s; 3.2 | 518 s; 13.9 |
+
+Most of B's time is reading the words and pictures. Lowest free memory 1.0 GB. Batch: `studio/batches/stills-at-home.json`, page: stills-at-home.
+K/0.png was replaced after round 4: k6's second reference is round 0's k0_00003_.

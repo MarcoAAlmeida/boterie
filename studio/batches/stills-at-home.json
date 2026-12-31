@@ -1,0 +1,29 @@
+{
+ "name": "last-fare/stills-at-home",
+ "note": "Two stills of the Kurosawa film made again on the laptop. rented: RTX PRO 6000 on RunPod, ComfyUI 0.45.0. laptop: the same three files, workflow, words, references, seed, 6 steps, 1792x1024 and ComfyUI 0.45.0, torch 2.16.0+cu132, driver 597.30. compressed: Q4_K_S model and small text reader in stable-diffusion.cpp. k6's second reference was round 0's k0_00003_, not today's K/0.png.",
+ "models": {
+  "rented": {
+   "label": "1. RunPod, the original"
+  },
+  "laptop": {
+   "label": "2. Laptop, same files and program (version B)"
+  },
+  "compressed": {
+   "label": "3. Laptop, compressed model (version A)"
+  }
+ },
+ "concepts": {
+  "k6": {
+   "title": "The Hadouken",
+   "reference": "studio/outputs/last-fare/ryo-kurosawa-4/round4/k6/k6_00002_.png",
+   "seed": 3873147153,
+   "text": "Replace the man of <Picture 1> with the woman of <Picture 3>. Keep the camera, the exact pose, both arms, both hands and the ball of light of <Picture 1>. The hands are the most important thing in the picture, the classic Hadouken: both arms stretched forward, the two wrists touching each other, both palms open towards the target; the upper hand has its fingers pointing UP, the lower hand is turned over and has its fingers pointing DOWN, so that the two hands open like a flower. The ball blazes in front of the palms. She shouts. The woman is the woman of <Picture 3>, the same face: black 1950s waves, peaked cap with a black visor, fitted jacket with brass buttons, white collar, long dark trousers, black gloves. Her cap is on, black gloves on both hands. The place is the warehouse of <Picture 2>, seen from another side: only its long dark brick side wall with crates, iron pillars, roof beams and one hanging tin lamp, no gate. Far behind her at the left, small, the man of <Picture 2> shields his eyes with one arm. A black and white film still, painted like a 1950s pulp magazine cover in black, white and grey gouache: visible brushwork, deep blacks, hard lamplight, long shadows, rain falling in the dark behind the open gate and windows. Not a photograph, no comic-book lines. No letters, no signature, no frame. Everything is black, white and grey except one thing: the ball of light and its glow are a brilliant electric blue, the only colour in the picture."
+  },
+  "k1": {
+   "title": "He shows her the move",
+   "reference": "studio/outputs/last-fare/ryo-kurosawa-4/round4/k1/k1_00001_.png",
+   "seed": 3173564710,
+   "text": "Keep <Picture 1> exactly: the same camera, the woman's dark shoulder at the left, the man, his face, stance, the wall, the lamps. Only his hands change, to the pose of the hands of <Picture 2>, seen from the front. The hands are the most important thing in the picture, the classic Hadouken: both arms stretched forward, the two wrists touching each other, both palms open towards the target; the upper hand has its fingers pointing UP, the lower hand is turned over and has its fingers pointing DOWN, so that the two hands open like a flower. No light. A black and white film still, painted like a 1950s pulp magazine cover in black, white and grey gouache: visible brushwork, deep blacks, hard lamplight, long shadows, rain falling in the dark behind the open gate and windows. Not a photograph, no comic-book lines. No letters, no signature, no frame. No colour at all, only black, white and grey."
+  }
+ }
+}
