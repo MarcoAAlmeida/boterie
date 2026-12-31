@@ -1,0 +1,106 @@
+{
+ "name": "last-fare/ryo-backstory-1",
+ "note": "Ryo's backstory, first round, drawn on the laptop: MiniMax H3 Image as on RunPod, ComfyUI 0.45.0. Everything is a first try; Tetsuo, the boss, the mother and the customs man are not cast.",
+ "workflow": "studio/workflows/minimax-h3-image-edit-3img.api.json",
+ "steps": 6,
+ "sampler": "euler",
+ "scheduler": "simple",
+ "width": 1792,
+ "height": 1024,
+ "batches_per_cell": 2,
+ "seed_base": 20261231,
+ "front": true,
+ "models": {
+  "home1": {
+   "ckpt": "-",
+   "cfg": 1.0,
+   "label": "first round"
+  }
+ },
+ "concepts": {
+  "s01": {
+   "title": "1. She protects him",
+   "reference": "studio/characters/estela/picks-3/typewriter.png",
+   "text": "Inside a Japanese wooden house in the 1910s at night. A small Japanese boy of eight in a plain dark kimono kneels on the tatami at a low table and reads a book by the light of one paper lantern. His mother, in a dark kimono, stands between him and the sliding paper door with her back to us, her face not seen, one arm held out a little to the side to shield him. On the lit paper door behind her fall the big dark shadows of three grown young men. Painted like <Picture 1>: a 1950s pulp magazine cover in gouache, soft visible brushwork, hard light, deep petrol-blue shadows, shapes made of paint and light, no black outlines, no comic-book lines, not a photograph. Use <Picture 1> only for the paint: the woman of <Picture 1> is not in the picture. One strong warm light against petrol-blue darkness, long shadows, a few accents of red and orange, details lost in the dark. No signature, no frame, no captions. Any writing on paper is only faint unreadable strokes."
+  },
+  "s02": {
+   "title": "2. He learns both, alone",
+   "reference": "studio/characters/estela/picks-3/typewriter.png",
+   "text": "Dawn in the empty wooden yard of a Japanese school in the 1920s. A lean Japanese student of twenty, clean-shaven, short black hair, in a white karate uniform with a plain belt, barefoot, practises a straight punch in a low stance, all alone, seen from the side. In front, on a wooden step, lie his folded dark student jacket, his cap and a thick open foreign dictionary. Low orange sun, long shadows, mist, a few pine trees. Painted like <Picture 1>: a 1950s pulp magazine cover in gouache, soft visible brushwork, hard light, deep petrol-blue shadows, shapes made of paint and light, no black outlines, no comic-book lines, not a photograph. Use <Picture 1> only for the paint: the woman of <Picture 1> is not in the picture. One strong warm light against petrol-blue darkness, long shadows, a few accents of red and orange, details lost in the dark. No signature, no frame, no captions. Any writing on paper is only faint unreadable strokes."
+  },
+  "s03": {
+   "title": "3. He opens a book",
+   "reference": "studio/characters/estela/picks-3/typewriter.png",
+   "reference2": "studio/characters/ryo/picks-4/suit-sheet.png",
+   "reference3": "studio/characters/ryo/art/intro-list.png",
+   "text": "The man is the man of <Picture 2>, the same face, but ten years younger, about forty: Japanese, lean and slight, small black moustache, black hair combed flat, no grey, in a charcoal three-piece suit, white shirt and dark red tie. Late at night in a Japanese shipping office in the 1930s he stands bent over a big open ledger under one desk lamp and has just understood something terrible: his eyes are wide, one hand flat on the page, the other holding the page he was turning. On the page is one round red seal stamp. Shelves of files in the dark behind him, rain on the window. Use <Picture 3> only for its lamplight and mood; nobody from <Picture 3> is in the picture. Painted like <Picture 1>: a 1950s pulp magazine cover in gouache, soft visible brushwork, hard light, deep petrol-blue shadows, shapes made of paint and light, no black outlines, no comic-book lines, not a photograph. Use <Picture 1> only for the paint: the woman of <Picture 1> is not in the picture. One strong warm light against petrol-blue darkness, long shadows, a few accents of red and orange, details lost in the dark. No signature, no frame, no captions. Any writing on paper is only faint unreadable strokes."
+  },
+  "s04": {
+   "title": "4. He doesn't bow",
+   "reference": "studio/characters/estela/picks-3/typewriter.png",
+   "reference2": "studio/characters/ryo/picks-4/suit-sheet.png",
+   "text": "A large dark Japanese hall with tatami floor and painted folding screens in the 1930s. The man is the man of <Picture 2>, the same face, but ten years younger, about forty: Japanese, lean and slight, small black moustache, black hair combed flat, no grey, in a charcoal three-piece suit, white shirt and dark red tie. He stands upright in the middle, small in the big room, seen from the side, his fists closed at his sides, his chin up: he refuses to bow. At the right, on a raised platform, an old heavy man in a dark kimono sits cross-legged, completely in shadow, his face not seen, only his hand on a folding fan is lit. Along both walls kneel men in dark suits with their heads bowed. Painted like <Picture 1>: a 1950s pulp magazine cover in gouache, soft visible brushwork, hard light, deep petrol-blue shadows, shapes made of paint and light, no black outlines, no comic-book lines, not a photograph. Use <Picture 1> only for the paint: the woman of <Picture 1> is not in the picture. One strong warm light against petrol-blue darkness, long shadows, a few accents of red and orange, details lost in the dark. No signature, no frame, no captions. Any writing on paper is only faint unreadable strokes."
+  },
+  "s05": {
+   "title": "5. He tells nobody",
+   "reference": "studio/characters/estela/picks-3/typewriter.png",
+   "reference2": "studio/characters/ryo/picks-4/suit-sheet.png",
+   "reference3": "studio/characters/ryo/art/ending-dock.png",
+   "text": "Night at a Japanese port in the 1930s, wet dock, fog. A long line of poor Japanese emigrants with bundles and wicker suitcases, men in caps and worn jackets, walks up the gangway of an old steamship under one lamp. In front, apart from the line and half hidden behind stacked crates, the man of <Picture 2>, the same face, but ten years younger, about forty: Japanese, lean and slight, small black moustache, black hair combed flat, no grey, in a dark overcoat over his charcoal suit, a hat pulled low, one small suitcase in his hand, looks back over his shoulder. Use <Picture 3> only for its wet night dock; nobody from <Picture 3> is in the picture. Painted like <Picture 1>: a 1950s pulp magazine cover in gouache, soft visible brushwork, hard light, deep petrol-blue shadows, shapes made of paint and light, no black outlines, no comic-book lines, not a photograph. Use <Picture 1> only for the paint: the woman of <Picture 1> is not in the picture. One strong warm light against petrol-blue darkness, long shadows, a few accents of red and orange, details lost in the dark. No signature, no frame, no captions. Any writing on paper is only faint unreadable strokes."
+  },
+  "s06": {
+   "title": "6. An order is read",
+   "reference": "studio/characters/estela/picks-3/typewriter.png",
+   "reference2": "studio/characters/ryo/art/intro-list.png",
+   "text": "A close view over the shoulder of a man in a black coat and black hat, seen from behind, his face not seen. His hand in a black leather glove holds a telegram under a small lamp. On the table an ashtray with a smoking cigarette and a folded knife. Through the open window, a tropical port city at night in the 1930s: palm trees, harbour cranes, the lights of ships. Use <Picture 2> only for its lamplight; nobody from <Picture 2> is in the picture. Painted like <Picture 1>: a 1950s pulp magazine cover in gouache, soft visible brushwork, hard light, deep petrol-blue shadows, shapes made of paint and light, no black outlines, no comic-book lines, not a photograph. Use <Picture 1> only for the paint: the woman of <Picture 1> is not in the picture. One strong warm light against petrol-blue darkness, long shadows, a few accents of red and orange, details lost in the dark. No signature, no frame, no captions. Any writing on paper is only faint unreadable strokes."
+  },
+  "s07": {
+   "title": "7. He comes a night early",
+   "reference": "studio/characters/estela/picks-3/typewriter.png",
+   "reference2": "studio/characters/ryo/art/ending-dock.png",
+   "text": "Open sea at night outside a port. A huge old steamship lies at anchor, its black hull filling the right half of the picture like a wall, a few small round windows lit, a rope ladder hanging down its side. Far below, a small rowing boat comes near. A tall lean man in a long black coat and a flat-brimmed black hat stands in it, only a dark silhouette with no visible face; another man rows. Moonlight breaks on the water. Use <Picture 2> only for its night, fog and wet light; nobody from <Picture 2> is in the picture. Painted like <Picture 1>: a 1950s pulp magazine cover in gouache, soft visible brushwork, hard light, deep petrol-blue shadows, shapes made of paint and light, no black outlines, no comic-book lines, not a photograph. Use <Picture 1> only for the paint: the woman of <Picture 1> is not in the picture. One strong warm light against petrol-blue darkness, long shadows, a few accents of red and orange, details lost in the dark. No signature, no frame, no captions. Any writing on paper is only faint unreadable strokes."
+  },
+  "s08": {
+   "title": "8. A bolt slides",
+   "reference": "studio/characters/estela/picks-3/typewriter.png",
+   "text": "Seen from the bottom of a ship's dark hold, straight up a steep iron ladder to a square hatch. The heavy hatch cover is closing: only a narrow strip of cold light is left. In the strip, the black silhouette of a man in a flat-brimmed hat pushes it shut. The last light falls down the ladder on the upturned faces of a few Japanese emigrant men in caps and worn jackets, alarmed. Everything else is black. Painted like <Picture 1>: a 1950s pulp magazine cover in gouache, soft visible brushwork, hard light, deep petrol-blue shadows, shapes made of paint and light, no black outlines, no comic-book lines, not a photograph. Use <Picture 1> only for the paint: the woman of <Picture 1> is not in the picture. One strong warm light against petrol-blue darkness, long shadows, a few accents of red and orange, details lost in the dark. No signature, no frame, no captions. Any writing on paper is only faint unreadable strokes."
+  },
+  "s09": {
+   "title": "9. They knock",
+   "reference": "studio/characters/estela/picks-3/typewriter.png",
+   "text": "Inside the closed dark hold of an old ship. Thick grey smoke hangs in the air. One swinging oil lamp gives an orange light. A crowd of Japanese emigrant men in worn jackets, seen from behind, stand close together at an iron ladder and reach their hands up to a closed wooden hatch above them. One holds a cloth to his mouth. No flames, no blood, nobody lies on the floor. Tense and quiet. Painted like <Picture 1>: a 1950s pulp magazine cover in gouache, soft visible brushwork, hard light, deep petrol-blue shadows, shapes made of paint and light, no black outlines, no comic-book lines, not a photograph. Use <Picture 1> only for the paint: the woman of <Picture 1> is not in the picture. One strong warm light against petrol-blue darkness, long shadows, a few accents of red and orange, details lost in the dark. No signature, no frame, no captions. Any writing on paper is only faint unreadable strokes."
+  },
+  "s10": {
+   "title": "10. He keeps swimming",
+   "reference": "studio/characters/estela/picks-3/typewriter.png",
+   "reference2": "studio/characters/ryo/picks-4/suit-sheet.png",
+   "reference3": "studio/characters/ryo/art/ending-dock.png",
+   "text": "Night, black open water. In front, close, the man of <Picture 2>, the same face, but ten years younger, about forty: Japanese, lean and slight, small black moustache, black hair combed flat, no grey, exhausted, his wet hair over his forehead, in a soaked white shirt, swims and holds on to a floating wooden plank, his face just above the waves, lit by moonlight. Far behind him the dark steamship with a few small lights and a thin trail of smoke moves away. At the edge of the sky the faint lights of a coast. Use <Picture 3> only for its night and wet light; nobody from <Picture 3> is in the picture. Painted like <Picture 1>: a 1950s pulp magazine cover in gouache, soft visible brushwork, hard light, deep petrol-blue shadows, shapes made of paint and light, no black outlines, no comic-book lines, not a photograph. Use <Picture 1> only for the paint: the woman of <Picture 1> is not in the picture. One strong warm light against petrol-blue darkness, long shadows, a few accents of red and orange, details lost in the dark. No signature, no frame, no captions. Any writing on paper is only faint unreadable strokes."
+  },
+  "s11": {
+   "title": "11. They agree to forget",
+   "reference": "studio/characters/estela/picks-3/typewriter.png",
+   "reference2": "studio/characters/ryo/art/ending-dock.png",
+   "text": "A dock in thick fog before dawn in the 1930s. In the middle, under one lamp, two men shake hands: a stout Brazilian official in a pale suit with a briefcase, who looks away, and a tall man in a long black coat and hat, seen from behind. Behind them the dark side of an old steamship with its gangway down, and a covered truck with two waiting men in dark coats. Nobody else. Use <Picture 2> only for its fog, wet ground and men in dark coats; nobody from <Picture 2> is in the picture. Painted like <Picture 1>: a 1950s pulp magazine cover in gouache, soft visible brushwork, hard light, deep petrol-blue shadows, shapes made of paint and light, no black outlines, no comic-book lines, not a photograph. Use <Picture 1> only for the paint: the woman of <Picture 1> is not in the picture. One strong warm light against petrol-blue darkness, long shadows, a few accents of red and orange, details lost in the dark. No signature, no frame, no captions. Any writing on paper is only faint unreadable strokes."
+  },
+  "s12": {
+   "title": "12. He doesn't burn it",
+   "reference": "studio/characters/estela/picks-3/typewriter.png",
+   "reference2": "studio/characters/ryo/art/intro-list.png",
+   "text": "A small customs office in a Brazilian port at night in the 1930s. A thin Brazilian clerk of about forty with round glasses, dark curly hair and a khaki customs uniform stands beside an iron stove with its door open and a fire inside. He looks nervously towards the door while he slips a folded sheet of paper inside his jacket. Other papers burn in the stove. Its orange light is the only light. Rubber stamps, a uniform cap and a ship's model on the desk. Use <Picture 2> only for its light and shadow; nobody from <Picture 2> is in the picture. Painted like <Picture 1>: a 1950s pulp magazine cover in gouache, soft visible brushwork, hard light, deep petrol-blue shadows, shapes made of paint and light, no black outlines, no comic-book lines, not a photograph. Use <Picture 1> only for the paint: the woman of <Picture 1> is not in the picture. One strong warm light against petrol-blue darkness, long shadows, a few accents of red and orange, details lost in the dark. No signature, no frame, no captions. Any writing on paper is only faint unreadable strokes."
+  },
+  "s13": {
+   "title": "13. He takes a name",
+   "reference": "studio/characters/estela/picks-3/typewriter.png",
+   "reference2": "studio/characters/ryo/picks-4/suit-sheet.png",
+   "reference3": "studio/characters/ryo/art/intro-list.png",
+   "text": "A poor rented room in a Brazilian port at night in the 1930s: a narrow bed, a bare wall, a window with harbour lights. At a small table under one hanging bulb sits the man of <Picture 2>, the same face, but ten years younger, about forty: Japanese, lean and slight, small black moustache, black hair combed flat, no grey, unshaven and tired, in a worn collarless shirt with rolled sleeves. He holds an old identity booklet that belonged to another man and looks at it with guilt. A small mirror and a comb lie beside it. Use <Picture 3> only for its lamplight and mood; nobody from <Picture 3> is in the picture. Painted like <Picture 1>: a 1950s pulp magazine cover in gouache, soft visible brushwork, hard light, deep petrol-blue shadows, shapes made of paint and light, no black outlines, no comic-book lines, not a photograph. Use <Picture 1> only for the paint: the woman of <Picture 1> is not in the picture. One strong warm light against petrol-blue darkness, long shadows, a few accents of red and orange, details lost in the dark. No signature, no frame, no captions. Any writing on paper is only faint unreadable strokes."
+  },
+  "s15": {
+   "title": "15. He posts a letter",
+   "reference": "studio/characters/estela/picks-3/typewriter.png",
+   "reference2": "studio/characters/ryo/art/ending-dock.png",
+   "text": "A wet empty street in an old Brazilian port city at night in the 1950s, arcades and street lamps, reflections on the stones. A thin old Brazilian man of about seventy-five with round glasses, white curly hair and a grey raincoat stands at a red iron postbox. His hand holds a white envelope half inside the slot; he hesitates and looks over his shoulder. Nobody else in the street. Use <Picture 2> only for its wet night and reflections; nobody from <Picture 2> is in the picture. Painted like <Picture 1>: a 1950s pulp magazine cover in gouache, soft visible brushwork, hard light, deep petrol-blue shadows, shapes made of paint and light, no black outlines, no comic-book lines, not a photograph. Use <Picture 1> only for the paint: the woman of <Picture 1> is not in the picture. One strong warm light against petrol-blue darkness, long shadows, a few accents of red and orange, details lost in the dark. No signature, no frame, no captions. Any writing on paper is only faint unreadable strokes."
+  }
+ }
+}
