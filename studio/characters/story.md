@@ -8,13 +8,13 @@ Shared by Dalva (`nina/canon.md`), Estela (`estela/canon.md`) and Ryo (`ryo/cano
 3. Years later Dalva got an anonymous tip, investigated, and found out the truth.
 4. The newspaper's owner could not let her meddle in old business. He used Estela to get rid of her.
 5. Officially it never happened: a mass murder that nobody admits.
-6. Ryo survived it. He was counted among the dead.
+6. Ryo survived it. (Changed 2026-12-31: he was not on the roster, so he was never counted. See "Ryo's backstory".)
 7. He is no saint and not entirely innocent: he was a kind of agent, who brought poor people here. He was scammed too and almost died too, and he feels guilt.
 8. The Seven are all bad men. Each has to be defeated for the story to move on. They haven't been introduced yet.
-9. The anonymous tip came from another Ryo: Ryo Master (from Master Ryu). It was not our Ryo.
+9. The anonymous tip was not from our Ryo. (Changed 2026-12-31: it came from X, an old customs man, not from Ryo Master. See "Ryo's backstory".)
 10. Evil Ryo (from Evil Ryu) is one of the Seven.
 11. So there is a lot of drama, and there are scores to settle.
-12. Evil Ryo is Ryo's brother.
+12. Evil Ryo is Ryo's brother. (2026-12-31: his name is Tetsuo, and he is the older one.)
 13. King gets a replacement, made the way Ryo replaced Ryu: a new persona and look that fit the story, with King's moves. The replacement takes over the bar and is Dalva's teacher.
 14. Dalva takes Estela for a friend at first; then Estela betrays her.
 15. Bootleg Dalva is Dalva herself, later in the story: she decides she needs to look cooler than a taxi driver. When and why is still open.
@@ -33,6 +33,59 @@ Shared by Dalva (`nina/canon.md`), Estela (`estela/canon.md`) and Ryo (`ryo/cano
 
 The owner and the politicians are backstory characters without a full canon yet: no names, no faces.
 
+## Ryo's backstory (Marco, 2026-12-31)
+The theme: **small actions with big consequences.** Nobody planned the deaths of the forty.
+
+### Japan
+1. He is the youngest son of a criminal syndicate family. "Ryo Nakamura" is not his real name.
+2. He learned karate and some street sense, but he was the learned one, interested in foreign languages: an outsider among his violent brothers.
+3. He refused to join the family business. His mother shielded him, and let him study and become a lawyer.
+4. He worked to help immigrants to the New World. He learned scraps of Portuguese in Japan.
+5. One day he found out about the racketeering between his family and the immigration authorities of foreign countries.
+6. He faced the family. His mother had died by then, and he disrespected the boss. He had to flee.
+
+### The ship
+7. He joined one of the ships heading to Brazil. He was not on the passenger roster.
+8. After the ship had left, the family found out and sent a telegram to an assassin who already lived in Brazil: Tetsuo, Ryo's older brother. His orders: find Ryo and kill him before the ship lands.
+9. Tetsuo reaches the ship before it lands, in a small boat at night or something like it.
+10. The brothers once had a bond, but Ryo was an outsider and had disrespected the boss. Honour is honour.
+11. Tetsuo makes a mistake: he is almost caught, or misjudges something, and locks the immigrants below deck, with his brother among them.
+12. There is chaos. He decides that his own freedom matters more, means to finish the job later, and flees.
+13. All the immigrants die. Ryo finds a way out. How stays vague: it is told from his own confused memory.
+
+### The silence
+14. It is a mess for the authorities: who allowed immigrants on an unsuitable ship, who pays the insurance, would the embassies get involved while relations are strained?
+15. It is embarrassing for the gang too. It offers to dispose of the bodies and pretend that nothing happened. The local authorities agree.
+16. Nobody counted the bodies.
+17. X, a Brazilian at the customs, was ordered to destroy the roster. He hid it instead. No other Brazilian authority saw it.
+18. Tetsuo is called back to Japan to avoid trouble. He never learns that Ryo survived, nor his new name.
+
+### The new name
+19. Ryo survives on his scraps of Portuguese, and is very smart about staying out of the mob's sight.
+20. He takes the identity of someone else: Ryo Nakamura, one of the forty, whose name was on the roster. That is the man we meet at the start of the story.
+
+### The letter
+21. Years later X, by now elderly, comes across the name Ryo Nakamura and recognises it from the roster. He is unable or unwilling to investigate.
+22. Dalva is gaining a reputation as an investigative reporter. X sends her the anonymous letter, to stir the pot and find out more. Everything else follows from it.
+
+### Casting
+- Tetsuo: older than Ryo, a tough old bastard of the Lee Van Cleef type (the type, not the actor's face). To be cast later, with a face and drawings of his own.
+- X: an elderly Brazilian from the customs. No name and no face yet. He is not Estela.
+- Ryo on the ship is younger than in the game, about 40.
+
+### Still open
+- Was there a fire? Marco thinks it may be too much. Claude's suggestion: smoke and a locked hatch, no flames, so the ship is undamaged and easy to hide.
+- Tetsuo is one of the seven, but he went back to Japan. When and why does he return?
+- Ryo Master no longer sent the tip. Does he still have a part?
+- Does Ryo know who closed the hatch?
+- "Ryo has the list of the forty": is it still a paper, or the names he remembers, now that X has the roster?
+- His line in issue 2, "Éramos quarenta naquele porão": forty on the roster, and he was not on it.
+
+### Ideas, not decided (Claude)
+- X comes across the name on papers that Ryo signs for newcomers: his good work is what exposes him.
+- Ryo writes down the names he remembers; X has the roster. When the two lists meet, the truth is complete.
+- Dalva's report is what brings Tetsuo back.
+
 ## Decided earlier, and still true
 - The paper called Dalva's report a lie and fired her (2026-12-26). The column "Estrela Vésper" did it; Estela writes it in secret, and only the owner knows.
 - Dalva doesn't know it was Estela. Estela has a reason of her own too: envy.
@@ -42,16 +95,13 @@ The owner and the politicians are backstory characters without a full canon yet:
 - Ryo says, at the end of issue 2: "Éramos quarenta naquele porão. [...] Escreve o que eu vou te contar." It fits: he is the one who was counted dead.
 
 ## To settle
-- Who is Ryo Master to the two brothers, Ryo and Evil Ryo? Do the three know of each other?
+- Who is Ryo Master to the two brothers, Ryo and Tetsuo? Do the three know of each other?
 - Óscar: surname, final look, how he met Dalva, what he fled in Europe, the bar's name.
-- How did Ryo Master know about the ship? (On 2026-12-28 both variations were to be members of the gang; now only Evil Ryo is certain.)
 - Who do the seven work for? Who are they, one by one?
-- Did Ryo know what the ship was, or did he only suspect it?
 - The game's texts say forty "people" (README, issue 2); Marco now says forty men, dead.
 
 ## Ideas, not decided (Claude)
 - The emigration poster on his office wall was his own tool as an agent. He keeps it up as a punishment.
-- Thirty-nine bodies and forty names: only Ryo knows the sum is wrong.
 - "Alva" and "Vésper" are the same star, Venus at dawn and at dusk.
 
 ## How we work on the look (Marco, 2026-12-30)
