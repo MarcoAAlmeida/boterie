@@ -140,7 +140,7 @@ def here(run, file, hash):
 
 
 def bible():
-    """The pictures sent to Canva; those on the bible's pages have a "studio" address."""
+    """The pictures sent to Canva; "studio" is the address in the session "bible"; "from" is the original's, for a copy from another session."""
     return json.loads((ROOT / "studio/canva-library.json").read_text("utf-8"))["pictures"]
 
 
@@ -160,7 +160,7 @@ def find(link):
 
 
 def wishes():
-    there = {p["studio"] for p in bible() if "studio" in p}
+    there = {p[k] for p in bible() for k in ("studio", "from") if k in p}
     known = 0
     for w in every("/wishes"):
         if w.get("bible") and f"{w['run']}?show={w['file'].removeprefix('tries/')}" in there:

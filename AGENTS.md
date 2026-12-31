@@ -400,7 +400,7 @@ pictures, clips, films, voices, sounds and songs. Older work without one stays a
   `studio-run.py wishes` lists the marked ones that aren't in the bible yet. Don't put anything in Canva because of it; wait for me to say what I want.
 - **A number from me** ("41") is a picture of the bible. Every caption there starts with its picture's number, the same on every page:
   `studio-run.py find 41` gives the file and its link in the studio. The numbers are in `studio/canva-library.json` and never change. A new picture gets the next one, in its caption too,
-  and its `studio` address there. Every picture of the bible is in the studio (118, a stock photo, is not); those from no other session are in the session `bible`.
+  and its `studio` address there. Every picture of the bible is in the studio (118, a stock photo, is not); all 120 are in the session `bible`. For a copy from another session, `from` is the original's address.
 - **The YouTube and TikTok icons** on a film are my wish list. They upload nothing and are not a yes to upload. `studio-run.py wishes` lists them. When I ask, compare the list
   with what is on the channel (the `youtube` MCP; TikTok has no connection yet, so ask me) and tell me what is missing. Uploading follows "YouTube" in section 6.
 
