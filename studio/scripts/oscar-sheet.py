@@ -7,11 +7,11 @@ ROOT = Path(__file__).resolve().parents[2]
 FACE = "studio/characters/oscar/picks-1/face.png"
 ROW1 = "studio/characters/oscar/picks-1/sheet-row-1.png"  # accepted by Marco, who would love wider trousers
 ROW2 = "studio/characters/oscar/picks-1/sheet-row-2.png"  # accepted by Marco: "tie is too long, make a detail about it being short"
-TIE = "The tie is very short and wide, a stubby, playful tie, exactly as short as in <Picture 1>: its point ends in the middle of the chest, above the first button of the waistcoat, and below it there is only white shirt. "
+TIE = "The tie is very short and wide, a stubby, playful tie, exactly as short as in <Picture 1>: its point ends in the middle of the chest, above the first button of the waistcoat, and below it there is only white shirt, painted with soft folds. It is bottle-green with small white dots, always. It lies flat and still on the chest, in a fight too. "
 # Savate: the feet must be right before any fighting drawing copies them (Marco, 2027-01-01: Dalva's and Bootleg's kicks didn't follow the feet of King's). The shoe's colours say which way the foot points.
 POSE = "studio/outputs/references/oscar/kick-foot-sideways.png"  # Marco's photo of a side kick, mirrored, face blurred; not in the repo. For the pose only.
 SHOE = "The two-tone shoe makes the direction of the foot easy to read: dark green toe cap, white middle with laces, dark green heel, and a plain light tan leather sole. "
-FIGHTER = "the person of <Picture 1>, with the same face, very short black pixie crop and paint, dressed as in the fighting figure of <Picture 1>: no jacket, no hat, white shirt with the sleeves rolled up, bottle-green waistcoat, a very short dotted bottle-green tie, loose wide pale blue trousers with turn-ups, two-tone shoes"
+FIGHTER = "the person of <Picture 1>, with the same face, very short black pixie crop and paint, dressed as in the fighting figure of <Picture 1>: no jacket, no hat, white shirt with the sleeves rolled up, bottle-green waistcoat, a very short bottle-green tie with white dots, lying flat on the chest, loose wide pale blue trousers with turn-ups, two-tone shoes"
 SHORT1, SHORT2 = "studio/characters/oscar/refs/sheet-row-1-short-tie.png", "studio/characters/oscar/refs/sheet-row-2-short-tie.png"  # from oscar-refs.py: the tie is shortened in the reference itself
 WHO = ("the same woman with the same face as in <Picture 1>: olive skin, a big proud aquiline nose, thick straight black eyebrows, dark eyes, a very short straight black pixie crop, a slender smooth neck, no make-up")
 SUIT = ("a pale blue panama suit, light summer cloth, elegant 1930s cut: a loose unlined two-button jacket with soft shoulders and wide lapels, worn open, and a white pocket square; very wide high-waisted pale blue trousers with pleats and turn-ups; a bottle-green waistcoat; a white shirt with a long pointed collar; a short, wide bottle-green tie with white dots; "
@@ -30,6 +30,7 @@ ROWS = {
     "row2": ("Row 2: amused, charming, cold anger, ready to fight", (ROW1, FACE), ""),
     "row3": ("Row 3: details", (ROW1,), ""),
     "row2s": ("Row 2 again: the short tie", (SHORT2,), ""),
+    "row2d": ("Row 2 again: short dotted tie, flat on the chest in the fight too", (SHORT2,), ""),   # "flies to one side" gave a scarf
     "row3p": ("Row 3: details on him, in poses", (SHORT1, SHORT2), ""),   # Marco on row3: "need to be details embedded into poses, otherwise you're just forcing the AI to guess"
     "row1s": ("Row 1 again: the short tie, wide trousers", (SHORT1,), ""),
     "kicka": ("Kick A, side kick (chassé latéral): the foot parallel to the ground", (SHORT2, POSE), ""),
@@ -44,6 +45,8 @@ TEXT = {
         "The kicking foot is upright, at a right angle to the leg: the toes point straight up to the sky, the heel is at the bottom and pushes forward, and the tan sole is vertical and faces the opponent on the right. The standing leg is a little bent, its foot flat on the ground and pointing to the right, towards the opponent. "
         "On the right: a big close-up of the same kicking foot and ankle with the turn-up of the trousers, in profile, in the same position, the green toe cap at the top and the green heel at the bottom. " + SHOE + LIKE,
     "row2s": "The same character sheet as <Picture 1>, with the same four figures, the same faces, expressions, poses, colours, clothes and paint. Repaint cleanly the white shirt under the tie, with soft folds, and the opening of the bottle-green waistcoat below it. " + TIE + "In the fighting figure the short tie flies to one side, in one single short piece with a pointed end. " + LIKE,
+    "row2d": "The same character sheet as <Picture 1>, with the same four figures, the same faces, expressions, poses, colours, clothes and paint. In the three close-ups she wears the pale blue jacket, and the top of the bottle-green waistcoat shows under the tie. " + TIE +
+        "In the fighting figure, on the right, the tie is small and hangs straight down on the white shirt, inside the opening of the waistcoat; nothing flies, no scarf, no ribbon. Her pale blue trousers are a little wider than in <Picture 1>, loose, with turn-ups. " + LIKE,
     "row3p": "Details of the clothes of the person of <Picture 1> and <Picture 2>, worn on the body, in four large close-ups side by side in one row, each in a pose. "
         "First: the chest and the arms, without the jacket, from the chin to the waist: two hands buttoning the bottle-green waistcoat over the white shirt with rolled-up sleeves, and the short dotted tie. "
         "Second: the head and one hand, in profile to the right: the fingers tip the brim of the cream panama hat with the bottle-green band, the big proud aquiline nose under the brim. "

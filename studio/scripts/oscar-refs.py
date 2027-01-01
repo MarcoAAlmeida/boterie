@@ -2,7 +2,7 @@
 Rough on purpose: these are references only, the model paints everything again. Writes studio/characters/oscar/refs/sheet-row-<n>-short-tie.png."""
 import sys
 from pathlib import Path
-from PIL import Image, ImageFilter
+from PIL import Image, ImageDraw, ImageFilter
 sys.path.insert(0, str(Path(__file__).parent))
 import made
 HIM = Path(__file__).resolve().parents[1] / "characters/oscar"; (HIM / "refs").mkdir(exist_ok=True)
@@ -29,7 +29,13 @@ def erase(im, box, colour):
 
 two = Image.open(HIM / "picks-1/sheet-row-2.png").convert("RGB")
 for box in ((235, 655, 430, 1010), (700, 645, 885, 990), (1140, 645, 1318, 985)): shorten(two, box, 800, 868)
-erase(two, (1606, 180, 1700, 236), GREY); erase(two, (1612, 236, 1660, 270), SHIRT)
+# the fighter: the flying tie goes (it came back as a scarf), and the short one of the third close-up lies on his chest instead
+knot = green(two, (1140, 645, 1318, 880)).getbbox(); tie, hole = two.crop(knot), green(two, (1140, 645, 1318, 880)).crop(knot)
+at = lambda *points: [(1470 + x / 6, 160 + y / 6) for x, y in points]                  # measured on an enlargement
+erase(two, (1586, 180, 1700, 236), GREY); d = ImageDraw.Draw(two)
+d.polygon(at((770, 370), (1075, 540), (1075, 625), (900, 625), (830, 420)), fill=GREY); d.polygon(at((680, 290), (770, 340), (835, 420), (905, 625), (790, 600)), fill=SHIRT)
+d.polygon(at((520, 200), (680, 290), (795, 600), (820, 680), (590, 600), (500, 320)), fill=(0, 84, 24)); d.polygon(at((350, 290), (410, 200), (530, 300), (595, 560), (545, 775), (290, 390)), fill=SHIRT)
+size = (round(tie.width * .28), round(tie.height * .28)); two.paste(tie.resize(size, Image.Resampling.LANCZOS), (1528, 193), hole.resize(size, Image.Resampling.LANCZOS))
 one = Image.open(HIM / "picks-1/sheet-row-1.png").convert("RGB"); shorten(one, (325, 690, 540, 1024), 850, 915)
 room = Image.new("RGB", one.size, GREY); small = one.resize((round(one.width * .94), round(one.height * .94)), Image.Resampling.LANCZOS); room.paste(small, (0, 14))
 for n, im in ((1, room), (2, two)):
