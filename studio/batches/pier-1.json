@@ -1,0 +1,45 @@
+{
+ "name": "pulp-fight/pier-1",
+ "tags": [
+  "pulp-fight",
+  "characters",
+  "fighting"
+ ],
+ "characters": [
+  "oscar",
+  "dalva"
+ ],
+ "note": "Picture 80 of the bible, Dusk on the water, painted again: Óscar in King's place, more detail, pulp paint. The reference is the old picture.",
+ "workflow": "studio/workflows/minimax-h3-image-edit-3img.api.json",
+ "steps": 6,
+ "sampler": "euler",
+ "scheduler": "simple",
+ "width": 1792,
+ "height": 1024,
+ "batches_per_cell": 2,
+ "seed_base": 20272701,
+ "front": true,
+ "models": {
+  "home1": {
+   "ckpt": "-",
+   "cfg": 1.0,
+   "label": "on the laptop"
+  }
+ },
+ "concepts": {
+  "face": {
+   "title": "Dusk on the water, with Óscar's portrait as the guide",
+   "reference": "studio/characters/oscar/refs/pier-with-oscar.png",
+   "reference2": "studio/characters/oscar/picks-1/face.png",
+   "reference3": "studio/characters/nina/face/face-roadblock.png",
+   "text": "The scene of <Picture 1>, painted again from nothing in a richer way. Keep its composition, its camera and both poses exactly: an empty wooden pier over the sea at dusk, two friends training savate, and between them, further back, the yellow 1950s taxi seen from the front with both headlights on. On the left Óscar, calm, the teacher: he stands with his legs wide apart, one fist at his chest, the other arm stretched out with an open palm, where her foot stops. His face is the face in <Picture 2>, about forty-two; take only the face and the hair from <Picture 2>, not its grey suit. He has very short black pixie hair, thick straight black eyebrows, a big strongly curved aquiline nose, olive skin, a smooth slim throat, no make-up. He wears a white shirt with the sleeves rolled up above the elbows, a bottle-green waistcoat, a very short wide bottle-green tie with white dots lying flat inside the waistcoat, wide pleated pale blue trousers with turn-ups, and two-tone leather shoes, white with dark green toes and heels. No jacket, no hat, no bow tie. On the right Dalva, the student, concentrated: standing on one straight leg, the other leg stretched up in a high kick, the toes of that foot pointing up, the sole toward his palm. Her face is the woman's face in <Picture 3>, about thirty-five; use <Picture 3> also for how the paint looks, not for its fence, its torch or its hand. She has black wavy 1950s hair to the neck, green-grey eyes, red lipstick, gold earrings, a yellow peaked cap with a shiny black visor, a fitted yellow jacket with brass buttons over a white collar, black leather gloves, long dark navy trousers and plain black low-heeled pumps. Much more detail than <Picture 1>: folds and weave in the cloth, seams and buttons, worn wet planks with nails, grain and puddles that mirror the headlights, ropes and iron rings on the posts, chrome, rust and reflections on the taxi, small waves with broken light, far hills with a few harbour lights, heavy torn clouds lit from below. A 1950s pulp magazine cover in gouache and oil: thick visible brushwork, edges made of paint and light, hard warm headlights from behind them, glowing rims on their shoulders and legs, long shadows toward us, deep petrol-blue darkness, a band of burning orange and red at the horizon. No black outlines, no flat colours, no comic-book lines, not a photograph. The taxi's roof sign is lit and blank, the number plate is blank. No letters anywhere, no signature, no frame. Only these two people."
+  },
+  "body": {
+   "title": "Dusk on the water, with Óscar's fighting figure as the guide",
+   "reference": "studio/characters/oscar/refs/pier-with-oscar.png",
+   "reference2": "studio/characters/oscar/refs/fighter.png",
+   "reference3": "studio/characters/nina/face/face-roadblock.png",
+   "text": "The scene of <Picture 1>, painted again from nothing in a richer way. Keep its composition, its camera and both poses exactly: an empty wooden pier over the sea at dusk, two friends training savate, and between them, further back, the yellow 1950s taxi seen from the front with both headlights on. On the left Óscar, calm, the teacher: he stands with his legs wide apart, one fist at his chest, the other arm stretched out with an open palm, where her foot stops. He is the person in <Picture 2>, about forty-two: the same face, hair, clothes and shoes, but in the pose of <Picture 1>, not the pose of <Picture 2>. He has very short black pixie hair, thick straight black eyebrows, a big strongly curved aquiline nose, olive skin, a smooth slim throat, no make-up. He wears a white shirt with the sleeves rolled up above the elbows, a bottle-green waistcoat, a very short wide bottle-green tie with white dots lying flat inside the waistcoat, wide pleated pale blue trousers with turn-ups, and two-tone leather shoes, white with dark green toes and heels. No jacket, no hat, no bow tie. On the right Dalva, the student, concentrated: standing on one straight leg, the other leg stretched up in a high kick, the toes of that foot pointing up, the sole toward his palm. Her face is the woman's face in <Picture 3>, about thirty-five; use <Picture 3> also for how the paint looks, not for its fence, its torch or its hand. She has black wavy 1950s hair to the neck, green-grey eyes, red lipstick, gold earrings, a yellow peaked cap with a shiny black visor, a fitted yellow jacket with brass buttons over a white collar, black leather gloves, long dark navy trousers and plain black low-heeled pumps. Much more detail than <Picture 1>: folds and weave in the cloth, seams and buttons, worn wet planks with nails, grain and puddles that mirror the headlights, ropes and iron rings on the posts, chrome, rust and reflections on the taxi, small waves with broken light, far hills with a few harbour lights, heavy torn clouds lit from below. A 1950s pulp magazine cover in gouache and oil: thick visible brushwork, edges made of paint and light, hard warm headlights from behind them, glowing rims on their shoulders and legs, long shadows toward us, deep petrol-blue darkness, a band of burning orange and red at the horizon. No black outlines, no flat colours, no comic-book lines, not a photograph. The taxi's roof sign is lit and blank, the number plate is blank. No letters anywhere, no signature, no frame. Only these two people."
+  }
+ }
+}
