@@ -44,11 +44,13 @@ S = {
  "s13": ("13. He takes a name", [ESTELA, SUIT, DESK], "A poor rented room in a Brazilian port at night in the 1930s: a narrow bed, a bare wall, a window with harbour lights. " + "At a small table under one hanging bulb sits " + RYO + ", unshaven and tired, in a worn collarless shirt with rolled sleeves. He holds an old identity booklet that belonged to another man and looks at it with guilt. A small mirror and a comb lie beside it. " + PLACE.format(n=3, what="lamplight and mood")),
  "s15": ("15. He posts a letter", [ESTELA, DOCK], "A wet empty street in an old Brazilian port city at night in the 1950s, arcades and street lamps, reflections on the stones. A thin old Brazilian man of about seventy with round glasses, white curly hair and a grey raincoat stands at a red iron postbox. His hand holds a white envelope half inside the slot; he hesitates and looks over his shoulder. Nobody else in the street. " + PLACE.format(n=2, what="wet night and reflections")),
 }
+WARM, MOON = "One strong warm light against petrol-blue darkness", "One strong cold moonlight against petrol-blue darkness"
+assert WARM in PAINT
 WITHOUT_RYO = {"s06", "s07", "s07b", "s07c", "s08", "s09", "s09b", "s11", "s12", "s15"}  # he is the boy of shot 1 and the student of shot 2
 b = {"name": "last-fare/ryo-backstory-1", "tags": ["pulp-fight", "story"], "characters": ["ryo"], "note": "Ryo's backstory, first round, drawn on the laptop: MiniMax H3 Image as on RunPod, ComfyUI 0.45.0. Everything is a first try; Tetsuo, the boss, the mother and the customs man are not cast.",
      "workflow": "studio/workflows/minimax-h3-image-edit-3img.api.json", "steps": 6, "sampler": "euler", "scheduler": "simple", "width": 1792, "height": 1024, "batches_per_cell": 2, "seed_base": 20261231, "front": True,
      "models": {"home1": {"ckpt": "-", "cfg": 1.0, "label": "first round"}},
-     "concepts": {k: {"title": t, **({"characters": []} if k in WITHOUT_RYO else {}), **{("reference" if i == 0 else f"reference{i+1}"): r for i, r in enumerate(refs)}, "text": x + PAINT} for k, (t, refs, x) in S.items()}}
+     "concepts": {k: {"title": t, **({"characters": []} if k in WITHOUT_RYO else {}), **{("reference" if i == 0 else f"reference{i+1}"): r for i, r in enumerate(refs)}, "text": x + (PAINT.replace(WARM, MOON) if k == "s07c" else PAINT)} for k, (t, refs, x) in S.items()}}
 for c in b["concepts"].values():
     for k, v in c.items(): assert not k.startswith("reference") or (ROOT / v).is_file(), v
 (ROOT / "studio/batches/ryo-backstory-1.json").write_text(json.dumps(b, ensure_ascii=False, indent=1) + "\n", "utf-8", newline="\n"); print(len(S), "shots")
