@@ -36,5 +36,6 @@ b = {"name": "pulp-fight/oscar-sheet-1", "tags": ["pulp-fight", "characters"], "
      "workflow": "studio/workflows/minimax-h3-image-edit-3img.api.json", "steps": 6, "sampler": "euler", "scheduler": "simple", "width": 1792, "height": 1024, "batches_per_cell": 2, "seed_base": 20272101, "front": True,
      "models": {"home1": {"ckpt": "-", "cfg": 1.0, "label": "on the laptop"}},
      "concepts": {k: {"title": t, **dict(zip(("reference", "reference2", "reference3"), r)), "text": x} for k, (t, r, x) in ROWS.items()}}
+b["concepts"]["game"] = {"title": "Mock-up: on the alley stage, opposite Ryo", "reference": ROW1, "text": "Put together by oscar-mock.py, not drawn by a model and not a picture from the game."}
 assert all((ROOT / r).is_file() for _, rs, _ in ROWS.values() for r in rs)
 (ROOT / "studio/batches/oscar-sheet-1.json").write_text(json.dumps(b, ensure_ascii=False, indent=1) + "\n", "utf-8", newline="\n"); print(len(ROWS), "rows")

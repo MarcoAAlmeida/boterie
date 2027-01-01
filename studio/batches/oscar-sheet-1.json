@@ -45,6 +45,11 @@
    "title": "Row 3: details",
    "reference": "studio/characters/oscar/picks-1/sheet-row-1.png",
    "text": "The clothes of the person of <Picture 1>, painted alone as five separate objects side by side in one row, large and clear, with nobody in the picture: no face, no body, no hands. First: the buttoned bottle-green waistcoat from the front, with its points and small pockets. Second: the short, wide bottle-green tie with white dots, knotted. Third: the cream panama hat with its bottle-green band. Fourth: the pale blue jacket with wide lapels, folded over, with the white pocket square. Fifth: the pair of two-tone lace-up shoes, white with dark green toes and heels, one from the side and one from above. The same colours and cloth as in <Picture 1>. Painted exactly like <Picture 1>: matt gouache of a 1950s pulp magazine cover, soft visible brushwork, warm light from the left, no black outlines, not a photograph. Plain flat light grey background. No letters, no labels, no lines, no frame."
+  },
+  "game": {
+   "title": "Mock-up: on the alley stage, opposite Ryo",
+   "reference": "studio/characters/oscar/picks-1/sheet-row-1.png",
+   "text": "Put together by oscar-mock.py, not drawn by a model and not a picture from the game."
   }
  }
 }
