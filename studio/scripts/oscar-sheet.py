@@ -76,5 +76,6 @@ b = {"name": "pulp-fight/oscar-sheet-1", "tags": ["pulp-fight", "characters"], "
      "models": {"home1": {"ckpt": "-", "cfg": 1.0, "label": "on the laptop"}},
      "concepts": {k: {"title": t, **dict(zip(("reference", "reference2", "reference3"), r)), "text": x} for k, (t, r, x) in ROWS.items()}}
 b["concepts"]["game"] = {"title": "Mock-up: on the alley stage, opposite Ryo", "reference": ROW1, "text": "Put together by oscar-mock.py, not drawn by a model and not a picture from the game."}
+b["concepts"]["king"] = {"title": "King's own kicks, numbered: which way the feet point", "reference": "studio/characters/oscar/refs/sheet-row-2-short-tie.png", "text": "King's drawings, put together by king-kicks.py."}
 assert all((ROOT / r).is_file() for _, rs, _ in ROWS.values() for r in rs)
 (ROOT / "studio/batches/oscar-sheet-1.json").write_text(json.dumps(b, ensure_ascii=False, indent=1) + "\n", "utf-8", newline="\n"); print(len(ROWS), "rows")

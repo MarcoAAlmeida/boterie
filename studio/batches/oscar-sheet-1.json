@@ -93,6 +93,11 @@
    "title": "Mock-up: on the alley stage, opposite Ryo",
    "reference": "studio/characters/oscar/refs/sheet-row-1-first.png",
    "text": "Put together by oscar-mock.py, not drawn by a model and not a picture from the game."
+  },
+  "king": {
+   "title": "King's own kicks, numbered: which way the feet point",
+   "reference": "studio/characters/oscar/refs/sheet-row-2-short-tie.png",
+   "text": "King's drawings, put together by king-kicks.py."
   }
  }
 }
