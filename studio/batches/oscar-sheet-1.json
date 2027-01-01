@@ -122,6 +122,11 @@
    "reference": "studio/outputs/references/oscar/king-5.png",
    "text": "Put together from the low and the high side kick by oscar-kicks.py."
   },
+  "sheet": {
+   "title": "THE WHOLE SHEET, joined from what was accepted",
+   "reference": "studio/characters/oscar/picks-1/face.png",
+   "text": "Joined by oscar-join.py; nothing drawn again."
+  },
   "king": {
    "title": "King's own kicks, numbered: which way the feet point",
    "reference": "studio/characters/oscar/refs/sheet-row-2-short-tie.png",

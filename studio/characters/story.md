@@ -40,6 +40,7 @@ Shared by Dalva (`nina/canon.md`), Estela (`estela/canon.md`) and Ryo (`ryo/cano
 35. Óscar's agreed face: `oscar/picks-1/face.png` (2027-01-01).
 36. Óscar fights savate, and his feet must be exact: the foot on its side and parallel to the ground (side kick, chassé latéral), or upright with the toes up (front kick, chassé frontal). His two-tone shoes, with a tan sole, show which (2027-01-01).
 37. Óscar's surname is Shaeen, spelled like this (2027-01-01). It is the Lebanese name Chahine / Shaheen, "falcon", which suits his curved nose.
+38. In Óscar's high side kick the foot never points down: it is parallel to the ground, or has the toes up. Accepted examples: `oscar/picks-1/kick-high.png`, `kick-back.png` and the left kick of `kick-low-left-only.png` (2027-01-01).
 
 The owner and the politicians are backstory characters without a full canon yet: no names, no faces.
 
