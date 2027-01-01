@@ -65,11 +65,22 @@ ROUND6 = {
     "l3": ("C. Short black curls", (K1, ESTELA, RYO), KEEP + "Only her hair is different: a very short crop of small black curls, a few of them on the forehead, the ears and the whole neck bare. " + NIGHT + STYLE),
     "l4": ("D. New face, parted at the side", (ESTELA, RYO), FRESH + "Her hair is black, straight and very short, parted at the side and combed smooth, the ears and the whole neck bare. " + CLOTHES.replace("man's ", "") + NIGHT + SERIES),
 }
+# Marco on k1: "A lot better, a lot, needs a more arched nose though, more middle-eastern".
+def nose(words):
+    return ("The woman of <Picture 1>, painted again by the painter of <Picture 2> and <Picture 3>, so that all three belong to the same series of 1950s pulp magazine covers. Keep her recognisable: the same jaw, cheeks, mouth, thick straight eyebrows, slender smooth neck, age, amused look and the same very short black pixie crop. "
+            "Change her nose: the small straight nose is gone. " + words + " Her head is turned a little more to the side, so that the curve of the nose is easy to see. "
+            "She looks more Middle Eastern, unmistakably Lebanese: warmer, deeper olive skin, large almond-shaped dark brown eyes, deep-set, with naturally darker eyelids. "
+            "She wears a loose dark grey tweed suit, painted simply, like the suit of <Picture 3>, a white shirt and a dark bottle-green tie with small white dots. No make-up. ")
+ROUND7 = {
+    "m1": ("A. The pixie crop, arched nose", (K1, ESTELA, RYO), nose("Now it is long and elegant, with a high bridge and a clear arch in the middle.") + GREY + STYLE),
+    "m2": ("B. The pixie crop, strong arched nose", (K1, ESTELA, RYO), nose("Now it is a big, proud, aquiline nose: a high bridge, a strong bump in the middle and a tip that points slightly down.") + GREY + STYLE),
+    "m3": ("C. Strong arched nose, night background", (K1, ESTELA, RYO), nose("Now it is a big, proud, aquiline nose: a high bridge, a strong bump in the middle and a tip that points slightly down.") + NIGHT + STYLE),
+}
 b = {"name": "pulp-fight/oscar-faces-1", "tags": ["pulp-fight", "characters"], "characters": ["oscar"], "note": "Óscar's face: to choose a direction. Franco-Lebanese, about 35, he, androgynous, with female features, painted. Only the face and the hair change.",
-     "workflow": "studio/workflows/minimax-h3-image-edit-3img.api.json", "steps": 6, "sampler": "euler", "scheduler": "simple", "width": 1024, "height": 1280, "batches_per_cell": 1, "seed_base": 20271301, "front": True,
+     "workflow": "studio/workflows/minimax-h3-image-edit-3img.api.json", "steps": 6, "sampler": "euler", "scheduler": "simple", "width": 1024, "height": 1280, "batches_per_cell": 1, "seed_base": 20271701, "front": True,
      "models": {"home1": {"ckpt": "-", "cfg": 1.0, "label": "on the laptop"}},
-     "concepts": {**{k: {"title": t, **dict(zip(("reference", "reference2", "reference3"), r)), "text": x} for k, (t, r, x) in ROUND6.items()}, **{k: {"title": t, "reference": r, "text": x} for k, (t, r, x) in ROUND5.items()}, **{k: {"title": t, "reference": ESTELA, "text": NEW + x + CLOTHES + PULP} for k, (t, x) in ROUND4.items()}, **{k: {"title": t, "reference": H1, "reference2": ESTELA, "text": SAME + x} for k, (t, x) in CUTS.items()}, **{k: {"title": t, "reference": ESTELA, "text": HIM + x + CLOTHES + PAINT} for k, (t, x) in {**FACES, **FIRST}.items()}}}
+     "concepts": {**{k: {"title": t, **dict(zip(("reference", "reference2", "reference3"), r)), "text": x} for k, (t, r, x) in ROUND7.items()}, **{k: {"title": t, **dict(zip(("reference", "reference2", "reference3"), r)), "text": x} for k, (t, r, x) in ROUND6.items()}, **{k: {"title": t, "reference": r, "text": x} for k, (t, r, x) in ROUND5.items()}, **{k: {"title": t, "reference": ESTELA, "text": NEW + x + CLOTHES + PULP} for k, (t, x) in ROUND4.items()}, **{k: {"title": t, "reference": H1, "reference2": ESTELA, "text": SAME + x} for k, (t, x) in CUTS.items()}, **{k: {"title": t, "reference": ESTELA, "text": HIM + x + CLOTHES + PAINT} for k, (t, x) in {**FACES, **FIRST}.items()}}}
 assert (ROOT / ESTELA).is_file() and all((ROOT / p).is_file() for p in (H1, K1, RYO))
-DROPPED = ['h3', 'h4', 'h5', 'i2', 'i3', 'j2', 'j3', 'j4', 'k2', 'k3', 'k4']  # stopped before they were drawn
+DROPPED = ['h3', 'h4', 'h5', 'i2', 'i3', 'j2', 'j3', 'j4', 'k2', 'k3', 'k4', 'l1', 'l2', 'l3', 'l4']  # stopped before they were drawn
 b["concepts"] = {k: c for k, c in b["concepts"].items() if k not in DROPPED}
 (ROOT / "studio/batches/oscar-faces-1.json").write_text(json.dumps(b, ensure_ascii=False, indent=1) + "\n", "utf-8", newline="\n"); print(len(b["concepts"]), "pictures")

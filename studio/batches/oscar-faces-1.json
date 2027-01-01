@@ -15,7 +15,7 @@
  "width": 1024,
  "height": 1280,
  "batches_per_cell": 1,
- "seed_base": 20271301,
+ "seed_base": 20271701,
  "front": true,
  "models": {
   "home1": {
@@ -25,32 +25,26 @@
   }
  },
  "concepts": {
-  "l1": {
-   "title": "A. Pixie crop, plain background",
+  "m1": {
+   "title": "A. The pixie crop, arched nose",
    "reference": "studio/outputs/pulp-fight/oscar-faces-1/home1/k1/1.png",
    "reference2": "studio/characters/estela/picks-3/typewriter.png",
    "reference3": "studio/characters/ryo/picks-2/suit.png",
-   "text": "The woman of <Picture 1>, painted again by the painter of <Picture 2> and <Picture 3>, so that all three belong to the same series of 1950s pulp magazine covers. Keep her exactly: the same face, bones, nose, mouth, eyes, thick straight eyebrows, slender smooth neck, age and amused look, the same pose. She wears a loose dark grey tweed suit, painted simply, like the suit of <Picture 3>, a white shirt and a dark bottle-green tie with small white dots. No make-up. Keep the same very short black pixie crop. Background: plain painted grey, like <Picture 2>. The paint of <Picture 2> and <Picture 3>: matt gouache, soft visible brushwork, calm simple shapes, natural colours, one hard warm light from the left and clear cool shadows. Not a photograph, no black outlines, no writing. The blonde woman of <Picture 2> and the man with the moustache of <Picture 3> are not in the picture: take only the paint from them. "
+   "text": "The woman of <Picture 1>, painted again by the painter of <Picture 2> and <Picture 3>, so that all three belong to the same series of 1950s pulp magazine covers. Keep her recognisable: the same jaw, cheeks, mouth, thick straight eyebrows, slender smooth neck, age, amused look and the same very short black pixie crop. Change her nose: the small straight nose is gone. Now it is long and elegant, with a high bridge and a clear arch in the middle. Her head is turned a little more to the side, so that the curve of the nose is easy to see. She looks more Middle Eastern, unmistakably Lebanese: warmer, deeper olive skin, large almond-shaped dark brown eyes, deep-set, with naturally darker eyelids. She wears a loose dark grey tweed suit, painted simply, like the suit of <Picture 3>, a white shirt and a dark bottle-green tie with small white dots. No make-up. Background: plain painted grey, like <Picture 2>. The paint of <Picture 2> and <Picture 3>: matt gouache, soft visible brushwork, calm simple shapes, natural colours, one hard warm light from the left and clear cool shadows. Not a photograph, no black outlines, no writing. The blonde woman of <Picture 2> and the man with the moustache of <Picture 3> are not in the picture: take only the paint from them. "
   },
-  "l2": {
-   "title": "B. Pixie crop, night background",
+  "m2": {
+   "title": "B. The pixie crop, strong arched nose",
    "reference": "studio/outputs/pulp-fight/oscar-faces-1/home1/k1/1.png",
    "reference2": "studio/characters/estela/picks-3/typewriter.png",
    "reference3": "studio/characters/ryo/picks-2/suit.png",
-   "text": "The woman of <Picture 1>, painted again by the painter of <Picture 2> and <Picture 3>, so that all three belong to the same series of 1950s pulp magazine covers. Keep her exactly: the same face, bones, nose, mouth, eyes, thick straight eyebrows, slender smooth neck, age and amused look, the same pose. She wears a loose dark grey tweed suit, painted simply, like the suit of <Picture 3>, a white shirt and a dark bottle-green tie with small white dots. No make-up. Keep the same very short black pixie crop. Background: dark petrol blue with a dim amber glow, out of focus. The paint of <Picture 2> and <Picture 3>: matt gouache, soft visible brushwork, calm simple shapes, natural colours, one hard warm light from the left and clear cool shadows. Not a photograph, no black outlines, no writing. The blonde woman of <Picture 2> and the man with the moustache of <Picture 3> are not in the picture: take only the paint from them. "
+   "text": "The woman of <Picture 1>, painted again by the painter of <Picture 2> and <Picture 3>, so that all three belong to the same series of 1950s pulp magazine covers. Keep her recognisable: the same jaw, cheeks, mouth, thick straight eyebrows, slender smooth neck, age, amused look and the same very short black pixie crop. Change her nose: the small straight nose is gone. Now it is a big, proud, aquiline nose: a high bridge, a strong bump in the middle and a tip that points slightly down. Her head is turned a little more to the side, so that the curve of the nose is easy to see. She looks more Middle Eastern, unmistakably Lebanese: warmer, deeper olive skin, large almond-shaped dark brown eyes, deep-set, with naturally darker eyelids. She wears a loose dark grey tweed suit, painted simply, like the suit of <Picture 3>, a white shirt and a dark bottle-green tie with small white dots. No make-up. Background: plain painted grey, like <Picture 2>. The paint of <Picture 2> and <Picture 3>: matt gouache, soft visible brushwork, calm simple shapes, natural colours, one hard warm light from the left and clear cool shadows. Not a photograph, no black outlines, no writing. The blonde woman of <Picture 2> and the man with the moustache of <Picture 3> are not in the picture: take only the paint from them. "
   },
-  "l3": {
-   "title": "C. Short black curls",
+  "m3": {
+   "title": "C. Strong arched nose, night background",
    "reference": "studio/outputs/pulp-fight/oscar-faces-1/home1/k1/1.png",
    "reference2": "studio/characters/estela/picks-3/typewriter.png",
    "reference3": "studio/characters/ryo/picks-2/suit.png",
-   "text": "The woman of <Picture 1>, painted again by the painter of <Picture 2> and <Picture 3>, so that all three belong to the same series of 1950s pulp magazine covers. Keep her exactly: the same face, bones, nose, mouth, eyes, thick straight eyebrows, slender smooth neck, age and amused look, the same pose. She wears a loose dark grey tweed suit, painted simply, like the suit of <Picture 3>, a white shirt and a dark bottle-green tie with small white dots. No make-up. Only her hair is different: a very short crop of small black curls, a few of them on the forehead, the ears and the whole neck bare. Background: dark petrol blue with a dim amber glow, out of focus. The paint of <Picture 2> and <Picture 3>: matt gouache, soft visible brushwork, calm simple shapes, natural colours, one hard warm light from the left and clear cool shadows. Not a photograph, no black outlines, no writing. The blonde woman of <Picture 2> and the man with the moustache of <Picture 3> are not in the picture: take only the paint from them. "
-  },
-  "l4": {
-   "title": "D. New face, parted at the side",
-   "reference": "studio/characters/estela/picks-3/typewriter.png",
-   "reference2": "studio/characters/ryo/picks-2/suit.png",
-   "text": "Head and shoulders portrait, turned slightly to the right, looking at us: a boyish, androgynous Franco-Lebanese woman of about 40 in a loose grey suit, relaxed, proud and teasing. A woman's face, clearly Middle Eastern: smooth olive skin, smooth cheeks, a fine jaw, a slender smooth neck, a long elegant arched nose, amber-brown eyes, thick dark straight natural eyebrows, a wide mouth with pale natural lips, an amused half smile. No make-up, no earrings. An invented face, not an actress and not a model. Her hair is black, straight and very short, parted at the side and combed smooth, the ears and the whole neck bare. Wearing a loose grey tweed suit jacket with wide peaked lapels and a white pocket square, a white shirt with a long pointed collar, and a wide, short tie in very dark bottle green, almost black, with small white dots. No hat. Background: dark petrol blue with a dim amber glow, out of focus. Painted by the painter of <Picture 1> and <Picture 2>, in the same series of 1950s pulp magazine covers: matt gouache, soft visible brushwork, calm simple shapes, natural colours, one hard warm light from the left and clear cool shadows. Not a photograph, no black outlines, no writing. The blonde woman of <Picture 1> and the man with the moustache of <Picture 2> are not in the picture: take only the paint from them. "
+   "text": "The woman of <Picture 1>, painted again by the painter of <Picture 2> and <Picture 3>, so that all three belong to the same series of 1950s pulp magazine covers. Keep her recognisable: the same jaw, cheeks, mouth, thick straight eyebrows, slender smooth neck, age, amused look and the same very short black pixie crop. Change her nose: the small straight nose is gone. Now it is a big, proud, aquiline nose: a high bridge, a strong bump in the middle and a tip that points slightly down. Her head is turned a little more to the side, so that the curve of the nose is easy to see. She looks more Middle Eastern, unmistakably Lebanese: warmer, deeper olive skin, large almond-shaped dark brown eyes, deep-set, with naturally darker eyelids. She wears a loose dark grey tweed suit, painted simply, like the suit of <Picture 3>, a white shirt and a dark bottle-green tie with small white dots. No make-up. Background: dark petrol blue with a dim amber glow, out of focus. The paint of <Picture 2> and <Picture 3>: matt gouache, soft visible brushwork, calm simple shapes, natural colours, one hard warm light from the left and clear cool shadows. Not a photograph, no black outlines, no writing. The blonde woman of <Picture 2> and the man with the moustache of <Picture 3> are not in the picture: take only the paint from them. "
   },
   "k1": {
    "title": "A. The face you liked, black pixie crop",
