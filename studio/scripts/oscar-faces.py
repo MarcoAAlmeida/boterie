@@ -20,9 +20,9 @@ FACES = {
     "h5": ("5. The star: the most feminine", "Her hair: black glossy waves parted at the side, a short bob that ends at the ears. A smooth oval face, a fine arched nose, very large dark eyes with heavy lids, chin up, very self-assured. "),
 }
 FIRST = {'f1': ('Rejected: first round, a man', ''), 'g1': ('Rejected: second round, still too male', '')}  # kept on the page, never drawn again: "a man" and "between a woman's and a man's" both gave a man
-# The face of h1, which Marco called "much better", with truly short hair: the picture itself is the reference, and only the hair changes.
+# The face of h1, which Marco called "much better", with truly short hair and a little older, as he asked: the picture itself is the reference.
 H1 = "studio/outputs/pulp-fight/oscar-faces-1/home1/h1/1.png"
-SAME = ("The same painting as <Picture 1>: exactly the same person, the same woman's face, the same eyes, nose, mouth, skin and expression, the same pose, grey tweed suit, white shirt, dark green tie with white dots, light, beige background and gouache brushwork. Change only the hair. "
+SAME = ("The same painting as <Picture 1>: exactly the same person, the same woman's face, the same bones, eyes, nose, mouth and expression, the same pose, grey tweed suit, white shirt, dark green tie with white dots, light, beige background and gouache brushwork. Change only two things: the age and the hair. The person is a little older, about 42: fine lines at the corners of the eyes, a light line from the nose to the mouth, slightly heavier eyelids, a few grey hairs at the temples; still handsome, lively and clearly a woman's face, not old and not tired. "
         "The long pinned-up hair is gone: now a real short haircut, like a 1940s man's. The back of the neck and the area around the ears are bare, nothing is pinned up and nothing hangs behind the neck. ")
 CUTS = {
     "i1": ("1b. The host, short waves", "Black hair, clipped close at the sides and the neck, with thick short waves on top swept back from the forehead."),

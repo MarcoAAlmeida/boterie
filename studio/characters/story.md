@@ -27,7 +27,7 @@ Shared by Dalva (`nina/canon.md`), Estela (`estela/canon.md`) and Ryo (`ryo/cano
 22. Óscar has a crush on Dalva. She pretends not to know and defuses it with genuine friendship. He always believed in her innocence, thinks the taxi is a waste of time, and would rather have her as his bouncer.
 23. Óscar is sarcastic and full of witty replies. He has money of shady origin; the bar gives him connections to the underworld.
 24. The bar has a small stage. Different bands or singers may play per issue, a reason to change the fight's song. All TBD.
-25. Óscar is about 35 and keeps most of King's look, maybe with white hair (2026-12-30). (Changed 2027-01-01: see 28 to 30. He no longer looks like King.)
+25. Óscar is about 35 and keeps most of King's look, maybe with white hair (2026-12-30). (Changed 2027-01-01: see 28 to 30. He no longer looks like King. He also looks a little older than 35: about 42, to be confirmed with his face.)
 26. Óscar and Dalva trained together, but he was so far ahead that he was more of a teacher to her.
 27. Estela is a workaholic and sometimes sleeps at the newspaper. Somehow she is always fresh, with proper makeup, and says she is a "morning person". Her typewriter and window can be at the paper or at home.
 28. Óscar is Franco-Lebanese and clearly looks Middle Eastern (2027-01-01). It shapes his hair, his manners and his accent. He came from France.
