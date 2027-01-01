@@ -35,7 +35,7 @@ Shared by Dalva (`nina/canon.md`), Estela (`estela/canon.md`) and Ryo (`ryo/cano
 30. He is painted pulp, like Ryo. First his face, then a character sheet like Ryo's.
 31. Óscar's main look: the grey suit with a white shirt and the short dotted tie. Second look: a dark turtleneck and a beret with the same suit (2027-01-01).
 32. Óscar fights without the jacket: sleeves rolled up, the short tie, a bottle-green waistcoat and the wide grey trousers (2027-01-01).
-33. Óscar is a trans man, and his face is clearly female (2027-01-01). Still he / him / his, by everyone, and never a reveal or a joke.
+33. Óscar is a trans man, and his face is androgynous, with clearly female features (2027-01-01). Still he / him / his, by everyone, and never a reveal or a joke.
 
 The owner and the politicians are backstory characters without a full canon yet: no names, no faces.
 
