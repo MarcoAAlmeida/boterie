@@ -70,7 +70,7 @@ The theme: **small actions with big consequences.** Nobody planned the deaths of
 
 ### Casting
 - Tetsuo: older than Ryo, a tough old bastard of the Lee Van Cleef type (the type, not the actor's face). To be cast later, with a face and drawings of his own. See "Tetsuo's reveal".
-- X: an elderly Brazilian from the customs. No name and no face yet. He is not Estela.
+- X: an elderly Brazilian from the customs. No name yet. He is not Estela. First face: shot 12 of Ryo's backstory, accepted 2027-01-01: thin, round glasses, grey curly hair. His uniform must not look like a Nazi one (Marco).
 - The ship was 10 years before the game (Marco, 2027-01-01). Ryo is about 40 on the ship and about 50 in the game.
 
 ### Tetsuo's reveal (Marco, 2027-01-01)
