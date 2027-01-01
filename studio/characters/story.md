@@ -39,6 +39,7 @@ Shared by Dalva (`nina/canon.md`), Estela (`estela/canon.md`) and Ryo (`ryo/cano
 34. Óscar wears a pale blue panama suit, light and made for the heat, not like Ryo's dark one. With it: a bottle-green waistcoat, the dotted bottle-green tie, wide and very short (it ends in the middle of the chest, and lies flat in a fight too), a panama hat with a bottle-green band, and two-tone shoes that show his kicks. It replaces the grey tweed of 29 and 31 (2027-01-01).
 35. Óscar's agreed face: `oscar/picks-1/face.png` (2027-01-01).
 36. Óscar fights savate, and his feet must be exact: the foot on its side and parallel to the ground (side kick, chassé latéral), or upright with the toes up (front kick, chassé frontal). His two-tone shoes, with a tan sole, show which (2027-01-01).
+37. Óscar's surname is Shaeen, spelled like this (2027-01-01). It is the Lebanese name Chahine / Shaheen, "falcon", which suits his curved nose.
 
 The owner and the politicians are backstory characters without a full canon yet: no names, no faces.
 
@@ -115,7 +116,7 @@ What his design has to deliver for it: one face at two ages, in the same close-u
 
 ## To settle
 - Who is Ryo Master to the two brothers, Ryo and Tetsuo? Do the three know of each other?
-- Óscar: surname, final look, how he met Dalva, what he fled in Europe, the bar's name.
+- Óscar: how he met Dalva, what he fled in Europe, the bar's name.
 - Who do the seven work for? Who are they, one by one?
 - The game's texts say forty "people" (README, issue 2); Marco now says forty men, dead.
 
