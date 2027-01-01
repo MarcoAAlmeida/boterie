@@ -788,11 +788,13 @@
   {
    "folder": "3 Moods and key art",
    "name": "key-art-kata.png",
-   "source": "outputs/last-fare/last-fare-ikemen-art-2/v2/b-sifu/b-sifu_00008_.png",
-   "sha256": "f940a34e7af0608b24da2e381150bbdd72a07ca545ae17f2f87810c5d0811bd9",
-   "canva": "MAHfKYH_M6k",
-   "studio": "bible?show=moods/080-key-art-kata.png",
-   "number": 80
+   "source": "characters/oscar/bible/pier.png",
+   "sha256": "fb446a88b29caa6c6def6c779a89b1346214c3197e4873835641f74cc3027057",
+   "canva": "MAHfb1_klEk",
+   "studio": "bible?show=moods/080-key-art-kata-oscar.png",
+   "number": 80,
+   "from": "pier-3?show=shorter/edit-2.png",
+   "note": "Since 2027-01-01 with Óscar. Before, with King: outputs/last-fare/last-fare-ikemen-art-2/v2/b-sifu/b-sifu_00008_.png, MAHfKYH_M6k in Canva, bible?show=moods/080-key-art-kata.png"
   },
   {
    "folder": "3 Moods and key art",
