@@ -28,6 +28,7 @@ def draw(name, c, n):
     start, low, since = time.time(), 99, None; pid = call("/prompt", {"prompt": g})["prompt_id"]
     while True:
         time.sleep(3); f = free_ram(); low = min(low, f); since = (since or time.time()) if f < .4 else None
+        if time.time() - start > 720: call("/interrupt", {}); raise SystemExit(f"STOPPED: {name} {n} took more than 12 minutes, so it was stuck")
         if since and time.time() - since > 10: call("/interrupt", {}); raise SystemExit("STOPPED: the laptop's memory ran out")
         try: h = call("/history/" + pid)
         except OSError: continue                                               # busy
