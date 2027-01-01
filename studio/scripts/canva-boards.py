@@ -58,7 +58,7 @@ BOARDS = {
 
 
 HAND_LAID = ["ryo-story-she-protects-him", "ryo-story-he-learns-alone", "ryo-story-he-opens-a-book", "ryo-story-he-doesnt-bow", "ryo-story-he-tells-nobody", "ryo-story-an-order-is-read", "ryo-story-he-comes-early", "ryo-story-a-bolt-slides", "ryo-story-they-knock", "ryo-story-he-keeps-swimming", "ryo-story-they-agree-to-forget", "ryo-story-he-doesnt-burn-it", "ryo-story-he-takes-a-name", "ryo-story-he-posts-a-letter",
-             "landmark-matarazzo", "landmark-theatro", "landmark-viaduto-b", "oscar-tbd-arms", "oscar-tbd-hat", "oscar-tbd-stance", "oscar-tbd-kick", "oscar-tbd-taunt", "oscar-tbd-bar", "ryo-face-canon", "ryo-suit", "ryo-fight", "ryo-wrong-too-neat", "ryo-wrong-rags", "ryo-wrong-karate-uniform", "ryo-wrong-calm-release",
+             "landmark-matarazzo", "landmark-theatro", "landmark-viaduto-b", "oscar-face", "oscar-sheet", "oscar-tbd-arms", "oscar-tbd-hat", "oscar-tbd-stance", "oscar-tbd-kick", "oscar-tbd-taunt", "oscar-tbd-bar", "ryo-face-canon", "ryo-suit", "ryo-fight", "ryo-wrong-too-neat", "ryo-wrong-rags", "ryo-wrong-karate-uniform", "ryo-wrong-calm-release",
              "estela-fighting", "estela-day-no-head", "estela-clothes-skirt", "estela-clothes-evening", "estela-clothes-breeches", "estela-clothes-coat-dress", "estela-wrong-mature", "estela-wrong-cartoon", "estela-wrong-photographic", "estela-wrong-too-young", "dalva-fighting", "dalva-views", "dalva-wrong-too-old", "dalva-wrong-brown-hair", "dalva-wrong-lettering", "bootleg-fighting", "bootleg-wrong-fire", "bootleg-wrong-long-coat", "bootleg-wrong-red-boots", "bootleg-wrong-hat", "bootleg-scene-alley", "bootleg-scene-door"]
 
 CODE = """const ops = []; const P = describe_page()?.page_id; if (!P) return ops;

@@ -1090,7 +1090,8 @@
    "sha256": "0a144c96e132f4230cfe5c668c811b857b98d48a736d81fe2762f40da80aae9b",
    "canva": "MAHfQb6LTOI",
    "studio": "bible?show=oscar/113-oscar-tbd-arms.png",
-   "number": 113
+   "number": 113,
+   "note": "King's drawing, a placeholder: out of the bible since 2027-01-01, replaced by 136 and 137"
   },
   {
    "folder": "1 Characters/Oscar",
@@ -1099,7 +1100,8 @@
    "sha256": "3ca5c8a6ba48481807752c17cfa80c7bbce9bd3a58c4ecdd64400eace7b66324",
    "canva": "MAHfQeY2_8c",
    "studio": "bible?show=oscar/114-oscar-tbd-hat.png",
-   "number": 114
+   "number": 114,
+   "note": "King's drawing, a placeholder: out of the bible since 2027-01-01, replaced by 136 and 137"
   },
   {
    "folder": "1 Characters/Oscar",
@@ -1108,7 +1110,8 @@
    "sha256": "ff17d31e06491e778b25843e78b868bfba4ee5fa5b8b7ee54b17ddd221c9e20b",
    "canva": "MAHfQS-LZ1o",
    "studio": "bible?show=oscar/115-oscar-tbd-stance.png",
-   "number": 115
+   "number": 115,
+   "note": "King's drawing, a placeholder: out of the bible since 2027-01-01, replaced by 136 and 137"
   },
   {
    "folder": "1 Characters/Oscar",
@@ -1117,7 +1120,8 @@
    "sha256": "fc853562179237bd8a423805461270d92dd8c04534f15832b3741c08d4613640",
    "canva": "MAHfQbP91_s",
    "studio": "bible?show=oscar/116-oscar-tbd-kick.png",
-   "number": 116
+   "number": 116,
+   "note": "King's drawing, a placeholder: out of the bible since 2027-01-01, replaced by 136 and 137"
   },
   {
    "folder": "1 Characters/Oscar",
@@ -1126,7 +1130,8 @@
    "sha256": "60218522012fc61dd841fc75b2c4f334f19c9e52385d25cdb839df019590110a",
    "canva": "MAHfQbZcY5k",
    "studio": "bible?show=oscar/117-oscar-tbd-taunt.png",
-   "number": 117
+   "number": 117,
+   "note": "King's drawing, a placeholder: out of the bible since 2027-01-01, replaced by 136 and 137"
   },
   {
    "folder": "1 Characters/Oscar",
@@ -1302,6 +1307,26 @@
    "studio": "bible?show=ryo-story/135-ryo-story-he-posts-a-letter.png",
    "from": "ryo-backstory-1?show=s15b/home1-1.png",
    "number": 135
+  },
+  {
+   "folder": "1 Characters/Oscar",
+   "name": "oscar-face.png",
+   "source": "characters/oscar/picks-1/face.png",
+   "sha256": "77d43d2fb51d69ae0f45bfec5ec9c71957cc68be3ff31df45fd6a9de6a7ef53d",
+   "canva": "MAHfXx4jrhQ",
+   "studio": "bible?show=oscar/136-oscar-face.png",
+   "from": "oscar-faces-1?show=m3/home1-1.png",
+   "number": 136
+  },
+  {
+   "folder": "1 Characters/Oscar",
+   "name": "oscar-sheet.png",
+   "source": "characters/oscar/picks-1/sheet.png",
+   "sha256": "c0617012923104b363717ec0e49f13453b0e5f93fff18a775bafa9a6cdf0c8ad",
+   "canva": "MAHfX5ODdLQ",
+   "studio": "bible?show=oscar/137-oscar-sheet.png",
+   "from": "oscar-sheet-1?show=sheet/home1-1.png",
+   "number": 137
   }
  ]
 }

@@ -55,6 +55,18 @@
       "source": "pictures.zip",
       "verified": "2026-12-31"
     },
+    "images/studio/oscar-faces-1/f06ec7e72bb09341.zip": {
+      "bytes": 1634579,
+      "sha256": "f06ec7e72bb0934160499767cce63c0bbdd5c5d022861fd684c3e3028b58ce74",
+      "source": "pictures.zip",
+      "verified": "2027-01-01"
+    },
+    "images/studio/oscar-sheet-1/cd1e5e9cb3d41c96.zip": {
+      "bytes": 29874101,
+      "sha256": "cd1e5e9cb3d41c964e4732426db159bcabc23a0c5ecbd886bbc9c7183467fae9",
+      "source": "pictures.zip",
+      "verified": "2027-01-01"
+    },
     "images/studio/ryo-art-1/9945a7fac237aa92.zip": {
       "bytes": 38760868,
       "sha256": "9945a7fac237aa929bd2985d22464957e5b8ea3b72cff6bffea3feaab5616ef7",
