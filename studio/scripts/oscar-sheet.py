@@ -8,6 +8,10 @@ FACE = "studio/characters/oscar/picks-1/face.png"
 ROW1 = "studio/characters/oscar/picks-1/sheet-row-1.png"  # accepted by Marco, who would love wider trousers
 ROW2 = "studio/characters/oscar/picks-1/sheet-row-2.png"  # accepted by Marco: "tie is too long, make a detail about it being short"
 TIE = "The tie is very short and wide, a stubby, playful tie, exactly as short as in <Picture 1>: its point ends in the middle of the chest, above the first button of the waistcoat, and below it there is only white shirt. "
+# Savate: the feet must be right before any fighting drawing copies them (Marco, 2027-01-01: Dalva's and Bootleg's kicks didn't follow the feet of King's). The shoe's colours say which way the foot points.
+POSE = "studio/outputs/references/oscar/kick-foot-sideways.png"  # Marco's photo of a side kick, mirrored, face blurred; not in the repo. For the pose only.
+SHOE = "The two-tone shoe makes the direction of the foot easy to read: dark green toe cap, white middle with laces, dark green heel, and a plain light tan leather sole. "
+FIGHTER = "the person of <Picture 1>, with the same face, very short black pixie crop and paint, dressed as in the fighting figure of <Picture 1>: no jacket, no hat, white shirt with the sleeves rolled up, bottle-green waistcoat, a very short dotted bottle-green tie, loose wide pale blue trousers with turn-ups, two-tone shoes"
 SHORT1, SHORT2 = "studio/characters/oscar/refs/sheet-row-1-short-tie.png", "studio/characters/oscar/refs/sheet-row-2-short-tie.png"  # from oscar-refs.py: the tie is shortened in the reference itself
 WHO = ("the same woman with the same face as in <Picture 1>: olive skin, a big proud aquiline nose, thick straight black eyebrows, dark eyes, a very short straight black pixie crop, a slender smooth neck, no make-up")
 SUIT = ("a pale blue panama suit, light summer cloth, elegant 1930s cut: a loose unlined two-button jacket with soft shoulders and wide lapels, worn open, and a white pocket square; very wide high-waisted pale blue trousers with pleats and turn-ups; a bottle-green waistcoat; a white shirt with a long pointed collar; a short, wide bottle-green tie with white dots; "
@@ -28,9 +32,17 @@ ROWS = {
     "row2s": ("Row 2 again: the short tie", (SHORT2,), ""),
     "row3p": ("Row 3: details on him, in poses", (SHORT1, SHORT2), ""),   # Marco on row3: "need to be details embedded into poses, otherwise you're just forcing the AI to guess"
     "row1s": ("Row 1 again: the short tie, wide trousers", (SHORT1,), ""),
+    "kicka": ("Kick A, side kick (chassé latéral): the foot parallel to the ground", (SHORT2, POSE), ""),
+    "kickb": ("Kick B, front kick (chassé frontal): the foot pointing up", (SHORT2,), ""),
 }
 LIKE = "Painted exactly like <Picture 1>: matt gouache of a 1950s pulp magazine cover, soft visible brushwork, warm light from the left, no black outlines, not a photograph. Plain flat light grey background. No letters, no labels, no lines, no frame."
 TEXT = {
+    "kicka": "Two separate pictures side by side: a savate side kick, to study the position of the feet. On the left, large: the whole body of " + FIGHTER + ". The pose is exactly the pose of <Picture 2>: the body leans back to the left, one hand guards the chin, the kicking leg is straight and horizontal, stretched to the right at the height of the hips. "
+        "The kicking foot lies on its side, parallel to the ground: toes and heel are at the same height, the toes point towards us, and the whole tan sole faces the opponent on the right, turned enough that we see it. The standing leg is straight, its foot flat on the ground and turned away to the left, the heel towards the opponent. "
+        "On the right: a big close-up of the same kicking foot and ankle with the turn-up of the trousers, in the same position, lying on its side, toes and heel at the same height. " + SHOE + "From <Picture 2> take only the pose and the feet: not the man, his clothes, the bare feet or the room. " + LIKE,
+    "kickb": "Two separate pictures side by side: a savate front kick, to study the position of the feet. On the left, large: the whole body of " + FIGHTER + ", in exact profile, facing right, the chest upright and leaning back a little, both fists up. The kicking leg is straight and horizontal, stretched to the right at the height of the waist. "
+        "The kicking foot is upright, at a right angle to the leg: the toes point straight up to the sky, the heel is at the bottom and pushes forward, and the tan sole is vertical and faces the opponent on the right. The standing leg is a little bent, its foot flat on the ground and pointing to the right, towards the opponent. "
+        "On the right: a big close-up of the same kicking foot and ankle with the turn-up of the trousers, in profile, in the same position, the green toe cap at the top and the green heel at the bottom. " + SHOE + LIKE,
     "row2s": "The same character sheet as <Picture 1>, with the same four figures, the same faces, expressions, poses, colours, clothes and paint. Repaint cleanly the white shirt under the tie, with soft folds, and the opening of the bottle-green waistcoat below it. " + TIE + "In the fighting figure the short tie flies to one side, in one single short piece with a pointed end. " + LIKE,
     "row3p": "Details of the clothes of the person of <Picture 1> and <Picture 2>, worn on the body, in four large close-ups side by side in one row, each in a pose. "
         "First: the chest and the arms, without the jacket, from the chin to the waist: two hands buttoning the bottle-green waistcoat over the white shirt with rolled-up sleeves, and the short dotted tie. "

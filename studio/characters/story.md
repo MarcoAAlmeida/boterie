@@ -38,6 +38,7 @@ Shared by Dalva (`nina/canon.md`), Estela (`estela/canon.md`) and Ryo (`ryo/cano
 33. Óscar is a trans man, and his face is androgynous, with clearly female features (2027-01-01). Still he / him / his, by everyone, and never a reveal or a joke. He must not look like Dalva: his hair is black too, but a very short crop, and his nose is strong and arched.
 34. Óscar wears a pale blue panama suit, light and made for the heat, not like Ryo's dark one. With it: a bottle-green waistcoat, the dotted bottle-green tie, wide and very short (it ends in the middle of the chest), a panama hat with a bottle-green band, and two-tone shoes that show his kicks. It replaces the grey tweed of 29 and 31 (2027-01-01).
 35. Óscar's agreed face: `oscar/picks-1/face.png` (2027-01-01).
+36. Óscar fights savate, and his feet must be exact: the foot on its side and parallel to the ground (side kick, chassé latéral), or upright with the toes up (front kick, chassé frontal). His two-tone shoes, with a tan sole, show which (2027-01-01).
 
 The owner and the politicians are backstory characters without a full canon yet: no names, no faces.
 
