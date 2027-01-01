@@ -7,7 +7,8 @@ ROOT = Path(__file__).resolve().parents[2]
 FACE = "studio/characters/oscar/picks-1/face.png"
 ROW1 = "studio/characters/oscar/picks-1/sheet-row-1.png"  # accepted by Marco, who would love wider trousers
 ROW2 = "studio/characters/oscar/picks-1/sheet-row-2.png"  # accepted by Marco: "tie is too long, make a detail about it being short"
-TIE = "The tie is very short and wide, a playful 1930s tie: from the knot to the point it is only as long as a hand, and it ends in the middle of the chest, high above the waist. "
+TIE = "The tie is very short and wide, a stubby, playful tie, exactly as short as in <Picture 1>: its point ends in the middle of the chest, above the first button of the waistcoat, and below it there is only white shirt. "
+SHORT1, SHORT2 = "studio/characters/oscar/refs/sheet-row-1-short-tie.png", "studio/characters/oscar/refs/sheet-row-2-short-tie.png"  # from oscar-refs.py: the tie is shortened in the reference itself
 WHO = ("the same woman with the same face as in <Picture 1>: olive skin, a big proud aquiline nose, thick straight black eyebrows, dark eyes, a very short straight black pixie crop, a slender smooth neck, no make-up")
 SUIT = ("a pale blue panama suit, light summer cloth, elegant 1930s cut: a loose unlined two-button jacket with soft shoulders and wide lapels, worn open, and a white pocket square; very wide high-waisted pale blue trousers with pleats and turn-ups; a bottle-green waistcoat; a white shirt with a long pointed collar; a short, wide bottle-green tie with white dots; "
         "two-tone lace-up shoes, white with dark green toes and heels")
@@ -23,15 +24,22 @@ ROWS = {
         "The second figure looks straight at us, with an amused half smile. In the fourth figure, seen from behind, the shoes point away from us: only two dark green heels and a little white leather are visible. All the figures are a little smaller, with empty grey space under the shoes. Plain flat light grey background. No letters, no lines, no frame."),
     "row1x": ("Row 1 again: wide trousers", (ROW1,), ""),   # "like a long skirt divided in two" gave a skirt
     "row2": ("Row 2: amused, charming, cold anger, ready to fight", (ROW1, FACE), ""),
-    "row2t": ("Row 2 again: a short tie", (ROW2,), ""),
     "row3": ("Row 3: details", (ROW1,), ""),
-    "tie": ("Detail: how short the tie is", (ROW1,), ""),
+    "row2s": ("Row 2 again: the short tie", (SHORT2,), ""),
+    "row3p": ("Row 3: details on him, in poses", (SHORT1, SHORT2), ""),   # Marco on row3: "need to be details embedded into poses, otherwise you're just forcing the AI to guess"
+    "row1s": ("Row 1 again: the short tie, wide trousers", (SHORT1,), ""),
 }
 LIKE = "Painted exactly like <Picture 1>: matt gouache of a 1950s pulp magazine cover, soft visible brushwork, warm light from the left, no black outlines, not a photograph. Plain flat light grey background. No letters, no labels, no lines, no frame."
 TEXT = {
-    "row2t": "The same character sheet as <Picture 1>, with the same four figures, the same faces, expressions, poses, colours, clothes and paint. Change only the tie, in all four figures. " + TIE + "In the three close-ups the point of the tie and the white shirt under it are visible. In the fighting figure the short tie flies to one side, a single piece no longer than a hand. " + LIKE,
-    "tie": "Three separate pictures side by side in one row, details of the clothes of the person of <Picture 1>. First: the chest from the chin to the waist, from the front, without a face: a white shirt with a long pointed collar, a buttoned bottle-green waistcoat with a deep opening, and the tie lying on the white shirt, its point ending above the first button of the waistcoat. "
-        "Second: the tie alone, knotted, bottle-green with white dots, beside an open hand of the same length, to show how short it is. Third: the same tie alone, flying to the right as in a fast movement. " + TIE + LIKE,
+    "row2s": "The same character sheet as <Picture 1>, with the same four figures, the same faces, expressions, poses, colours, clothes and paint. Repaint cleanly the white shirt under the tie, with soft folds, and the opening of the bottle-green waistcoat below it. " + TIE + "In the fighting figure the short tie flies to one side, in one single short piece with a pointed end. " + LIKE,
+    "row3p": "Details of the clothes of the person of <Picture 1> and <Picture 2>, worn on the body, in four large close-ups side by side in one row, each in a pose. "
+        "First: the chest and the arms, without the jacket, from the chin to the waist: two hands buttoning the bottle-green waistcoat over the white shirt with rolled-up sleeves, and the short dotted tie. "
+        "Second: the head and one hand, in profile to the right: the fingers tip the brim of the cream panama hat with the bottle-green band, the big proud aquiline nose under the brim. "
+        "Third: from the shoulders to the knees, seen from the side: the pale blue jacket carried over one shoulder on a finger, the other hand in the pocket of the very high-waisted, wide pleated trousers, the waistcoat ending at the waistband. "
+        "Fourth: one leg kicking high to the right, from the hip to the shoe: the wide pale blue trouser leg with its turn-up swinging back from the ankle, and the two-tone lace-up shoe, white with dark green toe and heel, its sole a little visible. " + TIE + LIKE,
+    "row1s": "The same character sheet as <Picture 1>, four different figures side by side in one row, with the same face, clothes, colours and paint. First, on the left: the same large close-up of her head and shoulders. Second: her whole body from the front, in the same relaxed stance, one hand in the trouser pocket, the cream panama hat in the other hand, the bottle-green waistcoat under the open jacket. "
+        "Third: her whole body in exact profile, wearing the hat. Fourth: her whole body from behind, bare head; her shoes point away from us, so that only two dark green heels are visible. " + TIE +
+        "One change in the clothes: the pale blue trousers are cut wider, loose 1930s pleated trousers with two clearly separate straight legs, each leg about one third wider than in <Picture 1>, with a sharp crease and turn-ups. All the shoes are fully inside the picture, with empty grey space under them. " + LIKE,
     "row1x": "The same character sheet as <Picture 1>, four different figures side by side in one row, with the same face, clothes, colours and paint. First, on the left: the same large close-up of her head and shoulders, as big as in <Picture 1>. Second: her whole body from the front, in the same relaxed stance, one hand in the trouser pocket, the cream panama hat in the other hand, her face turned to us with an amused half smile. "
         "Third: her whole body in exact profile, wearing the hat. Fourth: her whole body from behind, bare head; her shoes point away from us, so that only two dark green heels are visible. "
         "One change in the clothes: the pale blue trousers are cut wider, loose 1930s pleated trousers with two clearly separate straight legs, each leg about one third wider than in <Picture 1>, with a sharp crease, turn-ups, and light between the legs. " + TIE + "The whole figures are a little smaller than in <Picture 1>, with empty grey space under the shoes. " + LIKE,
