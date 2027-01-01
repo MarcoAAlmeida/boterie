@@ -43,11 +43,21 @@ ROUND4 = {
     "j3": ("C. Short salt-and-pepper curls", "The hair is a cap of very short tight curls, black and grey mixed, clipped close at the sides and the neck; the ears and the neck are bare. "),
     "j4": ("D. White, swept up", "The hair is pure white, thick and straight, swept up and back from the forehead, the sides and the neck clipped very short; the eyebrows stay black. "),
 }
+# Marco on j1: "way too male, way too old, adam's apple, come on". Back to the face of h1 ("much better, agreed"), without Dalva's hair. Never name an Adam's apple, a beard or a gentleman, not even after "without": the model draws what is named.
+LIGHT = ("A 1950s crime pulp magazine cover in gouache: soft visible brushwork, rich colours, one hard warm light from the left, deep petrol-blue shadows on the other side, a dark petrol-blue background with a dim amber glow. Shapes made of paint and light, no black outlines, not a photograph, no writing. ")
+EDIT = ("The woman of <Picture 1> with a new haircut, in a new light. Keep her face: the same bones, nose, mouth, smooth cheeks, slender smooth neck and amused look, the same grey tweed suit, white shirt and dark green tie with white dots. She is about 40. Her eyebrows are now thick, dark, straight and natural. No make-up, pale natural lips. ")
+FRESH = ("Head and shoulders portrait, turned slightly to the right, looking at us: a boyish, androgynous Franco-Lebanese woman of about 40 in a loose grey suit, relaxed, proud and teasing. A woman's face, clearly Middle Eastern: smooth olive skin, smooth cheeks, a fine jaw, a slender smooth neck, a long elegant arched nose, amber-brown eyes, thick dark straight natural eyebrows, a wide mouth with pale natural lips, an amused half smile. No make-up, no earrings. An invented face, not an actress and not a model. ")
+ROUND5 = {
+    "k1": ("A. The face you liked, black pixie crop", H1, EDIT + "Her hair is cut very short: a black pixie crop, straight, brushed to the side over the forehead, the ears and the whole neck bare. " + LIGHT),
+    "k2": ("B. The face you liked, silver pixie crop", H1, EDIT + "Her hair is cut very short and is silver-grey, although her face is still young: a straight pixie crop, brushed to the side over the forehead, the ears and the whole neck bare. " + LIGHT),
+    "k3": ("C. Short brown curls", ESTELA, FRESH + "Her hair is a very short crop of dark brown curls, the ears and the whole neck bare. " + CLOTHES.replace("man's ", "") + PULP),
+    "k4": ("D. Short, parted at the side", ESTELA, FRESH + "Her hair is black, straight and very short, parted at the side and combed smooth, with a few grey threads at the temple, the ears and the whole neck bare. " + CLOTHES.replace("man's ", "") + PULP),
+}
 b = {"name": "pulp-fight/oscar-faces-1", "tags": ["pulp-fight", "characters"], "characters": ["oscar"], "note": "Óscar's face: to choose a direction. Franco-Lebanese, about 35, he, androgynous, with female features, painted. Only the face and the hair change.",
-     "workflow": "studio/workflows/minimax-h3-image-edit-3img.api.json", "steps": 6, "sampler": "euler", "scheduler": "simple", "width": 1024, "height": 1280, "batches_per_cell": 1, "seed_base": 20270501, "front": True,
+     "workflow": "studio/workflows/minimax-h3-image-edit-3img.api.json", "steps": 6, "sampler": "euler", "scheduler": "simple", "width": 1024, "height": 1280, "batches_per_cell": 1, "seed_base": 20270901, "front": True,
      "models": {"home1": {"ckpt": "-", "cfg": 1.0, "label": "on the laptop"}},
-     "concepts": {**{k: {"title": t, "reference": ESTELA, "text": NEW + x + CLOTHES + PULP} for k, (t, x) in ROUND4.items()}, **{k: {"title": t, "reference": H1, "reference2": ESTELA, "text": SAME + x} for k, (t, x) in CUTS.items()}, **{k: {"title": t, "reference": ESTELA, "text": HIM + x + CLOTHES + PAINT} for k, (t, x) in {**FACES, **FIRST}.items()}}}
+     "concepts": {**{k: {"title": t, "reference": r, "text": x} for k, (t, r, x) in ROUND5.items()}, **{k: {"title": t, "reference": ESTELA, "text": NEW + x + CLOTHES + PULP} for k, (t, x) in ROUND4.items()}, **{k: {"title": t, "reference": H1, "reference2": ESTELA, "text": SAME + x} for k, (t, x) in CUTS.items()}, **{k: {"title": t, "reference": ESTELA, "text": HIM + x + CLOTHES + PAINT} for k, (t, x) in {**FACES, **FIRST}.items()}}}
 assert (ROOT / ESTELA).is_file() and (ROOT / H1).is_file()
-DROPPED = ['h3', 'h4', 'h5', 'i2', 'i3']  # stopped before they were drawn
+DROPPED = ['h3', 'h4', 'h5', 'i2', 'i3', 'j2', 'j3', 'j4']  # stopped before they were drawn
 b["concepts"] = {k: c for k, c in b["concepts"].items() if k not in DROPPED}
 (ROOT / "studio/batches/oscar-faces-1.json").write_text(json.dumps(b, ensure_ascii=False, indent=1) + "\n", "utf-8", newline="\n"); print(len(b["concepts"]), "pictures")
