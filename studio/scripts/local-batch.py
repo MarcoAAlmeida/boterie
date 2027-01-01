@@ -1,11 +1,12 @@
 """Draws a batch with MiniMax H3 Image on the laptop, in the ComfyUI already open at 127.0.0.1:8199 (~/pub/comfyui-0.45/start.cmd), and sends each picture to its studio run.
-Usage: python -X utf8 studio/scripts/local-batch.py <batch.json> <studio run> [concept ...]     what is already drawn is skipped, so it can be started again
+Usage: python -X utf8 studio/scripts/local-batch.py <batch.json> <studio run> [concept ...] [--tries 4]     what is already drawn is skipped, so it can be started again
 The second try of a shot follows the first, because ComfyUI remembers the words and pictures it has read. Stops when the laptop's memory runs out."""
 import ctypes, json, shutil, subprocess, sys, time, urllib.request
 from pathlib import Path
 from PIL import Image
 import made
 ROOT = Path(__file__).resolve().parents[2]; C = Path.home() / "pub/comfyui-0.45"; U = "http://127.0.0.1:8199"
+tries = int(sys.argv.pop(sys.argv.index("--tries") + 1)) if "--tries" in sys.argv else 0; sys.argv = [x for x in sys.argv if x != "--tries"]
 b = json.loads(Path(sys.argv[1]).read_text("utf-8")); run, only = sys.argv[2], sys.argv[3:]; model = next(iter(b["models"])); out = ROOT / "studio/outputs" / b["name"] / model
 flow = json.loads((ROOT / b["workflow"]).read_text("utf-8"))
 ctypes.windll.kernel32.SetThreadExecutionState(0x80000001)                    # keep the laptop awake
@@ -22,14 +23,17 @@ def draw(name, c, n):
     for i, node in enumerate(("4", "10", "12"), 1):
         if i <= len(refs):
             f = refs[i - 1].replace("/", "-"); shutil.copy(ROOT / refs[i - 1], C / "input" / f); g[node]["inputs"]["image"] = f
-        else: del g[node], w[f"images.image_{i}"]
+        elif node in g: del g[node], w[f"images.image_{i}"]
+    if "char_lora_strength" in b["models"][model]: g["11"]["inputs"]["strength_model"] = b["models"][model]["char_lora_strength"]
     w.update(prompt=c["text"], width=b["width"], height=b["height"]); seed = b["seed_base"] + 100 * list(b["concepts"]).index(name) + n
     g["7"]["inputs"].update(seed=seed, steps=b["steps"], cfg=1.0, sampler_name=b["sampler"], scheduler=b["scheduler"]); g["9"]["inputs"]["filename_prefix"] = f"{run}/{name}"
-    start, low, since = time.time(), 99, None; pid = call("/prompt", {"prompt": g})["prompt_id"]
+    start, low, since, began = time.time(), 99, None, None; pid = call("/prompt", {"prompt": g})["prompt_id"]
     while True:
         time.sleep(3); f = free_ram(); low = min(low, f); since = (since or time.time()) if f < .4 else None
-        if time.time() - start > 720: call("/interrupt", {}); raise SystemExit(f"STOPPED: {name} {n} took more than 12 minutes, so it was stuck")
-        if since and time.time() - since > 10: call("/interrupt", {}); raise SystemExit("STOPPED: the laptop's memory ran out")
+        try: began = began or (time.time() if any(x[1] == pid for x in call("/queue")["queue_running"]) else None)   # waiting behind another drawing doesn't count
+        except OSError: pass
+        if began and time.time() - began > 720: call("/interrupt", {"prompt_id": pid}); raise SystemExit(f"STOPPED: {name} {n} took more than 12 minutes, so it was stuck")
+        if since and time.time() - since > 10: call("/interrupt", {"prompt_id": pid}); raise SystemExit("STOPPED: the laptop's memory ran out")
         try: h = call("/history/" + pid)
         except OSError: continue                                               # busy
         if pid in h: break
@@ -41,5 +45,5 @@ def draw(name, c, n):
     r = subprocess.run([sys.executable, "-X", "utf8", str(ROOT / "studio/scripts/studio-run.py"), "send", run, str(out)], capture_output=True, text=True); print("  ", (r.stdout or r.stderr).strip()[-120:], flush=True)
 for name, c in b["concepts"].items():
     if not only or name in only:
-        for n in range(1, b["batches_per_cell"] + 1): draw(name, c, n)
+        for n in range(1, (tries or b["batches_per_cell"]) + 1): draw(name, c, n)
 print("ALL DONE", flush=True)

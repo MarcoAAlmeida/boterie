@@ -1,0 +1,38 @@
+{
+ "name": "pulp-fight/pier-2",
+ "tags": [
+  "pulp-fight",
+  "characters",
+  "fighting"
+ ],
+ "characters": [
+  "oscar",
+  "dalva"
+ ],
+ "note": "Picture 80 of the bible with the method of Ryo's and Estela's drawings: the whole old picture, Óscar's whole sheet, and the Character Swap add-on. Nothing is pasted.",
+ "workflow": "studio/workflows/minimax-h3-character-swap.api.json",
+ "steps": 6,
+ "sampler": "euler",
+ "scheduler": "simple",
+ "width": 1776,
+ "height": 960,
+ "batches_per_cell": 2,
+ "seed_base": 20272801,
+ "front": true,
+ "models": {
+  "swap": {
+   "ckpt": "-",
+   "cfg": 1.0,
+   "label": "Character Swap",
+   "char_lora_strength": 0.8
+  }
+ },
+ "concepts": {
+  "swap": {
+   "title": "Test 1: Óscar in King's place, by character swap",
+   "reference": "studio/outputs/last-fare/last-fare-ikemen-art-2/v2/b-sifu/b-sifu_00008_.png",
+   "reference2": "studio/characters/oscar/refs/sheet-small.png",
+   "text": "Replace the blonde person on the left in <Picture 1> with the person from the character sheet in <Picture 2>. Change only that one person. Keep the pier, the sea, the sky, the yellow taxi, the camera and the woman in the yellow jacket and cap on the right exactly as they are in <Picture 1>, with her high kick, the toes of her raised foot pointing up. The new person keeps the exact pose and place from <Picture 1>: legs wide apart, one fist at the chest, the other arm stretched out with an open palm, all four fingers together, in front of her shoe, looking at her. The build and the size of the head are those of <Picture 2>, not of the person in <Picture 1>: slim, narrower shoulders, a small head, no taller than the woman on the right. He is the person of <Picture 2>: Óscar, about forty-two, androgynous with clearly female features, the same face in side view with a big curved nose, thick straight black eyebrows, olive skin, a smooth throat, very short black hair. He wears the fighting clothes of <Picture 2>: white shirt with the sleeves rolled up, bottle-green waistcoat, a very short bottle-green tie with white dots lying flat, wide pale blue pleated trousers with turn-ups, and laced two-tone shoes, white with dark green toes and heels. No jacket, no hat, no bow tie, nothing red. The light of the scene falls on him, the sunset and the headlights behind him, and he has a shadow on the planks. Head, neck, body and clothes are painted together, in the same light. Painted like <Picture 2>: a 1950s pulp magazine cover in gouache, visible brushwork, hard light, deep petrol-blue shadows, shapes made of paint and light, no black outlines, no comic-book lines, not a photograph. No letters, no words, no signature, no frame."
+  }
+ }
+}
