@@ -68,6 +68,7 @@ AGENTS.md files; change it in all three at once.
 | ComfyUI HTTP API on the pod | Health and progress checks | `https://<POD_ID>-8188.proxy.runpod.net` |
 | SSH into the pod | Downloading models, finding paths, reading logs | Needs my public key in RunPod settings |
 | `youtube` MCP (local, my user's settings) | The Pulp Fighter channel: uploads, playlists, comments, statistics | See "YouTube" in section 6 |
+| `studio/scripts/tiktok.py` (local) | The TikTok account `pulp.fighter`: posts a film with its text, label and cover | See "TikTok" in section 6 |
 | `runpodctl` (optional, local) | `runpodctl send` / `receive` to move files | Only if the MCP and SSH don't cover it |
 
 The two RunPod MCP servers are declared in `.mcp.json` at the repo root (project
@@ -225,6 +226,9 @@ studio/
   scripts/callouts.py       voice lines recorded on jaime.stream/voxscope/callouts: sets the page up, fetches the takes, puts them in the game (runs locally)
   scripts/pulp-fight-font.py turns a font file into a drawn font for Pulp Fight, with gradient and outline (runs locally)
   scripts/pulp-fight-song.py makes a song ready for Pulp Fight: trims silence, lowers the volume, adds fades (runs locally)
+  scripts/tiktok.py         posts a film on TikTok as private, or sends it as a draft (runs locally)
+  scripts/youtube-mcp.py    starts the youtube MCP server with its credentials from .env (Claude Code runs it)
+  scripts/env.py            reads and changes values in .env, for the other scripts
   scripts/studio-run.py     puts a run on jaime.stream/studio and reads Marco's marks back (runs locally)
   scripts/made.py           how a file was made: its recipe, for the studio's info window (runs locally)
   scripts/studio-send.sh    sends each picture there as it is drawn (runs on the pod, with a token that can only add)
@@ -318,7 +322,8 @@ Two older objects keep their flat keys, because docs point to them:
 The channel is **Pulp Fighter** (`@pulpfighter-jaime-stream`), created on 2026-12-29 for the
 longer story films. I am new to YouTube: explain its terms and numbers.
 
-- The `youtube` MCP is `pauling-ai/youtube-mcp-server`, installed with uv at commit `611f9878`.
+- The `youtube` MCP is `pauling-ai/youtube-mcp-server`, installed with uv at commit `611f9878`
+  and started by `studio/scripts/youtube-mcp.py`, which gives it its credentials from `.env`.
   It sends files straight from this computer.
 - **Upload only what I asked for, and always as private.** I make videos public myself, in
   YouTube Studio: the MCP sends only some of a video's settings when it changes its visibility, so
@@ -332,9 +337,37 @@ longer story films. I am new to YouTube: explain its terms and numbers.
 - The sign-in expires every 7 days while the Google app is in "Testing". If calls fail with a
   sign-in error, use `youtube_auth`: it opens my browser. Use the account that owns the channel.
 
+### TikTok
+
+The account is **`pulp.fighter`**, for our vertical films; the first was posted on 2026-12-31. I am new to
+TikTok: explain its terms and numbers.
+
+`studio/scripts/tiktok.py` uses our own app, which stays in TikTok's Sandbox mode: TikTok refuses apps made for
+one's own account, so never submit it for review. Such an app can only post as "Only you", and only while the
+whole account is private. So:
+
+1. Write the description and hashtags in `<film>.tiktok.txt` beside the film, and choose the second for the
+   cover (look at the frame). Show me both. **Post only what I asked for.**
+2. Ask me to turn on **Private account** (TikTok app: Settings and privacy, Privacy). It hides the whole profile,
+   so send all the films that are ready in one go.
+3. `tiktok.py post <film> <text file> <cover second>`. It always sets the AI label and "Only you".
+4. I turn Private account off, then set each film to "Everyone" when I want it out. `tiktok.py status <id>` lists
+   a `publicaly_available_post_id` once it is public.
+
+- `unaudited_client_can_only_post_to_private_accounts` means that step 2 is missing.
+- `tiktok.py draft <film>` needs no private account, but sends only the film to the app's inbox: TikTok takes no
+  text, label or cover with a draft, so I add them on the phone. At most 5 unfinished drafts in 24 hours.
+- The API has no scheduling.
+- Send the full-quality mp4 from `studio/outputs/`, H.264, vertical 1080×1920.
+- The sign-in renews itself and ends after 180 days without use; then `tiktok.py login` opens my browser. Run only
+  one `tiktok.py` at a time.
+- It can't read comments or statistics. TikTok's official Social MCP can, but isn't connected.
+
 ## 7. Secrets
 
-- YouTube: the Google app's file and the sign-in are in `~/.youtube-mcp/`, outside every repo.
+- Every key and sign-in used on this computer is in `.env` at the root of this repo (gitignored), YouTube's and
+  TikTok's too. Don't make other places for them. Scripts use `studio/scripts/env.py`. YouTube's and TikTok's
+  `..._REFRESH_TOKEN` lines are written by the scripts: don't edit them by hand.
 - RunPod: hosted MCP with OAuth, so no API key in this repo.
 - `HF_TOKEN`, `CIVITAI_TOKEN`: RunPod secrets for the pod; locally in `.env`
   (gitignored) if a local script needs them.
@@ -406,7 +439,7 @@ pictures, clips, films, voices, sounds and songs. Older work without one stays a
   `studio-run.py find 41` gives the file and its link in the studio. The numbers are in `studio/canva-library.json` and never change. A new picture gets the next one, in its caption too,
   and its `studio` address there. Every picture of the bible is in the studio (118, a stock photo, is not); all 120 are in the session `bible`. For a copy from another session, `from` is the original's address.
 - **The YouTube and TikTok icons** on a film are my wish list. They upload nothing and are not a yes to upload. `studio-run.py wishes` lists them. When I ask, compare the list
-  with what is on the channel (the `youtube` MCP; TikTok has no connection yet, so ask me) and tell me what is missing. Uploading follows "YouTube" in section 6.
+  with what is on the channel (the `youtube` MCP; our TikTok app can't list the posts, so ask me) and tell me what is missing. Uploading follows "YouTube" and "TikTok" in section 6.
 
 ### A fighter's frames on the studio page
 
