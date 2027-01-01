@@ -25,6 +25,21 @@
   }
  },
  "concepts": {
+  "i1": {
+   "title": "1b. The host, short waves",
+   "reference": "studio/outputs/pulp-fight/oscar-faces-1/home1/h1/1.png",
+   "text": "The same painting as <Picture 1>: exactly the same person, the same woman's face, the same eyes, nose, mouth, skin and expression, the same pose, grey tweed suit, white shirt, dark green tie with white dots, light, beige background and gouache brushwork. Change only the hair. The long pinned-up hair is gone: now a real short haircut, like a 1940s man's. The back of the neck and the area around the ears are bare, nothing is pinned up and nothing hangs behind the neck. Black hair, clipped close at the sides and the neck, with thick short waves on top swept back from the forehead."
+  },
+  "i2": {
+   "title": "1c. The host, combed flat",
+   "reference": "studio/outputs/pulp-fight/oscar-faces-1/home1/h1/1.png",
+   "text": "The same painting as <Picture 1>: exactly the same person, the same woman's face, the same eyes, nose, mouth, skin and expression, the same pose, grey tweed suit, white shirt, dark green tie with white dots, light, beige background and gouache brushwork. Change only the hair. The long pinned-up hair is gone: now a real short haircut, like a 1940s man's. The back of the neck and the area around the ears are bare, nothing is pinned up and nothing hangs behind the neck. Black hair, very short all over, combed flat and shiny with a clean side parting."
+  },
+  "i3": {
+   "title": "1d. The host, short and loose",
+   "reference": "studio/outputs/pulp-fight/oscar-faces-1/home1/h1/1.png",
+   "text": "The same painting as <Picture 1>: exactly the same person, the same woman's face, the same eyes, nose, mouth, skin and expression, the same pose, grey tweed suit, white shirt, dark green tie with white dots, light, beige background and gouache brushwork. Change only the hair. The long pinned-up hair is gone: now a real short haircut, like a 1940s man's. The back of the neck and the area around the ears are bare, nothing is pinned up and nothing hangs behind the neck. Black hair, short at the sides and the neck, a little longer on top, soft and untidy, with one loose lock falling on the forehead."
+  },
   "h1": {
    "title": "1. The host",
    "reference": "studio/characters/estela/picks-3/typewriter.png",

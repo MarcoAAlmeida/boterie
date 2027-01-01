@@ -20,9 +20,18 @@ FACES = {
     "h5": ("5. The star: the most feminine", "Her hair: black glossy waves parted at the side, a short bob that ends at the ears. A smooth oval face, a fine arched nose, very large dark eyes with heavy lids, chin up, very self-assured. "),
 }
 FIRST = {'f1': ('Rejected: first round, a man', ''), 'g1': ('Rejected: second round, still too male', '')}  # kept on the page, never drawn again: "a man" and "between a woman's and a man's" both gave a man
+# The face of h1, which Marco called "much better", with truly short hair: the picture itself is the reference, and only the hair changes.
+H1 = "studio/outputs/pulp-fight/oscar-faces-1/home1/h1/1.png"
+SAME = ("The same painting as <Picture 1>: exactly the same person, the same woman's face, the same eyes, nose, mouth, skin and expression, the same pose, grey tweed suit, white shirt, dark green tie with white dots, light, beige background and gouache brushwork. Change only the hair. "
+        "The long pinned-up hair is gone: now a real short haircut, like a 1940s man's. The back of the neck and the area around the ears are bare, nothing is pinned up and nothing hangs behind the neck. ")
+CUTS = {
+    "i1": ("1b. The host, short waves", "Black hair, clipped close at the sides and the neck, with thick short waves on top swept back from the forehead."),
+    "i2": ("1c. The host, combed flat", "Black hair, very short all over, combed flat and shiny with a clean side parting."),
+    "i3": ("1d. The host, short and loose", "Black hair, short at the sides and the neck, a little longer on top, soft and untidy, with one loose lock falling on the forehead."),
+}
 b = {"name": "pulp-fight/oscar-faces-1", "tags": ["pulp-fight", "characters"], "characters": ["oscar"], "note": "Óscar's face: to choose a direction. Franco-Lebanese, about 35, he, androgynous, with female features, painted. Only the face and the hair change.",
      "workflow": "studio/workflows/minimax-h3-image-edit-3img.api.json", "steps": 6, "sampler": "euler", "scheduler": "simple", "width": 1024, "height": 1280, "batches_per_cell": 1, "seed_base": 20270301, "front": True,
      "models": {"home1": {"ckpt": "-", "cfg": 1.0, "label": "on the laptop"}},
-     "concepts": {k: {"title": t, "reference": ESTELA, "text": HIM + x + CLOTHES + PAINT} for k, (t, x) in {**FACES, **FIRST}.items()}}
-assert (ROOT / ESTELA).is_file()
-(ROOT / "studio/batches/oscar-faces-1.json").write_text(json.dumps(b, ensure_ascii=False, indent=1) + "\n", "utf-8", newline="\n"); print(len(FACES), "faces")
+     "concepts": {**{k: {"title": t, "reference": H1, "text": SAME + x} for k, (t, x) in CUTS.items()}, **{k: {"title": t, "reference": ESTELA, "text": HIM + x + CLOTHES + PAINT} for k, (t, x) in {**FACES, **FIRST}.items()}}}
+assert (ROOT / ESTELA).is_file() and (ROOT / H1).is_file()
+(ROOT / "studio/batches/oscar-faces-1.json").write_text(json.dumps(b, ensure_ascii=False, indent=1) + "\n", "utf-8", newline="\n"); print(len(FACES), "faces,", len(CUTS), "haircuts")
