@@ -36,6 +36,7 @@ Shared by Dalva (`nina/canon.md`), Estela (`estela/canon.md`) and Ryo (`ryo/cano
 31. Óscar's main look: the grey suit with a white shirt and the short dotted tie. Second look: a dark turtleneck and a beret with the same suit (2027-01-01).
 32. Óscar fights without the jacket: sleeves rolled up, the short tie, a bottle-green waistcoat and the wide grey trousers (2027-01-01).
 33. Óscar is a trans man, and his face is androgynous, with clearly female features (2027-01-01). Still he / him / his, by everyone, and never a reveal or a joke. He must not look like Dalva: his hair is black too, but a very short crop, and his nose is strong and arched.
+34. Óscar wears a panama suit, light and made for the heat, and it must not look like Ryo's dark suit (2027-01-01). It replaces the grey tweed of 29; its exact colour is still to be decided.
 
 The owner and the politicians are backstory characters without a full canon yet: no names, no faces.
 
