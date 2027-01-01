@@ -1,6 +1,7 @@
 """Shortens the tie in the accepted rows of Óscar's sheet, and leaves room under the shoes, so that the model has the right thing to copy: words alone didn't shorten it.
 Rough on purpose: these are references only, the model paints everything again. Writes studio/characters/oscar/refs/sheet-row-<n>-short-tie.png."""
 import sys
+import numpy as np
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFilter
 sys.path.insert(0, str(Path(__file__).parent))
@@ -40,3 +41,27 @@ one = Image.open(HIM / "picks-1/sheet-row-1.png").convert("RGB"); shorten(one, (
 room = Image.new("RGB", one.size, GREY); small = one.resize((round(one.width * .94), round(one.height * .94)), Image.Resampling.LANCZOS); room.paste(small, (0, 14))
 for n, im in ((1, room), (2, two)):
     f = HIM / f"refs/sheet-row-{n}-short-tie.png"; im.save(f); made.note(f, refs=[HIM / f"picks-1/sheet-row-{n}.png"], meta={"What": "reference only: the tie is shortened by the script"})
+
+# Row 3, the details in poses. Marco: "much better, but can't accept the adams apple, and non-curved nose on hat detail"
+three = Image.open(HIM / "refs/sheet-row-3-first.png").convert("RGB")
+H = lambda *points: [(460 + x / 3, 220 + y / 3) for x, y in points]                    # measured on an enlargement of the hat picture
+
+def push(im, moves):
+    """Moves paint softly: (x, y, dx, dy, radius) each."""
+    a = np.asarray(im).astype(float); h, w, _ = a.shape; Y, X = np.mgrid[0:h, 0:w].astype(float); sx, sy = X.copy(), Y.copy()
+    for x, y, dx, dy, r in moves:
+        g = np.exp(-((X - x) ** 2 + (Y - y) ** 2) / (2 * r * r)); sx -= dx * g; sy -= dy * g
+    x0, y0 = np.clip(np.floor(sx), 0, w - 2).astype(int), np.clip(np.floor(sy), 0, h - 2).astype(int); fx, fy = np.clip(sx - x0, 0, 1)[..., None], np.clip(sy - y0, 0, 1)[..., None]
+    return Image.fromarray(((a[y0, x0] * (1 - fx) + a[y0, x0 + 1] * fx) * (1 - fy) + (a[y0 + 1, x0] * (1 - fx) + a[y0 + 1, x0 + 1] * fx) * fy).round().astype("uint8"))
+
+def soften(im, points, r):
+    m = Image.new("L", im.size); ImageDraw.Draw(m).polygon(points, fill=255); im.paste(im.filter(ImageFilter.GaussianBlur(r)), (0, 0), m.filter(ImageFilter.GaussianBlur(3)))
+
+(bx, by), (tx, ty) = H((905, 400), (955, 545)); three = push(three, [(bx, by, 15, -2, 15), (tx, ty, -3, 8, 13)])     # the bump on the bridge, and the tip a little down
+soften(three, H((300, 900), (440, 900), (440, 1080), (395, 1130), (330, 1080)), 9)                                  # the throat under the hat: smooth, and its front drawn in
+ImageDraw.Draw(three).polygon(H((560, 934), (490, 938), (440, 965), (412, 1010), (402, 1060), (412, 1090), (428, 1078), (470, 1115), (620, 1100), (620, 950)), fill=GREY)
+soften(three, [(150 + x / 6, y / 6) for x, y in ((640, 380), (1000, 380), (1060, 560), (850, 720), (700, 610))], 10)   # the throat above the waistcoat
+d = Image.new("L", three.size); ImageDraw.Draw(d).polygon([(1040, 330), (1130, 318), (1198, 440), (1152, 498), (1075, 432)], fill=255)   # the arm in the pocket: a shirt sleeve, not a jacket
+a, m = np.asarray(three).astype(float), np.asarray(d) > 0; lum = a.mean(2, keepdims=True); blue = (a[..., 2] > a[..., 0] + 4)[..., None] & m[..., None]
+three = Image.fromarray(np.where(blue, np.clip(lum * np.array([1.12, 1.10, 1.06]), 0, 255), a).astype("uint8"))
+f = HIM / "refs/sheet-row-3.png"; three.save(f); made.note(f, refs=[HIM / "refs/sheet-row-3-first.png"], meta={"What": "reference only: nose, throats and one sleeve corrected by the script"})
