@@ -7,7 +7,7 @@ from PIL import Image, ImageDraw, ImageFilter
 sys.path.insert(0, str(Path(__file__).parent))
 import ikemen_sff, made
 ROOT = Path(__file__).resolve().parents[2]; GAME = ROOT.parent / "pulp-fight/game"
-SHEET = ROOT / "studio/characters/oscar/picks-1/sheet-row-1.png"; GROUND, HEIGHT, KEY = 640, 425, (255, 0, 255)
+SHEET = ROOT / "studio/characters/oscar/refs/sheet-row-1-first.png"; GROUND, HEIGHT, KEY = 640, 425, (255, 0, 255)
 out = ROOT / "studio/outputs/pulp-fight/oscar-sheet-1/home1/game" / f"{sys.argv[1] if len(sys.argv) > 1 else 1}.png"
 
 def cut(im):

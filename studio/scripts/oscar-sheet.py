@@ -5,8 +5,8 @@ import json
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 FACE = "studio/characters/oscar/picks-1/face.png"
-ROW1 = "studio/characters/oscar/picks-1/sheet-row-1.png"  # accepted by Marco, who would love wider trousers
-ROW2 = "studio/characters/oscar/picks-1/sheet-row-2.png"  # accepted by Marco: "tie is too long, make a detail about it being short"
+ROW1 = "studio/characters/oscar/refs/sheet-row-1-first.png"  # accepted by Marco, who would love wider trousers
+ROW2 = "studio/characters/oscar/refs/sheet-row-2-first.png"  # accepted by Marco: "tie is too long, make a detail about it being short"
 TIE = "The tie is very short and wide, a stubby, playful tie, exactly as short as in <Picture 1>: its point ends in the middle of the chest, above the first button of the waistcoat, and below it there is only white shirt, painted with soft folds. It is bottle-green with small white dots, always. It lies flat and still on the chest, in a fight too. "
 # Savate: the feet must be right before any fighting drawing copies them (Marco, 2027-01-01: Dalva's and Bootleg's kicks didn't follow the feet of King's). The shoe's colours say which way the foot points.
 POSE = "studio/outputs/references/oscar/kick-foot-sideways.png"  # Marco's photo of a side kick, mirrored, face blurred; not in the repo. For the pose only.

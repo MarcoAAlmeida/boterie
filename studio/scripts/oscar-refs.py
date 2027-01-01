@@ -28,7 +28,7 @@ def shorten(im, box, top, tip):
 def erase(im, box, colour):
     m = green(im, box); im.paste(colour, (0, 0), m)
 
-two = Image.open(HIM / "picks-1/sheet-row-2.png").convert("RGB")
+two = Image.open(HIM / "refs/sheet-row-2-first.png").convert("RGB")
 for box in ((235, 655, 430, 1010), (700, 645, 885, 990), (1140, 645, 1318, 985)): shorten(two, box, 800, 868)
 # the fighter: the flying tie goes (it came back as a scarf), and the short one of the third close-up lies on his chest instead
 knot = green(two, (1140, 645, 1318, 880)).getbbox(); tie, hole = two.crop(knot), green(two, (1140, 645, 1318, 880)).crop(knot)
@@ -37,10 +37,10 @@ erase(two, (1586, 180, 1700, 236), GREY); d = ImageDraw.Draw(two)
 d.polygon(at((770, 370), (1075, 540), (1075, 625), (900, 625), (830, 420)), fill=GREY); d.polygon(at((680, 290), (770, 340), (835, 420), (905, 625), (790, 600)), fill=SHIRT)
 d.polygon(at((520, 200), (680, 290), (795, 600), (820, 680), (590, 600), (500, 320)), fill=(0, 84, 24)); d.polygon(at((350, 290), (410, 200), (530, 300), (595, 560), (545, 775), (290, 390)), fill=SHIRT)
 size = (round(tie.width * .28), round(tie.height * .28)); two.paste(tie.resize(size, Image.Resampling.LANCZOS), (1528, 193), hole.resize(size, Image.Resampling.LANCZOS))
-one = Image.open(HIM / "picks-1/sheet-row-1.png").convert("RGB"); shorten(one, (325, 690, 540, 1024), 850, 915)
+one = Image.open(HIM / "refs/sheet-row-1-first.png").convert("RGB"); shorten(one, (325, 690, 540, 1024), 850, 915)
 room = Image.new("RGB", one.size, GREY); small = one.resize((round(one.width * .94), round(one.height * .94)), Image.Resampling.LANCZOS); room.paste(small, (0, 14))
 for n, im in ((1, room), (2, two)):
-    f = HIM / f"refs/sheet-row-{n}-short-tie.png"; im.save(f); made.note(f, refs=[HIM / f"picks-1/sheet-row-{n}.png"], meta={"What": "reference only: the tie is shortened by the script"})
+    f = HIM / f"refs/sheet-row-{n}-short-tie.png"; im.save(f); made.note(f, refs=[HIM / f"refs/sheet-row-{n}-first.png"], meta={"What": "reference only: the tie is shortened by the script"})
 
 # Row 3, the details in poses. Marco: "much better, but can't accept the adams apple, and non-curved nose on hat detail"
 three = Image.open(HIM / "refs/sheet-row-3-first.png").convert("RGB")
