@@ -10,6 +10,8 @@ ROW2 = "studio/characters/oscar/refs/sheet-row-2-first.png"  # accepted by Marco
 TIE = "The tie is very short and wide, a stubby, playful tie, exactly as short as in <Picture 1>: its point ends in the middle of the chest, above the first button of the waistcoat, and below it there is only white shirt, painted with soft folds. It is bottle-green with small white dots, always. It lies flat and still on the chest, in a fight too. "
 # Savate: the feet must be right before any fighting drawing copies them (Marco, 2027-01-01: Dalva's and Bootleg's kicks didn't follow the feet of King's). The shoe's colours say which way the foot points.
 POSE = "studio/outputs/references/oscar/kick-foot-sideways.png"  # Marco's photo of a side kick, mirrored, face blurred; not in the repo. For the pose only.
+DALVA = "studio/outputs/last-fare/dalva-fixes/a/frame-362/try4.png"  # Marco's choice: shoes on, from the side, and the body belongs to the kick
+KING6 = "studio/outputs/references/oscar/king-6.png"                   # King's sprite 255,4, number 6 of king-kicks.py
 SHOE = "The two-tone shoe makes the direction of the foot easy to read: dark green toe cap, white middle with laces, dark green heel, and a plain light tan leather sole. "
 FIGHTER = "the person of <Picture 1>, with the same face, very short black pixie crop and paint, dressed as in the fighting figure of <Picture 1>: no jacket, no hat, white shirt with the sleeves rolled up, bottle-green waistcoat, a very short bottle-green tie with white dots, lying flat on the chest, loose wide pale blue trousers with turn-ups, two-tone shoes"
 ROW3 = "studio/characters/oscar/refs/sheet-row-3.png"  # from oscar-refs.py: the nose, the throats and a sleeve are corrected in the reference itself
@@ -36,6 +38,8 @@ ROWS = {
     "row3q": ("Row 3 again: curved nose, smooth throat", (ROW3, FACE), ""),
     "row1s": ("Row 1 again: the short tie, wide trousers", (SHORT1,), ""),
     "kicka": ("Kick A, side kick (chassé latéral): the foot parallel to the ground", (SHORT2, POSE), ""),
+    "kickc": ("Side kick, from Marco's Dalva drawing: seen from behind, heel first", (DALVA, SHORT2), ""),   # the pose comes first, the person second
+    "kickd": ("Side kick, from King's number 6: the foot on its side", (KING6, SHORT2), ""),
     "kickb": ("Kick B, front kick (chassé frontal): the foot pointing up", (SHORT2,), ""),
 }
 LIKE = "Painted exactly like <Picture 1>: matt gouache of a 1950s pulp magazine cover, soft visible brushwork, warm light from the left, no black outlines, not a photograph. Plain flat light grey background. No letters, no labels, no lines, no frame."
@@ -43,6 +47,11 @@ TEXT = {
     "kicka": "Two separate pictures side by side: a savate side kick, to study the position of the feet. On the left, large: the whole body of " + FIGHTER + ". The pose is exactly the pose of <Picture 2>: the body leans back to the left, one hand guards the chin, the kicking leg is straight and horizontal, stretched to the right at the height of the hips. "
         "The kicking foot lies on its side, parallel to the ground: toes and heel are at the same height, the toes point towards us, and the whole tan sole faces the opponent on the right, turned enough that we see it. The standing leg is straight, its foot flat on the ground and turned away to the left, the heel towards the opponent. "
         "On the right: a big close-up of the same kicking foot and ankle with the turn-up of the trousers, in the same position, lying on its side, toes and heel at the same height. " + SHOE + "From <Picture 2> take only the pose and the feet: not the man, his clothes, the bare feet or the room. " + LIKE,
+    **{k: "Two separate pictures side by side. On the left, large: the person of <Picture 2> in exactly the pose of <Picture 1>. Copy the whole body of <Picture 1> as it is: the same view, the same direction of the back, chest, hips and head, the same arms, both legs at the same angles, and both feet pointing exactly the same way. " + pose +
+        "Only the person changes: now it is " + FIGHTER.replace("<Picture 1>", "<Picture 2>") + ". On the right: a big close-up of the kicking shoe and ankle with the turn-up of the trousers, in the same position as on the left. " + SHOE +
+        "Both feet wear whole, closed shoes. Nothing of the other person stays: not the clothes, hair, hat, gloves or colours of <Picture 1>. " + LIKE.replace("<Picture 1>", "<Picture 2>") for k, pose in {
+            "kickc": "She is seen from behind: we see her back, the strap of the waistcoat and the back of her head. The leg kicks high to the right, heel first, the toes up; the standing foot points to the left, away from the opponent. ",
+            "kickd": "The leg kicks to the right, a little below the hips; the kicking foot lies on its side, and its tan sole is turned towards us. "}.items()},
     "kickb": "Two separate pictures side by side: a savate front kick, to study the position of the feet. On the left, large: the whole body of " + FIGHTER + ", in exact profile, facing right, the chest upright and leaning back a little, both fists up. The kicking leg is straight and horizontal, stretched to the right at the height of the waist. "
         "The kicking foot is upright, at a right angle to the leg: the toes point straight up to the sky, the heel is at the bottom and pushes forward, and the tan sole is vertical and faces the opponent on the right. The standing leg is a little bent, its foot flat on the ground and pointing to the right, towards the opponent. "
         "On the right: a big close-up of the same kicking foot and ankle with the turn-up of the trousers, in profile, in the same position, the green toe cap at the top and the green heel at the bottom. " + SHOE + LIKE,
