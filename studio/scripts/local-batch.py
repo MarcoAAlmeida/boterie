@@ -43,6 +43,8 @@ def draw(name, c, n):
     dest.parent.mkdir(parents=True, exist_ok=True); shutil.copy(C / "output" / img[0]["subfolder"] / img[0]["filename"], dest); Image.open(dest).verify()
     made.note(dest, refs=[ROOT / r for r in refs], meta={"Time": f"{time.time() - start:.0f} s", "Made on": "laptop"})
     r = subprocess.run([sys.executable, "-X", "utf8", str(ROOT / "studio/scripts/studio-run.py"), "send", run, str(out)], capture_output=True, text=True); print("  ", (r.stdout or r.stderr).strip()[-120:], flush=True)
+q = call("/queue")
+if not q["queue_running"] and not q["queue_pending"]: call("/free", {"unload_models": True, "free_memory": True}); time.sleep(8)   # models kept from an earlier job can fill the memory
 for name, c in b["concepts"].items():
     if not only or name in only:
         for n in range(1, (tries or b["batches_per_cell"]) + 1): draw(name, c, n)
