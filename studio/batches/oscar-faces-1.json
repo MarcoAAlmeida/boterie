@@ -15,7 +15,7 @@
  "width": 1024,
  "height": 1280,
  "batches_per_cell": 1,
- "seed_base": 20270901,
+ "seed_base": 20271301,
  "front": true,
  "models": {
   "home1": {
@@ -25,25 +25,37 @@
   }
  },
  "concepts": {
+  "l1": {
+   "title": "A. Pixie crop, plain background",
+   "reference": "studio/outputs/pulp-fight/oscar-faces-1/home1/k1/1.png",
+   "reference2": "studio/characters/estela/picks-3/typewriter.png",
+   "reference3": "studio/characters/ryo/picks-2/suit.png",
+   "text": "The woman of <Picture 1>, painted again by the painter of <Picture 2> and <Picture 3>, so that all three belong to the same series of 1950s pulp magazine covers. Keep her exactly: the same face, bones, nose, mouth, eyes, thick straight eyebrows, slender smooth neck, age and amused look, the same pose. She wears a loose dark grey tweed suit, painted simply, like the suit of <Picture 3>, a white shirt and a dark bottle-green tie with small white dots. No make-up. Keep the same very short black pixie crop. Background: plain painted grey, like <Picture 2>. The paint of <Picture 2> and <Picture 3>: matt gouache, soft visible brushwork, calm simple shapes, natural colours, one hard warm light from the left and clear cool shadows. Not a photograph, no black outlines, no writing. The blonde woman of <Picture 2> and the man with the moustache of <Picture 3> are not in the picture: take only the paint from them. "
+  },
+  "l2": {
+   "title": "B. Pixie crop, night background",
+   "reference": "studio/outputs/pulp-fight/oscar-faces-1/home1/k1/1.png",
+   "reference2": "studio/characters/estela/picks-3/typewriter.png",
+   "reference3": "studio/characters/ryo/picks-2/suit.png",
+   "text": "The woman of <Picture 1>, painted again by the painter of <Picture 2> and <Picture 3>, so that all three belong to the same series of 1950s pulp magazine covers. Keep her exactly: the same face, bones, nose, mouth, eyes, thick straight eyebrows, slender smooth neck, age and amused look, the same pose. She wears a loose dark grey tweed suit, painted simply, like the suit of <Picture 3>, a white shirt and a dark bottle-green tie with small white dots. No make-up. Keep the same very short black pixie crop. Background: dark petrol blue with a dim amber glow, out of focus. The paint of <Picture 2> and <Picture 3>: matt gouache, soft visible brushwork, calm simple shapes, natural colours, one hard warm light from the left and clear cool shadows. Not a photograph, no black outlines, no writing. The blonde woman of <Picture 2> and the man with the moustache of <Picture 3> are not in the picture: take only the paint from them. "
+  },
+  "l3": {
+   "title": "C. Short black curls",
+   "reference": "studio/outputs/pulp-fight/oscar-faces-1/home1/k1/1.png",
+   "reference2": "studio/characters/estela/picks-3/typewriter.png",
+   "reference3": "studio/characters/ryo/picks-2/suit.png",
+   "text": "The woman of <Picture 1>, painted again by the painter of <Picture 2> and <Picture 3>, so that all three belong to the same series of 1950s pulp magazine covers. Keep her exactly: the same face, bones, nose, mouth, eyes, thick straight eyebrows, slender smooth neck, age and amused look, the same pose. She wears a loose dark grey tweed suit, painted simply, like the suit of <Picture 3>, a white shirt and a dark bottle-green tie with small white dots. No make-up. Only her hair is different: a very short crop of small black curls, a few of them on the forehead, the ears and the whole neck bare. Background: dark petrol blue with a dim amber glow, out of focus. The paint of <Picture 2> and <Picture 3>: matt gouache, soft visible brushwork, calm simple shapes, natural colours, one hard warm light from the left and clear cool shadows. Not a photograph, no black outlines, no writing. The blonde woman of <Picture 2> and the man with the moustache of <Picture 3> are not in the picture: take only the paint from them. "
+  },
+  "l4": {
+   "title": "D. New face, parted at the side",
+   "reference": "studio/characters/estela/picks-3/typewriter.png",
+   "reference2": "studio/characters/ryo/picks-2/suit.png",
+   "text": "Head and shoulders portrait, turned slightly to the right, looking at us: a boyish, androgynous Franco-Lebanese woman of about 40 in a loose grey suit, relaxed, proud and teasing. A woman's face, clearly Middle Eastern: smooth olive skin, smooth cheeks, a fine jaw, a slender smooth neck, a long elegant arched nose, amber-brown eyes, thick dark straight natural eyebrows, a wide mouth with pale natural lips, an amused half smile. No make-up, no earrings. An invented face, not an actress and not a model. Her hair is black, straight and very short, parted at the side and combed smooth, the ears and the whole neck bare. Wearing a loose grey tweed suit jacket with wide peaked lapels and a white pocket square, a white shirt with a long pointed collar, and a wide, short tie in very dark bottle green, almost black, with small white dots. No hat. Background: dark petrol blue with a dim amber glow, out of focus. Painted by the painter of <Picture 1> and <Picture 2>, in the same series of 1950s pulp magazine covers: matt gouache, soft visible brushwork, calm simple shapes, natural colours, one hard warm light from the left and clear cool shadows. Not a photograph, no black outlines, no writing. The blonde woman of <Picture 1> and the man with the moustache of <Picture 2> are not in the picture: take only the paint from them. "
+  },
   "k1": {
    "title": "A. The face you liked, black pixie crop",
    "reference": "studio/outputs/pulp-fight/oscar-faces-1/home1/h1/1.png",
    "text": "The woman of <Picture 1> with a new haircut, in a new light. Keep her face: the same bones, nose, mouth, smooth cheeks, slender smooth neck and amused look, the same grey tweed suit, white shirt and dark green tie with white dots. She is about 40. Her eyebrows are now thick, dark, straight and natural. No make-up, pale natural lips. Her hair is cut very short: a black pixie crop, straight, brushed to the side over the forehead, the ears and the whole neck bare. A 1950s crime pulp magazine cover in gouache: soft visible brushwork, rich colours, one hard warm light from the left, deep petrol-blue shadows on the other side, a dark petrol-blue background with a dim amber glow. Shapes made of paint and light, no black outlines, not a photograph, no writing. "
-  },
-  "k2": {
-   "title": "B. The face you liked, short black curls",
-   "reference": "studio/outputs/pulp-fight/oscar-faces-1/home1/h1/1.png",
-   "text": "The woman of <Picture 1> with a new haircut, in a new light. Keep her face: the same bones, nose, mouth, smooth cheeks, slender smooth neck and amused look, the same grey tweed suit, white shirt and dark green tie with white dots. She is about 40. Her eyebrows are now thick, dark, straight and natural. No make-up, pale natural lips. Her hair is cut very short: a crop of small black curls, a few of them on the forehead, the ears and the whole neck bare. A 1950s crime pulp magazine cover in gouache: soft visible brushwork, rich colours, one hard warm light from the left, deep petrol-blue shadows on the other side, a dark petrol-blue background with a dim amber glow. Shapes made of paint and light, no black outlines, not a photograph, no writing. "
-  },
-  "k3": {
-   "title": "C. New face, short black curls",
-   "reference": "studio/characters/estela/picks-3/typewriter.png",
-   "text": "Head and shoulders portrait, turned slightly to the right, looking at us: a boyish, androgynous Franco-Lebanese woman of about 40 in a loose grey suit, relaxed, proud and teasing. A woman's face, clearly Middle Eastern: smooth olive skin, smooth cheeks, a fine jaw, a slender smooth neck, a long elegant arched nose, amber-brown eyes, thick dark straight natural eyebrows, a wide mouth with pale natural lips, an amused half smile. No make-up, no earrings. An invented face, not an actress and not a model. Her hair is a very short crop of black curls, the ears and the whole neck bare. Wearing a loose grey tweed suit jacket with wide peaked lapels and a white pocket square, a white shirt with a long pointed collar, and a wide, short tie in very dark bottle green, almost black, with small white dots. No hat. Painted like <Picture 1>: a 1950s crime pulp magazine cover in gouache, soft visible brushwork, rich colours, one hard warm light from the left, deep petrol-blue shadows on the other side of the face and the suit, a dark petrol-blue background with a dim amber glow. The whole face is easy to see. Shapes made of paint and light, no black outlines, no comic-book lines, not a photograph, no writing, no frame. Use <Picture 1> only for the paint and the light: the blonde woman of <Picture 1> is not in the picture; not her face, her hair, her make-up or her earrings. "
-  },
-  "k4": {
-   "title": "D. New face, short and parted at the side",
-   "reference": "studio/characters/estela/picks-3/typewriter.png",
-   "text": "Head and shoulders portrait, turned slightly to the right, looking at us: a boyish, androgynous Franco-Lebanese woman of about 40 in a loose grey suit, relaxed, proud and teasing. A woman's face, clearly Middle Eastern: smooth olive skin, smooth cheeks, a fine jaw, a slender smooth neck, a long elegant arched nose, amber-brown eyes, thick dark straight natural eyebrows, a wide mouth with pale natural lips, an amused half smile. No make-up, no earrings. An invented face, not an actress and not a model. Her hair is black, straight and very short, parted at the side and combed smooth, the ears and the whole neck bare. Wearing a loose grey tweed suit jacket with wide peaked lapels and a white pocket square, a white shirt with a long pointed collar, and a wide, short tie in very dark bottle green, almost black, with small white dots. No hat. Painted like <Picture 1>: a 1950s crime pulp magazine cover in gouache, soft visible brushwork, rich colours, one hard warm light from the left, deep petrol-blue shadows on the other side of the face and the suit, a dark petrol-blue background with a dim amber glow. The whole face is easy to see. Shapes made of paint and light, no black outlines, no comic-book lines, not a photograph, no writing, no frame. Use <Picture 1> only for the paint and the light: the blonde woman of <Picture 1> is not in the picture; not her face, her hair, her make-up or her earrings. "
   },
   "j1": {
    "title": "A. Silver crop",

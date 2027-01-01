@@ -53,11 +53,23 @@ ROUND5 = {
     "k3": ("C. New face, short black curls", ESTELA, FRESH + "Her hair is a very short crop of black curls, the ears and the whole neck bare. " + CLOTHES.replace("man's ", "") + PULP),
     "k4": ("D. New face, short and parted at the side", ESTELA, FRESH + "Her hair is black, straight and very short, parted at the side and combed smooth, the ears and the whole neck bare. " + CLOTHES.replace("man's ", "") + PULP),
 }
+# Marco on i1: "not matching the style that we're targeting, should you provide Ryo AND Estela?" So both set the paint, and the words say little about it.
+K1, RYO = "studio/outputs/pulp-fight/oscar-faces-1/home1/k1/1.png", "studio/characters/ryo/picks-2/suit.png"
+KEEP = ("The woman of <Picture 1>, painted again by the painter of <Picture 2> and <Picture 3>, so that all three belong to the same series of 1950s pulp magazine covers. Keep her exactly: the same face, bones, nose, mouth, eyes, thick straight eyebrows, slender smooth neck, age and amused look, the same pose. She wears a loose dark grey tweed suit, painted simply, like the suit of <Picture 3>, a white shirt and a dark bottle-green tie with small white dots. No make-up. ")
+STYLE = ("The paint of <Picture 2> and <Picture 3>: matt gouache, soft visible brushwork, calm simple shapes, natural colours, one hard warm light from the left and clear cool shadows. Not a photograph, no black outlines, no writing. The blonde woman of <Picture 2> and the man with the moustache of <Picture 3> are not in the picture: take only the paint from them. ")
+SERIES = ("Painted by the painter of <Picture 1> and <Picture 2>, in the same series of 1950s pulp magazine covers: " + STYLE.split(": ", 1)[1].replace("<Picture 2>", "<Picture 1>").replace("<Picture 3>", "<Picture 2>"))
+GREY, NIGHT = "Background: plain painted grey, like <Picture 2>. ", "Background: dark petrol blue with a dim amber glow, out of focus. "
+ROUND6 = {
+    "l1": ("A. Pixie crop, plain background", (K1, ESTELA, RYO), KEEP + "Keep the same very short black pixie crop. " + GREY + STYLE),
+    "l2": ("B. Pixie crop, night background", (K1, ESTELA, RYO), KEEP + "Keep the same very short black pixie crop. " + NIGHT + STYLE),
+    "l3": ("C. Short black curls", (K1, ESTELA, RYO), KEEP + "Only her hair is different: a very short crop of small black curls, a few of them on the forehead, the ears and the whole neck bare. " + NIGHT + STYLE),
+    "l4": ("D. New face, parted at the side", (ESTELA, RYO), FRESH + "Her hair is black, straight and very short, parted at the side and combed smooth, the ears and the whole neck bare. " + CLOTHES.replace("man's ", "") + NIGHT + SERIES),
+}
 b = {"name": "pulp-fight/oscar-faces-1", "tags": ["pulp-fight", "characters"], "characters": ["oscar"], "note": "Óscar's face: to choose a direction. Franco-Lebanese, about 35, he, androgynous, with female features, painted. Only the face and the hair change.",
-     "workflow": "studio/workflows/minimax-h3-image-edit-3img.api.json", "steps": 6, "sampler": "euler", "scheduler": "simple", "width": 1024, "height": 1280, "batches_per_cell": 1, "seed_base": 20270901, "front": True,
+     "workflow": "studio/workflows/minimax-h3-image-edit-3img.api.json", "steps": 6, "sampler": "euler", "scheduler": "simple", "width": 1024, "height": 1280, "batches_per_cell": 1, "seed_base": 20271301, "front": True,
      "models": {"home1": {"ckpt": "-", "cfg": 1.0, "label": "on the laptop"}},
-     "concepts": {**{k: {"title": t, "reference": r, "text": x} for k, (t, r, x) in ROUND5.items()}, **{k: {"title": t, "reference": ESTELA, "text": NEW + x + CLOTHES + PULP} for k, (t, x) in ROUND4.items()}, **{k: {"title": t, "reference": H1, "reference2": ESTELA, "text": SAME + x} for k, (t, x) in CUTS.items()}, **{k: {"title": t, "reference": ESTELA, "text": HIM + x + CLOTHES + PAINT} for k, (t, x) in {**FACES, **FIRST}.items()}}}
-assert (ROOT / ESTELA).is_file() and (ROOT / H1).is_file()
-DROPPED = ['h3', 'h4', 'h5', 'i2', 'i3', 'j2', 'j3', 'j4']  # stopped before they were drawn
+     "concepts": {**{k: {"title": t, **dict(zip(("reference", "reference2", "reference3"), r)), "text": x} for k, (t, r, x) in ROUND6.items()}, **{k: {"title": t, "reference": r, "text": x} for k, (t, r, x) in ROUND5.items()}, **{k: {"title": t, "reference": ESTELA, "text": NEW + x + CLOTHES + PULP} for k, (t, x) in ROUND4.items()}, **{k: {"title": t, "reference": H1, "reference2": ESTELA, "text": SAME + x} for k, (t, x) in CUTS.items()}, **{k: {"title": t, "reference": ESTELA, "text": HIM + x + CLOTHES + PAINT} for k, (t, x) in {**FACES, **FIRST}.items()}}}
+assert (ROOT / ESTELA).is_file() and all((ROOT / p).is_file() for p in (H1, K1, RYO))
+DROPPED = ['h3', 'h4', 'h5', 'i2', 'i3', 'j2', 'j3', 'j4', 'k2', 'k3', 'k4']  # stopped before they were drawn
 b["concepts"] = {k: c for k, c in b["concepts"].items() if k not in DROPPED}
 (ROOT / "studio/batches/oscar-faces-1.json").write_text(json.dumps(b, ensure_ascii=False, indent=1) + "\n", "utf-8", newline="\n"); print(len(b["concepts"]), "pictures")
