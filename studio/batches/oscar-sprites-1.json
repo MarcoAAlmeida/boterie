@@ -1,0 +1,39 @@
+{
+ "name": "pulp-fight/oscar-sprites-1",
+ "tags": [
+  "pulp-fight",
+  "characters",
+  "animation",
+  "fighting",
+  "ikemen"
+ ],
+ "characters": [
+  "oscar"
+ ],
+ "note": "The first sprites of Óscar in King's place, drawn on the laptop: nine drawings of one high kick on one page, with the method of Ryo and Estela.",
+ "workflow": "studio/workflows/minimax-h3-character-swap.api.json",
+ "steps": 6,
+ "sampler": "euler",
+ "scheduler": "simple",
+ "width": 1536,
+ "height": 1536,
+ "batches_per_cell": 3,
+ "seed_base": 20272950,
+ "front": true,
+ "models": {
+  "swap": {
+   "ckpt": "-",
+   "cfg": 1.0,
+   "label": "Character Swap",
+   "char_lora_strength": 1.0
+  }
+ },
+ "concepts": {
+  "high-kick": {
+   "title": "A. High kick: King's move 250, 7 drawings, and 2 of his stance",
+   "reference": "studio/outputs/pulp-fight/oscar-guides/high-kick.png",
+   "reference2": "studio/characters/oscar/refs/sheet-small.png",
+   "text": "Replace the blonde fighter in all nine figures of <Picture 1> with the person from the character sheet in <Picture 2>. Keep exactly nine separate figures, in three rows of three, each in its own place and at the same size. It is an animation of one high kick: each figure keeps its own exact pose and direction from <Picture 1>, its arms, hands, legs and both feet. He faces right in all. Counted from the top left, row by row: Figure 1: on guard, both fists raised in front of his face, the front heel lifted, calm face. Figure 2: starting to turn, one forearm raised above his forehead, the other hand open at his chest, both knees bent. Figure 3: seen partly from behind, we see the back of his waistcoat, one knee lifted to the right with the foot tucked under it, one fist forward. Figures 4 and 5: high side kick, the leg stretched straight up to the right above his head, the foot flexed with its tan sole turned to the upper right, not hanging down; his back is rounded, his head low behind his shoulder, one arm hanging behind him with a closed fist, the other hand raised in front; the standing leg is straight and its shoe is turned away from us to the left, so that we see the heel. Figure 6: the same leg coming down, stretched to the right at the height of his chest, the toes pointing up and the tan sole to the right; the standing shoe is turned to the left, heel towards us. Figure 7: the leg lower, stretched to the right below his hip, the toes pointing up; both hands in front of his waist; the standing shoe seen from the heel. Figure 8: back on both feet, knees bent, both fists in front of his chin. Figure 9: on guard, the same as figure 1. He is the person of <Picture 2>: about forty-two, androgynous with clearly female features, olive skin, a big curved nose, thick straight black eyebrows, a very short straight black pixie crop, a smooth throat, no make-up; the same person in all nine. The build is that of <Picture 2>, not of the fighter in <Picture 1>: slim, a small head. He wears the fighting clothes of <Picture 2> in all nine: a white shirt with the sleeves rolled up above the elbows and bare forearms; a bottle-green waistcoat; a very short, wide bottle-green tie with white dots, lying flat on his chest; wide pale blue pleated trousers with turn-ups; laced two-tone shoes, white with dark green toes and heels and a tan sole. Bare hands, no gloves. No jacket, no hat, no belt, no bow tie, nothing red, no blonde hair. Fists are closed; an open hand has all four fingers together. Painted style of <Picture 2>, on one plain grey background, no lines or borders, no letters."
+  }
+ }
+}
