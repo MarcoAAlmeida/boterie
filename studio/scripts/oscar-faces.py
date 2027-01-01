@@ -6,22 +6,22 @@ import json
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 ESTELA = "studio/characters/estela/picks-3/typewriter.png"
-HIM = ("Head and shoulders portrait of one strikingly androgynous person of about 35, turned slightly to the right, looking at us. Franco-Lebanese, clearly Middle Eastern: warm olive skin, thick dark natural eyebrows, large deep-set dark eyes, a strong nose. "
-       "The face is exactly between a woman's and a man's: female bones, with a smooth soft jaw, a small chin, a slim neck without an Adam's apple and no trace of a beard, but a boyish haircut, a firm direct look and the bearing of a gentleman. At first sight nobody could say whether this is a handsome woman or a beautiful young man. "
-       "Natural lips without lipstick, no make-up, natural short eyelashes, no earrings. Relaxed and proud, with the easy confidence of the owner of the place. An invented face, not an actor and not a model, with character rather than perfect beauty. ")
+HIM = ("Head and shoulders portrait of a woman of about 35 in a man's suit, turned slightly to the right, looking at us. Her face is unmistakably a woman's face: a soft oval with full smooth cheeks, a small rounded chin, a narrow delicate jaw, a smooth forehead, large almond-shaped eyes, full natural lips, a slender smooth neck, narrow shoulders. "
+       "She is Franco-Lebanese and clearly looks Middle Eastern: warm olive skin, dark natural eyebrows, dark deep-set eyes, an elegant arched nose. Her androgyny comes only from the short hair, the man's suit, which is a little too big for her, and her proud, relaxed, teasing look, like the owner of the place. "
+       "No lipstick, no make-up, natural short eyelashes, no earrings, no jewellery. An invented face, not an actress and not a model, with character rather than perfect beauty. ")
 CLOTHES = ("Wearing a loose grey tweed man's suit jacket with wide peaked lapels and a white pocket square, a white shirt with a long pointed collar, and a wide, short tie in very dark bottle green, almost black, with small white dots. No hat. ")
 PAINT = ("Painted like <Picture 1>: a 1950s pulp magazine cover in gouache, soft visible brushwork, shapes made of paint and light, no black outlines, no comic-book lines, not a photograph. Use <Picture 1> only for the paint: the blonde woman of <Picture 1> is not in the picture; not her face, her hair, her make-up or her earrings. "
          "Plain warm beige painted background. Clear warm light from the left, the whole face easy to see. No signature, no frame, no writing.")
 FACES = {
-    "g1": ("1. The host", "Hair: black, thick and wavy, cut short like a man's, swept back from the forehead. Face: long and lean, high cheekbones, a long straight nose, dark brown eyes, one eyebrow a little raised, an amused half smile. "),
-    "g2": ("2. The white streak", "Hair: black and wavy, cut short like a man's, swept back, with one bold white streak rising from the forehead. Face: a strong arched nose with a high bridge, slightly hollow cheeks, dark brown eyes, tired and clever, the mouth closed, almost smiling. "),
-    "g3": ("3. The curls", "Hair: a loose crown of dark brown curls, cut short at the sides and the neck, one curl on the forehead. Face: a shorter oval, a soft chin, a slightly crooked nose, hazel-green eyes, full lips, a playful crooked smile. "),
-    "g4": ("4. The blade", "Hair: jet black, very short, combed flat and shiny with a side parting, like a 1930s gentleman. Face: angular, a narrow aquiline nose, nearly black eyes, straight heavy eyebrows, a cool and ironic look. "),
-    "g5": ("5. The star", "Hair: black glossy waves, parted at the side, short at the neck, just covering the top of the ears. Face: a smooth oval, a fine arched nose, very large dark eyes with heavy lids, full lips, chin up, very self-assured. "),
+    "h1": ("1. The host", "Her hair: black and wavy, a short crop swept back and tucked behind the ear. High cheekbones, a long fine nose, dark brown eyes, one eyebrow a little raised, an amused half smile. "),
+    "h2": ("2. The white streak", "Her hair: black and wavy, a short crop swept back, with one bold white streak rising from the forehead. A strong arched nose, dark brown eyes, tired and clever, the mouth closed, almost smiling. "),
+    "h3": ("3. The curls", "Her hair: a short crown of loose dark brown curls, one curl on the forehead, the neck bare. A rounder face, hazel-green eyes, a slightly crooked nose, a playful crooked smile. "),
+    "h4": ("4. The blade: the most masculine", "Her hair: jet black, very short, combed flat and shiny with a side parting. A slimmer face with sharp cheekbones, a narrow arched nose, nearly black eyes, straight eyebrows, a cool and ironic look. "),
+    "h5": ("5. The star: the most feminine", "Her hair: black glossy waves parted at the side, a short bob that ends at the ears. A smooth oval face, a fine arched nose, very large dark eyes with heavy lids, chin up, very self-assured. "),
 }
-FIRST = {"f1": ("First round: drawn as a man, too male", "")}  # kept on the page, never drawn again
+FIRST = {'f1': ('Rejected: first round, a man', ''), 'g1': ('Rejected: second round, still too male', '')}  # kept on the page, never drawn again: "a man" and "between a woman's and a man's" both gave a man
 b = {"name": "pulp-fight/oscar-faces-1", "tags": ["pulp-fight", "characters"], "characters": ["oscar"], "note": "Óscar's face: to choose a direction. Franco-Lebanese, about 35, he, androgynous, with female features, painted. Only the face and the hair change.",
-     "workflow": "studio/workflows/minimax-h3-image-edit-3img.api.json", "steps": 6, "sampler": "euler", "scheduler": "simple", "width": 1024, "height": 1280, "batches_per_cell": 1, "seed_base": 20270201, "front": True,
+     "workflow": "studio/workflows/minimax-h3-image-edit-3img.api.json", "steps": 6, "sampler": "euler", "scheduler": "simple", "width": 1024, "height": 1280, "batches_per_cell": 1, "seed_base": 20270301, "front": True,
      "models": {"home1": {"ckpt": "-", "cfg": 1.0, "label": "on the laptop"}},
      "concepts": {k: {"title": t, "reference": ESTELA, "text": HIM + x + CLOTHES + PAINT} for k, (t, x) in {**FACES, **FIRST}.items()}}
 assert (ROOT / ESTELA).is_file()
