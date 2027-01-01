@@ -1,0 +1,48 @@
+{
+ "name": "pulp-fight/pier-3",
+ "tags": [
+  "pulp-fight",
+  "characters",
+  "fighting"
+ ],
+ "characters": [
+  "oscar",
+  "dalva"
+ ],
+ "note": "Óscar shorter than Dalva, as Marco asked. Starts from the second swap, which Marco liked better. Whole figures only.",
+ "workflow": "studio/workflows/minimax-h3-image-edit-3img.api.json",
+ "steps": 6,
+ "sampler": "euler",
+ "scheduler": "simple",
+ "width": 1776,
+ "height": 960,
+ "batches_per_cell": 2,
+ "seed_base": 20272901,
+ "front": true,
+ "models": {
+  "edit": {
+   "ckpt": "-",
+   "cfg": 1.0,
+   "label": "on the laptop"
+  }
+ },
+ "concepts": {
+  "shorter": {
+   "title": "Way A: the whole picture, Óscar drawn shorter in one go",
+   "reference": "studio/outputs/pulp-fight/pier-2/swap/swap/2.png",
+   "reference2": "studio/characters/oscar/refs/sheet-small.png",
+   "text": "Draw the scene of <Picture 1> again with one change: the person on the left is a much smaller, shorter person. In <Picture 1> he is too big. Now he is clearly shorter than the woman in yellow, by half a head, and slimmer than her: his whole body is smaller, head, shoulders, torso, legs and feet, all in natural proportion. Both stand on the same planks, their feet at the same level. The top of his hair is only as high as the woman's eyes, and there is much more sky above him. Because he is shorter, he reaches up: his arm is raised diagonally, higher than his own head, and his open palm, four fingers together, meets the sole of her raised shoe. His other fist is at his chest, his legs are apart, he looks up at her foot. He is Óscar, the person of <Picture 2>: about forty-two, androgynous with clearly female features, a big curved nose, thick straight black eyebrows, olive skin, a smooth throat, very short black hair; white shirt with the sleeves rolled up, bottle-green waistcoat, a very short bottle-green tie with white dots lying flat, wide pale blue pleated trousers with turn-ups, laced two-tone shoes, white with dark green toes and heels. No jacket, no hat. Keep the woman, her size, her high kick with the toes pointing up, the yellow taxi, the pier, the sea, the sky and the camera exactly as they are in <Picture 1>. Same painting as <Picture 1>. No letters, no signature, no frame."
+  },
+  "figure": {
+   "title": "Way B, part 1: Óscar alone, arm raised",
+   "reference": "studio/outputs/pulp-fight/pier-2/swap/swap/2.png",
+   "reference2": "studio/characters/oscar/refs/sheet-small.png",
+   "text": "Only the person on the left of <Picture 1>, alone, one single full figure from the hair to the shoes, in the middle of a plain flat light grey background, with empty space above and below. No pier, no taxi, no woman, nothing else. The same stance as in <Picture 1>, facing right: legs wide apart, both feet flat on the ground, one fist at the chest; but the other arm is raised diagonally forward and up, the open palm, four fingers together, facing right, higher than the top of his head, to stop a high kick. He looks up at his hand. Small head, slim body, natural adult proportions. He is Óscar, the person of <Picture 2>: about forty-two, androgynous with clearly female features, a big curved nose, thick straight black eyebrows, olive skin, a smooth throat, very short black hair; white shirt with the sleeves rolled up, bottle-green waistcoat, a very short bottle-green tie with white dots lying flat, wide pale blue pleated trousers with turn-ups, laced two-tone shoes, white with dark green toes and heels. No jacket, no hat. Painted like <Picture 2>. No letters, no signature, no frame."
+  },
+  "alone": {
+   "title": "Way B, part 2: the pier with Dalva alone",
+   "reference": "studio/outputs/pulp-fight/pier-2/swap/swap/2.png",
+   "text": "<Picture 1> without the person on the left. That person is gone, with his shadow; where he stood there are only the planks of the pier, the sea, the hills, the sky, and the whole left side of the yellow taxi with its headlight. Everything else stays exactly as it is in <Picture 1>: the woman in the yellow jacket and cap with her high kick, in the same place and size, the taxi, the pier, the light, the camera. Same painting. The taxi's roof sign is blank. No letters, no signature, no frame. Only one person in the picture."
+  }
+ }
+}
