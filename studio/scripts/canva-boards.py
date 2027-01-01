@@ -34,9 +34,9 @@ BOARDS = {
         ("Her secret", [[("estela-front-page", "Front page"), ("estela-toast", "Toast with the owner")], [("estela-window", "Window")]])]),
     # "Pulp Fight: the bible", in three parts. Page 1 opens Moods and period: 2 light and colour, 3 the two styles, 4 period.
     # Page 5 opens Places: 6 the city, 7 its landmarks, 8 the bar, 9 to 10 the newspaper, 11 the port warehouse, 12 places to come.
-    # Page 13 opens Characters: 14 to 22 Ryo, 23 to 26 Estela, 27 to 31 a copy of the "estela-vidal" board above without its early sheet
-    # (a TBD box instead), 32 to 35 Dalva, 36 to 40 Bootleg Dalva, 41 to 42 Óscar (placeholders). Laid out by hand in Canva, except
-    # 27 to 31 and the Ryo pages below that have rows (rows None = by hand).
+    # Page 13 opens Characters: 14 to 25 Ryo (15 to 17 his backstory, laid out by hand, 2027-01-01), 26 to 29 Estela, 30 to 34 a copy of
+    # the "estela-vidal" board above without its early sheet (a TBD box instead), 35 to 38 Dalva, 39 to 43 Bootleg Dalva, 44 to 45 Óscar
+    # (placeholders). Laid out by hand in Canva, except 30 to 34 and the Ryo pages below that have rows (rows None = by hand).
     "bible": ("Ryo Nakamura", [
         ("Who he is", None), ("How he looks", None), ("Right and wrong", None),
         ("Portraits", [[("ryo-bust-calm", "Calm"), ("ryo-bust-win", "Win"), ("ryo-fight-portrait", "Fighting")]]),
@@ -57,7 +57,8 @@ BOARDS = {
 }
 
 
-HAND_LAID = ["landmark-matarazzo", "landmark-theatro", "landmark-viaduto-b", "oscar-tbd-arms", "oscar-tbd-hat", "oscar-tbd-stance", "oscar-tbd-kick", "oscar-tbd-taunt", "oscar-tbd-bar", "ryo-face-canon", "ryo-suit", "ryo-fight", "ryo-wrong-too-neat", "ryo-wrong-rags", "ryo-wrong-karate-uniform", "ryo-wrong-calm-release",
+HAND_LAID = ["ryo-story-she-protects-him", "ryo-story-he-learns-alone", "ryo-story-he-opens-a-book", "ryo-story-he-doesnt-bow", "ryo-story-he-tells-nobody", "ryo-story-an-order-is-read", "ryo-story-he-comes-early", "ryo-story-a-bolt-slides", "ryo-story-they-knock", "ryo-story-he-keeps-swimming", "ryo-story-they-agree-to-forget", "ryo-story-he-doesnt-burn-it", "ryo-story-he-takes-a-name",
+             "landmark-matarazzo", "landmark-theatro", "landmark-viaduto-b", "oscar-tbd-arms", "oscar-tbd-hat", "oscar-tbd-stance", "oscar-tbd-kick", "oscar-tbd-taunt", "oscar-tbd-bar", "ryo-face-canon", "ryo-suit", "ryo-fight", "ryo-wrong-too-neat", "ryo-wrong-rags", "ryo-wrong-karate-uniform", "ryo-wrong-calm-release",
              "estela-fighting", "estela-day-no-head", "estela-clothes-skirt", "estela-clothes-evening", "estela-clothes-breeches", "estela-clothes-coat-dress", "estela-wrong-mature", "estela-wrong-cartoon", "estela-wrong-photographic", "estela-wrong-too-young", "dalva-fighting", "dalva-views", "dalva-wrong-too-old", "dalva-wrong-brown-hair", "dalva-wrong-lettering", "bootleg-fighting", "bootleg-wrong-fire", "bootleg-wrong-long-coat", "bootleg-wrong-red-boots", "bootleg-wrong-hat", "bootleg-scene-alley", "bootleg-scene-door"]
 
 CODE = """const ops = []; const P = describe_page()?.page_id; if (!P) return ops;

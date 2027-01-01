@@ -1162,6 +1162,136 @@
    "canva": "MAHfQvXqWBU",
    "studio": "bible?show=places/121-landmark-viaduto-b.jpg",
    "number": 121
+  },
+  {
+   "folder": "1 Characters/Ryo Nakamura",
+   "name": "ryo-story-she-protects-him.png",
+   "source": "outputs/last-fare/ryo-backstory-1/home1/s01/2.png",
+   "sha256": "ff8995ff3447b57a8cea7d6749b8f3fb30a423ba0b7f4e5138e85e664df6c605",
+   "canva": "MAHfXN4GbZ0",
+   "studio": "bible?show=ryo-story/122-ryo-story-she-protects-him.png",
+   "from": "ryo-backstory-1?show=s01/home1-2.png",
+   "number": 122
+  },
+  {
+   "folder": "1 Characters/Ryo Nakamura",
+   "name": "ryo-story-he-learns-alone.png",
+   "source": "outputs/last-fare/ryo-backstory-1/home1/s02/1.png",
+   "sha256": "65b98565e87728c5f8a130d6d689d70e24eca9abbb4df5dbdaf261d62c046ef4",
+   "canva": "MAHfXHzNHxg",
+   "studio": "bible?show=ryo-story/123-ryo-story-he-learns-alone.png",
+   "from": "ryo-backstory-1?show=s02/home1-1.png",
+   "number": 123
+  },
+  {
+   "folder": "1 Characters/Ryo Nakamura",
+   "name": "ryo-story-he-opens-a-book.png",
+   "source": "outputs/last-fare/ryo-backstory-1/home1/s03/2.png",
+   "sha256": "1e1ec07a2d5e502cf395364381e52163e0d1c55826b387a01f3e734b50fdcfcb",
+   "canva": "MAHfXEYcjtM",
+   "studio": "bible?show=ryo-story/124-ryo-story-he-opens-a-book.png",
+   "from": "ryo-backstory-1?show=s03/home1-2.png",
+   "number": 124
+  },
+  {
+   "folder": "1 Characters/Ryo Nakamura",
+   "name": "ryo-story-he-doesnt-bow.png",
+   "source": "outputs/last-fare/ryo-backstory-1/home1/s04/2.png",
+   "sha256": "049ab4eb405f7f937ff4ea6a50ea50df5965ef62b00434911a06b6f0779fd847",
+   "canva": "MAHfXM9sxrg",
+   "studio": "bible?show=ryo-story/125-ryo-story-he-doesnt-bow.png",
+   "from": "ryo-backstory-1?show=s04/home1-2.png",
+   "number": 125
+  },
+  {
+   "folder": "1 Characters/Ryo Nakamura",
+   "name": "ryo-story-he-tells-nobody.png",
+   "source": "outputs/last-fare/ryo-backstory-1/home1/s05c/1.png",
+   "sha256": "8d8c12b4c14bee842a5091318c64fadc9f2acd3e36b677599bb37b010387896c",
+   "canva": "MAHfXJK6Ets",
+   "studio": "bible?show=ryo-story/126-ryo-story-he-tells-nobody.png",
+   "from": "ryo-backstory-1?show=s05c/home1-1.png",
+   "number": 126
+  },
+  {
+   "folder": "1 Characters/Ryo Nakamura",
+   "name": "ryo-story-an-order-is-read.png",
+   "source": "outputs/last-fare/ryo-backstory-1/home1/s06/2.png",
+   "sha256": "57805014c24a09708711f7470452fa4b67c27f6c8ee2a6655ed40aded5080131",
+   "canva": "MAHfXIO-rZs",
+   "studio": "bible?show=ryo-story/127-ryo-story-an-order-is-read.png",
+   "from": "ryo-backstory-1?show=s06/home1-2.png",
+   "number": 127
+  },
+  {
+   "folder": "1 Characters/Ryo Nakamura",
+   "name": "ryo-story-he-comes-early.png",
+   "source": "outputs/last-fare/ryo-backstory-1/home1/s07c/2.png",
+   "sha256": "0b2f04c6d5cd286cf456dfe3f53513dc790274e55362d399ef4dd12519aaf015",
+   "canva": "MAHfXFaqrMI",
+   "studio": "bible?show=ryo-story/128-ryo-story-he-comes-early.png",
+   "from": "ryo-backstory-1?show=s07c/home1-2.png",
+   "number": 128
+  },
+  {
+   "folder": "1 Characters/Ryo Nakamura",
+   "name": "ryo-story-a-bolt-slides.png",
+   "source": "outputs/last-fare/ryo-backstory-1/home1/s08/2.png",
+   "sha256": "6d32e233a23b033af9452addd168df3f9922e76ba712460f69f625c5257e7253",
+   "canva": "MAHfXOxR6Gw",
+   "studio": "bible?show=ryo-story/129-ryo-story-a-bolt-slides.png",
+   "from": "ryo-backstory-1?show=s08/home1-2.png",
+   "number": 129
+  },
+  {
+   "folder": "1 Characters/Ryo Nakamura",
+   "name": "ryo-story-they-knock.png",
+   "source": "outputs/last-fare/ryo-backstory-1/home1/s09b/2.png",
+   "sha256": "fcde7460eb064149cc54df8b3a1b5ad1660a07ce523e0bc49108fef40a477761",
+   "canva": "MAHfXH36ry4",
+   "studio": "bible?show=ryo-story/130-ryo-story-they-knock.png",
+   "from": "ryo-backstory-1?show=s09b/home1-2.png",
+   "number": 130
+  },
+  {
+   "folder": "1 Characters/Ryo Nakamura",
+   "name": "ryo-story-he-keeps-swimming.png",
+   "source": "outputs/last-fare/ryo-backstory-1/home1/s10/2.png",
+   "sha256": "0dbf02b8a2836f1b8afe0a0ac8d71a4f106d9b925ff42333b1142c1bebcae2eb",
+   "canva": "MAHfXP8P0H0",
+   "studio": "bible?show=ryo-story/131-ryo-story-he-keeps-swimming.png",
+   "from": "ryo-backstory-1?show=s10/home1-2.png",
+   "number": 131
+  },
+  {
+   "folder": "1 Characters/Ryo Nakamura",
+   "name": "ryo-story-they-agree-to-forget.png",
+   "source": "outputs/last-fare/ryo-backstory-1/home1/s11/2.png",
+   "sha256": "967e10160e9de23581e4118761ad09c62837bdeb7f12c40a45d1a2bd3d173828",
+   "canva": "MAHfXEInpUk",
+   "studio": "bible?show=ryo-story/132-ryo-story-they-agree-to-forget.png",
+   "from": "ryo-backstory-1?show=s11/home1-2.png",
+   "number": 132
+  },
+  {
+   "folder": "1 Characters/Ryo Nakamura",
+   "name": "ryo-story-he-doesnt-burn-it.png",
+   "source": "outputs/last-fare/ryo-backstory-1/home1/s12/1.png",
+   "sha256": "0b1de83a571a7382f145a1917f3e5054a966a1f15b33845d318d61184120e532",
+   "canva": "MAHfXKZCo3g",
+   "studio": "bible?show=ryo-story/133-ryo-story-he-doesnt-burn-it.png",
+   "from": "ryo-backstory-1?show=s12/home1-1.png",
+   "number": 133
+  },
+  {
+   "folder": "1 Characters/Ryo Nakamura",
+   "name": "ryo-story-he-takes-a-name.png",
+   "source": "outputs/last-fare/ryo-backstory-1/home1/s13/2.png",
+   "sha256": "140f8a0634f109adab8018508eef8484494dfd8a5f3551d90d44887f0e0bb18f",
+   "canva": "MAHfXMHHqP4",
+   "studio": "bible?show=ryo-story/134-ryo-story-he-takes-a-name.png",
+   "from": "ryo-backstory-1?show=s13/home1-2.png",
+   "number": 134
   }
  ]
 }
