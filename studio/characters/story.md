@@ -71,20 +71,19 @@ The theme: **small actions with big consequences.** Nobody planned the deaths of
 ### Casting
 - Tetsuo: older than Ryo, a tough old bastard of the Lee Van Cleef type (the type, not the actor's face). To be cast later, with a face and drawings of his own. See "Tetsuo's reveal".
 - X: an elderly Brazilian from the customs. No name and no face yet. He is not Estela.
-- Ryo on the ship is younger than in the game, about 40.
+- The ship was 10 years before the game (Marco, 2027-01-01). Ryo is about 40 on the ship and about 50 in the game.
 
 ### Tetsuo's reveal (Marco, 2027-01-01)
 Waits for his character design: first his face, then this scene, then his sprites. Until then the stills never show his face, only his hand, his back or his outline (shots 6 to 8 of Ryo's backstory).
 
 1. The lid of the hold is closed, seen from below as in shot 8.
-2. The camera swaps to the outside: a close-up of Tetsuo as he was 15 years ago.
+2. The camera swaps to the outside: a close-up of Tetsuo as he was 10 years ago.
 3. Ominous music. Days and nights pass over him in a fast sequence, and his face ages.
 4. It settles on his current face, the one his sprites will be drawn from.
 
 What his design has to deliver for it: one face at two ages, in the same close-up, angle and framing, so that one can turn into the other.
 
 ### Still open
-- How long ago was the ship? The reveal says 15 years; Ryo is drawn 10 years younger on the ship, about 40.
 - Was there a fire? Marco thinks it may be too much. Claude's suggestion: smoke and a locked hatch, no flames, so the ship is undamaged and easy to hide.
 - Tetsuo is one of the seven, but he went back to Japan. When and why does he return?
 - Ryo Master no longer sent the tip. Does he still have a part?
