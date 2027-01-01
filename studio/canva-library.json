@@ -1292,6 +1292,16 @@
    "studio": "bible?show=ryo-story/134-ryo-story-he-takes-a-name.png",
    "from": "ryo-backstory-1?show=s13/home1-2.png",
    "number": 134
+  },
+  {
+   "folder": "1 Characters/Ryo Nakamura",
+   "name": "ryo-story-he-posts-a-letter.png",
+   "source": "outputs/last-fare/ryo-backstory-1/home1/s15b/1.png",
+   "sha256": "8ecde82b8a3ed4d17ec1f8b754c8456a150475e9835b123038a807dc6b9a3e63",
+   "canva": "MAHfXH1hKFE",
+   "studio": "bible?show=ryo-story/135-ryo-story-he-posts-a-letter.png",
+   "from": "ryo-backstory-1?show=s15b/home1-1.png",
+   "number": 135
   }
  ]
 }

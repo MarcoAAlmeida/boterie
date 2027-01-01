@@ -33,6 +33,8 @@ Shared by Dalva (`nina/canon.md`), Estela (`estela/canon.md`) and Ryo (`ryo/cano
 28. Óscar is Franco-Lebanese and clearly looks Middle Eastern (2027-01-01). It shapes his hair, his manners and his accent. He came from France.
 29. His colours are bottle green and grey: a loose grey tweed suit with wide trousers, from the 1930s, and a short, wide, playful tie with dots (2027-01-01).
 30. He is painted pulp, like Ryo. First his face, then a character sheet like Ryo's.
+31. Óscar's main look: the grey suit with a white shirt and the short dotted tie. Second look: a dark turtleneck and a beret with the same suit (2027-01-01).
+32. Óscar fights without the jacket: sleeves rolled up, the short tie, a bottle-green waistcoat and the wide grey trousers (2027-01-01).
 
 The owner and the politicians are backstory characters without a full canon yet: no names, no faces.
 
