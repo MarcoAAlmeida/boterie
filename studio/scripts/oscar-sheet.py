@@ -90,6 +90,7 @@ b = {"name": "pulp-fight/oscar-sheet-1", "tags": ["pulp-fight", "characters"], "
      "concepts": {k: {"title": t, **dict(zip(("reference", "reference2", "reference3"), r)), "text": x} for k, (t, r, x) in ROWS.items()}}
 b["concepts"]["game"] = {"title": "Mock-up: on the alley stage, opposite Ryo", "reference": ROW1, "text": "Put together by oscar-mock.py, not drawn by a model and not a picture from the game."}
 b["concepts"]["row3t"] = {"title": "Row 3: the three good details, trimmed (no hat)", "reference": "studio/characters/oscar/refs/sheet-row-3-first.png", "text": "Trimmed from row 3 by oscar-details.py; nothing drawn again."}
+b["concepts"]["kicks"] = {"title": "Side kicks, low and high, with King's feet", "reference": "studio/outputs/references/oscar/king-5.png", "text": "Put together from the low and the high side kick by oscar-kicks.py."}
 b["concepts"]["king"] = {"title": "King's own kicks, numbered: which way the feet point", "reference": "studio/characters/oscar/refs/sheet-row-2-short-tie.png", "text": "King's drawings, put together by king-kicks.py."}
 assert all((ROOT / r).is_file() for _, rs, _ in ROWS.values() for r in rs)
 (ROOT / "studio/batches/oscar-sheet-1.json").write_text(json.dumps(b, ensure_ascii=False, indent=1) + "\n", "utf-8", newline="\n"); print(len(ROWS), "rows")
