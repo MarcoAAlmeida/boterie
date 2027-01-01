@@ -9,7 +9,7 @@ Shared by Dalva (`nina/canon.md`), Estela (`estela/canon.md`) and Ryo (`ryo/cano
 4. The newspaper's owner could not let her meddle in old business. He used Estela to get rid of her.
 5. Officially it never happened: a mass murder that nobody admits.
 6. Ryo survived it. (Changed 2026-12-31: he was not on the roster, so he was never counted. See "Ryo's backstory".)
-7. He is no saint and not entirely innocent: he was a kind of agent, who brought poor people here. He was scammed too and almost died too, and he feels guilt.
+7. He is no saint and not entirely innocent: he was a kind of agent, who brought poor people here. He was scammed too and almost died too, and he feels guilt. (Changed 2026-12-31: he was a lawyer who helped emigrants, and fled when he found out about his family's racket. The guilt stays. See "Ryo's backstory".)
 8. The Seven are all bad men. Each has to be defeated for the story to move on. They haven't been introduced yet.
 9. The anonymous tip was not from our Ryo. (Changed 2026-12-31: it came from X, an old customs man, not from Ryo Master. See "Ryo's backstory".)
 10. Evil Ryo (from Evil Ryu) is one of the Seven.
