@@ -65,3 +65,8 @@ d = Image.new("L", three.size); ImageDraw.Draw(d).polygon([(1040, 330), (1130, 3
 a, m = np.asarray(three).astype(float), np.asarray(d) > 0; lum = a.mean(2, keepdims=True); blue = (a[..., 2] > a[..., 0] + 4)[..., None] & m[..., None]
 three = Image.fromarray(np.where(blue, np.clip(lum * np.array([1.12, 1.10, 1.06]), 0, 255), a).astype("uint8"))
 f = HIM / "refs/sheet-row-3.png"; three.save(f); made.note(f, refs=[HIM / "refs/sheet-row-3-first.png"], meta={"What": "reference only: nose, throats and one sleeve corrected by the script"})
+
+# Marco, 2027-01-01: "give up on hat, for now". The same row without the hat picture: waistcoat, jacket over the shoulder, shoe
+rest = Image.new("RGB", three.size, GREY); x = 60
+for left, right in ((0, 458), (930, 1345), (1390, 1792)): rest.paste(three.crop((left, 0, right, three.height)), (x, 0)); x += right - left + 145
+g = HIM / "refs/sheet-row-3-no-hat.png"; rest.save(g); made.note(g, refs=[f], meta={"What": "reference only: row 3 without the hat picture"})
