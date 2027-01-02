@@ -3,9 +3,9 @@
  {"id": "B", "slug": "move-names", "title": "Shouted move names", "about": "Voice, with words: one or two words shouted, in under a second.", "sounds": ["1000,0", "1030,0", "1100,0", "1200,0", "1300,0", "3100,0", "3200,0"]},
  {"id": "C", "slug": "efforts", "title": "Attack shouts and breaths", "about": "Voice, without words: effort.", "sounds": ["4,0", "4,1", "4,2", "4,3", "4,4", "800,0", "810,0", "730,1", "3000,0"]},
  {"id": "D", "slug": "pain", "title": "Pain and knock-out", "about": "Voice, without words: being hurt.", "sounds": ["5000,0", "5000,1", "5000,2", "5940,0", "11,0"]},
- {"id": "E", "slug": "swings", "title": "Swings and leaps", "about": "Air moved by an arm, a leg or the whole body.", "sounds": ["1,0", "1,1", "1,2", "1,3", "1,4", "1,5", "1200,1", "3000,1", "3110,0"]},
- {"id": "F", "slug": "feet", "title": "Feet and floor", "about": "Shoes and body against the ground.", "sounds": ["100,0", "100,1", "101,0", "105,0", "110,0", "40,0", "41,0", "52,0", "1,458"]},
- {"id": "G", "slug": "cloth", "title": "Cloth and props", "about": "Depends on what Óscar wears and throws.", "sounds": ["171,0", "190,0"]},
- {"id": "H", "slug": "impacts", "title": "Impacts", "about": "A blow landing, being blocked, or a grab.", "sounds": ["2,0", "2,1", "2,2", "2,3", "2,4", "2,5", "2,7", "2,800", "3,0", "5950,0"]},
- {"id": "I", "slug": "signals", "title": "Energy and signals", "about": "Not real-world sounds: the projectile, power, parries and supers.", "sounds": ["1000,1", "2,6", "730,0", "0,1000", "750,0", "760,0", "900,0", "5200,0", "8500,0", "8600,0"]}
+ {"id": "E", "session": false, "slug": "swings", "title": "Swings and leaps", "about": "Air moved by an arm, a leg or the whole body.", "sounds": ["1,0", "1,1", "1,2", "1,3", "1,4", "1,5", "1200,1", "3000,1", "3110,0"]},
+ {"id": "F", "session": false, "slug": "feet", "title": "Feet and floor", "about": "Shoes and body against the ground.", "sounds": ["100,0", "100,1", "101,0", "105,0", "110,0", "40,0", "41,0", "52,0", "1,458"]},
+ {"id": "G", "session": false, "slug": "cloth", "title": "Cloth and props", "about": "Depends on what Óscar wears and throws.", "sounds": ["171,0", "190,0"]},
+ {"id": "H", "session": false, "slug": "impacts", "title": "Impacts", "about": "A blow landing, being blocked, or a grab.", "sounds": ["2,0", "2,1", "2,2", "2,3", "2,4", "2,5", "2,7", "2,800", "3,0", "5950,0"]},
+ {"id": "I", "session": false, "slug": "signals", "title": "Energy and signals", "about": "Not real-world sounds: the projectile, power, parries and supers.", "sounds": ["1000,1", "2,6", "730,0", "0,1000", "750,0", "760,0", "900,0", "5200,0", "8500,0", "8600,0"]}
 ]
