@@ -1,5 +1,6 @@
 """What each of King's drawings shows, for the prompts of oscar-full.py: GROUP: [(items, words, face)]; items are "3", "0-4" or "0,10,20".
 Written from overview pages of King's files; every drawing must match exactly one line. He faces right unless the words say otherwise."""
+from importlib import import_module
 FACES = {"c": "calm face, mouth closed", "e": "face of effort, teeth clenched", "s": "shouting, mouth open", "p": "face twisted in pain, eyes shut", "h": "his face hidden"}
 G, K = "on guard like a boxer, the back hand a closed fist by his chin and the front hand a closed fist too, thumb folded over the fingers, the front heel lifted", "crouched on one knee like a boxer on guard, the back hand a closed fist by his chin and the front hand a closed fist too, thumb folded over the fingers"
 B, WHOLE = "seen partly from behind", "the kicking leg whole and solid from hip to shoe, no gap and no streak"
@@ -98,9 +99,16 @@ BACK = {(42, 2), (42, 3), *((710, i) for i in (1, 2, 3, 4)), *((715, i) for i in
 AWAY = "his head turned away from us, only the back of his head is seen, all black hair, no face, no eyes, no nose"
 SLAP = "his head knocked round to the left by the blow, away from his hands: his face in profile, his nose pointing to the left, eyes shut, mouth twisted in pain"
 HIT = {(5000, 20): f"slapped in the face, {SLAP}, leaning back, knees bent, arms loose", (5000, 30): f"slapped in the face, {SLAP}, leaning far back, knees bent, arms loose",
+       (210, 1): "long lunge to the right, his torso turned away so that we see his back and right shoulder: his right arm, the near one, bent with the elbow down, its fist guarding his face; his left arm drawn back to the left, the elbow pointing left, its hand hidden behind his back, ready to punch; only one hand is seen, face of effort, teeth clenched",
+       (210, 2): "long lunge to the right, his right arm, the near one, across his chest with the fist held out to the right at chin height; his left arm raised, the elbow pointing left beside his head, its hand hidden behind his head; only one hand is seen, face of effort, teeth clenched",
        (5020, 20): f"crouched on one knee, slapped in the face, {SLAP}, leaning back", (5020, 30): f"crouched on one knee, slapped in the face, {SLAP}, leaning far back"}
 def items(t):
     return [i for p in t.split(",") for i in range(int(p.split("-")[0]), int(p.split("-")[-1]) + 1)]
 def say(k):
     if k in HIT: return HIT[k]
-    hit = [f"{w}, {AWAY if k in BACK else FACES[f]}" for t, w, f in WORDS[k[0]] if k[1] in items(t)]; assert len(hit) == 1, (k, hit); return hit[0]
+    arms = import_module("oscar-arms")
+    for t, w, f in arms.ARMS.get(k[0], []):
+        if k[1] in items(t): return f"{w}, {AWAY if f == 'b' else FACES[f]}"
+    hit = [f"{w}, {AWAY if k in BACK else FACES[f]}" for t, w, f in WORDS[k[0]] if k[1] in items(t)]; assert len(hit) == 1, (k, hit)
+    if k[0] in arms.ADD and k[1] in items(arms.ADD[k[0]][0]): return f"{hit[0]}, {arms.ADD[k[0]][1]}"
+    return hit[0]
