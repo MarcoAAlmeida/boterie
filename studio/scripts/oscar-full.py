@@ -41,7 +41,7 @@ def prompt(ks):
             "a very short, wide bottle-green tie with white dots, lying flat on his chest; wide pale blue pleated trousers with turn-ups; laced two-tone shoes, white with dark green toes and heels and a tan sole. "
             f"Bare hands, no gloves. No jacket. {hat} No belt, no bow tie, nothing red, no blonde hair. Where the words say fists, each of those hands is a tight closed fist, the thumb folded over the fingers, also the front hand; a hand is open only where the words say so, with all four fingers together. Painted style of <Picture 2>, on one plain grey background, no lines or borders, no letters.")
 def guides():
-    keys, sprites = body(); sprites, _ = import_module("oscar-fists").close(sprites, keys); HOME.mkdir(parents=True, exist_ok=True); G.mkdir(parents=True, exist_ok=True); number = {k: i for i, k in enumerate(keys, 1)}; same = json.loads((HOME / "poses.json").read_text("utf-8"))["same"]
+    keys, sprites = body(); sprites, _ = import_module("oscar-fists").close(sprites, keys); sprites = import_module("oscar-fists").dark(sprites, [k for k in keys if words.AWAY in words.say(k)]); HOME.mkdir(parents=True, exist_ok=True); G.mkdir(parents=True, exist_ok=True); number = {k: i for i, k in enumerate(keys, 1)}; same = json.loads((HOME / "poses.json").read_text("utf-8"))["same"]
     (HOME / "full-run.json").write_text(json.dumps({"draw": [f"{a}-{b}" for a, b in keys]}) + "\n", "utf-8")
     moves = {}
     for k in keys:
@@ -57,7 +57,7 @@ def guides():
         for i, k in enumerate(ks):
             im, (ax, ay) = sprites[k]; w, h = round(im.width * s), round(im.height * s); x, y = i % 3 * CELL + (CELL - w) // 2, i // 3 * CELL + CELL - max(8, min(24, (CELL - h) // 2)) - h
             big = im.convert("RGBA").resize((w, h), Image.Resampling.LANCZOS); pic.paste(big, (x, y), big); cells.append({"sprite": k, "axis": [round(x + ax * s, 1), round(y + ay * s, 1)]})
-        name = f"page-{n:02}"; f = G / f"{name}.png"; pic.filter(ImageFilter.GaussianBlur(2)).save(f); made.note(f, meta={"What": f"King's drawings {ks}, {s:.2f} times larger and slightly blurred; his loose front fist closed by oscar-fists.py"})
+        name = f"page-{n:02}"; f = G / f"{name}.png"; pic.filter(ImageFilter.GaussianBlur(2)).save(f); made.note(f, meta={"What": f"King's drawings {ks}, {s:.2f} times larger and slightly blurred; his loose front fist closed, and his hair black where he looks away, by oscar-fists.py"})
         layout[name] = {"scale": s, "cols": 3, "rows": 3, "cell": [CELL, CELL], "cells": cells, "guide": str(f.relative_to(ROOT)).replace("\\", "/")}
         concepts[name] = {"title": f"{name}: " + ", ".join(f"{a},{b}" for a, b in ks), "reference": layout[name]["guide"], "reference2": SHEET, "text": prompt(ks)}
     layout["kick"] = json.loads((one.OUT / "layout.json").read_text("utf-8"))["high-kick"] | {"guide": str((one.OUT / "high-kick.png").relative_to(ROOT)).replace("\\", "/")}

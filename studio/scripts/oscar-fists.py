@@ -26,3 +26,18 @@ def close(sprites, keys):
         n, y, x = best[1]; h, m = kinds[n]; H, W = m.shape; part = a[y:y + H, x:x + W]; part[m] = 0
         gy, gx = y + H - fm.shape[0], x; gy, gx = max(0, gy), min(gx, a.shape[1] - fm.shape[1]); a[gy:gy + fm.shape[0], gx:gx + fm.shape[1]][fm] = fist[fm]; new[k] = (Image.fromarray(a.astype("uint8")), axis)
     return new, found
+def dark(sprites, keys):
+    """King's hair painted black, where only the back of his head is seen: in shadow it is as orange as skin, and the model drew a face there."""
+    new = dict(sprites)
+    for k in keys:
+        im, axis = sprites[k]; a = rgba(im); r, g, b, t = a[..., 0], a[..., 1], a[..., 2], a[..., 3]; hair = (t > 0) & (r > 120) & (g > 75) & (r > b + 70) & (g > b + 15) & (r < g * 1.75)
+        left, parts = {tuple(p) for p in np.argwhere(hair).tolist()}, []
+        while left:
+            todo, part = [left.pop()], []
+            while todo:
+                y, x = todo.pop(); part.append((y, x)); near = {(y + i, x + j) for i in (-1, 0, 1) for j in (-1, 0, 1)} & left; left -= near; todo += near
+            parts.append(part)
+        if not parts: continue
+        head = np.zeros(hair.shape, bool); head[tuple(np.array(max(parts, key=len)).T)] = True; light = (r + g + b)[head]; v = 14 + 46 * (light - light.min()) / max(1, light.max() - light.min())
+        a[head, :3] = np.stack([v, v, v * 1.1], -1).astype(int); new[k] = (Image.fromarray(a.astype("uint8")), axis)
+    return new
