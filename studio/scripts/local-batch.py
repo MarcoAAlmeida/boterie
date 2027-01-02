@@ -48,5 +48,5 @@ q = call("/queue")
 if not q["queue_running"] and not q["queue_pending"]: call("/free", {"unload_models": True, "free_memory": True}); time.sleep(8)   # models kept from an earlier job can fill the memory
 for name, c in b["concepts"].items():
     if not only or name in only:
-        for n in range(1, (tries or b["batches_per_cell"]) + 1): draw(name, c, n)
+        for n in range(1, (tries or b["batches_per_cell"]) + 1): draw(name, json.loads(Path(sys.argv[1]).read_text("utf-8"))["concepts"][name], n)   # read again: the words may have been corrected since the start
 print("ALL DONE", flush=True)

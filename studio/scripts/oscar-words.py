@@ -93,7 +93,14 @@ WORDS = {
     5910: [("0-4", "his guard broken: both arms thrown up above his head, leaning back, knees bent", "p")], 5920: [("0-3", "crouched on one knee, his guard broken: both arms thrown up above his head", "p")], 5930: [("0-2", "in the air, his guard broken: both arms thrown up above his head, legs to the right", "p")],
     5950: [("0", "hit, knees giving way, one hand at his chest", "p"), ("1-3", "sinking to his knees, arms hanging, head back", "p"), ("4", "collapsed on his knees, curled forward", "p"), ("5", "falling on his back, knees up", "p")],
 }
+# King shows only his hair here, so Óscar's face must not turn to the camera (Marco, 2027-01-01)
+BACK = {(42, 2), (42, 3), *((710, i) for i in (1, 2, 3, 4)), *((715, i) for i in range(4)), *((1100, i) for i in (3, 4, 5, 6)), *((1200, i) for i in (2, 3, 4, 5)), (1300, 3), (1300, 4), (5210, 0), (5210, 1), (5030, 20), (5030, 40), (5030, 50), (5040, 1), (5052, 1), (5071, 20)}
+AWAY = "his head turned away from us, only the back of his head is seen, all black hair, no face, no eyes, no nose"
+SLAP = "his head knocked round to the left by the blow, away from his hands: his face in profile, his nose pointing to the left, eyes shut, mouth twisted in pain"
+HIT = {(5000, 20): f"slapped in the face, {SLAP}, leaning back, knees bent, arms loose", (5000, 30): f"slapped in the face, {SLAP}, leaning far back, knees bent, arms loose",
+       (5020, 20): f"crouched on one knee, slapped in the face, {SLAP}, leaning back", (5020, 30): f"crouched on one knee, slapped in the face, {SLAP}, leaning far back"}
 def items(t):
     return [i for p in t.split(",") for i in range(int(p.split("-")[0]), int(p.split("-")[-1]) + 1)]
 def say(k):
-    hit = [f"{w}, {FACES[f]}" for t, w, f in WORDS[k[0]] if k[1] in items(t)]; assert len(hit) == 1, (k, hit); return hit[0]
+    if k in HIT: return HIT[k]
+    hit = [f"{w}, {AWAY if k in BACK else FACES[f]}" for t, w, f in WORDS[k[0]] if k[1] in items(t)]; assert len(hit) == 1, (k, hit); return hit[0]
