@@ -1,7 +1,7 @@
 """What each of King's drawings shows, for the prompts of oscar-full.py: GROUP: [(items, words, face)]; items are "3", "0-4" or "0,10,20".
 Written from overview pages of King's files; every drawing must match exactly one line. He faces right unless the words say otherwise."""
 FACES = {"c": "calm face, mouth closed", "e": "face of effort, teeth clenched", "s": "shouting, mouth open", "p": "face twisted in pain, eyes shut", "h": "his face hidden"}
-G, K = "on guard, both fists raised in front of his face, the front heel lifted", "crouched on one knee, both fists raised"
+G, K = "on guard like a boxer, both hands closed into fists in front of his face, the front heel lifted", "crouched on one knee like a boxer on guard, both hands closed into fists"
 B, WHOLE = "seen partly from behind", "the kicking leg whole and solid from hip to shoe, no gap and no streak"
 OVER, CURL = "somersault in the air", "somersault in the air, curled up in a ball"
 LIE = "lying on his back on the ground, head at the left, feet at the right"
@@ -10,7 +10,7 @@ WORDS = {
     5: [("0", "turning towards us, legs apart, both fists raised", "c"), ("1", "facing us, legs apart, both fists raised beside his face", "c"), ("2", G, "c")],
     6: [("0-1", "squatting low, facing us, knees wide apart, both fists raised", "c"), ("2", K, "c")],
     10: [("0", "bending his knees, fists raised", "c"), ("1", K, "c")], 11: [("0-1", K, "c")],
-    20: [("0-7", "walking to the right with his guard up, legs in mid-step", "c")], 21: [("0-7", "stepping backwards to the left with his guard up, legs in mid-step", "c")],
+    20: [("0-7", "walking to the right, both hands closed into fists in front of his face, legs in mid-step", "c")], 21: [("0-7", "stepping backwards to the left, both hands closed into fists in front of his face, legs in mid-step", "c")],
     41: [("0", "jumping straight up, legs close together, both fists above his head", "c"), ("1", "in the air, one knee raised, both fists above his head", "c"), ("2-4", "in the air, knees tucked up, fists raised", "c"),
          ("5-6", "coming down from a jump, one knee raised, both fists above his head", "c")],
     42: [("0", "leaping, body stretched, both arms straight up", "c"), ("1", f"{OVER}: bent forward, head at the upper right, legs trailing to the lower left", "e"), ("2", f"{OVER}: body almost flat, head low at the right, feet at the upper left", "h"),
