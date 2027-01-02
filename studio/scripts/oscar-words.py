@@ -101,7 +101,7 @@ SLAP = "his head knocked round to the left by the blow, away from his hands: his
 HIT = {(5000, 20): f"slapped in the face, {SLAP}, leaning back, knees bent, arms loose", (5000, 30): f"slapped in the face, {SLAP}, leaning far back, knees bent, arms loose",
        (210, 1): "long lunge to the right, his torso turned away so that we see his back and right shoulder: his right arm, the near one, bent with the elbow down, its fist guarding his face; his left arm drawn back to the left, the elbow pointing left, its hand hidden behind his back, ready to punch; only one hand is seen, face of effort, teeth clenched",
        (210, 2): "long lunge to the right, his right arm, the near one, across his chest with the fist held out to the right at chin height; his left arm raised, the elbow pointing left beside his head, its hand hidden behind his head; only one hand is seen, face of effort, teeth clenched",
-       (5020, 20): f"crouched on one knee, slapped in the face, {SLAP}, leaning back", (5020, 30): f"crouched on one knee, slapped in the face, {SLAP}, leaning far back"}
+       (5020, 20): f"crouched on one knee, leaning back, slapped in the face, {SLAP}; he looks to the left, never at us, and does not smile", (5020, 30): f"crouched on one knee, leaning back, slapped in the face, {SLAP}; he looks to the left, never at us, and does not smile"}
 def items(t):
     return [i for p in t.split(",") for i in range(int(p.split("-")[0]), int(p.split("-")[-1]) + 1)]
 def say(k):
