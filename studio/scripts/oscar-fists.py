@@ -26,6 +26,9 @@ def close(sprites, keys):
         n, y, x = best[1]; h, m = kinds[n]; H, W = m.shape; part = a[y:y + H, x:x + W]; part[m] = 0
         gy, gx = y + H - fm.shape[0], x; gy, gx = max(0, gy), min(gx, a.shape[1] - fm.shape[1]); a[gy:gy + fm.shape[0], gx:gx + fm.shape[1]][fm] = fist[fm]; new[k] = (Image.fromarray(a.astype("uint8")), axis)
     return new, found
+def turned(sprites):
+    """5020,20, slapped: his head from 5020,30, turned to the left. His own looks down towards us, and the model kept it facing us (three tries)."""
+    a, b = rgba(sprites[(5020, 20)][0]), rgba(sprites[(5020, 30)][0]); a[:13, :18] = b[:13, :18]; return sprites | {(5020, 20): (Image.fromarray(a.astype("uint8")), sprites[(5020, 20)][1])}
 def dark(sprites, keys):
     """King's hair painted black, where only the back of his head is seen: in shadow it is as orange as skin, and the model drew a face there."""
     new = dict(sprites)

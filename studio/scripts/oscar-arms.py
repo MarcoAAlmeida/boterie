@@ -52,7 +52,7 @@ ARMS = {
     1500: [("0-1", "flying knee strike: one knee driven up to the right, the other leg stretched down, the near fist at his chest, the far arm stretched up to the right", "s")],
     3110: [("9-11", "standing on one leg, bent forward to the right, the other leg stretched back to the left, one arm hanging down in front", "e")],
     3200: [("0", f"{BACK}, standing on one leg, the other leg stretched down to the right, the near arm hanging at the left, the far hand raised beside his head", "e"), ("1", f"{BACK}, standing on one leg, the other leg stretched down to the right, the near arm hanging, the far elbow raised to the left", "e")],
-    3300: [("0", "standing on one leg, the other knee lifted to the left, one hand low at the left, the other arm raised behind his head to the right", "e")],
+    3300: [("0", "standing on one leg, winding up a kick: the other leg folded up in front of him, the knee pointing left, the shin folded back so that its two-tone shoe is seen just above his near forearm; the near forearm lies across that thigh with its fist at the left, the far arm raised behind his head to the right; two hands and two shoes, no more", "e")],
     5300: [("0-3", "dizzy: swaying on bent knees, both hands holding his head", "p")],
 }
 ADD = {1201: ("0-8", POINT), 1231: ("0-8", "the near hand resting on his thigh, the far elbow pointing left")}

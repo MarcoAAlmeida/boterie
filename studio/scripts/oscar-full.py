@@ -41,7 +41,7 @@ def prompt(ks):
             "a very short, wide bottle-green tie with white dots, lying flat on his chest; wide pale blue pleated trousers with turn-ups; laced two-tone shoes, white with dark green toes and heels and a tan sole. "
             f"Bare hands, no gloves. No jacket. {hat} No belt, no bow tie, nothing red, no blonde hair. Where the words say fists, each of those hands is a tight closed fist, the thumb folded over the fingers, also the front hand; a hand is open only where the words say so, with all four fingers together. Painted style of <Picture 2>, on one plain grey background, no lines or borders, no letters.")
 def guides():
-    keys, sprites = body(); sprites, _ = import_module("oscar-fists").close(sprites, keys); sprites = import_module("oscar-fists").dark(sprites, [k for k in keys if words.AWAY in words.say(k)]); HOME.mkdir(parents=True, exist_ok=True); G.mkdir(parents=True, exist_ok=True); number = {k: i for i, k in enumerate(keys, 1)}; same = json.loads((HOME / "poses.json").read_text("utf-8"))["same"]
+    keys, sprites = body(); sprites, _ = import_module("oscar-fists").close(sprites, keys); sprites = import_module("oscar-fists").dark(import_module("oscar-fists").turned(sprites), [k for k in keys if words.AWAY in words.say(k)]); HOME.mkdir(parents=True, exist_ok=True); G.mkdir(parents=True, exist_ok=True); number = {k: i for i, k in enumerate(keys, 1)}; same = json.loads((HOME / "poses.json").read_text("utf-8"))["same"]
     (HOME / "full-run.json").write_text(json.dumps({"draw": [f"{a}-{b}" for a, b in keys]}) + "\n", "utf-8")
     moves = {}
     for k in keys:
