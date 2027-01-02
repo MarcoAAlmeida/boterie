@@ -10,7 +10,7 @@ WORDS = {
     5: [("0", "turning towards us, legs apart, both fists raised", "c"), ("1", "facing us, legs apart, both fists raised beside his face", "c"), ("2", G, "c")],
     6: [("0-1", "squatting low, facing us, knees wide apart, both fists raised", "c"), ("2", K, "c")],
     10: [("0", "bending his knees, fists raised", "c"), ("1", K, "c")], 11: [("0-1", K, "c")],
-    20: [("0-7", "walking to the right, both hands closed into fists in front of his face, legs in mid-step", "c")], 21: [("0-7", "stepping backwards to the left, both hands closed into fists in front of his face, legs in mid-step", "c")],
+    20: [("0-7", "walking to the right like a boxer on guard, the back hand a closed fist by his chin and the front hand a closed fist too, thumb folded over the fingers, legs in mid-step", "c")], 21: [("0-7", "stepping backwards to the left, both hands closed into fists in front of his face, legs in mid-step", "c")],
     41: [("0", "jumping straight up, legs close together, both fists above his head", "c"), ("1", "in the air, one knee raised, both fists above his head", "c"), ("2-4", "in the air, knees tucked up, fists raised", "c"),
          ("5-6", "coming down from a jump, one knee raised, both fists above his head", "c")],
     42: [("0", "leaping, body stretched, both arms straight up", "c"), ("1", f"{OVER}: bent forward, head at the upper right, legs trailing to the lower left", "e"), ("2", f"{OVER}: body almost flat, head low at the right, feet at the upper left", "h"),
