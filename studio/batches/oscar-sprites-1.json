@@ -29,6 +29,11 @@
   }
  },
  "concepts": {
+  "high-kick-plays": {
+   "title": "The kick, playing: King, then tries 1, 2 and 3 (half speed)",
+   "reference": "studio/outputs/pulp-fight/oscar-guides/high-kick.png",
+   "text": "Cut out and put together by oscar-play.py, not drawn by a model."
+  },
   "high-kick": {
    "title": "A. High kick: King's move 250, 7 drawings, and 2 of his stance",
    "reference": "studio/outputs/pulp-fight/oscar-guides/high-kick.png",

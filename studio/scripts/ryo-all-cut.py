@@ -25,7 +25,7 @@ LF, PAD, BG = ROOT / "studio/outputs/last-fare", e.PAD, (200, 200, 200)
 def sheet(job):
     name, o, file, t, number, out = job
     (cw, ch), cols, s = o["cell"], o["cols"], o["scale"]
-    guide = e.shape(Image.open(LF / f"ryo-guides/all/{name}.png"))
+    guide = e.shape(Image.open(o.get("guide") or LF / f"ryo-guides/all/{name}.png"))
     a, pieces = e.cut(Image.open(file))
     owner, joined = np.full(guide.shape, -1, np.int16), 0
     for y, x in pieces:
